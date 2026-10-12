@@ -2,18 +2,18 @@
 
 ## Equipo y responsables
 
-| Alias | Integrante | Usuario GitHub |
-|---|---|---|
-| M1 | Fredy Alberto Varón Guzmán | [@fredy-alberto-varonguzman](https://github.com/fredy-alberto-varonguzman) |
-| M2 | Javier Felipe Ramírez Páez | [@jframirezp](https://github.com/jframirezp) |
-| M3 | Sebastián Guerrero Díaz | [@sguerrero3](https://github.com/sguerrero3) |
-| M4 | Eduard Alonso Villamil Avellaneda | [@EduardVillamiUA](https://github.com/EduardVillamiUA) |
+| Integrante | Usuario GitHub |
+|---|---|
+| Fredy Alberto Varón Guzmán | [@fredy-alberto-varonguzman](https://github.com/fredy-alberto-varonguzman) |
+| Javier Felipe Ramírez Páez | [@jframirezp](https://github.com/jframirezp) |
+| Sebastián Guerrero Díaz | [@sguerrero3](https://github.com/sguerrero3) |
+| Eduard Alonso Villamil Avellaneda | [@EduardVillamiUA](https://github.com/EduardVillamiUA) |
 
 ## Convenciones de estimación
 
-- **Historias de usuario:** puntos de historia en escala Fibonacci (1, 2, 3, 5, 8), estimados por el equipo de forma relativa según complejidad, esfuerzo e incertidumbre.
-- **Tareas:** horas estimadas de trabajo. No se suman para obtener los puntos de la historia; sirven para equilibrar la carga entre integrantes en cada sprint.
-- Cada tarea se registra como un issue, asociado como *sub-issue* a la historia de usuario correspondiente, con milestone (sprint), etiqueta y responsable.
+- **Historias de usuario:** puntos de historia en escala Fibonacci (1, 2, 3, 5, 8), estimados de forma relativa según complejidad, esfuerzo e incertidumbre.
+- **Tareas:** horas de trabajo estimadas, que usamos para distribuir la carga entre los integrantes en cada sprint.
+- Cada tarea es un issue del repositorio, vinculado como *sub-issue* a su historia de usuario, con milestone (sprint), etiqueta y responsable.
 
 ## Resumen del backlog
 
@@ -37,18 +37,18 @@
 | Sprint 2 | 15 de noviembre de 2026 | HU03, HU04, HU05, HU06 | 12 | 6 |
 | Sprint 3 | 29 de noviembre de 2026 | HU07, HU08 | 13 | 8 |
 
-El sprint 1 incluye además la configuración base del proyecto. Las historias de consulta se concentran en los sprints 1 y 2, y el sprint 3 se reserva para las historias de creación (HU07 y HU08), que dependen de las anteriores y tienen mayor incertidumbre.
+El sprint 1 incluye la configuración base del proyecto. Las historias de consulta se desarrollan en los sprints 1 y 2, y el sprint 3 se dedica a las historias de creación (HU07 y HU08), que dependen de las anteriores.
 
 ### Carga por integrante (horas estimadas)
 
 | Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Total |
 |---|---|---|---|---|
-| M1 – @fredy-alberto-varonguzman | 12 | 15 | 11 | 38 |
-| M2 – @jframirezp | 9 | 15 | 11 | 35 |
-| M3 – @sguerrero3 | 12 | 14 | 9 | 35 |
-| M4 – @EduardVillamiUA | 9 | 14 | 9 | 32 |
+| @fredy-alberto-varonguzman | 12 | 15 | 11 | 38 |
+| @jframirezp | 9 | 15 | 11 | 35 |
+| @sguerrero3 | 12 | 14 | 9 | 35 |
+| @EduardVillamiUA | 9 | 14 | 9 | 32 |
 
-Criterios de distribución: la carga por sprint es similar entre integrantes, cada uno participa en tareas de datos, interfaz y pruebas, y quien realiza las pruebas de una historia es distinto a quien construyó su pantalla. La distribución se revisa en la reunión de los lunes.
+Para la distribución buscamos una carga similar por sprint, que cada integrante participe en tareas de datos, interfaz y pruebas, y que las pruebas de cada historia las realice alguien distinto a quien construyó su pantalla. La distribución se revisa en la reunión de los lunes.
 
 ## Flujo de cada tarea en el tablero
 
