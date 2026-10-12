@@ -6,8 +6,41 @@
 |---|---|
 | Fredy Alberto Varón Guzmán | [@fredy-alberto-varonguzman](https://github.com/fredy-alberto-varonguzman) |
 | Javier Felipe Ramírez Páez | [@jframirezp](https://github.com/jframirezp) |
-| Sebastián Guerrero Díaz | [@sguerrero3](https://github.com/sguerrero3) |
+| Sebastián Guerrero Ríos | [@sguerrero3](https://github.com/sguerrero3) |
 | Eduard Alonso Villamil Avellaneda | [@EduardVillamiUA](https://github.com/EduardVillamiUA) |
+
+## Acuerdos de trabajo del equipo
+
+### Reunión fija de los lunes
+
+| | |
+|---|---|
+| **Horario** | Todos los lunes, de 6:00 p. m. a 7:00 p. m. (hora Colombia) |
+| **Medio** | Teams o Zoom |
+| **Asistentes** | Los cuatro integrantes, siempre |
+| **Agenda** | Revisión del avance y de los acuerdos, planeación de la semana, división del trabajo y programación de reuniones adicionales |
+
+**Otros espacios**
+- **Reuniones adicionales:** se programan en la sesión del lunes, según el alcance de las actividades de la semana.
+- **Comunicación diaria:** grupo de WhatsApp, con respuesta en máximo 8 horas.
+- **Gestión de tareas:** el tablero de GitHub Projects del repositorio.
+
+### Reglas de trabajo
+
+| Acuerdo | Compromiso | Seguimiento |
+|---|---|---|
+| Puntualidad | Nos conectamos 5 minutos antes de cada reunión. Quien no pueda asistir o vaya a llegar tarde avisa antes por WhatsApp | Registro de asistencia al inicio de cada sesión |
+| Entregas internas completas y a tiempo | Cada tarea tiene responsable y fecha interna en el tablero. La versión completa está lista al menos 24 horas antes de la fecha oficial y se verifica contra el enunciado | Estado y fecha de cada tarea en el tablero |
+| Comunicación oportuna | Respondemos el grupo en máximo 8 horas. Quien no vaya a estar disponible lo informa con anticipación | Los mensajes sin respuesta se revisan el lunes |
+| Distribución equilibrada | Cada lunes repartimos las tareas con carga equivalente. Quien no alcance a cumplir avisa antes del vencimiento para redistribuir | Tareas asignadas por persona en el tablero |
+| Respeto y retroalimentación constructiva | Los comentarios son sobre el trabajo, no sobre la persona, e incluyen una propuesta de mejora. Reportamos con honestidad el avance real | Retrospectiva de cada iteración |
+
+**Forma de trabajo**
+- **Roles:** no hay roles fijos. Se asignan según cada entrega, para que todos participen en todos los aspectos del proyecto.
+- **Decisiones:** buscamos el consenso. Si no se logra, se decide por mayoría. En caso de empate, cada posición presenta sus argumentos en un debate breve y se vota de nuevo.
+- **Revisión de entregables:** todos revisamos los entregables de los compañeros antes de la entrega oficial.
+- **Incumplimientos:** el equipo habla con la persona para entender las razones. Si hay una justificación, la apoyamos y equilibramos las cargas siguientes. Si no la hay, el caso se escala a los tutores y docentes.
+- **Revisión del contrato:** al final de cada iteración, en la coevaluación y la retrospectiva.
 
 ## Convenciones de estimación
 
