@@ -9,7 +9,7 @@
 |Varon Guzman|Fredy Alberto|f.varon@uniandes.edu.co|fredy-alberto-varonguzman|
 |Ramirez Paez|Javier Felipe|jf.ramirezp12@uniandes.edu.co|jframirezp|
 |Guerrero Rios|Sebastián|s.guerrero3@uniandes.edu.co|sguerrero3|
-|Villamil Avellaneda|Eduard Alonso|e.villamila@uniandes.edu.co|EduardVillamiUA|
+|Villamil Avellaneda|Eduard Alonso|e.villamila@uniandes.edu.co|EduardVillamilUA|
 
 ### Secciones
 
