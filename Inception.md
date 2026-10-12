@@ -7,7 +7,7 @@
 | Fredy Alberto Varón Guzmán | [@fredy-alberto-varonguzman](https://github.com/fredy-alberto-varonguzman) |
 | Javier Felipe Ramírez Páez | [@jframirezp](https://github.com/jframirezp) |
 | Sebastián Guerrero Ríos | [@sguerrero3](https://github.com/sguerrero3) |
-| Eduard Alonso Villamil Avellaneda | [@EduardVillamiUA](https://github.com/EduardVillamiUA) |
+| Eduard Alonso Villamil Avellaneda | [@EduardVillamilUA](https://github.com/EduardVillamilUA) |
 
 ## Acuerdos de trabajo del equipo
 
@@ -79,7 +79,7 @@ El sprint 1 incluye la configuración base del proyecto. Las historias de consul
 | @fredy-alberto-varonguzman | 12 | 15 | 11 | 38 |
 | @jframirezp | 9 | 15 | 11 | 35 |
 | @sguerrero3 | 12 | 14 | 9 | 35 |
-| @EduardVillamiUA | 9 | 14 | 9 | 32 |
+| @EduardVillamilUA | 9 | 14 | 9 | 32 |
 
 Para la distribución buscamos una carga similar por sprint, que cada integrante participe en tareas de datos, interfaz y pruebas, y que las pruebas de cada historia las realice alguien distinto a quien construyó su pantalla. La distribución se revisa en la reunión de los lunes.
 
@@ -113,14 +113,14 @@ Todas las tareas pasan por todas las columnas:
 | HU01-T2 | Navegación principal y estilos generales de la app | @jframirezp | 4 |
 | HU01-T3 | Capa de datos del catálogo de álbumes | @jframirezp | 5 |
 | HU01-T4 | Pantalla del catálogo de álbumes, con estados de carga, vacío y error | @sguerrero3 | 8 |
-| HU01-T5 | Pruebas de la HU01 | @EduardVillamiUA | 5 |
+| HU01-T5 | Pruebas de la HU01 | @EduardVillamilUA | 5 |
 
 #### HU02 – Consultar la información detallada de un álbum · 3 pts
 *Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él.*
 
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
-| HU02-T1 | Capa de datos del detalle de un álbum | @EduardVillamiUA | 4 |
+| HU02-T1 | Capa de datos del detalle de un álbum | @EduardVillamilUA | 4 |
 | HU02-T2 | Pantalla de detalle del álbum y navegación desde el catálogo, con estados de carga y error | @fredy-alberto-varonguzman | 8 |
 | HU02-T3 | Pruebas de la HU02 | @sguerrero3 | 4 |
 
@@ -133,7 +133,7 @@ Todas las tareas pasan por todas las columnas:
 |---|---|---|---|
 | HU03-T1 | Capa de datos del listado de artistas (músicos y bandas) | @fredy-alberto-varonguzman | 5 |
 | HU03-T2 | Pantalla del listado de artistas, con estados de carga, vacío y error | @jframirezp | 6 |
-| HU03-T3 | Pruebas de la HU03 | @EduardVillamiUA | 4 |
+| HU03-T3 | Pruebas de la HU03 | @EduardVillamilUA | 4 |
 
 #### HU04 – Consultar la información detallada de un artista · 3 pts
 *Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él.*
@@ -149,7 +149,7 @@ Todas las tareas pasan por todas las columnas:
 
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
-| HU05-T1 | Capa de datos del listado de coleccionistas | @EduardVillamiUA | 3 |
+| HU05-T1 | Capa de datos del listado de coleccionistas | @EduardVillamilUA | 3 |
 | HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | @sguerrero3 | 5 |
 | HU05-T3 | Pruebas de la HU05 | @fredy-alberto-varonguzman | 3 |
 
@@ -159,7 +159,7 @@ Todas las tareas pasan por todas las columnas:
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
 | HU06-T1 | Capa de datos del detalle de un coleccionista y sus álbumes | @jframirezp | 5 |
-| HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado, con estados de carga y error | @EduardVillamiUA | 7 |
+| HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado, con estados de carga y error | @EduardVillamilUA | 7 |
 | HU06-T3 | Pruebas de la HU06 | @sguerrero3 | 4 |
 
 ### Sprint 3
@@ -172,7 +172,7 @@ Todas las tareas pasan por todas las columnas:
 | HU07-T1 | Selección de rol (visitante o coleccionista) para habilitar las acciones del coleccionista | @sguerrero3 | 4 |
 | HU07-T2 | Capa de datos para la creación de un álbum | @fredy-alberto-varonguzman | 4 |
 | HU07-T3 | Pantalla del formulario de creación de álbum | @jframirezp | 8 |
-| HU07-T4 | Validación de campos, mensajes de éxito o error y actualización del catálogo | @EduardVillamiUA | 5 |
+| HU07-T4 | Validación de campos, mensajes de éxito o error y actualización del catálogo | @EduardVillamilUA | 5 |
 | HU07-T5 | Pruebas de la HU07 | @sguerrero3 | 5 |
 
 #### HU08 – Asociar tracks a un álbum · 5 pts
@@ -182,7 +182,7 @@ Todas las tareas pasan por todas las columnas:
 |---|---|---|---|
 | HU08-T1 | Capa de datos para asociar un track a un álbum | @jframirezp | 3 |
 | HU08-T2 | Formulario para agregar un track desde el detalle del álbum, con validaciones y actualización del detalle | @fredy-alberto-varonguzman | 7 |
-| HU08-T3 | Pruebas de la HU08 | @EduardVillamiUA | 4 |
+| HU08-T3 | Pruebas de la HU08 | @EduardVillamilUA | 4 |
 
 ---
 
