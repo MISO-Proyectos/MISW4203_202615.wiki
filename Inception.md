@@ -211,7 +211,9 @@ Prototipo de media fidelidad en Figma, basado en Material Design 3 y en formato 
 
 ## Evidencia de reuniones
 
-### Reunión 1 – Semana 1 (jueves 8 de octubre de 2026, 17:30–18:30, Zoom)
+### Reunión 1 – Semana 1
+
+**Acta completa:** [Acta de la semana 1](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-1) (jueves 8 de octubre de 2026, 17:30–18:30, Zoom)
 
 **Asistentes:** Sebastián Guerrero Ríos, Javier Felipe Ramírez Páez, Fredy Alberto Varón Guzmán y Eduard Alonso Villamil Avellaneda (los cuatro integrantes).
 
