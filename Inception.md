@@ -232,3 +232,23 @@ Prototipo de media fidelidad en Figma, basado en Material Design 3 y en formato 
 | Publicar el acta como evidencia de la semana 1 | Eduard | 11 oct. 2026 |
 
 **Evidencias:** [Contrato de equipo](https://uniandes-my.sharepoint.com/:w:/g/personal/e_villamila_uniandes_edu_co/IQDYXiN_jghkTJ46jujIKqjmAXe7AKUk-eZDoK1cOBDdtnE?e=HQfAUG) · [Captura de la programación de la reunión](https://uniandes-my.sharepoint.com/:i:/g/personal/e_villamila_uniandes_edu_co/IQBCEqIMzdl5RZWhaIYPHuflAWVTvb7LZS3vSkGwRcatDG4?e=W56qrl)
+
+### Reunión 2 – Semana 2 (lunes 12 de octubre de 2026, 18:00–19:00, Zoom)
+
+**Acta completa:** [Acta de la semana 2](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-2)
+
+**Asistentes:** los cuatro integrantes.
+
+**Objetivo:** revisar lo entregado en la semana 1 y planear el trabajo de la semana 2 para cerrar el Inception.
+
+**Agenda:** revisión de los compromisos anteriores; revisión del avance entregado (wiki, backlog, tablero y prototipo); confirmación de puntos y distribución de HU01–HU08 por sprint; carga por integrante; preparación del Sprint 1.
+
+**Decisiones:** se confirma la planeación por sprint (8 / 12 / 13 puntos), la estimación en Fibonacci y horas, la carga por integrante, el uso de sub-issues en el tablero, el prototipo de Figma como versión final y el flujo de ramas (main, develop y feature/HUxx).
+
+| Compromiso | Responsable | Fecha límite |
+|---|---|---|
+| Verificar que los issues del tablero coincidan con el backlog | Sebastián | 14 oct. 2026 |
+| Revisar los comentarios de Uniandes y repartir los ajustes | Todos | 14 oct. 2026 |
+| Verificar los enlaces del prototipo y la tabla de pantallas | Eduard | 16 oct. 2026 |
+| Crear las ramas main y develop y avanzar HU01-T1 | Fredy | 18 oct. 2026 |
+| Publicar las actas de las semanas 1 y 2 en la wiki | Javier | 18 oct. 2026 |
