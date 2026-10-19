@@ -206,3 +206,27 @@ Prototipo de media fidelidad en Figma, basado en Material Design 3 y en formato 
 | HU06 | Detalle de coleccionista; cargando y error | Volver al listado |
 | HU07 | Formulario de álbum; diligenciado, errores de validación y éxito | Catálogo → crear álbum → catálogo actualizado |
 | HU08 | Formulario de track; diligenciado, errores de validación y éxito | Detalle de álbum → agregar track → detalle actualizado |
+
+---
+
+## Evidencia de reuniones
+
+### Reunión 1 – Semana 1 (jueves 8 de octubre de 2026, 17:30–18:30, Zoom)
+
+**Asistentes:** Sebastián Guerrero Ríos, Javier Felipe Ramírez Páez, Fredy Alberto Varón Guzmán y Eduard Alonso Villamil Avellaneda (los cuatro integrantes).
+
+**Objetivo:** conocernos como equipo, acordar las reglas de trabajo y registrar el contrato de equipo.
+
+**Agenda:** presentación de los integrantes; revisión del proyecto y de la actividad de registro de equipo y contrato; definición de la franja fija de los lunes, los cinco acuerdos y la metodología de trabajo; compromisos de la semana 1.
+
+**Decisiones:** se aprobó por consenso el contrato de equipo (ver *Acuerdos de trabajo del equipo* en esta página): franja fija los lunes de 18:00 a 19:00, comunicación por WhatsApp, gestión de tareas en GitHub Projects, sin roles fijos, decisiones por consenso o mayoría.
+
+| Compromiso | Responsable | Fecha límite |
+|---|---|---|
+| Diligenciar el formulario de conformación del equipo | Sebastián | 10 oct. 2026 |
+| Entregar el contrato de equipo en la plataforma | Sebastián | 10 oct. 2026 |
+| Crear el grupo de WhatsApp | Eduard | 9 oct. 2026 |
+| Crear el repositorio y el tablero de GitHub Projects e invitar al equipo | Sebastián | 9 oct. 2026 |
+| Publicar el acta como evidencia de la semana 1 | Eduard | 11 oct. 2026 |
+
+**Evidencias:** [Contrato de equipo](https://uniandes-my.sharepoint.com/:w:/g/personal/e_villamila_uniandes_edu_co/IQDYXiN_jghkTJ46jujIKqjmAXe7AKUk-eZDoK1cOBDdtnE?e=HQfAUG) · [Captura de la programación de la reunión](https://uniandes-my.sharepoint.com/:i:/g/personal/e_villamila_uniandes_edu_co/IQBCEqIMzdl5RZWhaIYPHuflAWVTvb7LZS3vSkGwRcatDG4?e=W56qrl)
