@@ -3,3 +3,5 @@
 * [Sprint 1](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-1)
 * [Sprint 2](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-2)
 * [Sprint 3](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-3)
+* [Acta semana 1](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-1)
+* [Acta semana 2](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-2)
