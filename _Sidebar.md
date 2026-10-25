@@ -1,5 +1,13 @@
-* [Home](https://github.com/MISO-Proyectos/MISW4203_202615/wiki)
-* [Inception](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Inception)
-* [Sprint 1](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-1)
-* [Sprint 2](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-2)
-* [Sprint 3](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Sprint-3)
+
+### Home
+* [Home](Home)
+* [Acta Reunión de Equipo W1](Acta-semana-1)
+* [Acta Reunión de Equipo W2](Acta-semana-2)
+### Etapa de Inception
+* [Inception](Inception)
+### Primera Iteración
+* [Sprint 1](Sprint-1)
+### Segunda Iteración
+* [Sprint 2](Sprint-2)
+### Tercera Iteración
+* [Sprint 3](Sprint-3)
