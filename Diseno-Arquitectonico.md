@@ -12,7 +12,7 @@ En esta página explicamos cómo está armada la aplicación Android de Vinilos:
 | Cómo se piden los datos | Patrón **Repository** | La pantalla no sabe de dónde vienen los datos; solo se los pide al repositorio |
 | Cómo se llama a la API | Patrón **Service Adapter** | Es una clase que se encarga de llamar a la API REST y de convertir la respuesta (el JSON) en los objetos que usa la app. Así, si cambia la librería de red, solo se toca esa clase |
 | Lenguaje | Kotlin | Es el lenguaje oficial de Android |
-| Pantallas | Layouts en XML con View Binding y Material Design 3 | Es lo que usa el prototipo de Figma |
+| Pantallas | Layouts en XML con View Binding y Material Design 3, con los colores, las fuentes (Syne y Hanken Grotesk) y los íconos del prototipo | Así la app se ve igual que el diseño |
 | Navegación | Navigation Component: una sola actividad, varias pantallas (`Fragment`) y una barra de navegación abajo | Es lo recomendado por Android y evita manejar las pantallas a mano |
 | Conexión con el backend | Retrofit, OkHttp y Gson | Es la combinación más usada en Android para consumir una API REST |
 | Estado de cada pantalla | `StateFlow` y una clase con los estados posibles (cargando, éxito, vacío, error) | La pantalla siempre se dibuja según el estado actual, lo que la hace fácil de probar |
@@ -315,10 +315,10 @@ Cada pantalla de datos tiene una lista cerrada de estados. Así sabemos exactame
 
 | Estado | Cuándo ocurre | Qué se ve |
 |---|---|---|
-| `Loading` | Al abrir la pantalla o al pulsar Reintentar | El círculo de progreso |
+| `Loading` | Al abrir la pantalla o al pulsar Reintentar | Tarjetas grises de carga |
 | `Success` | La API responde con al menos un álbum | La lista de álbumes |
-| `Empty` | La API responde con una lista vacía | Un mensaje que dice que no hay álbumes |
-| `Error` | No hay conexión o el servidor falla | Un mensaje y el botón Reintentar |
+| `Empty` | La API responde con una lista vacía | El mensaje «Aún no hay álbumes» |
+| `Error` | No hay conexión o el servidor falla | El mensaje «No pudimos cargar los álbumes» y el botón Reintentar |
 
 ## 9. Configuración
 

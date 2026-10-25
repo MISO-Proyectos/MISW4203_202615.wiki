@@ -106,9 +106,9 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | CP-HU01-03 | Desplazarse hasta el último álbum | A | Al final de la lista se ve «Blonde on Blonde» | Pendiente |
 | CP-HU01-04 | Ver la barra de navegación de abajo | A | Aparecen Álbumes, Artistas y Coleccionistas | Pendiente |
 | CP-HU01-05 | Ir a otra sección y volver al catálogo | A | Se muestra la otra sección y, al volver, la lista de álbumes | Pendiente |
-| CP-HU01-06 | Ver el indicador de carga | M | Se ve el círculo de progreso mientras responde el backend | Pendiente |
-| CP-HU01-07 | Error de red y reintento | M | Con el backend apagado aparecen el mensaje y el botón Reintentar; con el backend encendido, Reintentar muestra la lista | Pendiente |
-| CP-HU01-08 | Catálogo vacío | M | Con la base de datos vacía aparece el mensaje de que no hay álbumes | Pendiente |
+| CP-HU01-06 | Ver el estado de carga | M | Se ven las tarjetas grises de carga mientras responde el backend | Pendiente |
+| CP-HU01-07 | Error de red y reintento | M | Con el backend apagado aparecen el mensaje «No pudimos cargar los álbumes» y el botón Reintentar; con el backend encendido, Reintentar muestra la lista | Pendiente |
+| CP-HU01-08 | Catálogo vacío | M | Con la base de datos vacía aparece el mensaje «Aún no hay álbumes» | Pendiente |
 | CP-HU01-09 | Rotar la pantalla | M | La lista se mantiene y la app no se cierra | Pendiente |
 | CP-HU01-10 | Probar en Android 5.1 (API 22) | M | La app se instala, abre y muestra el catálogo sin errores | Pendiente |
 | CP-HU01-11 | Ver el título de la pantalla | A | En la barra de arriba se lee «Álbumes» | Pendiente |
