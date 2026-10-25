@@ -1,65 +1,280 @@
 # Estrategia de pruebas
 
 **Proyecto Vinilos · Grupo 4 · Iteración 1 (Sprint 1)**
-**Responsable de esta página:** @EduardVillamilUA · **Última actualización:** 24 de octubre de 2026
+**Responsable de esta página:** @EduardVillamilUA · **Última actualización:** 25 de octubre de 2026
 
-## 1. Qué probamos y para qué
+En esta página explicamos qué vamos a probar de la app Vinilos, cómo, cuándo y con qué recursos durante el Sprint 1. La estrategia sigue la estructura que trabajamos en el curso de Pruebas Automatizadas: primero describimos la aplicación, después el contexto (objetivos, tiempo y presupuesto), luego las técnicas, niveles y tipos de prueba (TNT) y por último cómo repartimos el esfuerzo. Al final están el inventario de pruebas, los defectos y los resultados.
 
-En esta página explicamos cómo vamos a comprobar que cada historia de usuario del Sprint 1 funciona de principio a fin, en qué dispositivos y con qué herramientas. La idea es probar durante todo el sprint y no dejar las pruebas para el último día: los casos se piensan cuando se planea cada historia, las pruebas automáticas se escriben junto con el código y todo se ejecuta antes de cada entrega.
+Las pruebas no son una fase final: empiezan con el desarrollo y la calidad es responsabilidad de todo el equipo. Por eso una historia solo se da por terminada cuando tiene sus pruebas.
 
-| Tema | Qué definimos |
+---
+
+## 1. Aplicación bajo pruebas
+
+### 1.1 Nombre y versión
+
+| Dato | Valor |
 |---|---|
-| Historias que se prueban | HU01 (consultar el catálogo de álbumes) y HU02 (consultar el detalle de un álbum). También se prueba la pantalla de selección de rol, que es la primera que ve el usuario |
-| Tipos de prueba de esta iteración | Pruebas manuales de punta a punta y pruebas automáticas de punta a punta con Espresso (la herramienta de Android para probar la app como si fuera un usuario) |
-| Lo que no se prueba todavía | Pruebas de carga, de seguridad y pruebas unitarias a fondo. Las dejamos para las siguientes iteraciones |
-| Qué se prueba | La aplicación Android conectada al backend real |
+| Aplicación | Vinilos (app móvil Android) |
+| Versión | 1.0.0 (se publica al cerrar el Sprint 1) |
+| Sistema con el que se conecta | Backend REST BackVynils, que corre en el computador de cada integrante |
+| Versión mínima de Android | 5.0 Lollipop (API 21) |
 
-## 2. Reglas del equipo
+### 1.2 Descripción
 
-1. Cada historia tiene como mínimo tres escenarios automáticos, escritos a partir de sus criterios de aceptación.
-2. Quien prueba una historia no es quien hizo su pantalla. HU01: la construye @sguerrero3 y la prueba @EduardVillamilUA. HU02: la construye @fredy-alberto-varonguzman y la prueba @sguerrero3.
-3. Se prueba contra el backend real, con unos datos de prueba que siempre son los mismos (sección 6).
-4. Lo que no se automatiza se escribe como caso manual, con sus pasos, los datos y el resultado esperado.
-5. Cada defecto se registra como un issue con la etiqueta `bug`, asociado a la historia y al milestone del sprint.
+Vinilos es una app para consultar el catálogo de una tienda de discos de vinilo: álbumes, artistas y coleccionistas. Hay dos roles: el visitante, que solo consulta, y el coleccionista, que además podrá agregar álbumes y tracks (eso llega en el Sprint 3). Está hecha en Kotlin con la arquitectura MVVM (la explicamos en [Diseño arquitectónico](Diseno-Arquitectonico)) y toma los datos del backend por una API REST.
 
-## 3. Tipos de prueba
+### 1.3 Funcionalidades a probar
 
-| Tipo | Herramienta | Qué revisa | Cuándo se ejecuta |
+Las ordenamos por riesgo y valor: primero lo que más usa el usuario y lo que más cosas ponen en riesgo si falla.
+
+| ID | Funcionalidad | Qué permite | Prioridad | Por qué |
+|---|---|---|---|---|
+| F1 | HU01 – Consultar el catálogo de álbumes | Ver la lista de álbumes con su carátula, nombre, intérprete, género y año, y los estados de carga, vacío y error | Alta | Es la pantalla principal y de ella salen las demás |
+| F2 | HU02 – Consultar el detalle de un álbum | Ver la información completa de un álbum (descripción, sello, tracks) | Alta | Es el segundo paso del recorrido del usuario |
+| F3 | Selección de rol | Elegir si se entra como visitante o coleccionista y poder cambiarlo desde la barra superior | Media | Es la primera pantalla de la app, pero en este sprint solo se elige y se muestra el rol |
+| F4 | Navegación entre secciones | Moverse entre Álbumes, Artistas y Coleccionistas con la barra de abajo | Media | Artistas y Coleccionistas son pantallas provisionales hasta el Sprint 2 |
+
+Las historias HU03 a HU08 no se prueban en este sprint porque todavía no están construidas.
+
+### 1.4 Arquitectura
+
+La app tiene cuatro capas: la pantalla (View), el ViewModel que guarda el estado, el Repository que pide los datos y el Service Adapter que llama a la API REST. El detalle, con los diagramas de paquetes, componentes y clases, está en [Diseño arquitectónico](Diseno-Arquitectonico). Para las pruebas importa que **todo el recorrido pasa por el backend real**: la app no tiene datos propios.
+
+### 1.5 Diagrama de contexto
+
+```mermaid
+flowchart LR
+    usuario(["Usuario<br/>visitante o coleccionista"])
+    subgraph pruebas["Quien prueba"]
+        manual["Pruebas manuales<br/>en emulador o celular"]
+        espresso["Pruebas Espresso<br/>(automáticas)"]
+    end
+    app["App Android Vinilos"]
+    backend["Backend REST BackVynils<br/>puerto 3000, en cada computador"]
+    imagenes["Servidor de imágenes<br/>carátulas de los álbumes"]
+
+    usuario --> app
+    manual --> app
+    espresso --> app
+    app -->|GET /albums y GET /albums/id| backend
+    app -->|descarga de carátulas| imagenes
+```
+
+### 1.6 Modelo de datos
+
+Estos son los datos que entrega el backend y que usa la app en este sprint.
+
+```mermaid
+erDiagram
+    ALBUM {
+        int id
+        string name
+        string cover
+        date releaseDate
+        string description
+        string genre
+        string recordLabel
+    }
+    PERFORMER {
+        int id
+        string name
+        string image
+    }
+    TRACK {
+        int id
+        string name
+        string duration
+    }
+    ALBUM ||--o{ TRACK : tiene
+    ALBUM }o--o{ PERFORMER : interpretado_por
+```
+
+El género puede ser Clásica, Salsa, Rock o Folk, y el sello puede ser Sony Music, EMI, Discos Fuentes, Elektra o Fania Records.
+
+### 1.7 Modelo de la interfaz
+
+El diseño de las pantallas está en el prototipo de Figma, que enlazamos en la página [Inception](Inception):
+
+- [Prototipo navegable](https://www.figma.com/proto/2SB7UOJsutnaDdyNXuaLYA/Vinilos?node-id=27-2&t=Kmreia54UmgwcOWJ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=27%3A2)
+- [Archivo de diseño en Figma](https://www.figma.com/design/2SB7UOJsutnaDdyNXuaLYA/Vinilos)
+
+| Pantalla | Estados que se prueban |
+|---|---|
+| Selección de rol | Entrar como visitante, entrar como coleccionista y volver a elegir el rol |
+| Catálogo de álbumes (HU01) | Cargando, lista, vacío y error con reintento |
+| Detalle de álbum (HU02) | Cargando, datos completos, sin tracks y error |
+| Artistas y Coleccionistas (provisionales) | Se muestra el aviso «Disponible en el Sprint 2» |
+
+---
+
+## 2. Contexto de la estrategia
+
+### 2.1 Objetivos
+
+| ID | Objetivo | Cómo lo medimos | Fecha |
 |---|---|---|---|
-| Automática de punta a punta | Espresso | Recorridos completos del usuario en la app real: abrir la app, elegir el rol, ver la lista, desplazarse y cambiar de sección | Cada vez que se integra código a `develop` y antes del release |
-| Manual con casos escritos | Emulador y celular | Situaciones difíciles de automatizar con el backend real: cargando, error de red, lista vacía y rotación de pantalla | Antes de dar por terminada cada historia |
-| Manual exploratoria | Emulador y celular | Errores que no previmos: gestos, rotación, interrupciones y distintos tamaños de pantalla | Una sesión de 30 minutos por historia |
-| Compatibilidad | Emulador con Android 5.1 y emulador reciente | Que la app se instale, abra y funcione desde Lollipop | Antes del release |
+| OBJ-01 | Comprobar que F1 y F2 cumplen sus criterios de aceptación | Cada criterio tiene al menos un caso de prueba y se ejecutan todos. Cada historia tiene mínimo 3 escenarios automáticos | F1: 25 de octubre. F2: 1 de noviembre |
+| OBJ-02 | Encontrar los defectos pronto y tenerlos controlados al cerrar el sprint | Todo defecto se registra como issue `bug`. Al cerrar el sprint no queda ninguno abierto de severidad alta o crítica | 1 de noviembre |
+| OBJ-03 | Que ninguna funcionalidad quede sin probar | La tabla de trazabilidad (sección 10.4) relaciona el 100 % de las funcionalidades con casos de prueba | 25 de octubre |
+| OBJ-04 | Comprobar que la app funciona desde la versión mínima de Android | Todos los casos pasan en un emulador con Android 5.1 (API 22) y en uno reciente | 1 de noviembre |
 
-## 4. Cómo se prueba durante el sprint
+Estos objetivos hablan del resultado que buscamos (que las historias funcionen, que los defectos se controlen y que no falte nada por probar). Las herramientas que usamos para lograrlos son decisiones que explicamos más abajo.
+
+### 2.2 Duración
+
+| Dato | Valor |
+|---|---|
+| Inicio | 19 de octubre de 2026 (reunión de planeación del Sprint 1) |
+| Fin | 1 de noviembre de 2026 |
+| Duración | 2 semanas |
+| Primera entrega parcial | 25 de octubre de 2026, 11:59 p. m. (HU01 y esta estrategia) |
+
+Las pruebas siguen el ritmo del sprint: en la semana 3 probamos la HU01 y en la semana 4 la HU02 y el cierre.
+
+### 2.3 Presupuesto de pruebas
+
+#### Recursos humanos
+
+| Integrante | Qué hace en las pruebas | Horas de pruebas en el sprint |
+|---|---|---|
+| @EduardVillamilUA | Responsable de la estrategia. Prueba la HU01 (casos manuales y escenarios Espresso) | 8 (3 de la estrategia y 5 de HU01-T5) |
+| @sguerrero3 | Prueba la HU02 y revisa el catálogo antes de cada entrega | 4 (HU02-T3) |
+| @fredy-alberto-varonguzman | Prueba manualmente sus ramas y revisa los pull requests; ayuda a interpretar los fallos de arquitectura | Dentro de sus tareas |
+| @jframirezp | Prueba manualmente sus ramas y revisa los pull requests; prepara el README para que cualquiera pueda correr la app | Dentro de sus tareas |
+
+Ninguno del equipo había hecho antes pruebas en Android ni con Espresso. Para compensarlo escribimos las pruebas con una plantilla común y las revisamos en pareja.
+
+| Dato | Valor |
+|---|---|
+| Horas planeadas del sprint | 53 (más unas 3 de la pantalla de rol, que va dentro de la configuración base) |
+| Horas de pruebas dedicadas | 12 (cerca del 23 % del sprint) |
+| Horas de prueba dentro de las tareas de desarrollo | Cada tarea incluye probar a mano la rama antes del pull request |
+
+#### Recursos computacionales
+
+| Recurso | Para qué lo usamos |
+|---|---|
+| 4 computadores personales con Windows | Android Studio, el backend y los emuladores |
+| Emulador «Lollipop» (Pixel, Android 5.1, API 22) | Comprobar la versión mínima |
+| Emulador «Reciente» (el Android más nuevo que tengamos instalado) | Pruebas del día a día |
+| Celular físico (si alguien tiene uno) | Revisar el APK antes del release |
+| Android Studio y Espresso | Ejecutar las pruebas automáticas |
+| GitHub (repositorio, tablero y wiki) | Código, defectos, resultados y documentación |
+| Grabador de pantalla del sistema (barra de juegos de Windows) y el botón de captura del emulador | Evidencia de las pruebas manuales |
+
+Todo el software que usamos es gratuito. No hace falta ningún servidor: el backend corre en el computador de cada uno.
+
+#### Restricciones
+
+- Android Studio, el emulador y el backend usan bastante memoria al mismo tiempo. Si el computador no alcanza, se cierra uno de los emuladores.
+- El backend no tiene autenticación y guarda los datos en el propio computador. Antes de cada ciclo de pruebas hay que reiniciarlo con la base vacía y cargar los datos de prueba, porque si no los resultados cambian.
+- Las pruebas de Espresso solo pueden correr con un emulador abierto a la vez.
+- El tiempo es corto: cada uno tiene pocas horas por semana, así que priorizamos lo que más riesgo tiene.
+
+#### Servicios externos
+
+En este sprint no contratamos ningún servicio ni persona externa.
+
+#### Resumen del presupuesto
+
+| Concepto | Detalle | Costo en dinero |
+|---|---|---|
+| Horas del equipo | 12 horas de pruebas dedicadas, más las incluidas en cada tarea | Es tiempo propio, sin pago |
+| Recursos computacionales | Computadores propios, emuladores y herramientas gratuitas | $0 |
+| Servicios externos | Ninguno | $0 |
+| **Total** | | **$0** |
+
+---
+
+## 3. Técnicas, niveles y tipos de prueba (TNT)
+
+| Nivel | Tipo | Técnica | Objetivo |
+|---|---|---|---|
+| Sistema | Funcional, caja negra, exploratoria | Prueba manual exploratoria con un objetivo escrito (30 minutos por historia) | OBJ-01 y OBJ-02: encontrar errores que no previmos (gestos, rotación, interrupciones) |
+| Sistema | Funcional, caja negra | Casos manuales escritos para los estados de la pantalla: cargando, error, vacío y rotación | OBJ-01: verificar lo que es difícil de automatizar con el backend real |
+| Sistema | Funcional, caja negra, regresión | Pruebas E2E automáticas con Espresso | OBJ-01 y OBJ-02: repetir los recorridos principales cada vez que se integra código |
+| Sistema | No funcional, compatibilidad | Ejecución de los mismos casos en Android 5.1 y en un emulador reciente | OBJ-04 |
+| Aceptación | Funcional, caja negra | Revisión de cada historia contra sus criterios de aceptación, hecha por quien no la construyó | OBJ-01 y OBJ-03 |
+
+**Qué dejamos para otras iteraciones.** En este sprint no hacemos pruebas unitarias ni de integración, ni pruebas de rendimiento o seguridad. Las pruebas unitarias son las más rápidas y baratas, así que las vamos a agregar en las siguientes iteraciones, empezando por los ViewModel y los Repository.
+
+### Por qué elegimos estas técnicas
+
+1. **Exploratoria:** nadie en el equipo conoce a fondo el comportamiento de la app en Android, así que explorar primero nos ayuda a entender qué puede fallar antes de automatizar.
+2. **Casos manuales escritos:** estados como «sin conexión» o «base de datos vacía» dependen de apagar el backend o vaciarlo, y eso es más fácil y confiable de hacer a mano.
+3. **Espresso:** automatiza los recorridos más importantes (abrir la app, elegir el rol, ver la lista, ir a otra sección). Nos avisa si un cambio rompe algo que ya funcionaba.
+4. **Compatibilidad:** Uniandes prueba la app desde Lollipop. Si solo probáramos en un emulador reciente, podríamos no darnos cuenta de errores que solo ocurren en Android 5.
+
+---
+
+## 4. Distribución del esfuerzo
+
+### 4.1 Cómo repartimos el esfuerzo
+
+- **Priorizamos por riesgo y valor.** Primero la lista de álbumes y su detalle (F1 y F2), después la selección de rol y la navegación (F3 y F4). No probamos todo con la misma profundidad.
+- **Pocas pruebas costosas y bien elegidas.** Las pruebas automáticas de pantalla (Espresso) son las más lentas y se rompen más fácil cuando cambia el diseño. Por eso las limitamos a los recorridos principales (mínimo 3 por historia) y dejamos los casos raros a los manuales.
+- **Más pruebas unitarias después.** Cuando entren a la estrategia (siguientes iteraciones), serán la base: muchas, rápidas y baratas.
+- **Probar es parte de terminar.** Una historia no está terminada si no pasó sus pruebas. Si una prueba no alcanza a quedar lista, se crea un issue de deuda técnica con prioridad alta y se resuelve en los días siguientes.
+
+### 4.2 Cronograma de actividades
+
+| Semana | Actividad principal | Responsables | TNT relacionado | Recursos |
+|---|---|---|---|---|
+| 3 (19–25 oct.) | Estrategia de pruebas en la wiki, datos de prueba del backend e inventario de casos de la HU01 | Eduard | Todos | Computador, GitHub |
+| 3 (19–25 oct.) | Prueba manual de cada rama antes de su pull request y revisión cruzada | Todos | Casos manuales | Emulador reciente |
+| 3 (19–25 oct.) | Casos manuales y escenarios Espresso de la HU01 (HU01-T5) | Eduard | Manual y Espresso | Emuladores, Android Studio |
+| 4 (26 oct.–1 nov.) | Casos manuales y escenarios Espresso de la HU02 (HU02-T3) | Sebastián | Manual y Espresso | Emuladores, Android Studio |
+| 4 (26 oct.–1 nov.) | Pruebas exploratorias de HU01 y HU02 y verificación de los criterios de aceptación | Eduard y Sebastián | Exploratoria y aceptación | Emulador, celular |
+| 4 (26 oct.–1 nov.) | Ejecución completa en Android 5.1 y en el emulador reciente; reporte de defectos como issues | Eduard y Sebastián | Compatibilidad | Emuladores |
+| 4 (26 oct.–1 nov.) | Resultados en esta página, APK y release `v1.0.0` | Todos | Aceptación | GitHub |
+
+### 4.3 Horas de pruebas por integrante
+
+| Actividad | Eduard | Sebastián | Total |
+|---|---|---|---|
+| Documentación (estrategia y resultados) | 3 h | – | 3 h |
+| Diseño y ejecución de pruebas | 5 h | 4 h | 9 h |
+| **Total** | **8 h** | **4 h** | **12 h** |
+
+---
+
+## 5. Cómo probamos durante el sprint
 
 | Momento | Qué se hace | Quién |
 |---|---|---|
-| Planeación del sprint | Se definen los criterios de aceptación y los escenarios de cada historia | Todos |
-| Antes de programar una pantalla | Se escriben los casos de prueba en el inventario (sección 9) | Quien prueba la historia |
-| Mientras se programa | Quien construye prueba a mano su rama y abre el pull request | Quien construye |
+| Planeación | Se definen los criterios de aceptación y los escenarios de cada historia | Todos |
+| Antes de programar una pantalla | Se escriben los casos de prueba en el inventario | Quien prueba la historia |
+| Mientras se programa | Quien construye prueba a mano su rama antes de abrir el pull request | Quien construye |
 | Pull request a `develop` | Un compañero revisa el código y se ejecutan las pruebas Espresso que ya existan | Quien revisa |
 | Pruebas de la historia | Se ejecutan todos los casos sobre `develop` y los defectos se registran como issues | Quien prueba |
-| Cierre del sprint | Se ejecutan todas las pruebas en Android 5.1 y en el emulador reciente, y se publican los resultados en esta página | Quien prueba |
+| Cierre del sprint | Se ejecutan todos los casos en Android 5.1 y en el emulador reciente, y se publican los resultados | Quien prueba |
 
-## 5. Dispositivos
+Reglas del equipo:
+
+1. Quien prueba una historia no es quien hizo su pantalla. HU01: la construye @sguerrero3 y la prueba @EduardVillamilUA. HU02: la construye @fredy-alberto-varonguzman y la prueba @sguerrero3.
+2. Se prueba contra el backend real, con datos de prueba que siempre son los mismos.
+3. Lo que no se automatiza se escribe como caso manual, con pasos, datos y resultado esperado.
+4. Cada defecto es un issue con la etiqueta `bug`, asociado a la historia y al milestone del sprint.
+
+## 6. Dispositivos
 
 | Dispositivo | Versión de Android | Para qué lo usamos |
 |---|---|---|
-| Emulador «Lollipop» (Pixel, imagen x86 con Google APIs) | 5.1 (API 22) | Comprobar la versión mínima. |
+| Emulador «Lollipop» (Pixel, imagen x86 con Google APIs) | 5.1 (API 22) | Comprobar la versión mínima |
 | Emulador «Reciente» | La más reciente que tengamos instalada | Pruebas del día a día |
-| Celular físico (si alguien tiene uno disponible) | La que tenga | Revisar el APK antes del release |
+| Celular físico (si alguien tiene uno) | La que tenga | Revisar el APK antes del release |
 
 Para que Espresso funcione bien hay que desactivar las animaciones del emulador. En **Opciones de desarrollador** se ponen en «Animación desactivada» la escala de animación de ventana, la escala de animación de transición y la escala de duración de animador.
 
-## 6. Datos de prueba
+## 7. Datos de prueba
 
 - El backend corre en el computador de cada uno, en `http://localhost:3000`. El emulador lo ve como `http://10.0.2.2:3000`.
 - La base de datos tiene 5 álbumes, que se cargan con el script `scripts/seed-backend.ps1` del repositorio. Hay que ejecutarlo sobre una base vacía.
 - En la lista, el primer álbum es **Buscando América** y el último es **Blonde on Blonde**.
 - Para volver a los datos iniciales se reinicia el backend con la base vacía y se ejecuta el script otra vez.
 
-## 7. Cuándo se puede empezar a probar y cuándo se termina
+## 8. Cuándo se puede empezar a probar y cuándo se termina
 
 | Momento | Condición |
 |---|---|
@@ -67,7 +282,7 @@ Para que Espresso funcione bien hay que desactivar las animaciones del emulador.
 | Historia terminada | Pasan todas las pruebas automáticas, se ejecutaron los casos manuales y no queda ningún defecto abierto de severidad alta o crítica |
 | Release aprobado | Todas las pruebas pasan en Android 5.1 y en el emulador reciente, y el APK se instala y abre en un celular |
 
-## 8. Cómo registramos los defectos
+## 9. Cómo registramos los defectos
 
 Cada defecto es un issue con la etiqueta `bug`, el milestone del sprint y, si aplica, la etiqueta de la historia (`HU01` o `HU02`).
 
@@ -93,16 +308,16 @@ Caso de prueba relacionado: CP-HU01-xx
 Evidencia: captura o video
 ```
 
-## 9. Inventario de pruebas
+## 10. Inventario de pruebas
 
 En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El resultado puede ser Pendiente, Pasó o Falló.
 
-### HU01 – Consultar el catálogo de álbumes
+### 10.1 HU01 – Consultar el catálogo de álbumes
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
 | CP-HU01-01 | Abrir la app, entrar como Visitante y ver el catálogo | A | Se muestra la lista con al menos un álbum | Pendiente |
-| CP-HU01-02 | Ver los datos del primer álbum | A | Aparecen el nombre «Buscando América», su año y su género | Pendiente |
+| CP-HU01-02 | Ver los datos del primer álbum | A | Aparecen el nombre «Buscando América», su género y su año | Pendiente |
 | CP-HU01-03 | Desplazarse hasta el último álbum | A | Al final de la lista se ve «Blonde on Blonde» | Pendiente |
 | CP-HU01-04 | Ver la barra de navegación de abajo | A | Aparecen Álbumes, Artistas y Coleccionistas | Pendiente |
 | CP-HU01-05 | Ir a otra sección y volver al catálogo | A | Se muestra la otra sección y, al volver, la lista de álbumes | Pendiente |
@@ -113,7 +328,7 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | CP-HU01-10 | Probar en Android 5.1 (API 22) | M | La app se instala, abre y muestra el catálogo sin errores | Pendiente |
 | CP-HU01-11 | Ver el título de la pantalla | A | En la barra de arriba se lee «Álbumes» | Pendiente |
 
-### Pantalla de selección de rol (primera pantalla de la app)
+### 10.2 Selección de rol (primera pantalla de la app)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
@@ -121,7 +336,7 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | CP-HU01-13 | Elegir Visitante | A | Se abre el catálogo y la barra de arriba dice «Visitante» | Pendiente |
 | CP-HU01-14 | Cambiar de rol desde la barra de arriba | A | Se vuelve a la pantalla de rol y, al elegir Coleccionista, la barra de arriba dice «Coleccionista» | Pendiente |
 
-### HU02 – Consultar el detalle de un álbum (semana 4)
+### 10.3 HU02 – Consultar el detalle de un álbum (semana 4)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
@@ -131,7 +346,16 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | CP-HU02-04 | Álbum sin tracks | M | Se muestra un mensaje en lugar de la lista de tracks | Pendiente |
 | CP-HU02-05 | Error al cargar el detalle | M | Se muestra el error y la opción de reintentar | Pendiente |
 
-## 10. Cómo escribimos las pruebas con Espresso
+### 10.4 Trazabilidad: funcionalidades y casos de prueba
+
+| Funcionalidad | Casos de prueba | Objetivo |
+|---|---|---|
+| F1 – Catálogo de álbumes | CP-HU01-01 a CP-HU01-03, CP-HU01-06 a CP-HU01-11 | OBJ-01, OBJ-04 |
+| F2 – Detalle de álbum | CP-HU02-01 a CP-HU02-05 | OBJ-01, OBJ-04 |
+| F3 – Selección de rol | CP-HU01-12 a CP-HU01-14 | OBJ-01 |
+| F4 – Navegación entre secciones | CP-HU01-04, CP-HU01-05 | OBJ-01 |
+
+## 11. Cómo escribimos las pruebas con Espresso
 
 | Tema | Lo que decidimos |
 |---|---|
@@ -143,7 +367,7 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | Dónde queda el reporte | `app/build/reports/androidTests/connected/debug/index.html` |
 | Cómo se entra a la app | La app abre en la pantalla de rol, así que las pruebas del catálogo empiezan tocando «Visitante» |
 
-## 11. Riesgos
+## 12. Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
@@ -151,8 +375,10 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | Las pruebas fallan a veces por la red o las animaciones | Usamos siempre los mismos datos de prueba, desactivamos las animaciones y repetimos las verificaciones con `waitFor` |
 | El backend no está disponible cuando se prueba | Cada uno lo corre en su computador |
 | La app se comporta distinto según la versión de Android | Antes del release se ejecutan todas las pruebas en Android 5.1 y en el emulador reciente |
+| Poco tiempo disponible por integrante | Priorizamos F1 y F2; si una prueba no alcanza, se crea un issue de deuda técnica con prioridad alta |
+| Si cambia el diseño de una pantalla, se rompen las pruebas automáticas | Las limitamos a los recorridos principales y buscamos los elementos por `id` |
 
-## 12. Resultados
+## 13. Resultados
 
 Esta tabla se actualiza al terminar cada ciclo de pruebas.
 
