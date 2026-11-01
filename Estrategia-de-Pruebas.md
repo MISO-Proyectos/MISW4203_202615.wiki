@@ -168,7 +168,7 @@ Todo el software que usamos es gratuito. No hace falta ningún servidor: el back
 #### Restricciones
 
 - Android Studio, el emulador y el backend usan bastante memoria al mismo tiempo. Si el computador no alcanza, se cierra uno de los emuladores.
-- El backend no tiene autenticación y guarda los datos en el propio computador. Antes de cada ciclo de pruebas hay que reiniciarlo con la base vacía y cargar los datos de prueba, porque si no los resultados cambian.
+- El backend no tiene autenticación y guarda los datos en el propio computador. Al arrancar con la base vacía carga cuatro álbumes por defecto. Antes de cada ciclo de pruebas se recrea la base para partir siempre de esos mismos datos, porque si no los resultados cambian.
 - Las pruebas de Espresso solo pueden correr con un emulador abierto a la vez.
 - El tiempo es corto: cada uno tiene pocas horas por semana, así que priorizamos lo que más riesgo tiene.
 
@@ -262,7 +262,7 @@ Reglas del equipo:
 | Dispositivo | Versión de Android | Para qué lo usamos |
 |---|---|---|
 | Emulador «Lollipop» (Pixel, imagen x86 con Google APIs) | 5.1 (API 22) | Comprobar la versión mínima |
-| Emulador «Reciente» | La más reciente que tengamos instalada | Pruebas del día a día |
+| Emulador «Reciente» (Pixel) | 17 (API 37) | Pruebas del día a día |
 | Celular físico (si alguien tiene uno) | La que tenga | Revisar el APK antes del release |
 
 Para que Espresso funcione bien hay que desactivar las animaciones del emulador. En **Opciones de desarrollador** se ponen en «Animación desactivada» la escala de animación de ventana, la escala de animación de transición y la escala de duración de animador.
@@ -270,15 +270,22 @@ Para que Espresso funcione bien hay que desactivar las animaciones del emulador.
 ## 7. Datos de prueba
 
 - El backend corre en el computador de cada uno, en `http://localhost:3000`. El emulador lo ve como `http://10.0.2.2:3000`.
-- La base de datos tiene 5 álbumes, que se cargan con el script `scripts/seed-backend.ps1` del repositorio. Hay que ejecutarlo sobre una base vacía.
-- En la lista, el primer álbum es **Buscando América** y el último es **Blonde on Blonde**.
-- Para volver a los datos iniciales se reinicia el backend con la base vacía y se ejecuta el script otra vez.
+- El backend BackVynils, tal como nos lo entregaron, ya trae los datos de prueba: al arrancar con la base nueva ejecuta la migración `DataSetup` y carga cuatro álbumes: **Buscando América**, **Poeta del pueblo**, **A Night at the Opera** y **A Day at the Races**. Esos cuatro son los datos de las pruebas; no se agregan datos a mano ni se usa ningún script nuestro.
+- En la lista, el primer álbum es **Buscando América** (Salsa, 1984) y el último es **A Day at the Races**.
+- Si la base no tiene esos datos (por ejemplo, porque se vació para una prueba), se recargan con el script original del backend, `sql/data.sql`. Ese script borra los datos y vuelve a insertar los mismos cuatro álbumes, así que se puede ejecutar las veces que haga falta. Desde la carpeta `BackVynils`, con el backend arriba:
+
+```
+docker cp sql/data.sql backvynils-db-1:/tmp/data.sql
+docker exec backvynils-db-1 psql -U postgres -d vinyls -f /tmp/data.sql
+```
+
+- Para el caso de catálogo vacío se ejecuta `docker exec backvynils-db-1 psql -U postgres -d vinyls -c "TRUNCATE album CASCADE;"` y, al terminar la prueba, se recargan los datos con `sql/data.sql`.
 
 ## 8. Cuándo se puede empezar a probar y cuándo se termina
 
 | Momento | Condición |
 |---|---|
-| Empezar a probar una tarea | La tarea ya está en `develop`, la app compila y el backend está encendido con los datos de prueba |
+| Empezar a probar una tarea | La tarea ya está en `develop`, la app compila y el backend está encendido con los cuatro álbumes por defecto |
 | Historia terminada | Pasan todas las pruebas automáticas, se ejecutaron los casos manuales y no queda ningún defecto abierto de severidad alta o crítica |
 | Release aprobado | Todas las pruebas pasan en Android 5.1 y en el emulador reciente, y el APK se instala y abre en un celular |
 
@@ -310,31 +317,31 @@ Evidencia: captura o video
 
 ## 10. Inventario de pruebas
 
-En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El resultado puede ser Pendiente, Pasó o Falló.
+En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El resultado puede ser Pendiente, Pasó o Falló, y entre paréntesis va la versión de Android en la que se probó. Las capturas están en el apartado 13.2.
 
 ### 10.1 HU01 – Consultar el catálogo de álbumes
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU01-01 | Abrir la app, entrar como Visitante y ver el catálogo | A | Se muestra la lista con al menos un álbum | Pendiente |
-| CP-HU01-02 | Ver los datos del primer álbum | A | Aparecen el nombre «Buscando América», su género y su año | Pendiente |
-| CP-HU01-03 | Desplazarse hasta el último álbum | A | Al final de la lista se ve «Blonde on Blonde» | Pendiente |
-| CP-HU01-04 | Ver la barra de navegación de abajo | A | Aparecen Álbumes, Artistas y Coleccionistas | Pendiente |
-| CP-HU01-05 | Ir a otra sección y volver al catálogo | A | Se muestra la otra sección y, al volver, la lista de álbumes | Pendiente |
-| CP-HU01-06 | Ver el estado de carga | M | Se ven las tarjetas grises de carga mientras responde el backend | Pendiente |
-| CP-HU01-07 | Error de red y reintento | M | Con el backend apagado aparecen el mensaje «No pudimos cargar los álbumes» y el botón Reintentar; con el backend encendido, Reintentar muestra la lista | Pendiente |
-| CP-HU01-08 | Catálogo vacío | M | Con la base de datos vacía aparece el mensaje «Aún no hay álbumes» | Pendiente |
-| CP-HU01-09 | Rotar la pantalla | M | La lista se mantiene y la app no se cierra | Pendiente |
-| CP-HU01-10 | Probar en Android 5.1 (API 22) | M | La app se instala, abre y muestra el catálogo sin errores | Pendiente |
-| CP-HU01-11 | Ver el título de la pantalla | A | En la barra de arriba se lee «Álbumes» | Pendiente |
+| CP-HU01-01 | Abrir la app, entrar como Visitante y ver el catálogo | A | Se muestra la lista con al menos un álbum | Pasó (API 22 y 37) |
+| CP-HU01-02 | Ver los datos del primer álbum | A | Aparecen el nombre «Buscando América», su género y su año | Pasó (API 22 y 37) |
+| CP-HU01-03 | Desplazarse hasta el último álbum | A | Al final de la lista se ve «A Day at the Races» | Pasó (API 22 y 37) |
+| CP-HU01-04 | Ver la barra de navegación de abajo | A | Aparecen Álbumes, Artistas y Coleccionistas | Pasó (API 22 y 37) |
+| CP-HU01-05 | Ir a otra sección y volver al catálogo | A | Se muestra la otra sección y, al volver, la lista de álbumes | Pasó (API 22 y 37) |
+| CP-HU01-06 | Ver el estado de carga | M | Se ve el indicador de carga mientras responde el backend | Pasó (API 22 y 37) |
+| CP-HU01-07 | Error de red y reintento | M | Con el backend apagado aparecen el mensaje «No pudimos cargar los álbumes» y el botón Reintentar; con el backend encendido, Reintentar muestra la lista | Pasó (API 22 y 37) |
+| CP-HU01-08 | Catálogo vacío | M | Con la base de datos vacía aparece el mensaje «Aún no hay álbumes» | Pasó (API 22 y 37) |
+| CP-HU01-09 | Rotar la pantalla | M | La lista se mantiene y la app no se cierra | Pasó (API 22 y 37) |
+| CP-HU01-10 | Probar en Android 5.1 (API 22) | M | La app se instala, abre y muestra el catálogo sin errores | Pasó (API 22) |
+| CP-HU01-11 | Ver el título de la pantalla | A | En la barra de arriba se lee «Álbumes» | Pasó (API 22 y 37) |
 
 ### 10.2 Selección de rol (primera pantalla de la app)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU01-12 | Abrir la app | A | Se ven las opciones Visitante y Coleccionista | Pendiente |
-| CP-HU01-13 | Elegir Visitante | A | Se abre el catálogo y la barra de arriba dice «Visitante» | Pendiente |
-| CP-HU01-14 | Cambiar de rol desde la barra de arriba | A | Se vuelve a la pantalla de rol y, al elegir Coleccionista, la barra de arriba dice «Coleccionista» | Pendiente |
+| CP-HU01-12 | Abrir la app | A | Se ven las opciones Visitante y Coleccionista | Pasó (API 22 y 37) |
+| CP-HU01-13 | Elegir Visitante | A | Se abre el catálogo y la barra de arriba dice «Visitante» | Pasó (API 22 y 37) |
+| CP-HU01-14 | Cambiar de rol desde la barra de arriba | A | Se vuelve a la pantalla de rol y, al elegir Coleccionista, la barra de arriba dice «Coleccionista» | Pasó (API 22 y 37) |
 
 ### 10.3 HU02 – Consultar el detalle de un álbum (semana 4)
 
@@ -365,13 +372,14 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | Cómo se encuentran los elementos | Por su `id`. Los textos solo se usan para comprobar lo que se ve en pantalla |
 | Cómo se ejecutan | Desde Android Studio (clic derecho sobre la clase de prueba) o con `gradlew connectedDebugAndroidTest` y el emulador abierto |
 | Dónde queda el reporte | `app/build/reports/androidTests/connected/debug/index.html` |
-| Cómo se entra a la app | La app abre en la pantalla de rol, así que las pruebas del catálogo empiezan tocando «Visitante» |
+| Cómo se entra a la app | La app abre en la pantalla de rol, así que las pruebas del catálogo empiezan tocando «Visitante». En Android 17 las pruebas conceden antes el permiso de red local para que el diálogo del sistema no tape la pantalla |
 
 ## 12. Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
 | Nadie del equipo había usado Android ni Espresso | Escribimos las pruebas con una misma plantilla y las revisamos en pareja |
+| En Android 17 (API 37) la app no llega al backend y el catálogo queda cargando hasta mostrar el error | A partir de la API 37 la conexión a la red local (10.0.2.2) exige el permiso `ACCESS_LOCAL_NETWORK`. La app lo declara y lo pide al abrir, y los Espresso lo conceden antes de iniciar con `GrantPermissionRule` |
 | Las pruebas fallan a veces por la red o las animaciones | Usamos siempre los mismos datos de prueba, desactivamos las animaciones y repetimos las verificaciones con `waitFor` |
 | El backend no está disponible cuando se prueba | Cada uno lo corre en su computador |
 | La app se comporta distinto según la versión de Android | Antes del release se ejecutan todas las pruebas en Android 5.1 y en el emulador reciente |
@@ -384,4 +392,37 @@ Esta tabla se actualiza al terminar cada ciclo de pruebas.
 
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
-| _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ |
+| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22) | 14 (CP-HU01-01 a CP-HU01-14) | 14 | 0 | Ninguno abierto |
+| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37) | 13 (todos menos CP-HU01-10, que es solo de Android 5.1) | 13 | 0 | Ninguno abierto |
+
+Las pruebas se hicieron con el backend BackVynils recién levantado, con los cuatro álbumes que trae por defecto, y con las animaciones del emulador desactivadas. Los casos automáticos (CP-HU01-01 a 05 y 11 a 14) corresponden a los 9 escenarios de Espresso, más la prueba de ejemplo que crea Android Studio, para un total de 10 pruebas por emulador, todas en verde. Los casos manuales (CP-HU01-06 a 10) los ejecutamos a mano en cada emulador.
+
+### 13.1 Hallazgos durante la ejecución
+
+Antes de este ciclo aparecieron dos problemas que corregimos en el código y que quedaron resueltos:
+
+| Hallazgo | Qué pasaba | Qué hicimos |
+|---|---|---|
+| Android 17 no deja llegar al backend | En el emulador con API 37 el catálogo se quedaba cargando y a los 15 segundos mostraba el error. Desde esa versión conectarse a la red local (`10.0.2.2`) exige el permiso `ACCESS_LOCAL_NETWORK` | La app lo declara y lo pide al abrir (en la captura del apartado 13.2 se ve el diálogo). Los Espresso lo conceden antes de empezar |
+| La app fallaba al cerrar la pantalla del catálogo | Al destruirse la actividad, Glide lanzaba una excepción y se caía la prueba de navegar y volver (CP-HU01-05) | Se cambió la forma de cancelar la carga de las carátulas en `AlbumAdapter` |
+
+Otras observaciones de este ciclo:
+
+- En Android 5.1 el mensaje de error con el backend apagado tarda unos 17 segundos en aparecer; en Android 17 aparece en pocos segundos. Los dos muestran el mensaje correcto y el botón Reintentar.
+- En el emulador con API 37 los cuatro álbumes caben en la pantalla, así que CP-HU01-03 se comprueba viendo que «A Day at the Races» aparece en la lista sin desplazarse.
+- En el primer arranque del emulador con API 37 apareció un aviso del sistema («System UI isn't responding») que tapó la app y hizo fallar las pruebas. No es un problema de la app; se cierra con «Wait» y se repiten las pruebas.
+
+### 13.2 Capturas de pantalla
+
+| Caso | Android 5.1 (API 22) | Android 17 (API 37) |
+|---|---|---|
+| Espresso en Android Studio: `AlbumCatalogE2ETest` (6 de 6) | ![](imagenes/espresso-verde-api22-catalogo.png) | ![](imagenes/espresso-verde-api37-catalogo.png) |
+| Espresso en Android Studio: `RoleSelectionE2ETest` (3 de 3) | ![](imagenes/espresso-verde-api22-rol.png) | ![](imagenes/espresso-verde-api37-rol.png) |
+| CP-HU01-12: pantalla de rol | ![](imagenes/cp-hu01-12-pantalla-rol-api22.png) | ![](imagenes/cp-hu01-12-pantalla-rol-api37.png) |
+| Permiso de red local (solo API 37) | No aplica | ![](imagenes/cp-hu01-permiso-red-local-api37.png) |
+| CP-HU01-06: estado de carga | ![](imagenes/cp-hu01-06-carga-api22.png) | ![](imagenes/cp-hu01-06-carga-api37.png) |
+| CP-HU01-01, 02 y 03: lista de álbumes | ![](imagenes/cp-hu01-01-lista-api22.png) | ![](imagenes/cp-hu01-01-lista-api37.png) |
+| CP-HU01-07: error con el backend apagado | ![](imagenes/cp-hu01-07-error-api22.png) | ![](imagenes/cp-hu01-07-error-api37.png) |
+| CP-HU01-07: lista después de Reintentar | ![](imagenes/cp-hu01-07-reintento-api22.png) | ![](imagenes/cp-hu01-07-reintento-api37.png) |
+| CP-HU01-08: catálogo vacío | ![](imagenes/cp-hu01-08-vacio-api22.png) | ![](imagenes/cp-hu01-08-vacio-api37.png) |
+| CP-HU01-09: pantalla rotada | ![](imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |

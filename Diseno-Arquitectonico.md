@@ -26,7 +26,7 @@ En esta página explicamos cómo está armada la aplicación Android de Vinilos:
 | Capa | Para qué sirve | Clases del Sprint 1 |
 |---|---|---|
 | **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `PlaceholderFragment` y los layouts XML |
-| **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel`, `AlbumListUiState`, `AlbumListViewModelFactory`, `SessionViewModel` |
+| **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel` (con su `Factory`), `AlbumListUiState`, `SessionViewModel` |
 | **Repository** | Es el único lugar al que los ViewModel piden datos; convierte los errores técnicos en mensajes entendibles | `AlbumRepository` |
 | **Service Adapter** | Llama a la API REST y convierte la respuesta en objetos de la app | `AlbumServiceAdapter`, `BackendApi`, `AlbumDto` |
 | **Model** | Los objetos que usa toda la app | `Album`, `Performer`, `Track`, `UserRole` |
@@ -160,6 +160,7 @@ classDiagram
     class AlbumListViewModel {
         +uiState
         +loadAlbums()
+        +Factory
     }
     class AlbumListUiState {
         <<sealed interface>>
@@ -167,9 +168,6 @@ classDiagram
         Success
         Empty
         Error
-    }
-    class AlbumListViewModelFactory {
-        +create(modelClass)
     }
     class AlbumRepository {
         +getAlbums() Result
@@ -194,10 +192,23 @@ classDiagram
         id
         name
         cover
+        releaseDate
         releaseYear
         genre
         recordLabel
         description
+        performerNames
+        comments
+    }
+    class ReleaseDate {
+        year
+        month
+        day
+    }
+    class Comment {
+        id
+        description
+        rating
     }
     class Performer {
         id
@@ -219,8 +230,6 @@ classDiagram
     SessionViewModel --> UserRole : usa
     AlbumListFragment --> AlbumListViewModel : observa
     AlbumListFragment --> AlbumAdapter : usa
-    AlbumListFragment ..> AlbumListViewModelFactory : usa
-    AlbumListViewModelFactory ..> AlbumListViewModel : crea
     AlbumListViewModel --> AlbumListUiState : emite
     AlbumListViewModel --> AlbumRepository : usa
     AlbumRepository --> AlbumServiceAdapter : usa
@@ -228,6 +237,8 @@ classDiagram
     AlbumServiceAdapter ..> AlbumDto : convierte
     AlbumServiceAdapter ..> Album : produce
     AlbumDto ..> Album
+    Album --> ReleaseDate
+    Album --> Comment
     Album *-- Performer
     Album *-- Track
     AlbumAdapter ..> Album : muestra

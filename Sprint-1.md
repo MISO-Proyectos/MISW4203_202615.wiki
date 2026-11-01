@@ -41,7 +41,7 @@ El Sprint 1 se desarrolla en dos semanas. La primera semana cierra el 25 de octu
 | Crear `main` y `develop`, bajar minSdk a 21 y dejar de versionar `.idea` (HU01-T1) | Fredy | 24 oct. 2026 |
 | Publicar el acta de la semana 3 y la retrospectiva con los comentarios de coevaluación | Eduard | 24 oct. 2026 |
 | Diseño de la arquitectura en la wiki | Fredy | 24 oct. 2026 |
-| Estrategia de pruebas en la wiki y script de datos del backend | Eduard | 24 oct. 2026 |
+| Estrategia de pruebas en la wiki y datos de prueba del backend | Eduard | 24 oct. 2026 |
 | Navegación y estilos (HU01-T2) y capa de datos del catálogo (HU01-T3) | Javier | 24 oct. 2026 |
 | Etiquetas, responsables y estado del tablero | Sebastián | 24 oct. 2026 |
 | Pantalla del catálogo (HU01-T4) | Sebastián | 25 oct. 2026 |
