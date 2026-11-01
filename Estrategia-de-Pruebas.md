@@ -350,15 +350,18 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 | CP-HU02-01 | Abrir el detalle desde el catálogo | A | Se muestra el detalle del álbum elegido | Pendiente |
 | CP-HU02-02 | Ver los datos del álbum | A | Aparecen el nombre, la descripción, el género, la discográfica y el año | Pendiente |
 | CP-HU02-03 | Volver al catálogo | A | Con el botón de atrás se regresa a la lista | Pendiente |
-| CP-HU02-04 | Álbum sin tracks | M | Se muestra un mensaje en lugar de la lista de tracks | Pendiente |
-| CP-HU02-05 | Error al cargar el detalle | M | Se muestra el error y la opción de reintentar | Pendiente |
+| CP-HU02-04 | Álbum sin tracks | M | «Poeta del pueblo» muestra «0 canciones» y el mensaje «Este álbum todavía no tiene canciones.» en lugar de la lista | Pendiente |
+| CP-HU02-05 | Error al cargar el detalle | M | Se muestra el título «No pudimos cargar el álbum», el mensaje y el botón Reintentar; con el backend encendido, Reintentar muestra el detalle | Pendiente |
+| CP-HU02-06 | Ver los tracks del álbum | A | «Buscando América» muestra «2 canciones» con «Decisiones» (05:05) y «Desapariciones» (06:29) | Pendiente |
+| CP-HU02-07 | Ver los comentarios del álbum | A | «Buscando América» muestra el contador «1» y el comentario «The most relevant album of Ruben Blades» | Pendiente |
+| CP-HU02-08 | Rotar la pantalla del detalle | M | El detalle se mantiene y la app no se cierra | Pendiente |
 
 ### 10.4 Trazabilidad: funcionalidades y casos de prueba
 
 | Funcionalidad | Casos de prueba | Objetivo |
 |---|---|---|
 | F1 – Catálogo de álbumes | CP-HU01-01 a CP-HU01-03, CP-HU01-06 a CP-HU01-11 | OBJ-01, OBJ-04 |
-| F2 – Detalle de álbum | CP-HU02-01 a CP-HU02-05 | OBJ-01, OBJ-04 |
+| F2 – Detalle de álbum | CP-HU02-01 a CP-HU02-08 | OBJ-01, OBJ-04 |
 | F3 – Selección de rol | CP-HU01-12 a CP-HU01-14 | OBJ-01 |
 | F4 – Navegación entre secciones | CP-HU01-04, CP-HU01-05 | OBJ-01 |
 
@@ -405,6 +408,14 @@ Antes de este ciclo aparecieron dos problemas que corregimos en el código y que
 |---|---|---|
 | Android 17 no deja llegar al backend | En el emulador con API 37 el catálogo se quedaba cargando y a los 15 segundos mostraba el error. Desde esa versión conectarse a la red local (`10.0.2.2`) exige el permiso `ACCESS_LOCAL_NETWORK` | La app lo declara y lo pide al abrir (en la captura del apartado 13.2 se ve el diálogo). Los Espresso lo conceden antes de empezar |
 | La app fallaba al cerrar la pantalla del catálogo | Al destruirse la actividad, Glide lanzaba una excepción y se caía la prueba de navegar y volver (CP-HU01-05) | Se cambió la forma de cancelar la carga de las carátulas en `AlbumAdapter` |
+
+Al revisar a mano el detalle de un álbum (HU02) en los dos emuladores encontramos un tercer punto, que también quedó corregido:
+
+| Hallazgo | Qué pasaba | Qué hicimos |
+|---|---|---|
+| El error del detalle no se parecía al prototipo | Con el backend apagado, el detalle mostraba el ícono del disco y solo el mensaje técnico, sin el título «No pudimos cargar el álbum» ni la nube tachada que trae el prototipo | Se cambió el ícono por la nube tachada y se añadió el título, igual que en el catálogo |
+
+Además, `lintDebug` marcaba un error por usar `android:accessibilityHeading` (API 28) en un estilo del detalle, aunque no afectaba a Android 5.1; se resolvió indicando `tools:targetApi="28"`.
 
 Otras observaciones de este ciclo:
 
