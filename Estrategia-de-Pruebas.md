@@ -437,14 +437,10 @@ Otras observaciones de este ciclo:
 | CP-HU01-07: lista después de Reintentar | ![](imagenes/cp-hu01-07-reintento-api22.png) | ![](imagenes/cp-hu01-07-reintento-api37.png) |
 | CP-HU01-08: catálogo vacío | ![](imagenes/cp-hu01-08-vacio-api22.png) | ![](imagenes/cp-hu01-08-vacio-api37.png) |
 | CP-HU01-09: pantalla rotada | ![](![](url)imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |
-| CP-HU02-01 y 02: detalle completo | 
-<img width="1080" height="2400" alt="cp-hu02-01-detalle-api37" src="https://github.com/user-attachments/assets/8e122690-dde9-4e2a-95f3-08bc86dc6a7c" />| |
-| CP-HU02-04: álbum sin tracks | 
-<img width="1080" height="2400" alt="cp-hu02-04-sin-tracks-api37" src="https://github.com/user-attachments/assets/9434b946-1d64-4bc7-9049-652703e4db01" />| |
-| CP-HU02-07: tracks y comentarios | 
-<img width="1080" height="2400" alt="cp-hu02-07-comentarios-api37" src="https://github.com/user-attachments/assets/20cc539b-3096-43a6-8226-45dcb13507e4" />| |
-| CP-HU02-08: pantalla rotada | 
-<img width="2400" height="1080" alt="cp-hu02-08-rotacion-api37" src="https://github.com/user-attachments/assets/ad2777f6-f8a7-4ed7-b3e0-513e344c8f4b" />| |
+| CP-HU02-01 y 02: detalle completo | <img width="200" height="600" alt="cp-hu02-01-detalle-api37" src="https://github.com/user-attachments/assets/8e122690-dde9-4e2a-95f3-08bc86dc6a7c" />| |
+| CP-HU02-04: álbum sin tracks | <img width="200" height="600" alt="cp-hu02-04-sin-tracks-api37" src="https://github.com/user-attachments/assets/9434b946-1d64-4bc7-9049-652703e4db01" />| |
+| CP-HU02-07: tracks y comentarios | <img width="200" height="600" alt="cp-hu02-07-comentarios-api37" src="https://github.com/user-attachments/assets/20cc539b-3096-43a6-8226-45dcb13507e4" />| |
+| CP-HU02-08: pantalla rotada | <img width="400" height="200" alt="cp-hu02-08-rotacion-api37" src="https://github.com/user-attachments/assets/ad2777f6-f8a7-4ed7-b3e0-513e344c8f4b" />| |
 
 
 
