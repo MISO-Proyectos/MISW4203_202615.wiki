@@ -429,7 +429,7 @@ Otras observaciones de este ciclo:
 |---|---|---|
 | Espresso en Android Studio: `AlbumCatalogE2ETest` (6 de 6) | ![](imagenes/espresso-verde-api22-catalogo.png) | ![](imagenes/espresso-verde-api37-catalogo.png) |
 | Espresso en Android Studio: `RoleSelectionE2ETest` (3 de 3) | ![](imagenes/espresso-verde-api22-rol.png) | ![](imagenes/espresso-verde-api37-rol.png) |
-| Espresso en Android Studio: `AlbumDetailE2ETest` (7 de 7) | <img width="400" height="400"  src="https://github.com/user-attachments/assets/ccb1c514-a478-453e-ad2c-1604e0edfb5a" />|  |
+| Espresso en Android Studio: `AlbumDetailE2ETest` (7 de 7) | <img width="400" height="200"  src="https://github.com/user-attachments/assets/ccb1c514-a478-453e-ad2c-1604e0edfb5a" />|  |
 | CP-HU01-12: pantalla de rol | ![](imagenes/cp-hu01-12-pantalla-rol-api22.png) | ![](imagenes/cp-hu01-12-pantalla-rol-api37.png) |
 | Permiso de red local (solo API 37) | No aplica | ![](imagenes/cp-hu01-permiso-red-local-api37.png) |
 | CP-HU01-06: estado de carga | ![](imagenes/cp-hu01-06-carga-api22.png) | ![](imagenes/cp-hu01-06-carga-api37.png) |
