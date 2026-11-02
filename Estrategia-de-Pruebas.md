@@ -395,23 +395,23 @@ Esta tabla se actualiza al terminar cada ciclo de pruebas.
 
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
-| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22) | 14 (CP-HU01-01 a CP-HU01-14) | 14 | 0 | Ninguno abierto |
-| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37) | 13 (todos menos CP-HU01-10, que es solo de Android 5.1) | 13 | 0 | Ninguno abierto |
-| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto |
-| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto |
+| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22) | 14 (CP-HU01-01 a CP-HU01-14) | 14 | 0 | Ninguno abierto. Los errores que salieron antes están cerrados: #44, #45 y #51 |
+| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37) | 13 (todos menos CP-HU01-10, que es solo de Android 5.1) | 13 | 0 | Ninguno abierto. Los errores que salieron antes están cerrados: #44, #45 y #51 |
+| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto. Los errores que salieron antes están cerrados: #44, #45 y #51 |
+| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto. Los errores que salieron antes están cerrados: #44, #45 y #51 |
 
 Las pruebas se hicieron con el backend BackVynils recién levantado, con los cuatro álbumes que trae por defecto, y con las animaciones del emulador desactivadas. Los casos automáticos (CP-HU01-01 a 05 y 11 a 14) corresponden a los 9 escenarios de Espresso, más la prueba de ejemplo que crea Android Studio, para un total de 10 pruebas por emulador, todas en verde. Los casos manuales (CP-HU01-06 a 10) los ejecutamos a mano en cada emulador.
 
 ### 13.1 Hallazgos durante la ejecución
 
-Antes de este ciclo aparecieron dos problemas que corregimos en el código y que quedaron resueltos:
+Antes de este ciclo aparecieron dos problemas que corregimos en el código y que quedaron resueltos (issues #44 y #45, ya cerrados):
 
 | Hallazgo | Qué pasaba | Qué hicimos |
 |---|---|---|
 | Android 17 no deja llegar al backend | En el emulador con API 37 el catálogo se quedaba cargando y a los 15 segundos mostraba el error. Desde esa versión conectarse a la red local (`10.0.2.2`) exige el permiso `ACCESS_LOCAL_NETWORK` | La app lo declara y lo pide al abrir (en la captura del apartado 13.2 se ve el diálogo). Los Espresso lo conceden antes de empezar |
 | La app fallaba al cerrar la pantalla del catálogo | Al destruirse la actividad, Glide lanzaba una excepción y se caía la prueba de navegar y volver (CP-HU01-05) | Se cambió la forma de cancelar la carga de las carátulas en `AlbumAdapter` |
 
-Al revisar a mano el detalle de un álbum (HU02) en los dos emuladores encontramos un tercer punto, que también quedó corregido:
+Al revisar a mano el detalle de un álbum (HU02) en los dos emuladores encontramos un tercer punto, que también quedó corregido (issue #51, cerrado):
 
 | Hallazgo | Qué pasaba | Qué hicimos |
 |---|---|---|
