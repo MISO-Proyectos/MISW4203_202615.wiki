@@ -244,7 +244,7 @@ classDiagram
     AlbumAdapter ..> Album : muestra
 ```
 
-### 5.2 HU02 – Detalle de un álbum (diseño para la semana 4)
+### 5.2 HU02 – Detalle de un álbum
 
 La HU02 usa las mismas capas y solo agrega una ruta de la API, un método en cada capa de datos y una pantalla.
 
@@ -317,7 +317,7 @@ Si la red falla, `AlbumRepository` captura el error y devuelve `Result.failure` 
 | Historia | Pantalla | Clases principales | Ruta de la API | Estado |
 |---|---|---|---|---|
 | HU01 – Consultar el catálogo de álbumes | Catálogo de álbumes (cargando, vacío, error y lista) | `AlbumListFragment`, `AlbumAdapter`, `AlbumListViewModel`, `AlbumRepository`, `AlbumServiceAdapter` | `GET /albums` | Implementada |
-| HU02 – Detalle de un álbum | Detalle del álbum (cargando, error y datos) | `AlbumDetailFragment`, `AlbumDetailViewModel` y el método `getAlbum(id)` de cada capa | `GET /albums/{id}` | Semana 4 |
+| HU02 – Detalle de un álbum | Detalle del álbum (cargando, error y datos) | `AlbumDetailFragment`, `AlbumDetailViewModel` y el método `getAlbum(id)` de cada capa | `GET /albums/{id}` | Implementada |
 | Configuración base | Selección de rol | `RoleSelectionFragment`, `SessionViewModel`, `UserRole` | No usa la API | Implementada |
 
 ## 8. Estados de las pantallas

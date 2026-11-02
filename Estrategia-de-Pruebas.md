@@ -347,14 +347,14 @@ En la columna «Tipo», **A** es automática (Espresso) y **M** es manual. El re
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU02-01 | Abrir el detalle desde el catálogo | A | Se muestra el detalle del álbum elegido | Pendiente |
-| CP-HU02-02 | Ver los datos del álbum | A | Aparecen el nombre, la descripción, el género, la discográfica y el año | Pendiente |
-| CP-HU02-03 | Volver al catálogo | A | Con el botón de atrás se regresa a la lista | Pendiente |
-| CP-HU02-04 | Álbum sin tracks | M | «Poeta del pueblo» muestra «0 canciones» y el mensaje «Este álbum todavía no tiene canciones.» en lugar de la lista | Pendiente |
-| CP-HU02-05 | Error al cargar el detalle | M | Se muestra el título «No pudimos cargar el álbum», el mensaje y el botón Reintentar; con el backend encendido, Reintentar muestra el detalle | Pendiente |
-| CP-HU02-06 | Ver los tracks del álbum | A | «Buscando América» muestra «2 canciones» con «Decisiones» (05:05) y «Desapariciones» (06:29) | Pendiente |
-| CP-HU02-07 | Ver los comentarios del álbum | A | «Buscando América» muestra el contador «1» y el comentario «The most relevant album of Ruben Blades» | Pendiente |
-| CP-HU02-08 | Rotar la pantalla del detalle | M | El detalle se mantiene y la app no se cierra | Pendiente |
+| CP-HU02-01 | Abrir el detalle desde el catálogo | A | Se muestra el detalle del álbum elegido | Pasó (API 22 y 37) |
+| CP-HU02-02 | Ver los datos del álbum | A | Aparecen el nombre, la descripción, el género, la discográfica y el año | Pasó (API 22 y 37) |
+| CP-HU02-03 | Volver al catálogo | A | Con el botón de atrás se regresa a la lista | Pasó (API 22 y 37) |
+| CP-HU02-04 | Álbum sin tracks | M | «Poeta del pueblo» muestra «0 canciones» y el mensaje «Este álbum todavía no tiene canciones.» en lugar de la lista | Pasó (API 22 y 37) |
+| CP-HU02-05 | Error al cargar el detalle | M | Se muestra el título «No pudimos cargar el álbum», el mensaje y el botón Reintentar; con el backend encendido, Reintentar muestra el detalle | Pasó (API 22 y 37) |
+| CP-HU02-06 | Ver los tracks del álbum | A | «Buscando América» muestra «2 canciones» con «Decisiones» (05:05) y «Desapariciones» (06:29) | Pasó (API 22 y 37) |
+| CP-HU02-07 | Ver los comentarios del álbum | A | «Buscando América» muestra el contador «1» y el comentario «The most relevant album of Ruben Blades» | Pasó (API 22 y 37) |
+| CP-HU02-08 | Rotar la pantalla del detalle | M | El detalle se mantiene y la app no se cierra | Pasó (API 22 y 37) |
 
 ### 10.4 Trazabilidad: funcionalidades y casos de prueba
 
@@ -397,6 +397,8 @@ Esta tabla se actualiza al terminar cada ciclo de pruebas.
 |---|---|---|---|---|---|
 | 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22) | 14 (CP-HU01-01 a CP-HU01-14) | 14 | 0 | Ninguno abierto |
 | 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37) | 13 (todos menos CP-HU01-10, que es solo de Android 5.1) | 13 | 0 | Ninguno abierto |
+| 1 de noviembre de 2026 | Emulador Lollipop-22 (Android 5.1, API 22), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto |
+| 1 de noviembre de 2026 | Emulador Reciente (Android 17, API 37), HU02 | 8 (CP-HU02-01 a CP-HU02-08) | 8 | 0 | Ninguno abierto |
 
 Las pruebas se hicieron con el backend BackVynils recién levantado, con los cuatro álbumes que trae por defecto, y con las animaciones del emulador desactivadas. Los casos automáticos (CP-HU01-01 a 05 y 11 a 14) corresponden a los 9 escenarios de Espresso, más la prueba de ejemplo que crea Android Studio, para un total de 10 pruebas por emulador, todas en verde. Los casos manuales (CP-HU01-06 a 10) los ejecutamos a mano en cada emulador.
 
@@ -429,7 +431,7 @@ Otras observaciones de este ciclo:
 |---|---|---|
 | Espresso en Android Studio: `AlbumCatalogE2ETest` (6 de 6) | ![](imagenes/espresso-verde-api22-catalogo.png) | ![](imagenes/espresso-verde-api37-catalogo.png) |
 | Espresso en Android Studio: `RoleSelectionE2ETest` (3 de 3) | ![](imagenes/espresso-verde-api22-rol.png) | ![](imagenes/espresso-verde-api37-rol.png) |
-| Espresso en Android Studio: `AlbumDetailE2ETest` (7 de 7) | <img width="400" height="200"  src="https://github.com/user-attachments/assets/ccb1c514-a478-453e-ad2c-1604e0edfb5a" />|  |
+| Espresso en Android Studio: `AlbumDetailE2ETest` (7 de 7) | <img width="400" height="200"  src="https://github.com/user-attachments/assets/ccb1c514-a478-453e-ad2c-1604e0edfb5a" />| Ver el resultado por prueba en el apartado 13.3 |
 | CP-HU01-12: pantalla de rol | ![](imagenes/cp-hu01-12-pantalla-rol-api22.png) | ![](imagenes/cp-hu01-12-pantalla-rol-api37.png) |
 | Permiso de red local (solo API 37) | No aplica | ![](imagenes/cp-hu01-permiso-red-local-api37.png) |
 | CP-HU01-06: estado de carga | ![](imagenes/cp-hu01-06-carga-api22.png) | ![](imagenes/cp-hu01-06-carga-api37.png) |
@@ -437,11 +439,36 @@ Otras observaciones de este ciclo:
 | CP-HU01-07: error con el backend apagado | ![](imagenes/cp-hu01-07-error-api22.png) | ![](imagenes/cp-hu01-07-error-api37.png) |
 | CP-HU01-07: lista después de Reintentar | ![](imagenes/cp-hu01-07-reintento-api22.png) | ![](imagenes/cp-hu01-07-reintento-api37.png) |
 | CP-HU01-08: catálogo vacío | ![](imagenes/cp-hu01-08-vacio-api22.png) | ![](imagenes/cp-hu01-08-vacio-api37.png) |
-| CP-HU01-09: pantalla rotada | ![](![](url)imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |
-| CP-HU02-01 y 02: detalle completo | <img width="200" height="600" alt="cp-hu02-01-detalle-api37" src="https://github.com/user-attachments/assets/8e122690-dde9-4e2a-95f3-08bc86dc6a7c" />| |
-| CP-HU02-04: álbum sin tracks | <img width="200" height="600" alt="cp-hu02-04-sin-tracks-api37" src="https://github.com/user-attachments/assets/9434b946-1d64-4bc7-9049-652703e4db01" />| |
-| CP-HU02-07: tracks y comentarios | <img width="200" height="600" alt="cp-hu02-07-comentarios-api37" src="https://github.com/user-attachments/assets/20cc539b-3096-43a6-8226-45dcb13507e4" />| |
-| CP-HU02-08: pantalla rotada | <img width="400" height="200" alt="cp-hu02-08-rotacion-api37" src="https://github.com/user-attachments/assets/ad2777f6-f8a7-4ed7-b3e0-513e344c8f4b" />| |
+| CP-HU01-09: pantalla rotada | ![](imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |
+| CP-HU02-01 y 02: detalle completo | ![](imagenes/cp-hu02-01-detalle-api22.png) | ![](imagenes/cp-hu02-01-detalle-api37.png) |
+| CP-HU02-04: álbum sin tracks | ![](imagenes/cp-hu02-04-sin-tracks-api22.png) | ![](imagenes/cp-hu02-04-sin-tracks-api37.png) |
+| CP-HU02-05: error con el backend apagado | ![](imagenes/cp-hu02-05-error-api22.png) | ![](imagenes/cp-hu02-05-error-api37.png) |
+| CP-HU02-05: detalle después de Reintentar | ![](imagenes/cp-hu02-05-reintento-api22.png) | ![](imagenes/cp-hu02-05-reintento-api37.png) |
+| CP-HU02-06 y 07: tracks y comentarios | ![](imagenes/cp-hu02-07-comentarios-api22.png) | ![](imagenes/cp-hu02-07-comentarios-api37.png) |
+| CP-HU02-08: pantalla rotada | ![](imagenes/cp-hu02-08-rotacion-api22.png) | ![](imagenes/cp-hu02-08-rotacion-api37.png) |
 
+### 13.3 Resultado de cada prueba de Espresso
 
+El 1 de noviembre de 2026 se ejecutó toda la suite (`connectedDebugAndroidTest`) sobre `develop` después de integrar el último pull request, con el backend recién levantado y los cuatro álbumes por defecto. Pasaron las 17 pruebas en cada emulador: 9 de la HU01, 7 de la HU02 y la prueba de ejemplo que crea Android Studio. El reporte de cada una está en `app/build/reports/androidTests/connected/debug/index.html`.
 
+| Clase | Prueba | Caso | Android 5.1 (API 22) | Android 17 (API 37) |
+|---|---|---|---|---|
+| AlbumCatalogE2ETest | catalogo_muestra_la_lista_de_albumes | CP-HU01-01 | Pasó | Pasó |
+| AlbumCatalogE2ETest | catalogo_muestra_los_datos_del_primer_album | CP-HU01-02 | Pasó | Pasó |
+| AlbumCatalogE2ETest | catalogo_permite_llegar_al_ultimo_album | CP-HU01-03 | Pasó | Pasó |
+| AlbumCatalogE2ETest | barra_inferior_muestra_las_tres_secciones | CP-HU01-04 | Pasó | Pasó |
+| AlbumCatalogE2ETest | se_puede_navegar_a_otra_seccion_y_volver_al_catalogo | CP-HU01-05 | Pasó | Pasó |
+| AlbumCatalogE2ETest | catalogo_muestra_el_titulo_de_la_pantalla | CP-HU01-11 | Pasó | Pasó |
+| RoleSelectionE2ETest | la_app_abre_en_la_pantalla_de_rol_con_las_dos_opciones | CP-HU01-12 | Pasó | Pasó |
+| RoleSelectionE2ETest | elegir_visitante_lleva_al_catalogo_y_muestra_el_rol | CP-HU01-13 | Pasó | Pasó |
+| RoleSelectionE2ETest | se_puede_cambiar_de_rol_desde_la_barra_superior | CP-HU01-14 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_detalle_se_abre_desde_el_catalogo | CP-HU02-01 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_detalle_muestra_los_datos_del_album | CP-HU02-02 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_boton_atras_regresa_al_catalogo | CP-HU02-03 | Pasó | Pasó |
+| AlbumDetailE2ETest | la_flecha_de_la_barra_regresa_al_catalogo | CP-HU02-03 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_detalle_de_un_album_sin_tracks_muestra_un_mensaje | CP-HU02-04 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_detalle_muestra_los_tracks_del_album | CP-HU02-06 | Pasó | Pasó |
+| AlbumDetailE2ETest | el_detalle_muestra_los_comentarios_del_album | CP-HU02-07 | Pasó | Pasó |
+| ExampleInstrumentedTest | useAppContext | (plantilla de Android Studio) | Pasó | Pasó |
+
+Los casos manuales de la HU02 (CP-HU02-04, CP-HU02-05 y CP-HU02-08) también se ejecutaron en los dos emuladores. Una observación en Android 5.1: la carátula de «Poeta del pueblo» no carga y se ve el disco gris de respaldo, porque ese servidor de imágenes usa HTTPS y los certificados de Android 5.1 no lo aceptan. Es el comportamiento previsto para ese caso y no afecta a la información del álbum.
