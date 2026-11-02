@@ -436,4 +436,11 @@ Otras observaciones de este ciclo:
 | CP-HU01-07: error con el backend apagado | ![](imagenes/cp-hu01-07-error-api22.png) | ![](imagenes/cp-hu01-07-error-api37.png) |
 | CP-HU01-07: lista después de Reintentar | ![](imagenes/cp-hu01-07-reintento-api22.png) | ![](imagenes/cp-hu01-07-reintento-api37.png) |
 | CP-HU01-08: catálogo vacío | ![](imagenes/cp-hu01-08-vacio-api22.png) | ![](imagenes/cp-hu01-08-vacio-api37.png) |
-| CP-HU01-09: pantalla rotada | ![](imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |
+| CP-HU01-09: pantalla rotada | ![](![](url)imagenes/cp-hu01-09-rotacion-api22.png) | ![](imagenes/cp-hu01-09-rotacion-api37.png) |
+| CP-HU02-01 y 02: detalle completo | | |
+| CP-HU02-04: álbum sin tracks | | |
+| CP-HU02-07: tracks y comentarios | | |
+| CP-HU02-08: pantalla rotada | | |
+
+
+
