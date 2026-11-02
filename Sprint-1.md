@@ -49,3 +49,17 @@ El Sprint 1 se desarrolla en dos semanas. La primera semana cierra el 25 de octu
 | README con instrucciones de construcción y verificación final | Javier | 25 oct. 2026 |
 
 **Evidencias:** [Retrospectiva Inception](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Retrospectiva-Inception) · [Tablero de GitHub Projects](https://github.com/orgs/MISO-Proyectos/projects/1)
+
+### Reunión 4 – Semana 4 (lunes 26 de octubre de 2026, 18:00–19:00, Zoom)
+
+**Acta completa:** [Acta de la semana 4](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-4)
+
+**Asistentes:** los cuatro integrantes.
+
+**Objetivo:** revisar el avance de la primera semana del Sprint 1, aclarar el alcance de las tareas de la HU01 y la HU02 y fijar el plan de cierre.
+
+**Agenda:** compromisos anteriores; revisión del avance (base del proyecto, diseño arquitectónico y primera versión de la estrategia de pruebas); aprendizajes de la semana; reparto de tareas y dudas de alcance; fechas de cierre; compromisos de la semana 4.
+
+**Decisiones:** se mantienen HU01 y HU02 con sus tareas (#10 a #17) asignadas; desarrollo terminado el viernes 30 de octubre, pruebas el sábado 31 y refinamiento y entrega el domingo 1 de noviembre; se mantiene GitFlow con pull requests revisados.
+
+**Evidencias:** [Acta de la semana 4](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-4) · [Tablero de GitHub Projects](https://github.com/orgs/MISO-Proyectos/projects/1)

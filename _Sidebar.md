@@ -9,6 +9,7 @@
 ### Primera Iteración
 * [Sprint 1](Sprint-1)
 * [Acta Reunión de Equipo W3](Acta-semana-3)
+* [Acta Reunión de Equipo W4](Acta-semana-4)
 * [Diseño arquitectónico](Diseno-Arquitectonico)
 * [Estrategia de pruebas](Estrategia-de-Pruebas)
 ### Segunda Iteración
