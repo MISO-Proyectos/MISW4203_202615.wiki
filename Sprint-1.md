@@ -56,10 +56,10 @@ El Sprint 1 se desarrolla en dos semanas. La primera semana cierra el 25 de octu
 
 **Asistentes:** los cuatro integrantes.
 
-**Objetivo:** revisar el avance de la primera semana del Sprint 1, aclarar el alcance de las tareas de la HU01 y la HU02 y fijar el plan de cierre.
+**Objetivo:** revisar lo que hicimos en la primera semana del Sprint 1, aclarar el alcance de las tareas de la HU01 y la HU02 y definir cómo vamos a cerrar.
 
-**Agenda:** compromisos anteriores; revisión del avance (base del proyecto, diseño arquitectónico y primera versión de la estrategia de pruebas); aprendizajes de la semana; reparto de tareas y dudas de alcance; fechas de cierre; compromisos de la semana 4.
+**Agenda:** compromisos anteriores; avance de la semana 3 (base del proyecto, diseño de la arquitectura y primera versión de la estrategia de pruebas); lo que estudiamos; reparto de tareas y dudas; fechas de cierre; compromisos de la semana 4.
 
-**Decisiones:** se mantienen HU01 y HU02 con sus tareas (#10 a #17) asignadas; desarrollo terminado el viernes 30 de octubre, pruebas el sábado 31 y refinamiento y entrega el domingo 1 de noviembre; se mantiene GitFlow con pull requests revisados.
+**Decisiones:** seguimos con la HU01 y la HU02 y sus tareas (#10 a #17), cada una con responsable. Desarrollo terminado el viernes 30 de octubre, pruebas el sábado 31 y ajustes y entrega el domingo 1 de noviembre. Seguimos con GitFlow y pull requests revisados.
 
 **Evidencias:** [Acta de la semana 4](https://github.com/MISO-Proyectos/MISW4203_202615/wiki/Acta-semana-4) · [Tablero de GitHub Projects](https://github.com/orgs/MISO-Proyectos/projects/1)
