@@ -1,0 +1,429 @@
+# Estrategia de pruebas · Sprint 2
+
+**Proyecto Vinilos · Grupo 4 · Iteración 2 (Sprint 2)**
+**Responsable de esta página:** ✏️ @usuario · **Última actualización:** ✏️
+
+Esta estrategia continúa la del [Sprint 1](Estrategia-de-Pruebas) y conserva su estructura (aplicación bajo pruebas, contexto, TNT, distribución del esfuerzo, inventario, defectos y resultados). En este sprint hay tres frentes:
+
+1. **Probar las funcionalidades nuevas** (HU03 a HU06).
+2. **Asegurar que no se inyectan daños colaterales** en lo que ya funciona (regresión de HU01, HU02, rol y navegación).
+3. **Perfilar el desempeño** de las seis historias en al menos tres celulares físicos distintos (el detalle está en [Perfilamiento](Perfilamiento)).
+
+> Las secciones con ✏️ las completa el responsable de cada historia. El resto queda como base común.
+
+---
+
+## 1. Aplicación bajo pruebas
+
+### 1.1 Nombre y versión
+
+| Dato | Valor |
+|---|---|
+| Aplicación | Vinilos (app móvil Android) |
+| Versión | 2.0.0 (se publica al cerrar el Sprint 2). Versión anterior: 1.0.0 |
+| Sistema con el que se conecta | Backend REST BackVynils, en el computador de cada integrante |
+| Versión mínima de Android | 5.0 Lollipop (API 21) |
+
+### 1.2 Funcionalidades a probar
+
+| ID | Funcionalidad | Qué permite | Prioridad | Tipo de prueba en el sprint |
+|---|---|---|---|---|
+| F1 | HU01 – Catálogo de álbumes | Ver la lista de álbumes y sus estados | Alta | Regresión + desempeño |
+| F2 | HU02 – Detalle de un álbum | Ver la información completa de un álbum | Alta | Regresión + desempeño |
+| F3 | Selección de rol | Elegir y cambiar el rol | Media | Regresión |
+| F4 | Navegación entre secciones | Moverse entre Álbumes, Artistas y Coleccionistas | Alta | Regresión (ahora con pantallas reales) |
+| F5 | HU03 – Listado de artistas | Ver músicos y bandas con sus estados | Alta | Nueva + desempeño |
+| F6 | HU04 – Detalle de un artista | Ver la información de un artista y navegar a sus álbumes | Alta | Nueva + desempeño |
+| F7 | HU05 – Listado de coleccionistas | Ver los coleccionistas con sus estados | Alta | Nueva + desempeño |
+| F8 | HU06 – Detalle de un coleccionista | Ver la información de un coleccionista, su colección, favoritos y comentarios | Alta | Nueva + desempeño |
+| F9 | Desempeño general | Uso de CPU, memoria y red sin ANR ni fugas | Alta | Perfilamiento en 3 celulares |
+
+HU07 y HU08 no se prueban en este sprint (Sprint 3).
+
+### 1.3 Arquitectura
+
+La app sigue MVVM con Repository y Service Adapter; los diagramas de las seis historias están en [Diseño arquitectónico · Sprint 2](Diseno-Arquitectonico-Sprint-2). Para las pruebas importa que **todo pasa por el backend real** y que, con la caché en memoria nueva, la segunda vez que se abre un listado ya no se llama a la red (hay que probarlo).
+
+### 1.4 Diagrama de contexto
+
+```mermaid
+flowchart LR
+    usuario(["Usuario"])
+    subgraph pruebas["Quien prueba"]
+        manual["Pruebas manuales"]
+        espresso["Espresso E2E<br/>nuevas + regresión"]
+        unit["Pruebas unitarias<br/>ViewModel, Repository, Adapter"]
+        profiler["Android Studio Profiler<br/>3 celulares físicos"]
+    end
+    app["App Android Vinilos 2.0.0"]
+    backend["Backend REST BackVynils<br/>puerto 3000"]
+    imagenes["Servidores de imágenes"]
+    usuario --> app
+    manual --> app
+    espresso --> app
+    unit --> app
+    profiler --> app
+    app -->|/albums, /musicians, /bands, /collectors| backend
+    app -->|imágenes| imagenes
+```
+
+### 1.5 Modelo de datos usado en el sprint
+
+```mermaid
+erDiagram
+    ALBUM {
+        int id
+        string name
+        string cover
+        date releaseDate
+        string genre
+        string recordLabel
+    }
+    PERFORMER {
+        int id
+        string name
+        string image
+        string description
+        date birthDate
+        date creationDate
+    }
+    COLLECTOR {
+        int id
+        string name
+        string telephone
+        string email
+    }
+    COLLECTOR_ALBUM {
+        int id
+        int price
+        string status
+    }
+    COMMENT {
+        int id
+        string description
+        int rating
+    }
+    ALBUM }o--o{ PERFORMER : interpretado_por
+    PERFORMER ||--o{ PERFORMER : banda_tiene_musicos
+    COLLECTOR ||--o{ COLLECTOR_ALBUM : posee
+    ALBUM ||--o{ COLLECTOR_ALBUM : en
+    COLLECTOR }o--o{ PERFORMER : favoritos
+    COLLECTOR ||--o{ COMMENT : escribe
+    ALBUM ||--o{ COMMENT : recibe
+```
+
+### 1.6 Modelo de la interfaz
+
+| Pantalla | Estados que se prueban |
+|---|---|
+| Catálogo y detalle de álbumes | Los del Sprint 1 (regresión) |
+| Listado de artistas (HU03) | Cargando, lista, vacío, error con reintento, rotación |
+| Detalle de artista (HU04) | Cargando, datos, sin álbumes, error, navegación a un álbum |
+| Listado de coleccionistas (HU05) | Cargando, lista, vacío, error con reintento, rotación |
+| Detalle de coleccionista (HU06) | Cargando, datos, sin álbumes, error |
+
+---
+
+## 2. Contexto de la estrategia
+
+### 2.1 Objetivos
+
+| ID | Objetivo | Cómo lo medimos | Fecha |
+|---|---|---|---|
+| OBJ-01 | Comprobar que HU03 a HU06 cumplen sus criterios de aceptación | Cada criterio tiene al menos un caso; mínimo 3 escenarios Espresso por historia | 13 nov. |
+| OBJ-02 | Que los cambios del sprint no rompan HU01, HU02, rol ni navegación | La suite completa del Sprint 1 pasa sobre `develop` después de cada integración y al cierre | Continuo / 13 nov. |
+| OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 celulares físicos, con antes y después de las optimizaciones | 13 nov. |
+| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 celulares | 14 nov. |
+| OBJ-05 | Defectos controlados | Todo defecto es un issue `bug`; ninguno de severidad alta o crítica abierto al cierre | 15 nov. |
+| OBJ-06 | Cubrir con pruebas unitarias la lógica nueva | ✏️ ViewModels y Repositories de HU03–HU06 con pruebas unitarias (meta: ✏️ %) | 13 nov. |
+
+### 2.2 Duración
+
+| Dato | Valor |
+|---|---|
+| Inicio | 2 de noviembre de 2026 |
+| Fin | 15 de noviembre de 2026 |
+| Corte de la semana 5 | 8 de noviembre de 2026, 11:59 p. m. (estrategia y diseño en la wiki) |
+
+### 2.3 Presupuesto de pruebas
+
+#### Recursos humanos
+
+| Integrante | Historia que construye | Historia que prueba (revisión cruzada) | Tareas de desempeño | Horas de pruebas |
+|---|---|---|---|---|
+| @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ |
+| @jframirezp | ✏️ | ✏️ | ✏️ | ✏️ |
+| @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
+| @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
+
+#### Recursos computacionales
+
+| Recurso | Para qué lo usamos |
+|---|---|
+| 4 computadores personales | Android Studio, backend y emuladores |
+| Emulador «Lollipop» (API 22) | Versión mínima y regresión |
+| Emulador «Reciente» (API 37) | Pruebas del día a día |
+| **3 celulares físicos** (ver [Perfilamiento](Perfilamiento)) | Perfilamiento y compatibilidad con fabricantes reales |
+| Cable USB o depuración inalámbrica | Conectar los celulares al perfilador |
+| Android Studio Profiler (CPU, Memory, Network, Energy) | Perfilamiento |
+| Android Lint (y ✏️ SonarQube/SonarLint si se usa) | Micro-optimizaciones |
+| LeakCanary (solo *debug*) | Detectar fugas de memoria |
+| GitHub | Código, defectos, resultados y wiki |
+
+#### Restricciones
+
+- El celular físico y el computador del backend deben estar en la misma red wifi, y el APK se compila con la IP del computador.
+- El perfilamiento se hace sobre una compilación *debug* (el perfilador lo necesita) o *profileable*; ✏️ indicar cuál se usó, porque los números de *debug* son más altos que los de *release*.
+- Los resultados de los celulares no son comparables si se miden con cargas distintas: siempre con los datos por defecto del backend y el mismo guion (sección 7 de [Perfilamiento](Perfilamiento)).
+
+#### Resumen del presupuesto
+
+| Concepto | Detalle | Costo |
+|---|---|---|
+| Horas del equipo | ✏️ h dedicadas a pruebas y perfilamiento | Tiempo propio |
+| Recursos computacionales | Computadores y celulares propios, herramientas gratuitas | $0 |
+| Servicios externos | Ninguno | $0 |
+
+---
+
+## 3. Técnicas, niveles y tipos de prueba (TNT)
+
+| Nivel | Tipo | Técnica | Objetivo |
+|---|---|---|---|
+| Unidad | Funcional, caja blanca | Pruebas unitarias de ViewModels, Repositories y Service Adapters con `FakeBackendApi` y `kotlinx-coroutines-test` | OBJ-06 |
+| Sistema | Funcional, caja negra | Pruebas E2E con Espresso de HU03 a HU06 | OBJ-01 |
+| Sistema | Funcional, regresión | Toda la suite Espresso del Sprint 1 sobre `develop` después de cada PR y al cierre | OBJ-02 |
+| Sistema | Funcional, caja negra | Casos manuales de los estados de carga, vacío, error y rotación | OBJ-01 |
+| Sistema | Funcional, exploratoria | Sesión exploratoria de 30 min por historia | OBJ-01, OBJ-05 |
+| Sistema | No funcional, desempeño | Perfilamiento de CPU, memoria, red y energía con Android Studio Profiler; búsqueda de ANR y fugas | OBJ-03 |
+| Sistema | No funcional, compatibilidad | Suite en API 22, API 37 y 3 celulares físicos de distintas marcas/versiones | OBJ-04 |
+| Código | Estático | Android Lint (y ✏️ SonarQube) antes y después de las micro-optimizaciones | OBJ-03 |
+| Aceptación | Funcional | Revisión contra los criterios de aceptación por quien no construyó la historia | OBJ-01 |
+
+**Novedad frente al Sprint 1:** en el Sprint 1 dejamos fuera las pruebas unitarias y las de rendimiento. En este sprint entran las dos. (Ya existen pruebas unitarias de álbumes y rol en `app/src/test`, que se mantienen.)
+
+## 4. Distribución del esfuerzo
+
+- **Prioridad:** primero lo nuevo de mayor uso (listados HU03 y HU05), luego los detalles (HU04 y HU06), y en paralelo la regresión de HU01 y HU02, que es lo que ya está entregado.
+- **Regresión automática:** cada PR a `develop` debe pasar `testDebugUnitTest` y la suite Espresso existente; quien revisa el PR lo verifica.
+- **Desempeño con antes y después:** se perfila la versión `v1.0.0` (línea base) para HU01 y HU02 y se repite después de las optimizaciones. Para HU03–HU06 se perfila la primera versión integrada y la final.
+
+### 4.1 Cronograma
+
+| Semana | Actividad | Responsables | TNT |
+|---|---|---|---|
+| 5 (2–8 nov.) | Estrategia en la wiki, inventario de casos de HU03–HU06 | ✏️ | Todos |
+| 5 (2–8 nov.) | Línea base: Lint y perfilamiento de `v1.0.0` (HU01 y HU02) en los 3 celulares | ✏️ | Estático, desempeño |
+| 5–6 | Pruebas unitarias de las capas de datos de HU03–HU06 | Cada responsable | Unidad |
+| 6 (9–15 nov.) | Espresso y casos manuales de HU03–HU06 | Revisión cruzada | Sistema |
+| 6 (9–15 nov.) | Regresión completa en API 22 y API 37 | ✏️ | Regresión, compatibilidad |
+| 6 (9–15 nov.) | Perfilamiento final de las 6 historias en los 3 celulares | ✏️ | Desempeño |
+| 6 (9–15 nov.) | Resultados, defectos como issues y release `v2.0.0` | Todos | Aceptación |
+
+## 5. Cómo probamos durante el sprint
+
+Se mantiene el flujo del Sprint 1 (casos escritos antes de programar, prueba manual de la rama antes del PR, revisión cruzada, defectos como issues) con dos reglas nuevas:
+
+1. **Ningún PR se integra si rompe la suite existente** (unitarias + Espresso).
+2. **Cada historia se perfila antes de darla por terminada** y el resultado queda en [Perfilamiento](Perfilamiento).
+
+## 6. Dispositivos
+
+| Dispositivo | Versión de Android (API) | Para qué |
+|---|---|---|
+| Emulador «Lollipop» (Pixel) | 5.1 (API 22) | Versión mínima, regresión |
+| Emulador «Reciente» (Pixel) | 17 (API 37) | Día a día |
+| D1 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
+| D2 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
+| D3 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
+
+## 7. Datos de prueba
+
+Se usan los datos que el backend carga por defecto (migración `DataSetup`, o `sql/data.sql` para recargarlos, igual que en el Sprint 1):
+
+| Entidad | Datos por defecto | Uso en las pruebas |
+|---|---|---|
+| Álbumes | Buscando América (100), Poeta del pueblo (101), A Night at the Opera (102), A Day at the Races (103) | HU01, HU02, álbumes de artistas y coleccionistas |
+| Músicos | Rubén Blades Bellido de Luna (100), nacido el 16-07-1948; álbumes 100 y 101 | HU03, HU04 |
+| Bandas | Queen (101), creada el 01-01-1970; álbumes 102 y 103 | HU03, HU04 |
+| Coleccionistas | Manolo Bellon (100) · 3502457896 · manollo@caracol.com.co; Jaime Monsalve (101) · 3012357936 · jmonsalve@rtvc.com.co | HU05, HU06 |
+| Colección | Manolo Bellon tiene Buscando América ($35, Active); Jaime Monsalve tiene Poeta del pueblo ($25, Active) | HU06 |
+| Favoritos | Manolo Bellon → Rubén Blades; Jaime Monsalve → Queen | HU06 |
+| Comentarios | Manolo Bellon en Buscando América; Jaime Monsalve en A Night at the Opera | HU06 |
+
+✏️ Verificar estos datos contra `http://localhost:3000/musicians`, `/bands` y `/collectors` antes de escribir las aserciones.
+
+- Listado vacío de artistas: ✏️ comando para vaciar `performer` (cuidando las relaciones) y luego recargar con `sql/data.sql`.
+- Listado vacío de coleccionistas: ✏️ comando para vaciar `collector` y recargar.
+- La imagen de Queen está en un servidor externo; si no carga, debe verse la imagen de respaldo (no es un defecto de la app).
+
+## 8. Criterios de entrada y salida
+
+| Momento | Condición |
+|---|---|
+| Empezar a probar una tarea | Está en `develop`, compila y el backend tiene los datos por defecto |
+| Historia terminada | Pasan sus Espresso y unitarias, se ejecutaron sus casos manuales, la regresión sigue en verde, está perfilada y no hay defectos altos o críticos abiertos |
+| Release `v2.0.0` aprobado | Todo pasa en API 22, API 37 y los 3 celulares; el APK se instala y abre en un celular físico |
+
+## 9. Registro de defectos
+
+Igual que en el Sprint 1: issue con etiqueta `bug`, milestone **Sprint 2**, etiqueta de la historia (`HU03`…`HU06`) y la etiqueta `regresion` si rompe algo que ya funcionaba o `desempeno` si sale del perfilamiento.
+
+| Severidad | Qué significa |
+|---|---|
+| Crítica | La app se cierra, hay un ANR o no se puede usar la función principal |
+| Alta | No se cumple un criterio de aceptación, o hay una fuga de memoria confirmada |
+| Media | Funciona, pero con un problema visible o un consumo de recursos claramente alto |
+| Baja | Detalle de apariencia |
+
+Plantilla:
+
+```
+Título: [HU03] Resumen corto del defecto
+Dónde ocurre: dispositivo, versión de Android, rama o commit
+Pasos para reproducirlo:
+1. ...
+Resultado esperado:
+Resultado obtenido:
+Severidad: Crítica / Alta / Media / Baja
+Caso de prueba relacionado: CP-HU03-xx  (o PERF-xx)
+Evidencia: captura, video o captura del perfilador
+```
+
+## 10. Inventario de pruebas
+
+**Tipo:** A = automática (Espresso), M = manual, U = unitaria. **Resultado:** Pendiente, Pasó o Falló, con el dispositivo entre paréntesis.
+
+### 10.1 HU03 – Listado de artistas (✏️ diseña: @usuario · prueba: @usuario)
+
+| ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CP-HU03-01 | Ir a «Artistas» desde la barra inferior | A | Se ve la lista con al menos un artista | Pendiente |
+| CP-HU03-02 | Ver un músico y una banda en la lista | A | Aparecen «Rubén Blades Bellido de Luna» y «Queen» | Pendiente |
+| CP-HU03-03 | Tocar un artista | A | Se abre su detalle (HU04) | Pendiente |
+| CP-HU03-04 | Título de la pantalla | A | La barra superior dice «Artistas» ✏️ | Pendiente |
+| CP-HU03-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pendiente |
+| CP-HU03-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pendiente |
+| CP-HU03-07 | Listado vacío | M | Mensaje de lista vacía | Pendiente |
+| CP-HU03-08 | Rotar la pantalla | M | La lista se mantiene y no se vuelve a pedir a la red | Pendiente |
+| CP-HU03-09 | `ArtistRepository` une músicos y bandas y usa la caché | U | Devuelve 2 artistas; la segunda llamada no llama a la API | Pendiente |
+| ✏️ | | | | |
+
+### 10.2 HU04 – Detalle de un artista (✏️ diseña: @usuario · prueba: @usuario)
+
+| ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CP-HU04-01 | Abrir el detalle de Rubén Blades | A | Se ven nombre, descripción y fecha de nacimiento | Pendiente |
+| CP-HU04-02 | Ver los álbumes del músico | A | Aparecen «Buscando América» y «Poeta del pueblo» | Pendiente |
+| CP-HU04-03 | Abrir el detalle de Queen | A | Se ven nombre, descripción, fecha de creación y sus álbumes | Pendiente |
+| CP-HU04-04 | Tocar un álbum del artista | A | Se abre el detalle del álbum (HU02) | Pendiente |
+| CP-HU04-05 | Volver al listado | A | El botón atrás regresa a Artistas | Pendiente |
+| CP-HU04-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
+| CP-HU04-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
+| ✏️ | | | | |
+
+### 10.3 HU05 – Listado de coleccionistas (✏️ diseña: @usuario · prueba: @usuario)
+
+| ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CP-HU05-01 | Ir a «Coleccionistas» | A | Se ve la lista con al menos un coleccionista | Pendiente |
+| CP-HU05-02 | Ver los datos de la lista | A | Aparecen «Manolo Bellon» y «Jaime Monsalve» | Pendiente |
+| CP-HU05-03 | Tocar un coleccionista | A | Se abre su detalle (HU06) | Pendiente |
+| CP-HU05-04 | Título de la pantalla | A | La barra superior dice «Coleccionistas» ✏️ | Pendiente |
+| CP-HU05-05 | Estado de carga | M | Se ve el indicador | Pendiente |
+| CP-HU05-06 | Error de red y reintento | M | Mensaje de error y Reintentar | Pendiente |
+| CP-HU05-07 | Listado vacío | M | Mensaje de lista vacía | Pendiente |
+| CP-HU05-08 | Rotar la pantalla | M | La lista se mantiene | Pendiente |
+| ✏️ | | | | |
+
+### 10.4 HU06 – Detalle de un coleccionista (✏️ diseña: @usuario · prueba: @usuario)
+
+| ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pendiente |
+| CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pendiente |
+| CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pendiente |
+| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» ✏️ | Pendiente |
+| CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pendiente |
+| CP-HU06-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
+| CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
+| ✏️ | | | | |
+
+### 10.5 Regresión (HU01, HU02, rol y navegación)
+
+Se ejecutan **todos** los casos del [inventario del Sprint 1](Estrategia-de-Pruebas#10-inventario-de-pruebas) (CP-HU01-01 a 14 y CP-HU02-01 a 08). Cambio esperado: CP-HU01-05 ahora navega a la pantalla real de Artistas o Coleccionistas, no a la provisional; ✏️ actualizar la aserción de `AlbumCatalogE2ETest`.
+
+| Momento | Rama / commit | Suite | API 22 | API 37 | Responsable |
+|---|---|---|---|---|---|
+| Después de integrar HU03-T1 y HU05-T1 | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
+| Después de integrar las pantallas | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
+| Después de las optimizaciones de HU01/HU02 | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
+| Cierre (`release/v2.0.0`) | ✏️ | Todo | ✏️ | ✏️ | ✏️ |
+
+### 10.6 Desempeño
+
+Los casos de perfilamiento (PERF-xx) y sus resultados están en [Perfilamiento](Perfilamiento), sección 7.
+
+### 10.7 Trazabilidad
+
+| Funcionalidad | Casos | Objetivo |
+|---|---|---|
+| F1–F4 (Sprint 1) | CP-HU01-01 a 14, CP-HU02-01 a 08 | OBJ-02, OBJ-04 |
+| F5 – HU03 | CP-HU03-01 a ✏️ | OBJ-01, OBJ-06 |
+| F6 – HU04 | CP-HU04-01 a ✏️ | OBJ-01 |
+| F7 – HU05 | CP-HU05-01 a ✏️ | OBJ-01 |
+| F8 – HU06 | CP-HU06-01 a ✏️ | OBJ-01 |
+| F9 – Desempeño | PERF-01 a ✏️ | OBJ-03 |
+
+## 11. Convenciones de Espresso
+
+Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTest/java/co/edu/uniandes/misw4203/vinilos/`, una por historia (`ArtistListE2ETest`, `ArtistDetailE2ETest`, `CollectorListE2ETest`, `CollectorDetailE2ETest`), nombres de prueba en frase, esperas con `waitFor` (no pausas fijas), elementos por `id`, animaciones desactivadas y `GrantPermissionRule` para el permiso de red local en API 37.
+
+## 12. Riesgos
+
+| Riesgo | Qué hacemos |
+|---|---|
+| Los cambios de desempeño (caché, despachadores) rompen pantallas que ya funcionaban | Regresión automática en cada PR; pruebas unitarias del repositorio con caché |
+| Los celulares físicos no llegan al backend | Misma wifi, IP correcta en `BASE_URL`, firewall del computador abierto para el puerto 3000 |
+| No conseguir 3 celulares distintos | ✏️ Plan B: pedir prestado; registrar desde ya los celulares en [Sprint 2](Sprint-2#6-dispositivos-físicos-para-el-perfilamiento) |
+| Los números del perfilador varían entre ejecuciones | Mismo guion, mismos datos, 3 repeticiones y se reporta el promedio |
+| Imágenes externas (Queen) caídas | Se verifica la imagen de respaldo; no se cuenta como defecto |
+| Poco tiempo para pruebas al final | Fechas internas del cronograma del [Sprint 2](Sprint-2#5-cronograma) |
+
+## 13. Resultados
+
+### 13.1 Resumen por ciclo
+
+| Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
+|---|---|---|---|---|---|
+| ✏️ | Emulador API 22 | ✏️ | ✏️ | ✏️ | ✏️ |
+| ✏️ | Emulador API 37 | ✏️ | ✏️ | ✏️ | ✏️ |
+| ✏️ | D1 | ✏️ | ✏️ | ✏️ | ✏️ |
+| ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
+| ✏️ | D3 | ✏️ | ✏️ | ✏️ | ✏️ |
+
+### 13.2 Resultado de cada prueba de Espresso
+
+| Clase | Prueba | Caso | API 22 | API 37 |
+|---|---|---|---|---|
+| AlbumCatalogE2ETest | (9 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso)) | CP-HU01 | ✏️ | ✏️ |
+| RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | ✏️ | ✏️ |
+| AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | ✏️ | ✏️ |
+| ✏️ ArtistListE2ETest | ✏️ | CP-HU03-xx | ✏️ | ✏️ |
+| ✏️ ArtistDetailE2ETest | ✏️ | CP-HU04-xx | ✏️ | ✏️ |
+| ✏️ CollectorListE2ETest | ✏️ | CP-HU05-xx | ✏️ | ✏️ |
+| ✏️ CollectorDetailE2ETest | ✏️ | CP-HU06-xx | ✏️ | ✏️ |
+
+### 13.3 Hallazgos
+
+| Hallazgo | Issue | Qué pasaba | Qué hicimos |
+|---|---|---|---|
+| ✏️ | #__ | ✏️ | ✏️ |
+
+### 13.4 Capturas
+
+> ✏️ Guardar las imágenes en `imagenes/` con el nombre `cp-hu03-01-lista-api22.png` (caso + dispositivo), como en el Sprint 1.
+
+| Caso | API 22 | API 37 / celular |
+|---|---|---|
+| ✏️ | | |
