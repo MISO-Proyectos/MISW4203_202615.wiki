@@ -51,7 +51,7 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 |---|---|---|---|---|---|---|
 | HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | ✏️ @usuario | ✏️ #__ | `feature/HU03-...` |
 | HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | ✏️ #__ | `feature/HU04-...` |
-| HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @jframirezp | #54 | `feature/HU05-T1-datos-coleccionistas` |
+| HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @jframirezp | #5 | `feature/HU05-T1-datos-coleccionistas` |
 | HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | ✏️ @usuario | ✏️ #__ | `feature/HU06-...` |
 | HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | ✏️ (repartido o un responsable) | – | ✏️ #__ | `feature/HU01-perf-...` |
 
@@ -86,9 +86,9 @@ Las tareas de cada historia salen del [Inception](Inception) y se agregan las de
 | HU04-T2 | Pantalla de detalle del artista, navegación desde el listado y hacia sus álbumes | Fredy | 7 | ✏️ | ✏️ | ✏️ |
 | HU04-T3 | Pruebas de la HU04 | Fredy | 4 | ✏️ | ✏️ | ✏️ |
 | HU04-T4 | Optimización y perfilamiento de la HU04 | Fredy | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU05-T1 | Capa de datos del listado de coleccionistas | Eduard | 3 | 4 | #54 | Terminada (PR #54) |
-| HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | Eduard | 5 | 6 | #54 | Terminada (PR #54) |
-| HU05-T3 | Pruebas de la HU05 | Eduard | 3 | 4 | #54 | Terminada (PR #54) |
+| HU05-T1 | Capa de datos del listado de coleccionistas | Eduard | 3 | 4 | #24 | Terminada (PR #54) |
+| HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | Eduard | 5 | 6 | #25 | Terminada (PR #54) |
+| HU05-T3 | Pruebas de la HU05 | Eduard | 3 | 4 | #26 | Terminada (PR #54) |
 | HU05-T4 | Optimización y perfilamiento de la HU05 | Eduard | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU06-T1 | Capa de datos del detalle de un coleccionista y sus álbumes | Felipe | 5 | ✏️ | ✏️ | ✏️ |
 | HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado | Felipe | 7 | ✏️ | ✏️ | ✏️ |

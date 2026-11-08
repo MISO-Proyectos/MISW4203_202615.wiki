@@ -260,7 +260,7 @@ Se usan los datos que el backend carga por defecto (migración `DataSetup`, o `s
   docker compose exec db psql -U postgres -d vinyls -c "delete from public.collector_album; delete from public.performer_collectors_collector; delete from public.comment; delete from public.collector;"
   ```
 
-  Primero se borran las tablas que apuntan a `collector` (colección, favoritos y comentarios) y al final los coleccionistas, igual que en el comienzo de `sql/data.sql`. Para volver a los datos por defecto se recarga ese archivo. Dejamos el comando escrito, pero falta ejecutarlo cuando se haga el caso CP-HU05-07.
+  Primero se borran las tablas que apuntan a `collector` (colección, favoritos y comentarios) y al final los coleccionistas, igual que en el comienzo de `sql/data.sql`. Para volver a los datos por defecto se recarga ese archivo. Lo ejecutamos en el caso CP-HU05-07 y luego recargamos `sql/data.sql` para volver a los datos por defecto.
 - La imagen de Queen está en un servidor externo; si no carga, debe verse la imagen de respaldo (no es un defecto de la app).
 
 ## 8. Criterios de entrada y salida
@@ -338,7 +338,7 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU05-04 | Título de la pantalla | A | La barra superior dice «Coleccionistas» | Pasó (API 22 y API 37, 7 nov.) |
 | CP-HU05-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pasó (API 22, 7 nov.) |
 | CP-HU05-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pasó (API 22 y API 37, 7 nov.) |
-| CP-HU05-07 | Listado vacío | M | Mensaje «Aún no hay coleccionistas» | Pendiente |
+| CP-HU05-07 | Listado vacío | M | Mensaje «Aún no hay coleccionistas» | Pasó (API 22 y API 37, 8 nov.) |
 | CP-HU05-08 | Rotar la pantalla | M | La lista se mantiene | Pasó (API 22 y API 37, 7 nov.) |
 | CP-HU05-09 | Contador de la lista | A | Arriba de las tarjetas dice «2 coleccionistas» | Pasó (API 22 y API 37, 7 nov.) |
 | CP-HU05-10 | `Collector.initials` | U | «Manolo Bellon» da «MB»; un solo nombre da una inicial en mayúscula; los espacios de más no cuentan; sin nombre da «?» | Pasó (JVM local, 7 nov.) |
@@ -346,7 +346,7 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU05-12 | `CollectorRepository` traduce los errores | U | Sin conexión da `NoConnection`, un HTTP 500 da `Server` con el código, un JSON inválido da `Unexpected` y una lista vacía es un resultado exitoso | Pasó (JVM local, 7 nov.) |
 | CP-HU05-13 | `CollectorListViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success`, `Empty` o `Error`; Reintentar vuelve a pedir la lista | Pasó (JVM local, 7 nov.) |
 
-Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) todavía no se ha ejecutado. El caso 03 cambia cuando se integre la HU06.
+Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) se ejecutó el 8 de noviembre en los dos emuladores y después se recargaron los datos por defecto. El caso 03 cambia cuando se integre la HU06.
 
 ### 10.4 HU06 – Detalle de un coleccionista (✏️ diseña: @usuario · prueba: @usuario)
 
@@ -448,5 +448,6 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CP-HU05-05: estado de carga | ![](imagenes/cp-hu05-05-carga-api22.png) | No aplica |
 | CP-HU05-06: error con el backend apagado | ![](imagenes/cp-hu05-06-error-api22.png) | ![](imagenes/cp-hu05-06-error-api37.png) |
 | CP-HU05-06: Reintentar con el backend encendido | ![](imagenes/cp-hu05-06-reintento-api22.png) | ![](imagenes/cp-hu05-06-reintento-api37.png) |
+| CP-HU05-07: listado vacío | ![](imagenes/cp-hu05-07-vacio-api22.png) | ![](imagenes/cp-hu05-07-vacio-api37.png) |
 | CP-HU05-08: rotar la pantalla | ![](imagenes/cp-hu05-08-rotacion-api22.png) | ![](imagenes/cp-hu05-08-rotacion-api37.png) |
 | ✏️ | | |
