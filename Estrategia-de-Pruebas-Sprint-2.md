@@ -443,6 +443,10 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Caso | API 22 | API 37 / celular |
 |---|---|---|
+| CP-HU04-01, 02, 03 y 04: detalle de un artista |  | ![](imagenes/CP-HU04-01-Detalle-Album.png)|
+|CP-HU04-05: Volver al listado| | ![](imagenes/CP-HU04-05-Volver-Listado.png)|
+| CP-HU04-06: Error al cargar el detalle | | ![](imagenes/CP-HU04-06-Error-Detalle-Conexion-Backend.png)|
+| CP-HU04-07: Rotar pantalla | | ![](imagenes/CP-HU04-07-Rotar-Pantalla.png)|
 | CP-HU05-01, 02, 04 y 09: lista de coleccionistas | ![](imagenes/cp-hu05-01-lista-api22.png) | ![](imagenes/cp-hu05-01-lista-api37.png) |
 | CP-HU05-03: aviso al tocar un coleccionista | ![](imagenes/cp-hu05-03-toque-api22.png) | ![](imagenes/cp-hu05-03-toque-api37.png) |
 | CP-HU05-05: estado de carga | ![](imagenes/cp-hu05-05-carga-api22.png) | No aplica |
