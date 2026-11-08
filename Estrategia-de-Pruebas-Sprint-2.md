@@ -328,7 +328,7 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU04-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
 | ✏️ | | | | |
 
-### 10.3 HU05 – Listado de coleccionistas (diseña: @EduardVillamilUA · prueba: @jframirezp)
+### 10.3 HU05 – Listado de coleccionistas (diseña: @EduardVillamilUA · prueba: @sguerrero3)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|

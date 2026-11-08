@@ -51,7 +51,7 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 |---|---|---|---|---|---|---|
 | HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | ✏️ @usuario | ✏️ #__ | `feature/HU03-...` |
 | HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | ✏️ #__ | `feature/HU04-...` |
-| HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @jframirezp | #5 | `feature/HU05-T1-datos-coleccionistas` |
+| HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @sguerrero3 | #5 | `feature/HU05-T1-datos-coleccionistas` |
 | HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | ✏️ @usuario | ✏️ #__ | `feature/HU06-...` |
 | HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | ✏️ (repartido o un responsable) | – | ✏️ #__ | `feature/HU01-perf-...` |
 
