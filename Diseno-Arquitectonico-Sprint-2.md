@@ -1,6 +1,6 @@
 # Diseño arquitectónico · Sprint 2
 
-**Proyecto Vinilos · Grupo 4 · Iteración 2** · **Última actualización:** ✏️
+**Proyecto Vinilos · Grupo 4 · Iteración 2** · **Última actualización:** 7 de noviembre de 2026
 
 Esta página continúa el [diseño del Sprint 1](Diseno-Arquitectonico) y lo amplía a las seis historias implementadas al cierre de la iteración 2 (HU01 a HU06). Además documenta las decisiones de diseño para el **desempeño**: hilos y corrutinas para evitar ANR, uso de memoria y micro-optimizaciones.
 
@@ -27,9 +27,9 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 
 | Capa | Para qué sirve | Clases (Sprint 1 + Sprint 2) |
 |---|---|---|
-| **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `AlbumDetailFragment`, ✏️ `ArtistListFragment`, `ArtistAdapter`, `ArtistDetailFragment`, `CollectorListFragment`, `CollectorAdapter`, `CollectorDetailFragment` |
+| **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `AlbumDetailFragment`, ✏️ `ArtistListFragment`, `ArtistAdapter`, `ArtistDetailFragment`, `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorDetailFragment` |
 | **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel`, `AlbumDetailViewModel`, `SessionViewModel`, ✏️ `ArtistListViewModel`, `ArtistDetailViewModel`, `CollectorListViewModel`, `CollectorDetailViewModel` (cada uno con su `UiState`) |
-| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, ✏️ `ArtistRepository`, `CollectorRepository` |
+| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, ✏️ `ArtistRepository`, `CollectorRepository` (con `CollectorRepositoryException`) |
 | **Service Adapter** | Llama a la API REST y convierte el JSON en modelos | `AlbumServiceAdapter`, ✏️ `ArtistServiceAdapter`, `CollectorServiceAdapter`, `BackendApi` |
 | **Model** | Los objetos que usa toda la app | `Album`, `Performer`, `Track`, `Comment`, `ReleaseDate`, `UserRole`, ✏️ `Artist`, `ArtistType`, `Collector`, `CollectorAlbum` |
 | **Configuración** | Arma las piezas y las comparte | `AppContainer`, `VinilosApplication` |
@@ -300,23 +300,29 @@ classDiagram
     ArtistServiceAdapter --> BackendApi : usa
 ```
 
-### 5.4 HU05 – Listado de coleccionistas (✏️ responsable: @usuario · estado: Propuesto)
+### 5.4 HU05 – Listado de coleccionistas (responsable: @EduardVillamilUA · estado: Implementada)
+
+La HU05 sigue el mismo camino de la HU01. El fragment le pide el estado al ViewModel, el ViewModel le pide los datos al repositorio, el repositorio llama al Service Adapter y este usa Retrofit para hacer `GET /collectors`. Estas son las clases que quedaron en el código:
 
 ```mermaid
 classDiagram
     direction LR
     class CollectorListFragment {
         -viewModel
-        -adapter
+        -countAdapter
+        -collectorAdapter
         -render(state)
     }
     class CollectorAdapter {
         <<ListAdapter>>
         +onBindViewHolder()
     }
+    class CollectorCountAdapter {
+        +count
+    }
     class CollectorListViewModel {
         +uiState
-        +loadCollectors(forceRefresh)
+        +loadCollectors()
         +Factory
     }
     class CollectorListUiState {
@@ -327,8 +333,13 @@ classDiagram
         Error
     }
     class CollectorRepository {
-        -cachedCollectors
-        +getCollectors(forceRefresh) Result
+        +getCollectors() Result
+    }
+    class CollectorRepositoryException {
+        <<sealed>>
+        NoConnection
+        Server
+        Unexpected
     }
     class CollectorServiceAdapter {
         +getCollectors() List
@@ -342,26 +353,62 @@ classDiagram
         name
         telephone
         email
-        comments
-        favoritePerformers
-        collectorAlbums
     }
     class Collector {
         id
         name
         telephone
         email
+        initials
     }
     CollectorListFragment --> CollectorListViewModel : observa
     CollectorListFragment --> CollectorAdapter : usa
+    CollectorListFragment --> CollectorCountAdapter : usa
     CollectorListViewModel --> CollectorListUiState : emite
     CollectorListViewModel --> CollectorRepository : usa
     CollectorRepository --> CollectorServiceAdapter : usa
+    CollectorRepository ..> CollectorRepositoryException : produce
     CollectorServiceAdapter --> BackendApi : usa
     CollectorServiceAdapter ..> CollectorDto : convierte
     CollectorServiceAdapter ..> Collector : produce
     CollectorAdapter ..> Collector : muestra
 ```
+
+Qué pasa cuando se abre la sección Coleccionistas:
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant F as CollectorListFragment
+    participant VM as CollectorListViewModel
+    participant R as CollectorRepository
+    participant SA as CollectorServiceAdapter
+    participant API as BackendApi
+    participant B as Backend REST
+    U->>F: Toca Coleccionistas en la barra inferior
+    F->>VM: observa uiState
+    VM->>VM: uiState = Loading
+    VM->>R: getCollectors()
+    R->>SA: getCollectors()
+    SA->>API: getCollectors()
+    API->>B: GET /collectors
+    B-->>API: JSON con los coleccionistas
+    API-->>SA: lista de CollectorDto
+    SA-->>R: lista de Collector (sin los que no traen id)
+    R-->>VM: Result.success o Result.failure
+    VM-->>F: uiState = Success, Empty o Error
+    F-->>U: lista con contador, mensaje de vacío o error con Reintentar
+```
+
+Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
+
+- **`CollectorDto` es más corto.** Solo trae `id`, `name`, `telephone` y `email`, que es lo que se ve en la lista. El backend también manda los comentarios, los artistas favoritos y los álbumes, pero Gson ignora lo que no esté declarado. Esos campos los agrega la HU06 cuando los necesite.
+- **Las iniciales se calculan en el modelo.** `Collector.initials` convierte «Manolo Bellon» en «MB» para el avatar. Lo dejamos en el modelo y no en el adapter de la lista porque así se prueba con una prueba unitaria sencilla, sin emulador.
+- **El contador es un adapter aparte.** `CollectorCountAdapter` dibuja «2 coleccionistas» y se une a la lista con `ConcatAdapter`, igual que en álbumes, para que se mueva junto con las tarjetas.
+- **Errores propios por ahora.** `CollectorRepositoryException` es una copia de lo que hace `AlbumRepositoryException`, sin el error de «no encontrado» porque ese es del detalle (HU06). Cuando se haga la tarea S2-T5 se cambia por la clase común.
+- **Todavía no hay caché ni `forceRefresh`.** Estaban en la propuesta, pero son parte de la optimización (HU05-T4), que va en la segunda semana del sprint. Hoy `getCollectors()` siempre pide a la red.
+- **Tocar una tarjeta muestra un aviso.** Dice que el detalle estará disponible pronto. Cuando exista la HU06 se cambia por la navegación al detalle usando el id del coleccionista.
+- **No depende del rol.** La pantalla es igual para el visitante y para el coleccionista.
 
 ### 5.5 HU06 – Detalle de un coleccionista (✏️ responsable: @usuario · estado: Propuesto)
 
@@ -466,7 +513,7 @@ sequenceDiagram
 | HU02 – Detalle de álbum | Detalle | `AlbumDetailFragment`, `AlbumDetailViewModel` y `getAlbum(id)` | `GET /albums/{id}` | Sprint 1 | Implementada |
 | HU03 – Listado de artistas | Artistas | `ArtistListFragment`, `ArtistAdapter`, `ArtistListViewModel`, `ArtistRepository`, `ArtistServiceAdapter` | `GET /musicians`, `GET /bands` | ✏️ | ✏️ Propuesta |
 | HU04 – Detalle de artista | Detalle de artista | `ArtistDetailFragment`, `ArtistDetailViewModel` y `getArtist(id, type)` | `GET /musicians/{id}`, `GET /bands/{id}` | ✏️ | ✏️ Propuesta |
-| HU05 – Listado de coleccionistas | Coleccionistas | `CollectorListFragment`, `CollectorAdapter`, `CollectorListViewModel`, `CollectorRepository`, `CollectorServiceAdapter` | `GET /collectors` | ✏️ | ✏️ Propuesta |
+| HU05 – Listado de coleccionistas | Coleccionistas | `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorListViewModel`, `CollectorRepository`, `CollectorServiceAdapter` | `GET /collectors` | @EduardVillamilUA | Implementada |
 | HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel` y `getCollector(id)` | `GET /collectors/{id}` | ✏️ | ✏️ Propuesta |
 
 ## 8. Estados de las pantallas
@@ -477,7 +524,7 @@ Todas las pantallas nuevas usan los mismos estados que las de álbumes.
 |---|---|---|---|---|
 | Listado de artistas (HU03) | Tarjetas grises | Lista | «Aún no hay artistas» ✏️ | «No pudimos cargar los artistas» + Reintentar ✏️ |
 | Detalle de artista (HU04) | Indicador | Datos y álbumes | No aplica (sin álbumes: mensaje en la sección) | «No pudimos cargar el artista» + Reintentar ✏️ |
-| Listado de coleccionistas (HU05) | Tarjetas grises | Lista | «Aún no hay coleccionistas» ✏️ | «No pudimos cargar los coleccionistas» + Reintentar ✏️ |
+| Listado de coleccionistas (HU05) | Indicador circular (como en HU01) | Lista con contador | «Aún no hay coleccionistas» | «No pudimos cargar los coleccionistas» + Reintentar |
 | Detalle de coleccionista (HU06) | Indicador | Datos, álbumes, favoritos y comentarios | No aplica | «No pudimos cargar el coleccionista» + Reintentar ✏️ |
 
 ✏️ Confirmar los textos con el prototipo de Figma.
@@ -490,31 +537,31 @@ Esta sección explica cómo la arquitectura evita ANR y reduce el consumo de mem
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 |
 |---|---|---|---|---|---|---|---|
-| Las llamadas de red son `suspend` (Retrofit las hace fuera del hilo principal) | `BackendApi` | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
-| Las corrutinas se lanzan en `viewModelScope` y se cancelan al cerrar la pantalla | ViewModels | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Las llamadas de red son `suspend` (Retrofit las hace fuera del hilo principal) | `BackendApi` | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
+| Las corrutinas se lanzan en `viewModelScope` y se cancelan al cerrar la pantalla | ViewModels | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
 | La conversión DTO → modelo y el ordenamiento se hacen con `withContext(Dispatchers.Default)` | Service Adapters | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | `safeCall` corre en el despachador inyectado (`Dispatchers.IO`) | Repositories | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Llamadas independientes en paralelo con `async` | `ArtistServiceAdapter` | – | – | ✏️ | – | – | ✏️ |
-| `CancellationException` se vuelve a lanzar (no se trata como error) | Repositories | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
-| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
+| `CancellationException` se vuelve a lanzar (no se trata como error) | Repositories | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
+| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
 | `StrictMode` en *debug* no reporta violaciones en el hilo principal | `VinilosApplication` | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 
 ### 9.2 Memoria
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 |
 |---|---|---|---|---|---|---|---|
-| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters | ✅ | ✅ (tracks y comentarios) ✏️ verificar | ✏️ | ✏️ | ✏️ | ✏️ |
+| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters | ✅ | ✅ (tracks y comentarios) ✏️ verificar | ✏️ | ✏️ | ✅ | ✏️ |
 | `RecyclerView.setHasFixedSize(true)` cuando el tamaño no cambia | Fragments | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
+| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
 | Glide: `clear` al reciclar la vista | Adapters | ✅ | – | ✏️ | ✏️ | – | – |
 | Glide: tamaño ajustado (`override`) y `RGB_565` en miniaturas | Adapters | ✏️ | ✏️ | ✏️ | ✏️ | – | – |
 | `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` | `VinilosApplication` | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Caché en memoria acotada a la última lista (no se acumula) | Repositories | ✏️ | – | ✏️ | – | ✏️ | – |
-| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
 | LeakCanary sin fugas al navegar | *debug* | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Recursos sin usar eliminados y R8 en *release* | Proyecto | ✏️ | | | | | |
 
-✅ = ya está en el código de `v1.0.0`. ✏️ = lo marca el responsable cuando lo implemente (con el enlace al PR en [Micro-optimizaciones](Micro-optimizaciones)).
+✅ = ya está en el código (en `v1.0.0` para HU01 y HU02; para las otras historias, en la rama de la historia hasta que se integre a `develop`). ✏️ = lo marca el responsable cuando lo implemente (con el enlace al PR en [Micro-optimizaciones](Micro-optimizaciones)).
 
 ## 10. Configuración
 

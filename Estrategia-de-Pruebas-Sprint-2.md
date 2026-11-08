@@ -1,7 +1,7 @@
 # Estrategia de pruebas · Sprint 2
 
 **Proyecto Vinilos · Grupo 4 · Iteración 2 (Sprint 2)**
-**Responsable de esta página:** ✏️ @usuario · **Última actualización:** ✏️
+**Responsable de esta página:** ✏️ @usuario · **Última actualización:** 7 de noviembre de 2026
 
 Esta estrategia continúa la del [Sprint 1](Estrategia-de-Pruebas) y conserva su estructura (aplicación bajo pruebas, contexto, TNT, distribución del esfuerzo, inventario, defectos y resultados). En este sprint hay tres frentes:
 
@@ -254,7 +254,13 @@ Se usan los datos que el backend carga por defecto (migración `DataSetup`, o `s
 ✏️ Verificar estos datos contra `http://localhost:3000/musicians`, `/bands` y `/collectors` antes de escribir las aserciones.
 
 - Listado vacío de artistas: ✏️ comando para vaciar `performer` (cuidando las relaciones) y luego recargar con `sql/data.sql`.
-- Listado vacío de coleccionistas: ✏️ comando para vaciar `collector` y recargar.
+- Listado vacío de coleccionistas: con el backend en Docker, desde la carpeta `BackVynils`:
+
+  ```
+  docker compose exec db psql -U postgres -d vinyls -c "delete from public.collector_album; delete from public.performer_collectors_collector; delete from public.comment; delete from public.collector;"
+  ```
+
+  Primero se borran las tablas que apuntan a `collector` (colección, favoritos y comentarios) y al final los coleccionistas, igual que en el comienzo de `sql/data.sql`. Para volver a los datos por defecto se recarga ese archivo. Dejamos el comando escrito, pero falta ejecutarlo cuando se haga el caso CP-HU05-07.
 - La imagen de Queen está en un servidor externo; si no carga, debe verse la imagen de respaldo (no es un defecto de la app).
 
 ## 8. Criterios de entrada y salida
@@ -322,19 +328,25 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU04-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
 | ✏️ | | | | |
 
-### 10.3 HU05 – Listado de coleccionistas (✏️ diseña: @usuario · prueba: @usuario)
+### 10.3 HU05 – Listado de coleccionistas (diseña: @EduardVillamilUA · prueba: @jframirezp)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU05-01 | Ir a «Coleccionistas» | A | Se ve la lista con al menos un coleccionista | Pendiente |
-| CP-HU05-02 | Ver los datos de la lista | A | Aparecen «Manolo Bellon» y «Jaime Monsalve» | Pendiente |
-| CP-HU05-03 | Tocar un coleccionista | A | Se abre su detalle (HU06) | Pendiente |
-| CP-HU05-04 | Título de la pantalla | A | La barra superior dice «Coleccionistas» ✏️ | Pendiente |
-| CP-HU05-05 | Estado de carga | M | Se ve el indicador | Pendiente |
-| CP-HU05-06 | Error de red y reintento | M | Mensaje de error y Reintentar | Pendiente |
-| CP-HU05-07 | Listado vacío | M | Mensaje de lista vacía | Pendiente |
-| CP-HU05-08 | Rotar la pantalla | M | La lista se mantiene | Pendiente |
-| ✏️ | | | | |
+| CP-HU05-01 | Ir a «Coleccionistas» desde la barra inferior | A | Se ve la lista con al menos un coleccionista | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-02 | Ver los datos de la lista | A | Aparecen «Manolo Bellon» y «Jaime Monsalve». En la tarjeta de Manolo se ven sus iniciales «MB», su correo y su teléfono | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-03 | Tocar un coleccionista | A | Por ahora sale el aviso de que el detalle llega pronto. Cuando esté la HU06 se abre su detalle | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-04 | Título de la pantalla | A | La barra superior dice «Coleccionistas» | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pasó (API 22, 7 nov.) |
+| CP-HU05-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-07 | Listado vacío | M | Mensaje «Aún no hay coleccionistas» | Pendiente |
+| CP-HU05-08 | Rotar la pantalla | M | La lista se mantiene | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-09 | Contador de la lista | A | Arriba de las tarjetas dice «2 coleccionistas» | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-10 | `Collector.initials` | U | «Manolo Bellon» da «MB»; un solo nombre da una inicial en mayúscula; los espacios de más no cuentan; sin nombre da «?» | Pasó (JVM local, 7 nov.) |
+| CP-HU05-11 | `CollectorServiceAdapter` convierte el JSON en modelo | U | Copia los cuatro datos, deja vacío lo que no llega y descarta al que no trae id | Pasó (JVM local, 7 nov.) |
+| CP-HU05-12 | `CollectorRepository` traduce los errores | U | Sin conexión da `NoConnection`, un HTTP 500 da `Server` con el código, un JSON inválido da `Unexpected` y una lista vacía es un resultado exitoso | Pasó (JVM local, 7 nov.) |
+| CP-HU05-13 | `CollectorListViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success`, `Empty` o `Error`; Reintentar vuelve a pedir la lista | Pasó (JVM local, 7 nov.) |
+
+Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) todavía no se ha ejecutado. El caso 03 cambia cuando se integre la HU06.
 
 ### 10.4 HU06 – Detalle de un coleccionista (✏️ diseña: @usuario · prueba: @usuario)
 
@@ -371,7 +383,7 @@ Los casos de perfilamiento (PERF-xx) y sus resultados están en [Perfilamiento](
 | F1–F4 (Sprint 1) | CP-HU01-01 a 14, CP-HU02-01 a 08 | OBJ-02, OBJ-04 |
 | F5 – HU03 | CP-HU03-01 a ✏️ | OBJ-01, OBJ-06 |
 | F6 – HU04 | CP-HU04-01 a ✏️ | OBJ-01 |
-| F7 – HU05 | CP-HU05-01 a ✏️ | OBJ-01 |
+| F7 – HU05 | CP-HU05-01 a 13 | OBJ-01, OBJ-06 |
 | F8 – HU06 | CP-HU06-01 a ✏️ | OBJ-01 |
 | F9 – Desempeño | PERF-01 a ✏️ | OBJ-03 |
 
@@ -411,13 +423,18 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | ✏️ | ✏️ |
 | ✏️ ArtistListE2ETest | ✏️ | CP-HU03-xx | ✏️ | ✏️ |
 | ✏️ ArtistDetailE2ETest | ✏️ | CP-HU04-xx | ✏️ | ✏️ |
-| ✏️ CollectorListE2ETest | ✏️ | CP-HU05-xx | ✏️ | ✏️ |
+| CollectorListE2ETest | 5 pruebas: lista, datos de la tarjeta, toque, título y contador | CP-HU05-01 a 04 y 09 | Pasaron 5 de 5 | Pasaron 5 de 5 |
+| CollectorTest | 6 pruebas unitarias de `Collector.initials` | CP-HU05-10 | No aplica (JVM) | No aplica (JVM) |
+| CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
+| CollectorRepositoryTest | 7 pruebas unitarias del repositorio | CP-HU05-12 | No aplica (JVM) | No aplica (JVM) |
+| CollectorListViewModelTest | 5 pruebas unitarias del ViewModel | CP-HU05-13 | No aplica (JVM) | No aplica (JVM) |
 | ✏️ CollectorDetailE2ETest | ✏️ | CP-HU06-xx | ✏️ | ✏️ |
 
 ### 13.3 Hallazgos
 
 | Hallazgo | Issue | Qué pasaba | Qué hicimos |
 |---|---|---|---|
+| HU05: ninguno | – | Con los casos ejecutados no encontramos defectos en el listado de coleccionistas | – |
 | ✏️ | #__ | ✏️ | ✏️ |
 
 ### 13.4 Capturas
@@ -426,4 +443,10 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Caso | API 22 | API 37 / celular |
 |---|---|---|
+| CP-HU05-01, 02, 04 y 09: lista de coleccionistas | ![](imagenes/cp-hu05-01-lista-api22.png) | ![](imagenes/cp-hu05-01-lista-api37.png) |
+| CP-HU05-03: aviso al tocar un coleccionista | ![](imagenes/cp-hu05-03-toque-api22.png) | ![](imagenes/cp-hu05-03-toque-api37.png) |
+| CP-HU05-05: estado de carga | ![](imagenes/cp-hu05-05-carga-api22.png) | No aplica |
+| CP-HU05-06: error con el backend apagado | ![](imagenes/cp-hu05-06-error-api22.png) | ![](imagenes/cp-hu05-06-error-api37.png) |
+| CP-HU05-06: Reintentar con el backend encendido | ![](imagenes/cp-hu05-06-reintento-api22.png) | ![](imagenes/cp-hu05-06-reintento-api37.png) |
+| CP-HU05-08: rotar la pantalla | ![](imagenes/cp-hu05-08-rotacion-api22.png) | ![](imagenes/cp-hu05-08-rotacion-api37.png) |
 | ✏️ | | |
