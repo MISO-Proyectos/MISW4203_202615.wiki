@@ -1,12 +1,9 @@
 ### Home
 * [Home](Home)
-* [Acta Reunión de Equipo W1](Acta-semana-1)
-* [Acta Reunión de Equipo W2](Acta-semana-2)
-* [Acta Reunión de Equipo W3](Acta-semana-3)
-* [Acta Reunión de Equipo W4](Acta-semana-4)
-* [Acta Reunión de Equipo W5](Acta-semana-5)
 ### Etapa de Inception
 * [Inception](Inception)
+* [Acta Reunión de Equipo W1](Acta-semana-1)
+* [Acta Reunión de Equipo W2](Acta-semana-2)
 * [Retrospectiva Inception](Retrospectiva-Inception)
 ### Primera Iteración
 * [Sprint 1](Sprint-1)
