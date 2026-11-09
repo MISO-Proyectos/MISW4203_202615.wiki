@@ -131,9 +131,9 @@ erDiagram
 | ID | Objetivo | Cómo lo medimos | Fecha |
 |---|---|---|---|
 | OBJ-01 | Comprobar que HU03 a HU06 cumplen sus criterios de aceptación | Cada criterio tiene al menos un caso; mínimo 3 escenarios Espresso por historia | 13 nov. |
-| OBJ-02 | Que los cambios del sprint no rompan HU01, HU02, rol ni navegación | La suite completa del Sprint 1 pasa sobre `develop` después de cada integración y al cierre | Continuo / 13 nov. |
-| OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 celulares físicos, con antes y después de las optimizaciones | 13 nov. |
-| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 celulares | 14 nov. |
+| OBJ-02 | Que los cambios del sprint no rompan HU01, HU02, rol ni navegación | La suite completa del Sprint 1 pasa sobre `develop` después de cada integración y al cierre | Continuo / 15 nov. |
+| OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 celulares físicos, con antes y después de las optimizaciones | 15 nov. |
+| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 celulares | 15 nov. |
 | OBJ-05 | Defectos controlados | Todo defecto es un issue `bug`; ninguno de severidad alta o crítica abierto al cierre | 15 nov. |
 | OBJ-06 | Cubrir con pruebas unitarias la lógica nueva | ✏️ ViewModels y Repositories de HU03–HU06 con pruebas unitarias (meta: ✏️ %) | 13 nov. |
 

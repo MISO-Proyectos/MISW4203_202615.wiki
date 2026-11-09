@@ -406,7 +406,7 @@ Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
 - **Las iniciales se calculan en el modelo.** `Collector.initials` convierte «Manolo Bellon» en «MB» para el avatar. Lo dejamos en el modelo y no en el adapter de la lista porque así se prueba con una prueba unitaria sencilla, sin emulador.
 - **El contador es un adapter aparte.** `CollectorCountAdapter` dibuja «2 coleccionistas» y se une a la lista con `ConcatAdapter`, igual que en álbumes, para que se mueva junto con las tarjetas.
 - **Errores propios por ahora.** `CollectorRepositoryException` es una copia de lo que hace `AlbumRepositoryException`, sin el error de «no encontrado» porque ese es del detalle (HU06). Cuando se haga la tarea S2-T5 se cambia por la clase común.
-- **Todavía no hay caché ni `forceRefresh`.** Estaban en la propuesta, pero son parte de la optimización (HU05-T4), que va en la segunda semana del sprint. Hoy `getCollectors()` siempre pide a la red.
+- **Todavía no hay caché ni `forceRefresh`.** Estaban en la propuesta, pero son parte del refactor común (tarea S2-T5), que va en la segunda semana del sprint. Hoy `getCollectors()` siempre pide a la red.
 - **Tocar una tarjeta muestra un aviso.** Dice que el detalle estará disponible pronto. Cuando exista la HU06 se cambia por la navegación al detalle usando el id del coleccionista.
 - **No depende del rol.** La pantalla es igual para el visitante y para el coleccionista.
 

@@ -19,7 +19,7 @@
 
 ## 3. Gráfica de velocidad (*burn down*)
 
-✏️ `![Burn down del Sprint 2](imagenes/burndown-sprint-2.png)` y tabla día a día. Para generarla se puede reutilizar el script de la sección 9 de la [Retrospectiva del Sprint 1](Retrospectiva-Sprint-1#9-cómo-se-generó-la-gráfica).
+✏️ `![Burn down del Sprint 2](imagenes/burndown-sprint-2.png)` y tabla día a día. Para generarla se puede reutilizar el script de la sección 8 de la [Retrospectiva del Sprint 1](Retrospectiva-Sprint-1#8-cómo-se-generó-la-gráfica).
 
 ## 4. Reflexión
 
@@ -29,7 +29,7 @@
 
 | N.º | Acción | ¿Se cumplió? | Evidencia | Qué hacemos ahora |
 |---|---|---|---|---|
-| 1–6 | ✏️ Ver [acciones del Sprint 1](Retrospectiva-Sprint-1#8-acciones-de-mejora-para-el-sprint-2) | ✏️ | ✏️ | ✏️ |
+| 1–6 | ✏️ Ver [acciones del Sprint 1](Retrospectiva-Sprint-1#7-acciones-de-mejora-para-el-sprint-2) | ✏️ | ✏️ | ✏️ |
 
 ## 6. Estrella de mar, valoración y coevaluación
 

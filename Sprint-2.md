@@ -81,35 +81,36 @@ Las tareas de cada historia salen del [Inception](Inception) y se agregan las de
 | HU03-T1 | Capa de datos del listado de artistas (músicos y bandas) | Sebastián | 5 | ✏️ | ✏️ | ✏️ |
 | HU03-T2 | Pantalla del listado de artistas, con estados de carga, vacío y error | Sebastián | 6 | ✏️ | ✏️ | ✏️ |
 | HU03-T3 | Pruebas de la HU03 (Espresso y manuales) | Sebastián | 4 | ✏️ | ✏️ | ✏️ |
-| HU03-T4 | Optimización y perfilamiento de la HU03 | Sebastián | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04-T1 | Capa de datos del detalle de un artista | Fredy | 5 | ✏️ | ✏️ | ✏️ |
 | HU04-T2 | Pantalla de detalle del artista, navegación desde el listado y hacia sus álbumes | Fredy | 7 | ✏️ | ✏️ | ✏️ |
 | HU04-T3 | Pruebas de la HU04 | Fredy | 4 | ✏️ | ✏️ | ✏️ |
-| HU04-T4 | Optimización y perfilamiento de la HU04 | Fredy | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU05-T1 | Capa de datos del listado de coleccionistas | Eduard | 3 | 4 | #24 | Terminada (PR #54) |
 | HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | Eduard | 5 | 6 | #25 | Terminada (PR #54) |
 | HU05-T3 | Pruebas de la HU05 | Eduard | 3 | 4 | #26 | Terminada (PR #54) |
-| HU05-T4 | Optimización y perfilamiento de la HU05 | Eduard | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU06-T1 | Capa de datos del detalle de un coleccionista y sus álbumes | Felipe | 5 | ✏️ | ✏️ | ✏️ |
 | HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado | Felipe | 7 | ✏️ | ✏️ | ✏️ |
 | HU06-T3 | Pruebas de la HU06 | Felipe | 4 | ✏️ | ✏️ | ✏️ |
-| HU06-T4 | Optimización y perfilamiento de la HU06 | Felipe | ✏️ | ✏️ | ✏️ | ✏️ |
+
+La micro-optimización, los hilos, la memoria y el perfilamiento no se planean por historia. Están en la sección 4.2 (S2-T5 a S2-T9 y S2-T12), con una lista de verificación por historia dentro de S2-T6, y no se repiten en cada una.
 
 ### 4.2 Tareas transversales de la iteración
 
+Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.com/MISO-Proyectos/MISW4203_202615/issues/61), «Manejo de recursos del Sprint 2». Todas tienen como fecha límite el domingo 15 de noviembre, sin fechas intermedias, por si aparecen novedades. Las horas y los responsables se acuerdan en la reunión del lunes 9 de noviembre.
+
 | ID | Tarea | Responsable | Horas estimadas | Issue | Estado |
 |---|---|---|---|---|---|
-| S2-T1 | Retrospectiva del Sprint 1: estimación vs. real, *burn down* y reflexión | Eduard (planeación) | ✏️ | ✏️ | ✏️ |
+| S2-T1 | Retrospectiva del Sprint 1: estimación vs. real, *burn down* y reflexión | Eduard (planeación) | 2 | ✏️ | ✏️ |
 | S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | ✏️ |
 | S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | ✏️ | ✏️ | ✏️ | ✏️ |
 | S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T5 | Refactor común: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria y `Dispatchers` (ver diseño, sección 9) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T6 | Micro-optimizaciones y memoria de HU01 y HU02 (Lint, Glide, recursos) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T7 | Perfilamiento de HU01 y HU02 en los 3 celulares | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T8 | Regresión completa de HU01 y HU02 en API 22 y en la versión reciente | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T9 | README actualizado, APK y release `v2.0.0` sobre `main` | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | ✏️ | ✏️ | ✏️ |
-| S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | ✏️ | ✏️ | ✏️ |
+| S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | ✏️ | ✏️ | #62 | Sin iniciar |
+| S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | ✏️ | #63 | Sin iniciar |
+| S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | ✏️ | #64 | Sin iniciar |
+| S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | ✏️ | #65 | Sin iniciar |
+| S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | ✏️ | #66 | Sin iniciar |
+| S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | 2 | ✏️ | ✏️ |
+| S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | 1 | ✏️ | ✏️ |
+| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | ✏️ | #67 | Sin iniciar |
 
 ### 4.3 Carga del sprint por integrante
 
@@ -118,7 +119,7 @@ Las tareas de cada historia salen del [Inception](Inception) y se agregan las de
 | @fredy-alberto-varonguzman | HU04 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @jframirezp | HU06 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @sguerrero3 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ |
-| @EduardVillamilUA | HU05 | ✏️ | ✏️ | ✏️ | ✏️ |
+| @EduardVillamilUA | HU05 | 11 | 6 | 17 | 20 |
 
 ## 5. Cronograma
 
@@ -136,10 +137,7 @@ Las semanas del sprint se cuentan como en el curso: la primera semana del sprint
 | Primera (2–8 nov.) | Sábado 7 nov. | Control de avances e impedimentos; diseño arquitectónico y estrategia de pruebas del Sprint 2 en la wiki |
 | Primera (2–8 nov.) | Domingo 8 nov., 11:59 p. m. | **Primera entrega del Sprint 2:** HU03 a HU06 terminadas (código, pruebas y PR a `develop`), documentadas en la wiki, y acta de la semana 5 |
 | Segunda (9–15 nov.) | Lunes 9 nov. | Reunión de planeación de la semana 7: reparto de las actividades de manejo de recursos |
-| Segunda (9–15 nov.) | Miércoles 11 nov. | Micro-optimizaciones (Lint) y uso de hilos y corrutinas para evitar ANR integradas, incluidas HU01 y HU02 |
-| Segunda (9–15 nov.) | Viernes 13 nov. | Regresión de HU01 y HU02 y Espresso de HU03 a HU06 en verde; perfilamiento en los 3 celulares |
-| Segunda (9–15 nov.) | Sábado 14 nov. | Wiki completa (micro-optimizaciones, perfilamiento, resultados), defectos como issues, PR `develop → main` |
-| Segunda (9–15 nov.) | Domingo 15 nov., 11:59 p. m. | **Entrega:** release `v2.0.0` en `main` con el APK, acta de la semana 6 |
+| Segunda (9–15 nov.) | Domingo 15 nov., 11:59 p. m. | **Entrega:** todas las tareas de manejo de recursos cerradas (S2-T5 a S2-T9: refactor e hilos, micro-optimizaciones y memoria, perfilamiento en los 3 celulares), regresión y Espresso de HU03 a HU06 en verde, wiki completa, defectos como issues, PR `develop → main`, release `v2.0.0` en `main` con el APK y acta de la semana 6 |
 
 ## 6. Dispositivos físicos para el perfilamiento
 
