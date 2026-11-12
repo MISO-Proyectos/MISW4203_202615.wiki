@@ -352,20 +352,20 @@ Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son p
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pendiente |
-| CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pendiente |
-| CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pendiente |
-| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» | Pendiente |
-| CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pendiente |
+| CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pasó (API 36, 12 nov.) |
+| CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pasó (API 36, 12 nov.) |
+| CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pasó (API 36, 12 nov.) |
+| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» | Pasó (API 36, 12 nov.) |
+| CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pasó (API 36, 12 nov.) |
 | CP-HU06-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
 | CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene y no se vuelve a pedir a la red | Pendiente |
-| CP-HU06-08 | Tocar un álbum de la colección | A | Al tocar «Buscando América» se abre el detalle del álbum (HU02) con ese nombre | Pendiente |
-| CP-HU06-09 | `CollectorServiceAdapter` arma el detalle | U | Convierte comentarios, favoritos y colección; `getCollector` une `GET /collectors/{id}` con `GET /collectors/{id}/albums`; descarta al que no trae id y los álbumes sin id o sin álbum; si no llegan listas quedan vacías, el precio en 0 y el estado vacío; si el coleccionista no existe propaga el error | Pendiente |
-| CP-HU06-10 | `CollectorRepository.getCollector` traduce los errores | U | Devuelve el coleccionista con su colección; un HTTP 404 da `NotFound` con el mensaje «No encontramos este coleccionista»; sin conexión da `NoConnection`; un HTTP 500 da `Server` con el código; un JSON inválido da `Unexpected` | Pendiente |
-| CP-HU06-11 | `CollectorDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el coleccionista y su colección o en `Error` (no existe, sin conexión); Reintentar vuelve a `Loading` y luego a `Success`; sin el argumento `collectorId` no se puede crear | Pendiente |
-| CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pendiente |
+| CP-HU06-08 | Tocar un álbum de la colección | A | Al tocar «Buscando América» se abre el detalle del álbum (HU02) con ese nombre | Pasó (API 36, 12 nov.) |
+| CP-HU06-09 | `CollectorServiceAdapter` arma el detalle | U | Convierte comentarios, favoritos y colección; `getCollector` une `GET /collectors/{id}` con `GET /collectors/{id}/albums`; descarta al que no trae id y los álbumes sin id o sin álbum; si no llegan listas quedan vacías, el precio en 0 y el estado vacío; si el coleccionista no existe propaga el error | Pasó (JVM local, 12 nov.) |
+| CP-HU06-10 | `CollectorRepository.getCollector` traduce los errores | U | Devuelve el coleccionista con su colección; un HTTP 404 da `NotFound` con el mensaje «No encontramos este coleccionista»; sin conexión da `NoConnection`; un HTTP 500 da `Server` con el código; un JSON inválido da `Unexpected` | Pasó (JVM local, 12 nov.) |
+| CP-HU06-11 | `CollectorDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el coleccionista y su colección o en `Error` (no existe, sin conexión); Reintentar vuelve a `Loading` y luego a `Success`; sin el argumento `collectorId` no se puede crear | Pasó (JVM local, 12 nov.) |
+| CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pasó (JVM local, 12 nov.) |
 
-Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). Los resultados de esta historia están pendientes hasta ejecutarlos en los dos emuladores y en la JVM local.
+Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). El 12 de noviembre corrimos las seis pruebas de Espresso en el emulador API 36 (Android 16) y las pruebas unitarias en el computador (134 en total en el proyecto, todas pasaron). Siguen pendientes la corrida en API 22 y los casos manuales 06 y 07.
 
 ### 10.5 Regresión (HU01, HU02, rol y navegación)
 
@@ -434,7 +434,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 7 pruebas unitarias del repositorio | CP-HU05-12 | No aplica (JVM) | No aplica (JVM) |
 | CollectorListViewModelTest | 5 pruebas unitarias del ViewModel | CP-HU05-13 | No aplica (JVM) | No aplica (JVM) |
-| CollectorDetailE2ETest | 6 pruebas: nombre, teléfono y correo; álbum de la colección; artista favorito; comentario; flecha de volver y toque en un álbum | CP-HU06-01 a 05 y 08 | ✏️ | ✏️ |
+| CollectorDetailE2ETest | 6 pruebas: nombre, teléfono y correo; álbum de la colección; artista favorito; comentario; flecha de volver y toque en un álbum | CP-HU06-01 a 05 y 08 | ✏️ | Pasaron 6 de 6 (API 36) |
 | CollectorServiceAdapterTest | 8 pruebas unitarias de la HU06 (la clase tiene 12; las otras 4 son de la HU05) | CP-HU06-09 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 5 pruebas unitarias de `getCollector` (la clase tiene 12; las otras 7 son de la HU05) | CP-HU06-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorDetailViewModelTest | 6 pruebas unitarias del ViewModel | CP-HU06-11 | No aplica (JVM) | No aplica (JVM) |

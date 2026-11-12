@@ -86,7 +86,7 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | AN-02 | Todas | Conversión DTO → modelo y ordenamiento con `withContext(Dispatchers.Default)` | Service Adapters | Perfil de CPU: el hilo `main` no aparece en la conversión | ✏️ | #__ |
 | AN-03 | HU03 | `/musicians` y `/bands` en paralelo con `async`/`awaitAll` dentro de `coroutineScope` | `ArtistServiceAdapter` | Tiempo de carga en [Perfilamiento](Perfilamiento) (antes/después) | ✏️ | #__ |
 | AN-04 | HU06 | ✏️ Si se piden el coleccionista y sus álbumes por separado, hacerlo en paralelo | `CollectorServiceAdapter` | ✏️ | ✏️ | #__ |
-| AN-05 | Todas | StrictMode (`detectDiskReads`, `detectDiskWrites`, `detectNetwork`, `penaltyLog`) en *debug* | `VinilosApplication` | Logcat sin violaciones al recorrer las 6 historias | ✏️ | #__ |
+| AN-05 | Todas | StrictMode (`detectDiskReads`, `detectDiskWrites`, `detectNetwork`, `penaltyLog`) en *debug* | `VinilosApplication` | Logcat sin violaciones en el hilo principal al correr la suite de Espresso en API 36 (12 nov.) | ✏️ | #__ |
 | AN-06 | Todas | Recolección de `StateFlow` con `repeatOnLifecycle(STARTED)` en los fragments nuevos | `ui.artists`, `ui.collectors` | Revisión de código | ✏️ | #__ |
 | AN-07 | Todas | Glide decodifica en sus propios hilos (no usar `.submit().get()` en el hilo principal) | Adapters | Revisión de código | ✏️ | #__ |
 | ✏️ | | | | | | |
