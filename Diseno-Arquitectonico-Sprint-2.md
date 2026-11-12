@@ -14,10 +14,10 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 |---|---|---|---|
 | Artistas | Un solo modelo `Artist` con un tipo (`MUSICIAN` o `BAND`) | La API separa `/musicians` y `/bands`, pero la pantalla los muestra juntos. El Service Adapter une las dos respuestas | ✏️ Propuesto |
 | Llamadas en paralelo | `coroutineScope { async {...}; async {...} }` para pedir músicos y bandas a la vez | El tiempo de carga es el de la llamada más lenta, no la suma de las dos | ✏️ Propuesto |
-| Hilos | Red con las funciones `suspend` de Retrofit; conversión de DTO a modelo dentro de `withContext(Dispatchers.Default)`; nada de red, disco ni JSON en el hilo principal | Evitar ANR (el sistema lo lanza si el hilo principal se bloquea 5 s) | ✏️ Propuesto |
-| Inyección del despachador | Cada repositorio recibe el `CoroutineDispatcher` por el constructor (por defecto `Dispatchers.IO`) | Permite probar con `StandardTestDispatcher` | ✏️ Propuesto |
-| Caché en memoria | Los repositorios guardan la última lista descargada y la devuelven al volver a la pantalla; Reintentar y la recarga fuerzan la red | Menos llamadas de red, menos objetos creados y menos tiempo de carga | ✏️ Propuesto |
-| Errores comunes | `RepositoryException` y `safeCall` compartidos por todos los repositorios (hoy están solo en álbumes como `AlbumRepositoryException`) | Evitar código repetido en 3 repositorios | ✏️ Propuesto |
+| Hilos | Red con las funciones `suspend` de Retrofit; conversión de DTO a modelo dentro de `withContext(dispatcher)` en los Service Adapters (por defecto `Dispatchers.Default`); nada de red, disco ni JSON en el hilo principal | Evitar ANR (el sistema lo lanza si el hilo principal se bloquea 5 s) | Implementado (PR #68) |
+| Inyección del despachador | Cada repositorio recibe el `CoroutineDispatcher` por el constructor (por defecto `Dispatchers.IO`) y cada Service Adapter recibe el suyo (por defecto `Dispatchers.Default`). `AppContainer` los recibe y se los pasa | Permite probar con un despachador de prueba (`InjectedDispatcherTest`) | Implementado (PR #68) |
+| Caché en memoria | Los repositorios de álbumes, artistas y coleccionistas guardan la última lista descargada y la devuelven al volver a la pantalla; `forceRefresh` (Reintentar y, en artistas, deslizar para recargar) fuerza la red. Los detalles (HU02, HU04 y HU06) no se cachean | Menos llamadas de red, menos objetos creados y menos tiempo de carga | Implementado (PR #68) |
+| Errores comunes | `RepositoryException` y `safeCall` (`data/repository/SafeCall.kt`) compartidos por los tres repositorios. Reemplazan a `AlbumRepositoryException`, `ArtistRepositoryException` y `CollectorRepositoryException`, que se borraron | Evitar código repetido en 3 repositorios | Implementado (PR #68) |
 | Imágenes | Glide con tamaño de destino ajustado a la vista, formato `RGB_565` para miniaturas, caché en disco y `clear` al reciclar | Bajar memoria por imagen (una imagen de 800 px en ARGB_8888 ocupa ~2,5 MB) | ✏️ Propuesto |
 | Ciclo de vida | `repeatOnLifecycle(STARTED)` con `viewLifecycleOwner` y `_binding = null` en `onDestroyView` en todos los fragments | Evitar fugas de vistas y trabajo con la pantalla oculta (ya se usa en HU01 y HU02) | Implementado en HU01/HU02 |
 | Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | ✏️ Propuesto |
@@ -29,7 +29,7 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 |---|---|---|
 | **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `AlbumDetailFragment`, ✏️ `ArtistListFragment`, `ArtistAdapter`, `ArtistDetailFragment`, `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorDetailFragment` |
 | **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel`, `AlbumDetailViewModel`, `SessionViewModel`, ✏️ `ArtistListViewModel`, `ArtistDetailViewModel`, `CollectorListViewModel`, `CollectorDetailViewModel` (cada uno con su `UiState`) |
-| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, ✏️ `ArtistRepository`, `CollectorRepository` (con `CollectorRepositoryException`) |
+| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, ✏️ `ArtistRepository`, `CollectorRepository`, con `RepositoryException` y `safeCall` compartidos |
 | **Service Adapter** | Llama a la API REST y convierte el JSON en modelos | `AlbumServiceAdapter`, ✏️ `ArtistServiceAdapter`, `CollectorServiceAdapter`, `BackendApi` |
 | **Model** | Los objetos que usa toda la app | `Album`, `Performer`, `Track`, `Comment`, `ReleaseDate`, `UserRole`, ✏️ `Artist`, `ArtistType`, `Collector`, `CollectorAlbum` |
 | **Configuración** | Arma las piezas y las comparte | `AppContainer`, `VinilosApplication` |
@@ -429,6 +429,7 @@ classDiagram
     class CollectorDetailFormatter {
         <<object>>
         +formatPrice(price) String
+        +formatCount(count) String
         +isActive(status) Boolean
     }
     class CollectorDetailViewModel {
@@ -446,7 +447,10 @@ classDiagram
     class CollectorRepository {
         +getCollector(id) Result
     }
-    class CollectorRepositoryException {
+    class safeCall {
+        <<función compartida>>
+    }
+    class RepositoryException {
         <<sealed>>
         NoConnection
         NotFound
@@ -503,7 +507,8 @@ classDiagram
     CollectorDetailViewModel --> CollectorDetailUiState : emite
     CollectorDetailViewModel --> CollectorRepository : usa
     CollectorRepository --> CollectorServiceAdapter : usa
-    CollectorRepository ..> CollectorRepositoryException : produce
+    CollectorRepository ..> safeCall : usa
+    safeCall ..> RepositoryException : produce
     CollectorServiceAdapter --> BackendApi : usa
     CollectorServiceAdapter ..> CollectorDto : convierte
     CollectorServiceAdapter ..> CollectorAlbumDto : convierte
@@ -560,12 +565,12 @@ Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
 - **Dos rutas en paralelo.** La propuesta decía `GET /collectors/{id}` y dejaba la segunda ruta «si hace falta». Hizo falta: `getCollector(id)` del Service Adapter pide `GET /collectors/{id}` y `GET /collectors/{id}/albums` con `coroutineScope { async {...}; async {...} }`, así que el tiempo de carga es el de la llamada más lenta. Si una de las dos falla, falla todo el detalle (no se muestra un coleccionista a medias).
 - **`CollectorAlbumDto` es un DTO aparte.** En `GET /collectors/{id}` la colección llega solo con `id`, `price` y `status`, sin el nombre ni la carátula del álbum. `GET /collectors/{id}/albums` sí trae el álbum completo, por eso tiene su propio DTO y se convierte en `CollectorAlbum`. Gson ignora el campo `collectorAlbums` que sí llega en `CollectorDto`.
 - **`CollectorDto` y `Collector` crecen.** `CollectorDto` agrega `comments` y `favoritePerformers` con `null` por defecto (el listado de la HU05 no los trae) y reutiliza `CommentDto` y `PerformerDto` de la HU02. `Collector` agrega `albums`, `favoritePerformers` y `comments`, vacías por defecto, para que la HU05 siga igual.
-- **Existe `CollectorDetailFormatter`.** No estaba en la propuesta. Es un objeto sin dependencias de Android con `formatPrice` (el diseño muestra «Precio: 35», sin signo) e `isActive` (el backend manda «Active» o «Inactive»; cualquier otro valor se trata como inactivo). Así se prueba con una prueba unitaria sencilla.
-- **Hay un error `NotFound`.** Un `HTTP 404` en el detalle se traduce a `CollectorRepositoryException.NotFound`, con el mensaje «No encontramos este coleccionista. Puede que haya sido eliminado.». Es el error que la HU05 dejó pendiente.
+- **Existe `CollectorDetailFormatter`.** No estaba en la propuesta. Es un objeto sin dependencias de Android con `formatPrice` (el diseño muestra «Precio: 35», sin signo), `formatCount` (los contadores de sección, con los dígitos del idioma del dispositivo) e `isActive` (el backend manda «Active» o «Inactive»; cualquier otro valor se trata como inactivo). Así se prueba con una prueba unitaria sencilla.
+- **Hay un error `NotFound`.** Un `HTTP 404` en el detalle se traduce a `RepositoryException.NotFound`, con el mensaje «No encontramos este coleccionista. Puede que haya sido eliminado.». Es el error que la HU05 dejó pendiente. `RepositoryException` es la clase común a todos los repositorios y la traducción la hace el `safeCall` compartido (`data/repository/SafeCall.kt`), que recibe el despachador y los mensajes de «no encontrado» e «inesperado» de este repositorio.
 - **`loadCollector()` no recibe el id.** La propuesta tenía `loadCollector(id)`. El id llega como argumento `collectorId` del `nav_graph` y el ViewModel lo lee de `SavedStateHandle`, por eso sobrevive a la rotación sin volver a cargar. `loadCollector()` también lo usa el botón Reintentar.
 - **Las secciones se dibujan inflando filas a mano, sin `RecyclerView`.** La pantalla es un solo `NestedScrollView`. La colección y los comentarios se arman con `ItemCollectorAlbumBinding` e `ItemCommentBinding` dentro de un `LinearLayout` (con `removeAllViews` antes de dibujar), los artistas favoritos son `Chip` dentro de un `ChipGroup` y las estrellas se pintan con `showStars`. Por eso no hay `ListAdapter` ni `DiffUtil` en esta pantalla.
 - **Navegación solo en los álbumes.** Tocar un álbum de la colección abre su detalle (HU02) con la acción `action_collectorDetail_to_albumDetail`. Los artistas favoritos son chips sin acción, porque el backend no dice si cada uno es músico o banda y el detalle de artista (HU04) necesita ese tipo.
-- **Todavía no hay caché.** Como en la HU05, `getCollector(id)` siempre pide a la red; la caché hace parte del refactor común (tarea S2-T5).
+- **El detalle no se cachea, por diseño.** `getCollector(id)` siempre pide a la red. La caché en memoria (con `forceRefresh`) solo existe en los listados, incluido `getCollectors()` de la HU05.
 
 ## 6. Qué pasa cuando se abre el listado de artistas (HU03)
 
@@ -634,31 +639,33 @@ Esta sección explica cómo la arquitectura evita ANR y reduce el consumo de mem
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 |
 |---|---|---|---|---|---|---|---|
-| Las llamadas de red son `suspend` (Retrofit las hace fuera del hilo principal) | `BackendApi` | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
-| Las corrutinas se lanzan en `viewModelScope` y se cancelan al cerrar la pantalla | ViewModels | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
-| La conversión DTO → modelo y el ordenamiento se hacen con `withContext(Dispatchers.Default)` | Service Adapters | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| `safeCall` corre en el despachador inyectado (`Dispatchers.IO`) | Repositories | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| Llamadas independientes en paralelo con `async` | `ArtistServiceAdapter` | – | – | ✏️ | – | – | ✏️ |
-| `CancellationException` se vuelve a lanzar (no se trata como error) | Repositories | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
-| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
-| `StrictMode` en *debug* no reporta violaciones en el hilo principal | `VinilosApplication` | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Las llamadas de red son `suspend` (Retrofit las hace fuera del hilo principal) | `BackendApi` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Las corrutinas se lanzan en `viewModelScope` y se cancelan al cerrar la pantalla | ViewModels | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| La conversión DTO → modelo y el ordenamiento se hacen con `withContext(dispatcher)` (por defecto `Dispatchers.Default`) | Service Adapters | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `safeCall` corre en el despachador inyectado (por defecto `Dispatchers.IO`) | Repositories | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Llamadas independientes en paralelo con `async` | `ArtistServiceAdapter` y `CollectorServiceAdapter` | – | – | ✅ | – | – | ✅ |
+| `CancellationException` se vuelve a lanzar (no se trata como error) | `safeCall` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `StrictMode` en *debug* no reporta violaciones en el hilo principal | `VinilosApplication` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ### 9.2 Memoria
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 |
 |---|---|---|---|---|---|---|---|
-| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters | ✅ | ✅ (tracks y comentarios) ✏️ verificar | ✏️ | ✏️ | ✅ | ✏️ |
-| `RecyclerView.setHasFixedSize(true)` cuando el tamaño no cambia | Fragments | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
+| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters | ✅ | ✅ (tracks y comentarios) ✏️ verificar | ✏️ | ✏️ | ✅ | No aplica |
+| `RecyclerView.setHasFixedSize(true)` cuando el tamaño no cambia | Fragments | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | No aplica |
+| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✅ |
 | Glide: `clear` al reciclar la vista | Adapters | ✅ | – | ✏️ | ✏️ | – | – |
-| Glide: tamaño ajustado (`override`) y `RGB_565` en miniaturas | Adapters | ✏️ | ✏️ | ✏️ | ✏️ | – | – |
+| Glide: tamaño ajustado (`override`) y `RGB_565` en miniaturas | Adapters | ✏️ | ✏️ | ✏️ | ✏️ | – | ✅ |
 | `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` | `VinilosApplication` | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Caché en memoria acotada a la última lista (no se acumula) | Repositories | ✏️ | – | ✏️ | – | ✏️ | – |
-| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✏️ |
+| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✅ |
 | LeakCanary sin fugas al navegar | *debug* | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Recursos sin usar eliminados y R8 en *release* | Proyecto | ✏️ | | | | | |
 
 ✅ = ya está en el código (en `v1.0.0` para HU01 y HU02; para las otras historias, en la rama de la historia hasta que se integre a `develop`). ✏️ = lo marca el responsable cuando lo implemente (con el enlace al PR en [Micro-optimizaciones](Micro-optimizaciones)).
+
+**Limitación conocida: caché de los listados.** Los listados de álbumes (HU01) y de coleccionistas (HU05) se sirven de memoria hasta que se reinicia la app, porque solo el listado de artistas tiene deslizar para recargar; en los otros dos solo el botón Reintentar de la pantalla de error vuelve a la red. Esto es aceptable mientras la app solo lee datos. Cuando en el Sprint 3 se puedan crear álbumes, habrá que invalidar la caché de `AlbumRepository` (por ejemplo, con `forceRefresh = true` al volver al catálogo).
 
 ## 10. Configuración
 

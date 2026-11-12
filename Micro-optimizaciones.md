@@ -61,10 +61,13 @@ Lo que falta (punto de partida de este sprint): R8 desactivado en *release* (`op
 | MO-05 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
 | MO-06 | HU04 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
 | MO-07 | HU05 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
-| MO-08 | HU06 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
+| MO-08 | HU06 | `Overdraw` | `res/layout/fragment_collector_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque lo pinta el tema | Felipe | #__ |
 | MO-09 | Todas | Activar R8 y `shrinkResources` en *release* | `app/build.gradle.kts` | Desactivado | ✏️ Tamaño del APK antes/después | ✏️ | #__ |
 | MO-10 | Todas | Borrar plantillas sin uso (`ExampleUnitTest`, `ExampleInstrumentedTest`) | `app/src/test`, `app/src/androidTest` | Existen | ✏️ | ✏️ | #__ |
+| MO-15 | HU06 | `SetTextI18n` (3 avisos) | `CollectorDetailFragment.kt` | Los contadores de álbumes, artistas favoritos y comentarios usaban `size.toString()` | Usan `CollectorDetailFormatter.formatCount()`, que formatea con `NumberFormat` | Felipe | #__ |
 | ✏️ | | | | | | | |
+
+Lint sobre la rama `feature/S2-T6-microopt-HU06` (`lintDebug`): de 46 a 42 advertencias y 0 errores. Las de la HU06 pasan de 4 a 0 (1 `Overdraw` y 3 `SetTextI18n`). Las que quedan son de otras historias o transversales.
 
 Otras micro-optimizaciones de código (no necesariamente marcadas por Lint):
 
@@ -74,6 +77,8 @@ Otras micro-optimizaciones de código (no necesariamente marcadas por Lint):
 | MO-12 | HU02 | ✏️ Tracks y comentarios con `ListAdapter`/`DiffUtil` (si no lo tienen) | Actualiza solo las filas que cambian | ✏️ | #__ |
 | MO-13 | Todas | `const val` y `companion object` para constantes; evitar crear objetos en `onBindViewHolder` (formateadores de fecha reutilizados) | Menos asignaciones al desplazar | ✏️ | #__ |
 | MO-14 | Todas | Cadenas en `strings.xml` con marcadores en lugar de concatenar en código | Lint `SetTextI18n`; menos objetos temporales | ✏️ | #__ |
+| MO-16 | HU06 | Los colores y las medidas de las estrellas se calculan una vez por render (clase privada `StarStyle` en `CollectorDetailFragment`) y no una vez por comentario | Menos consultas de tema y de recursos al dibujar los comentarios | Felipe | #__ |
+| MO-17 | HU06 | El tamaño de la carátula sale de un solo recurso (`@dimen/collector_album_cover_size`, 56 dp), que usan el layout `item_collector_album.xml` y Glide | Un solo valor para la vista y para el tamaño que Glide decodifica | Felipe | #__ |
 | ✏️ | | | | | |
 
 ## 4. Hilos y corrutinas (evitar ANR)
@@ -82,11 +87,11 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 
 | N.º | Historia | Cambio | Dónde | Cómo se verificó | Responsable | PR |
 |---|---|---|---|---|---|---|
-| AN-01 | Todas | `safeCall` corre con `withContext(dispatcher)`, con `Dispatchers.IO` inyectado | `data.repository` | Prueba unitaria con `StandardTestDispatcher`; StrictMode sin violaciones | ✏️ | #__ |
-| AN-02 | Todas | Conversión DTO → modelo y ordenamiento con `withContext(Dispatchers.Default)` | Service Adapters | Perfil de CPU: el hilo `main` no aparece en la conversión | ✏️ | #__ |
+| AN-01 | Todas | `safeCall` corre con `withContext(dispatcher)`, con `Dispatchers.IO` inyectado | `data.repository` (`SafeCall.kt`) | `SafeCallTest` e `InjectedDispatcherTest` (la llamada corre en el despachador recibido); StrictMode sin violaciones | Felipe | #68 |
+| AN-02 | Todas | Conversión DTO → modelo con `withContext(dispatcher)`, con `Dispatchers.Default` inyectado en los Service Adapters | Service Adapters | `InjectedDispatcherTest` (el adapter convierte en su despachador). ✏️ Perfil de CPU: el hilo `main` no aparece en la conversión | Felipe | #68 |
 | AN-03 | HU03 | `/musicians` y `/bands` en paralelo con `async`/`awaitAll` dentro de `coroutineScope` | `ArtistServiceAdapter` | Tiempo de carga en [Perfilamiento](Perfilamiento) (antes/después) | ✏️ | #__ |
-| AN-04 | HU06 | ✏️ Si se piden el coleccionista y sus álbumes por separado, hacerlo en paralelo | `CollectorServiceAdapter` | ✏️ | ✏️ | #__ |
-| AN-05 | Todas | StrictMode (`detectDiskReads`, `detectDiskWrites`, `detectNetwork`, `penaltyLog`) en *debug* | `VinilosApplication` | Logcat sin violaciones en el hilo principal al correr la suite de Espresso en API 36 (12 nov.) | ✏️ | #__ |
+| AN-04 | HU06 | El coleccionista (`GET /collectors/{id}`) y su colección (`GET /collectors/{id}/albums`) se piden en paralelo con `async` dentro de `coroutineScope`. Ya estaba implementado desde el PR #58 | `CollectorServiceAdapter` | `CollectorServiceAdapterTest` (`getCollector une el detalle con los álbumes de su colección`) | Felipe | #58 |
+| AN-05 | Todas | StrictMode (`detectAll` y `penaltyLog`, en el hilo y en la VM) en *debug* | `VinilosApplication` | Logcat sin violaciones en el hilo principal al correr la suite de Espresso en API 36 (12 nov.) | Felipe | #68 |
 | AN-06 | Todas | Recolección de `StateFlow` con `repeatOnLifecycle(STARTED)` en los fragments nuevos | `ui.artists`, `ui.collectors` | Revisión de código | ✏️ | #__ |
 | AN-07 | Todas | Glide decodifica en sus propios hilos (no usar `.submit().get()` en el hilo principal) | Adapters | Revisión de código | ✏️ | #__ |
 | ✏️ | | | | | | |
@@ -100,11 +105,12 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | ME-01 | HU01, HU03 | Glide: `override(ancho, alto)` al tamaño de la vista y `format(DecodeFormat.PREFER_RGB_565)` en miniaturas | Adapters | ✏️ MB de *Graphics* / *Native* antes y después | ✏️ | #__ |
 | ME-02 | HU02, HU04 | Glide en el detalle con tamaño de la vista; `thumbnail()` si la imagen es grande | Fragments de detalle | ✏️ | ✏️ | #__ |
 | ME-03 | Todas | `onTrimMemory(level)` → `Glide.get(this).trimMemory(level)`; `onLowMemory` → `clearMemory()` | `VinilosApplication` | ✏️ | ✏️ | #__ |
-| ME-04 | HU01, HU03, HU05 | Caché en memoria de la última lista en el repositorio (una sola referencia, se reemplaza al recargar) | Repositories | ✏️ Llamadas de red evitadas al volver a la pantalla | ✏️ | #__ |
+| ME-04 | HU01, HU03, HU05 | Caché en memoria de la última lista en el repositorio (una sola referencia, se reemplaza al recargar; `forceRefresh` fuerza la red y un fallo no se guarda). Los detalles no se cachean | `AlbumRepository`, `ArtistRepository`, `CollectorRepository` | `RepositoryCacheTest`. ✏️ Llamadas de red evitadas al volver a la pantalla | Felipe | #68 |
 | ME-05 | Todas | `_binding = null` en `onDestroyView` y `adapter = null` del `RecyclerView` en los fragments nuevos | `ui.artists`, `ui.collectors` | LeakCanary sin fugas | ✏️ | #__ |
 | ME-06 | Todas | Ningún ViewModel ni repositorio guarda un `Context` de actividad, una vista o un *binding* | Todas | Revisión de código + LeakCanary | ✏️ | #__ |
 | ME-07 | Todas | LeakCanary en *debug*: navegar todas las pantallas y rotar | – | ✏️ Fugas encontradas: __ | ✏️ | #__ |
 | ME-08 | Todas | R8 / `shrinkResources` (MO-09) | `build.gradle.kts` | ✏️ Tamaño del APK y memoria de código (*Code*) | ✏️ | #__ |
+| ME-09 | HU06 | Glide de las carátulas de la colección con `override(coverSize)` al tamaño de la vista y `format(DecodeFormat.PREFER_RGB_565)` | `CollectorDetailFragment` | ✏️ MB de *Graphics* / *Native* antes y después | Felipe | #__ |
 | ✏️ | | | | | | |
 
 ## 6. Resumen por historia
@@ -116,93 +122,125 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | HU03 – Listado de artistas | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04 – Detalle de artista | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU05 – Listado de coleccionistas | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU06 – Detalle de coleccionista | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU06 – Detalle de coleccionista | MO-08, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-05, ME-06, ME-09 | ✏️ | Felipe |
 
 ## 7. Ejemplos de código de referencia
 
-Fragmentos para que todos implementen igual. ✏️ Reemplazar por el código real con enlace al archivo cuando esté integrado.
+Fragmentos del código real, con la ruta del archivo (dentro de `app/src/main/java/co/edu/uniandes/misw4203/vinilos/`), para que todos implementen igual.
 
 ```kotlin
 // data/repository/SafeCall.kt — AN-01
+private const val HTTP_NOT_FOUND = 404
+
 suspend fun <T> safeCall(
     dispatcher: CoroutineDispatcher,
+    notFoundMessage: String,
+    unexpectedMessage: String,
     call: suspend () -> T
 ): Result<T> = withContext(dispatcher) {
     try {
         Result.success(call())
     } catch (e: CancellationException) {
+        // La corrutina se canceló (por ejemplo, se cerró la pantalla): no es un error
         throw e
     } catch (e: IOException) {
         Result.failure(RepositoryException.NoConnection(e))
     } catch (e: HttpException) {
         Result.failure(
-            if (e.code() == 404) RepositoryException.NotFound(e)
-            else RepositoryException.Server(e.code(), e)
+            if (e.code() == HTTP_NOT_FOUND) {
+                RepositoryException.NotFound(notFoundMessage, e)
+            } else {
+                RepositoryException.Server(e.code(), e)
+            }
         )
     } catch (e: Exception) {
-        Result.failure(RepositoryException.Unexpected(e))
+        Result.failure(RepositoryException.Unexpected(unexpectedMessage, e))
     }
 }
 ```
 
 ```kotlin
-// data/adapter/ArtistServiceAdapter.kt — AN-02 y AN-03
-suspend fun getArtists(): List<Artist> = coroutineScope {
-    val musicians = async { api.getMusicians() }
-    val bands = async { api.getBands() }
-    val dtos = musicians.await() to bands.await()
-    withContext(Dispatchers.Default) {
-        (dtos.first.mapNotNull { it.toModel() } + dtos.second.mapNotNull { it.toModel() })
-            .sortedBy { it.name }
+// data/adapter/CollectorServiceAdapter.kt — AN-02 y AN-04
+class CollectorServiceAdapter(
+    private val api: BackendApi,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default
+) {
+    suspend fun getCollector(id: Int): Collector = coroutineScope {
+        val detail = async { api.getCollector(id) }
+        val albums = async { api.getCollectorAlbums(id) }
+        val detailDto = detail.await()
+        val albumDtos = albums.await()
+        withContext(dispatcher) {
+            detailDto.toDetailModel(albumDtos.mapNotNull { it.toModel() })
+                ?: throw IllegalStateException("El backend devolvió un coleccionista sin id")
+        }
     }
 }
 ```
 
 ```kotlin
-// data/repository/ArtistRepository.kt — ME-04
-class ArtistRepository(
-    private val serviceAdapter: ArtistServiceAdapter,
+// data/repository/CollectorRepository.kt — ME-04
+class CollectorRepository(
+    private val serviceAdapter: CollectorServiceAdapter,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
-    @Volatile private var cachedArtists: List<Artist>? = null
+    /** Último listado cargado con éxito. Se reemplaza entero al recargar. */
+    @Volatile
+    private var cachedCollectors: List<Collector>? = null
 
-    suspend fun getArtists(forceRefresh: Boolean = false): Result<List<Artist>> {
-        if (!forceRefresh) cachedArtists?.let { return Result.success(it) }
-        return safeCall(dispatcher) { serviceAdapter.getArtists() }
-            .onSuccess { cachedArtists = it }
+    suspend fun getCollectors(forceRefresh: Boolean = false): Result<List<Collector>> {
+        if (!forceRefresh) cachedCollectors?.let { return Result.success(it) }
+        return call { serviceAdapter.getCollectors() }.onSuccess { cachedCollectors = it }
     }
+
+    /** HU06: detalle de un coleccionista (no se cachea). Si no existe devuelve NotFound. */
+    suspend fun getCollector(id: Int): Result<Collector> =
+        call { serviceAdapter.getCollector(id) }
+
+    private suspend fun <T> call(block: suspend () -> T): Result<T> =
+        safeCall(
+            dispatcher = dispatcher,
+            notFoundMessage = "No encontramos este coleccionista. Puede que haya sido eliminado.",
+            unexpectedMessage = "Ocurrió un error inesperado al cargar los coleccionistas.",
+            call = block
+        )
 }
 ```
 
 ```kotlin
-// VinilosApplication.kt — AN-05 y ME-03
+// VinilosApplication.kt — AN-05
 override fun onCreate() {
     super.onCreate()
-    if (BuildConfig.DEBUG) {
-        StrictMode.setThreadPolicy(
-            StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build()
-        )
-        StrictMode.setVmPolicy(
-            StrictMode.VmPolicy.Builder().detectLeakedClosableObjects()
-                .detectActivityLeaks().penaltyLog().build()
-        )
-    }
+    if (BuildConfig.DEBUG) enableStrictMode()
 }
 
-override fun onTrimMemory(level: Int) {
-    super.onTrimMemory(level)
-    Glide.get(this).trimMemory(level)
+/** Solo en debug: avisa en Logcat (etiqueta StrictMode) de trabajo en el hilo principal y de fugas. */
+private fun enableStrictMode() {
+    StrictMode.setThreadPolicy(
+        StrictMode.ThreadPolicy.Builder()
+            .detectAll()
+            .penaltyLog()
+            .build()
+    )
+    StrictMode.setVmPolicy(
+        StrictMode.VmPolicy.Builder()
+            .detectAll()
+            .penaltyLog()
+            .build()
+    )
 }
 ```
 
 ```kotlin
-// Adapter — ME-01
-Glide.with(binding.artistImage)
-    .load(artist.image.ifBlank { null })
-    .override(thumbSizePx, thumbSizePx)
+// ui/collectors/detail/CollectorDetailFragment.kt — ME-09
+val coverSize = resources.getDimensionPixelSize(R.dimen.collector_album_cover_size)
+Glide.with(row.albumCover)
+    .load(album.cover.ifBlank { null })
+    .placeholder(R.drawable.ic_album)
+    .error(R.drawable.ic_album)
+    .override(coverSize)
     .format(DecodeFormat.PREFER_RGB_565)
-    .placeholder(R.drawable.ic_artist)
-    .error(R.drawable.ic_artist)
     .diskCacheStrategy(DiskCacheStrategy.ALL)
-    .into(binding.artistImage)
+    .centerCrop()
+    .into(row.albumCover)
 ```

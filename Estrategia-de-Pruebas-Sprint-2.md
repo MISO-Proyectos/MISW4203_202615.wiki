@@ -363,9 +363,9 @@ Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son p
 | CP-HU06-09 | `CollectorServiceAdapter` arma el detalle | U | Convierte comentarios, favoritos y colección; `getCollector` une `GET /collectors/{id}` con `GET /collectors/{id}/albums`; descarta al que no trae id y los álbumes sin id o sin álbum; si no llegan listas quedan vacías, el precio en 0 y el estado vacío; si el coleccionista no existe propaga el error | Pasó (JVM local, 12 nov.) |
 | CP-HU06-10 | `CollectorRepository.getCollector` traduce los errores | U | Devuelve el coleccionista con su colección; un HTTP 404 da `NotFound` con el mensaje «No encontramos este coleccionista»; sin conexión da `NoConnection`; un HTTP 500 da `Server` con el código; un JSON inválido da `Unexpected` | Pasó (JVM local, 12 nov.) |
 | CP-HU06-11 | `CollectorDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el coleccionista y su colección o en `Error` (no existe, sin conexión); Reintentar vuelve a `Loading` y luego a `Success`; sin el argumento `collectorId` no se puede crear | Pasó (JVM local, 12 nov.) |
-| CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pasó (JVM local, 12 nov.) |
+| CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; el contador muestra la cantidad como número; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pasó (JVM local, 12 nov.) |
 
-Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). El 12 de noviembre corrimos las seis pruebas de Espresso en el emulador API 36 (Android 16) y las pruebas unitarias en el computador (134 en total en el proyecto, todas pasaron). Siguen pendientes la corrida en API 22 y los casos manuales 06 y 07.
+Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). El 12 de noviembre corrimos las seis pruebas de Espresso en el emulador API 36 (Android 16) y las pruebas unitarias en el computador (135 en total en el proyecto, todas pasaron). Siguen pendientes la corrida en API 22 y los casos manuales 06 y 07.
 
 ### 10.5 Regresión (HU01, HU02, rol y navegación)
 
@@ -438,7 +438,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CollectorServiceAdapterTest | 8 pruebas unitarias de la HU06 (la clase tiene 12; las otras 4 son de la HU05) | CP-HU06-09 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 5 pruebas unitarias de `getCollector` (la clase tiene 12; las otras 7 son de la HU05) | CP-HU06-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorDetailViewModelTest | 6 pruebas unitarias del ViewModel | CP-HU06-11 | No aplica (JVM) | No aplica (JVM) |
-| CollectorDetailFormatterTest | 3 pruebas unitarias del formatter | CP-HU06-12 | No aplica (JVM) | No aplica (JVM) |
+| CollectorDetailFormatterTest | 4 pruebas unitarias del formatter | CP-HU06-12 | No aplica (JVM) | No aplica (JVM) |
 
 ### 13.3 Hallazgos
 
