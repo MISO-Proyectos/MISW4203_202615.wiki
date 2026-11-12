@@ -152,7 +152,7 @@ erDiagram
 | Integrante | Historia que construye | Historia que prueba (revisión cruzada) | Tareas de desempeño | Horas de pruebas |
 |---|---|---|---|---|
 | @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ |
-| @jframirezp | ✏️ | ✏️ | ✏️ | ✏️ |
+| @jframirezp | HU06 | Ninguna en la primera semana del sprint | Refactor común e hilos (#62) y micro-optimizaciones de HU06 (#63) | 5 |
 | @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
 
@@ -348,18 +348,24 @@ Evidencia: captura, video o captura del perfilador
 
 Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) se ejecutó el 8 de noviembre en los dos emuladores y después se recargaron los datos por defecto. El caso 03 cambia cuando se integre la HU06.
 
-### 10.4 HU06 – Detalle de un coleccionista (✏️ diseña: @usuario · prueba: @usuario)
+### 10.4 HU06 – Detalle de un coleccionista (diseña: @jframirezp · prueba: @EduardVillamilUA)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
 | CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pendiente |
 | CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pendiente |
 | CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pendiente |
-| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» ✏️ | Pendiente |
+| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» | Pendiente |
 | CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pendiente |
 | CP-HU06-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
-| CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
-| ✏️ | | | | |
+| CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene y no se vuelve a pedir a la red | Pendiente |
+| CP-HU06-08 | Tocar un álbum de la colección | A | Al tocar «Buscando América» se abre el detalle del álbum (HU02) con ese nombre | Pendiente |
+| CP-HU06-09 | `CollectorServiceAdapter` arma el detalle | U | Convierte comentarios, favoritos y colección; `getCollector` une `GET /collectors/{id}` con `GET /collectors/{id}/albums`; descarta al que no trae id y los álbumes sin id o sin álbum; si no llegan listas quedan vacías, el precio en 0 y el estado vacío; si el coleccionista no existe propaga el error | Pendiente |
+| CP-HU06-10 | `CollectorRepository.getCollector` traduce los errores | U | Devuelve el coleccionista con su colección; un HTTP 404 da `NotFound` con el mensaje «No encontramos este coleccionista»; sin conexión da `NoConnection`; un HTTP 500 da `Server` con el código; un JSON inválido da `Unexpected` | Pendiente |
+| CP-HU06-11 | `CollectorDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el coleccionista y su colección o en `Error` (no existe, sin conexión); Reintentar vuelve a `Loading` y luego a `Success`; sin el argumento `collectorId` no se puede crear | Pendiente |
+| CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pendiente |
+
+Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). Los resultados de esta historia están pendientes hasta ejecutarlos en los dos emuladores y en la JVM local.
 
 ### 10.5 Regresión (HU01, HU02, rol y navegación)
 
@@ -384,7 +390,7 @@ Los casos de perfilamiento (PERF-xx) y sus resultados están en [Perfilamiento](
 | F5 – HU03 | CP-HU03-01 a ✏️ | OBJ-01, OBJ-06 |
 | F6 – HU04 | CP-HU04-01 a ✏️ | OBJ-01 |
 | F7 – HU05 | CP-HU05-01 a 13 | OBJ-01, OBJ-06 |
-| F8 – HU06 | CP-HU06-01 a ✏️ | OBJ-01 |
+| F8 – HU06 | CP-HU06-01 a 12 | OBJ-01, OBJ-06 |
 | F9 – Desempeño | PERF-01 a ✏️ | OBJ-03 |
 
 ## 11. Convenciones de Espresso
@@ -428,13 +434,18 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 7 pruebas unitarias del repositorio | CP-HU05-12 | No aplica (JVM) | No aplica (JVM) |
 | CollectorListViewModelTest | 5 pruebas unitarias del ViewModel | CP-HU05-13 | No aplica (JVM) | No aplica (JVM) |
-| ✏️ CollectorDetailE2ETest | ✏️ | CP-HU06-xx | ✏️ | ✏️ |
+| CollectorDetailE2ETest | 6 pruebas: nombre, teléfono y correo; álbum de la colección; artista favorito; comentario; flecha de volver y toque en un álbum | CP-HU06-01 a 05 y 08 | ✏️ | ✏️ |
+| CollectorServiceAdapterTest | 8 pruebas unitarias de la HU06 (la clase tiene 12; las otras 4 son de la HU05) | CP-HU06-09 | No aplica (JVM) | No aplica (JVM) |
+| CollectorRepositoryTest | 5 pruebas unitarias de `getCollector` (la clase tiene 12; las otras 7 son de la HU05) | CP-HU06-10 | No aplica (JVM) | No aplica (JVM) |
+| CollectorDetailViewModelTest | 6 pruebas unitarias del ViewModel | CP-HU06-11 | No aplica (JVM) | No aplica (JVM) |
+| CollectorDetailFormatterTest | 3 pruebas unitarias del formatter | CP-HU06-12 | No aplica (JVM) | No aplica (JVM) |
 
 ### 13.3 Hallazgos
 
 | Hallazgo | Issue | Qué pasaba | Qué hicimos |
 |---|---|---|---|
 | HU05: ninguno | – | Con los casos ejecutados no encontramos defectos en el listado de coleccionistas | – |
+| HU06: ninguno | – | Con los casos ejecutados no encontramos defectos en el detalle de un coleccionista | – |
 | ✏️ | #__ | ✏️ | ✏️ |
 
 ### 13.4 Capturas
@@ -454,4 +465,10 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CP-HU05-06: Reintentar con el backend encendido | ![](imagenes/cp-hu05-06-reintento-api22.png) | ![](imagenes/cp-hu05-06-reintento-api37.png) |
 | CP-HU05-07: listado vacío | ![](imagenes/cp-hu05-07-vacio-api22.png) | ![](imagenes/cp-hu05-07-vacio-api37.png) |
 | CP-HU05-08: rotar la pantalla | ![](imagenes/cp-hu05-08-rotacion-api22.png) | ![](imagenes/cp-hu05-08-rotacion-api37.png) |
+| CP-HU06-01 a 04: detalle de un coleccionista | ✏️ `cp-hu06-01-detalle-api22.png` | ✏️ `cp-hu06-01-detalle-api37.png` |
+| CP-HU06-05: volver al listado | ✏️ `cp-hu06-05-volver-api22.png` | ✏️ `cp-hu06-05-volver-api37.png` |
+| CP-HU06-06: error con el backend apagado | ✏️ `cp-hu06-06-error-api22.png` | ✏️ `cp-hu06-06-error-api37.png` |
+| CP-HU06-06: Reintentar con el backend encendido | ✏️ `cp-hu06-06-reintento-api22.png` | ✏️ `cp-hu06-06-reintento-api37.png` |
+| CP-HU06-07: rotar la pantalla | ✏️ `cp-hu06-07-rotacion-api22.png` | ✏️ `cp-hu06-07-rotacion-api37.png` |
+| CP-HU06-08: tocar un álbum de la colección | ✏️ `cp-hu06-08-album-api22.png` | ✏️ `cp-hu06-08-album-api37.png` |
 | ✏️ | | |

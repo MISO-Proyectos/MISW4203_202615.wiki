@@ -52,7 +52,7 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 | HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | ✏️ @usuario | ✏️ #__ | `feature/HU03-...` |
 | HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | ✏️ #__ | `feature/HU04-...` |
 | HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @sguerrero3 | #5 | `feature/HU05-T1-datos-coleccionistas` |
-| HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | ✏️ @usuario | ✏️ #__ | `feature/HU06-...` |
+| HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | @EduardVillamilUA | #6 (tareas #27, #28 y #29) | `feature/HU06-detalle-coleccionista` |
 | HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | ✏️ (repartido o un responsable) | – | ✏️ #__ | `feature/HU01-perf-...` |
 
 **Dependencias:** HU04 depende de HU03 (se abre desde el listado) y enlaza con HU02 (álbumes del artista). HU06 depende de HU05. Por eso las capas de datos de HU03 y HU05 deben estar en `develop` primero (ver cronograma).
@@ -66,7 +66,7 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 | HU03 | Se ve el listado de artistas (músicos y bandas) con imagen y nombre; estados de carga, vacío y error con Reintentar; tocar un artista abre su detalle; la lista se mantiene al rotar |
 | HU04 | Se ven la imagen, el nombre, la descripción, la fecha (nacimiento o creación) y los álbumes del artista; tocar un álbum abre el detalle del álbum (HU02); estados de carga y error |
 | HU05 | Se ve el listado de coleccionistas, cada uno con sus iniciales, nombre, correo y teléfono, y arriba un contador («2 coleccionistas»); hay estados de carga, vacío y error con Reintentar; la lista se mantiene al rotar; tocar un coleccionista abre su detalle (mientras llega la HU06 sale un aviso) |
-| HU06 | Se ven el nombre, el teléfono, el correo, los álbumes de su colección, sus artistas favoritos y sus comentarios; estados de carga y error |
+| HU06 | Se ven el nombre, el teléfono, el correo, los álbumes de su colección (con su carátula, precio y estado), sus artistas favoritos y sus comentarios; cada sección dice cuántos elementos tiene y muestra un mensaje si está vacía; tocar un álbum de la colección abre el detalle del álbum (HU02); los artistas favoritos no se pueden tocar porque el backend no dice si son músicos o bandas; hay estados de carga y de error con Reintentar, y si el coleccionista no existe el mensaje lo dice |
 
 ## 4. Tareas del sprint
 
@@ -87,9 +87,9 @@ Las tareas de cada historia salen del [Inception](Inception) y se agregan las de
 | HU05-T1 | Capa de datos del listado de coleccionistas | Eduard | 3 | 4 | #24 | Terminada (PR #54) |
 | HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | Eduard | 5 | 6 | #25 | Terminada (PR #54) |
 | HU05-T3 | Pruebas de la HU05 | Eduard | 3 | 4 | #26 | Terminada (PR #54) |
-| HU06-T1 | Capa de datos del detalle de un coleccionista y sus álbumes | Felipe | 5 | ✏️ | ✏️ | ✏️ |
-| HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado | Felipe | 7 | ✏️ | ✏️ | ✏️ |
-| HU06-T3 | Pruebas de la HU06 | Felipe | 4 | ✏️ | ✏️ | ✏️ |
+| HU06-T1 | Capa de datos del detalle de un coleccionista y sus álbumes | Felipe | 5 | 5 | #27 | Terminada (PR #58) |
+| HU06-T2 | Pantalla de detalle del coleccionista y navegación desde el listado | Felipe | 7 | 7 | #28 | Terminada (PR #58) |
+| HU06-T3 | Pruebas de la HU06 | Felipe | 4 | 4 | #29 | Terminada (PR #58) |
 
 La micro-optimización, los hilos, la memoria y el perfilamiento no se planean por historia. Están en la sección 4.2 (S2-T5 a S2-T9 y S2-T12), con una lista de verificación por historia dentro de S2-T6, y no se repiten en cada una.
 
@@ -103,7 +103,7 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | ✏️ |
 | S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | ✏️ | ✏️ | ✏️ | ✏️ |
 | S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | ✏️ | ✏️ | #62 | Sin iniciar |
+| S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | Felipe | 4 | #62 | Sin iniciar |
 | S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | ✏️ | #63 | Sin iniciar |
 | S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | ✏️ | #64 | Sin iniciar |
 | S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | ✏️ | #65 | Sin iniciar |
@@ -117,7 +117,7 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | Integrante | Historia | Horas de la historia | Horas transversales | Total estimado | Horas disponibles declaradas (acción 2) |
 |---|---|---|---|---|---|
 | @fredy-alberto-varonguzman | HU04 | ✏️ | ✏️ | ✏️ | ✏️ |
-| @jframirezp | HU06 | ✏️ | ✏️ | ✏️ | ✏️ |
+| @jframirezp | HU06 | 16 | 6 (4 del refactor #62 y 2 de las micro-optimizaciones de HU06 #63) | 22 | 20 |
 | @sguerrero3 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @EduardVillamilUA | HU05 | 11 | 6 | 17 | 20 |
 

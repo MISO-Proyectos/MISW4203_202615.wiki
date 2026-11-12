@@ -135,7 +135,7 @@ flowchart LR
 | HU03 | `GET /musicians` y `GET /bands` | Listas de músicos y bandas |
 | HU04 | `GET /musicians/{id}` o `GET /bands/{id}` | Artista con sus álbumes (y miembros si es banda) |
 | HU05 | `GET /collectors` | Lista de coleccionistas |
-| HU06 | `GET /collectors/{id}` (y ✏️ `GET /collectors/{id}/albums` si hace falta el detalle de cada álbum) | Coleccionista con comentarios, artistas favoritos y álbumes |
+| HU06 | `GET /collectors/{id}` y `GET /collectors/{id}/albums` (se piden en paralelo) | La primera trae el coleccionista con comentarios y artistas favoritos; la segunda, su colección con el nombre y la carátula de cada álbum |
 
 ## 5. Diagramas de clases
 
@@ -410,7 +410,9 @@ Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
 - **Tocar una tarjeta muestra un aviso.** Dice que el detalle estará disponible pronto. Cuando exista la HU06 se cambia por la navegación al detalle usando el id del coleccionista.
 - **No depende del rol.** La pantalla es igual para el visitante y para el coleccionista.
 
-### 5.5 HU06 – Detalle de un coleccionista (✏️ responsable: @usuario · estado: Propuesto)
+### 5.5 HU06 – Detalle de un coleccionista (responsable: @jframirezp · estado: Implementada)
+
+La HU06 sigue el mismo camino de la HU02 y la HU05. El fragment le pide el estado al ViewModel, el ViewModel le pide el coleccionista al repositorio, el repositorio llama al Service Adapter y este usa Retrofit para pedir **dos rutas a la vez**: `GET /collectors/{id}` y `GET /collectors/{id}/albums`. El id llega por la navegación desde el listado (HU05). Estas son las clases que quedaron en el código:
 
 ```mermaid
 classDiagram
@@ -418,10 +420,22 @@ classDiagram
     class CollectorDetailFragment {
         -viewModel
         -render(state)
+        -showCollector(collector)
+        -showAlbums(albums)
+        -showPerformers(performers)
+        -showComments(comments)
+        -openAlbumDetail(albumId)
+    }
+    class CollectorDetailFormatter {
+        <<object>>
+        +formatPrice(price) String
+        +isActive(status) Boolean
     }
     class CollectorDetailViewModel {
         +uiState
-        +loadCollector(id)
+        +loadCollector()
+        +ARG_COLLECTOR_ID
+        +Factory
     }
     class CollectorDetailUiState {
         <<sealed interface>>
@@ -432,6 +446,13 @@ classDiagram
     class CollectorRepository {
         +getCollector(id) Result
     }
+    class CollectorRepositoryException {
+        <<sealed>>
+        NoConnection
+        NotFound
+        Server
+        Unexpected
+    }
     class CollectorServiceAdapter {
         +getCollector(id) Collector
     }
@@ -439,6 +460,20 @@ classDiagram
         <<interface>>
         +getCollector(id) CollectorDto
         +getCollectorAlbums(id) List
+    }
+    class CollectorDto {
+        id
+        name
+        telephone
+        email
+        comments
+        favoritePerformers
+    }
+    class CollectorAlbumDto {
+        id
+        price
+        status
+        album
     }
     class Collector {
         id
@@ -448,6 +483,7 @@ classDiagram
         albums
         favoritePerformers
         comments
+        initials
     }
     class CollectorAlbum {
         id
@@ -455,20 +491,81 @@ classDiagram
         status
         album
     }
+    class Album
     class Performer
     class Comment
     class CollectorListFragment
-    CollectorListFragment ..> CollectorDetailFragment : navega con el id
+    class AlbumDetailFragment
+    CollectorListFragment ..> CollectorDetailFragment : navega con collectorId
+    CollectorDetailFragment ..> AlbumDetailFragment : navega con el id del álbum (HU02)
     CollectorDetailFragment --> CollectorDetailViewModel : observa
+    CollectorDetailFragment ..> CollectorDetailFormatter : usa
     CollectorDetailViewModel --> CollectorDetailUiState : emite
     CollectorDetailViewModel --> CollectorRepository : usa
     CollectorRepository --> CollectorServiceAdapter : usa
+    CollectorRepository ..> CollectorRepositoryException : produce
     CollectorServiceAdapter --> BackendApi : usa
+    CollectorServiceAdapter ..> CollectorDto : convierte
+    CollectorServiceAdapter ..> CollectorAlbumDto : convierte
     CollectorServiceAdapter ..> Collector : produce
     Collector *-- CollectorAlbum
     Collector --> Performer
     Collector --> Comment
+    CollectorAlbum --> Album
 ```
+
+Qué pasa cuando se toca un coleccionista del listado:
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant F as CollectorDetailFragment
+    participant VM as CollectorDetailViewModel
+    participant R as CollectorRepository
+    participant SA as CollectorServiceAdapter
+    participant API as BackendApi
+    participant B as Backend REST
+    U->>F: Toca un coleccionista del listado
+    F->>VM: observa uiState (el id llega por SavedStateHandle)
+    VM->>VM: uiState = Loading
+    VM->>R: getCollector(id)
+    R->>SA: getCollector(id)
+    par en paralelo (async)
+        SA->>API: getCollector(id)
+        API->>B: GET /collectors/{id}
+    and
+        SA->>API: getCollectorAlbums(id)
+        API->>B: GET /collectors/{id}/albums
+    end
+    B-->>API: JSON del coleccionista y JSON de su colección
+    API-->>SA: CollectorDto y lista de CollectorAlbumDto
+    SA->>SA: une los dos en un Collector (sin los álbumes que no traen id)
+    alt las dos rutas responden
+        SA-->>R: Collector
+        R-->>VM: Result.success
+        VM-->>F: uiState = Success
+        F-->>U: datos, colección, favoritos y comentarios
+    else una falla (HTTP 404, sin red u otro error)
+        SA-->>R: excepción
+        R-->>VM: Result.failure (NotFound, NoConnection, Server o Unexpected)
+        VM-->>F: uiState = Error con el mensaje
+        F-->>U: mensaje con Reintentar
+    end
+    U->>F: Toca un álbum de la colección
+    F->>F: navega a AlbumDetailFragment con el id del álbum (HU02)
+```
+
+Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
+
+- **Dos rutas en paralelo.** La propuesta decía `GET /collectors/{id}` y dejaba la segunda ruta «si hace falta». Hizo falta: `getCollector(id)` del Service Adapter pide `GET /collectors/{id}` y `GET /collectors/{id}/albums` con `coroutineScope { async {...}; async {...} }`, así que el tiempo de carga es el de la llamada más lenta. Si una de las dos falla, falla todo el detalle (no se muestra un coleccionista a medias).
+- **`CollectorAlbumDto` es un DTO aparte.** En `GET /collectors/{id}` la colección llega solo con `id`, `price` y `status`, sin el nombre ni la carátula del álbum. `GET /collectors/{id}/albums` sí trae el álbum completo, por eso tiene su propio DTO y se convierte en `CollectorAlbum`. Gson ignora el campo `collectorAlbums` que sí llega en `CollectorDto`.
+- **`CollectorDto` y `Collector` crecen.** `CollectorDto` agrega `comments` y `favoritePerformers` con `null` por defecto (el listado de la HU05 no los trae) y reutiliza `CommentDto` y `PerformerDto` de la HU02. `Collector` agrega `albums`, `favoritePerformers` y `comments`, vacías por defecto, para que la HU05 siga igual.
+- **Existe `CollectorDetailFormatter`.** No estaba en la propuesta. Es un objeto sin dependencias de Android con `formatPrice` (el diseño muestra «Precio: 35», sin signo) e `isActive` (el backend manda «Active» o «Inactive»; cualquier otro valor se trata como inactivo). Así se prueba con una prueba unitaria sencilla.
+- **Hay un error `NotFound`.** Un `HTTP 404` en el detalle se traduce a `CollectorRepositoryException.NotFound`, con el mensaje «No encontramos este coleccionista. Puede que haya sido eliminado.». Es el error que la HU05 dejó pendiente.
+- **`loadCollector()` no recibe el id.** La propuesta tenía `loadCollector(id)`. El id llega como argumento `collectorId` del `nav_graph` y el ViewModel lo lee de `SavedStateHandle`, por eso sobrevive a la rotación sin volver a cargar. `loadCollector()` también lo usa el botón Reintentar.
+- **Las secciones se dibujan inflando filas a mano, sin `RecyclerView`.** La pantalla es un solo `NestedScrollView`. La colección y los comentarios se arman con `ItemCollectorAlbumBinding` e `ItemCommentBinding` dentro de un `LinearLayout` (con `removeAllViews` antes de dibujar), los artistas favoritos son `Chip` dentro de un `ChipGroup` y las estrellas se pintan con `showStars`. Por eso no hay `ListAdapter` ni `DiffUtil` en esta pantalla.
+- **Navegación solo en los álbumes.** Tocar un álbum de la colección abre su detalle (HU02) con la acción `action_collectorDetail_to_albumDetail`. Los artistas favoritos son chips sin acción, porque el backend no dice si cada uno es músico o banda y el detalle de artista (HU04) necesita ese tipo.
+- **Todavía no hay caché.** Como en la HU05, `getCollector(id)` siempre pide a la red; la caché hace parte del refactor común (tarea S2-T5).
 
 ## 6. Qué pasa cuando se abre el listado de artistas (HU03)
 
@@ -514,7 +611,7 @@ sequenceDiagram
 | HU03 – Listado de artistas | Artistas | `ArtistListFragment`, `ArtistAdapter`, `ArtistListViewModel`, `ArtistRepository`, `ArtistServiceAdapter` | `GET /musicians`, `GET /bands` | ✏️ | ✏️ Propuesta |
 | HU04 – Detalle de artista | Detalle de artista | `ArtistDetailFragment`, `ArtistDetailViewModel` y `getArtist(id, type)` | `GET /musicians/{id}`, `GET /bands/{id}` | ✏️ | ✏️ Propuesta |
 | HU05 – Listado de coleccionistas | Coleccionistas | `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorListViewModel`, `CollectorRepository`, `CollectorServiceAdapter` | `GET /collectors` | @EduardVillamilUA | Implementada |
-| HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel` y `getCollector(id)` | `GET /collectors/{id}` | ✏️ | ✏️ Propuesta |
+| HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel`, `CollectorDetailFormatter` y `getCollector(id)` | `GET /collectors/{id}`, `GET /collectors/{id}/albums` | @jframirezp | Implementada |
 
 ## 8. Estados de las pantallas
 
@@ -525,7 +622,7 @@ Todas las pantallas nuevas usan los mismos estados que las de álbumes.
 | Listado de artistas (HU03) | Tarjetas grises | Lista | «Aún no hay artistas» ✏️ | «No pudimos cargar los artistas» + Reintentar ✏️ |
 | Detalle de artista (HU04) | Indicador | Datos y álbumes | No aplica (sin álbumes: mensaje en la sección) | «No pudimos cargar el artista» + Reintentar ✏️ |
 | Listado de coleccionistas (HU05) | Indicador circular (como en HU01) | Lista con contador | «Aún no hay coleccionistas» | «No pudimos cargar los coleccionistas» + Reintentar |
-| Detalle de coleccionista (HU06) | Indicador | Datos, álbumes, favoritos y comentarios | No aplica | «No pudimos cargar el coleccionista» + Reintentar ✏️ |
+| Detalle de coleccionista (HU06) | Indicador circular | Datos, álbumes, favoritos y comentarios (cada sección con su contador y su mensaje si está vacía: «Sin álbumes en su colección», «Sin artistas favoritos», «Todavía no hay comentarios.») | No aplica | «No pudimos cargar el coleccionista» + el mensaje del error (por ejemplo «No encontramos este coleccionista. Puede que haya sido eliminado.») + Reintentar |
 
 ✏️ Confirmar los textos con el prototipo de Figma.
 
