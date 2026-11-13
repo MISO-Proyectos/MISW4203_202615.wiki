@@ -56,18 +56,21 @@ Lo que falta (punto de partida de este sprint): R8 desactivado en *release* (`op
 |---|---|---|---|---|---|---|---|
 | MO-01 | Todas | ✏️ p. ej. `UnusedResources`: recursos de la plantilla sin usar | ✏️ | ✏️ | Eliminados | ✏️ | #__ |
 | MO-02 | Todas | ✏️ p. ej. `ObsoleteSdkInt` / `-v21` innecesario | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
-| MO-03 | HU01 | ✏️ p. ej. `Overdraw`: fondo repetido en layout y tema | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
-| MO-04 | HU02 | ✏️ p. ej. `UselessParent` / layouts anidados | `fragment_album_detail.xml` ✏️ | ✏️ | ✏️ | ✏️ | #__ |
+| MO-03 | HU01 | `Overdraw` | `res/layout/fragment_album_list.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
+| MO-04 | HU02 | `Overdraw` | `res/layout/fragment_album_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
 | MO-05 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
 | MO-06 | HU04 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
-| MO-07 | HU05 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
+| MO-07 | HU05 | `Overdraw` | `res/layout/fragment_collector_list.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
 | MO-08 | HU06 | `Overdraw` | `res/layout/fragment_collector_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque lo pinta el tema | Felipe | #__ |
 | MO-09 | Todas | Activar R8 y `shrinkResources` en *release* | `app/build.gradle.kts` | Desactivado | ✏️ Tamaño del APK antes/después | ✏️ | #__ |
 | MO-10 | Todas | Borrar plantillas sin uso (`ExampleUnitTest`, `ExampleInstrumentedTest`) | `app/src/test`, `app/src/androidTest` | Existen | ✏️ | ✏️ | #__ |
+| MO-18 | HU02 | `SetTextI18n` (1 aviso) | `AlbumDetailFragment.kt` | El contador de comentarios usaba `size.toString()` | Usa `AlbumDetailFormatter.formatCount()`, que formatea con `NumberFormat` | ✏️ | #__ |
 | MO-15 | HU06 | `SetTextI18n` (3 avisos) | `CollectorDetailFragment.kt` | Los contadores de álbumes, artistas favoritos y comentarios usaban `size.toString()` | Usan `CollectorDetailFormatter.formatCount()`, que formatea con `NumberFormat` | Felipe | #__ |
 | ✏️ | | | | | | | |
 
 Lint sobre la rama `feature/S2-T6-microopt-HU06` (`lintDebug`): de 46 a 42 advertencias y 0 errores. Las de la HU06 pasan de 4 a 0 (1 `Overdraw` y 3 `SetTextI18n`). Las que quedan son de otras historias o transversales.
+
+Lint sobre la rama `feature/S2-T6-microopt-HU01-HU02-HU05` (`lintDebug`, partiendo de `develop` con el PR #69): de 36 a 32 advertencias y 0 errores. Las de HU01, HU02 y HU05 pasan de 4 a 0 (3 `Overdraw` y 1 `SetTextI18n`). Las 32 que quedan son de otras historias o transversales (versiones de dependencias, `UseTomlInstead`, `Overdraw` de HU03, HU04 y de las pantallas de rol y principal, y la configuración de red).
 
 Otras micro-optimizaciones de código (no necesariamente marcadas por Lint):
 
@@ -78,6 +81,9 @@ Otras micro-optimizaciones de código (no necesariamente marcadas por Lint):
 | MO-13 | Todas | `const val` y `companion object` para constantes; evitar crear objetos en `onBindViewHolder` (formateadores de fecha reutilizados) | Menos asignaciones al desplazar | ✏️ | #__ |
 | MO-14 | Todas | Cadenas en `strings.xml` con marcadores en lugar de concatenar en código | Lint `SetTextI18n`; menos objetos temporales | ✏️ | #__ |
 | MO-16 | HU06 | Los colores y las medidas de las estrellas se calculan una vez por render (clase privada `StarStyle` en `CollectorDetailFragment`) y no una vez por comentario | Menos consultas de tema y de recursos al dibujar los comentarios | Felipe | #__ |
+| MO-19 | HU01, HU05 | `setHasFixedSize(true)` en el `RecyclerView` de los listados (el `RecyclerView` ocupa toda la pantalla, así que su tamaño no depende de los datos) | Evita recalcular el layout completo cuando llegan o cambian los datos | ✏️ | #__ |
+| MO-20 | HU02 | Los colores y las medidas de las estrellas se calculan una vez por render (clase privada `StarStyle` en `AlbumDetailFragment`) y no una vez por comentario | Menos consultas de tema y de recursos al dibujar los comentarios | ✏️ | #__ |
+| MO-21 | HU01, HU02 | El tamaño de la carátula sale de un solo recurso por pantalla (`@dimen/album_cover_size`, 76 dp, y `@dimen/album_detail_cover_size`, 232 dp), que usan los layouts y Glide | Un solo valor para la vista y para el tamaño que Glide decodifica; en el adapter se lee una vez por tarjeta y no en cada `bind` | ✏️ | #__ |
 | MO-17 | HU06 | El tamaño de la carátula sale de un solo recurso (`@dimen/collector_album_cover_size`, 56 dp), que usan el layout `item_collector_album.xml` y Glide | Un solo valor para la vista y para el tamaño que Glide decodifica | Felipe | #__ |
 | ✏️ | | | | | |
 
@@ -110,6 +116,8 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | ME-06 | Todas | Ningún ViewModel ni repositorio guarda un `Context` de actividad, una vista o un *binding* | Todas | Revisión de código + LeakCanary | ✏️ | #__ |
 | ME-07 | Todas | LeakCanary en *debug*: navegar todas las pantallas y rotar | – | ✏️ Fugas encontradas: __ | ✏️ | #__ |
 | ME-08 | Todas | R8 / `shrinkResources` (MO-09) | `build.gradle.kts` | ✏️ Tamaño del APK y memoria de código (*Code*) | ✏️ | #__ |
+| ME-10 | HU01 | Glide de las carátulas del catálogo con `override(coverSize)` al tamaño de la vista (76 dp) y `format(DecodeFormat.PREFER_RGB_565)` | `AlbumAdapter` | ✏️ MB de *Graphics* / *Native* antes y después | ✏️ | #__ |
+| ME-11 | HU02 | Glide de la carátula grande del detalle con `override` a 232 dp, sin `RGB_565` para no perder calidad en una imagen grande. La petición se ata a la vista (`Glide.with(binding.albumCover)`) y no al fragment, para que se cancele al destruir la vista | `AlbumDetailFragment` | ✏️ MB de *Graphics* / *Native* antes y después | ✏️ | #__ |
 | ME-09 | HU06 | Glide de las carátulas de la colección con `override(coverSize)` al tamaño de la vista y `format(DecodeFormat.PREFER_RGB_565)` | `CollectorDetailFragment` | ✏️ MB de *Graphics* / *Native* antes y después | Felipe | #__ |
 | ✏️ | | | | | | |
 
@@ -117,11 +125,11 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 
 | Historia | Micro-optimizaciones | ANR | Memoria | Perfilada en 3 celulares | Responsable |
 |---|---|---|---|---|---|
-| HU01 – Catálogo de álbumes | ✏️ MO-xx | ✏️ AN-xx | ✏️ ME-xx | ✏️ | ✏️ |
-| HU02 – Detalle de álbum | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU01 – Catálogo de álbumes | MO-03, MO-19, MO-21 | AN-01, AN-02, AN-05 | ME-04, ME-10 | ✏️ | ✏️ |
+| HU02 – Detalle de álbum | MO-04, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05 | ME-11 | ✏️ | ✏️ |
 | HU03 – Listado de artistas | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04 – Detalle de artista | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU05 – Listado de coleccionistas | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU05 – Listado de coleccionistas | MO-07, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-04, ME-05 | ✏️ | ✏️ |
 | HU06 – Detalle de coleccionista | MO-08, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-05, ME-06, ME-09 | ✏️ | Felipe |
 
 ## 7. Ejemplos de código de referencia

@@ -20,7 +20,7 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 | Errores comunes | `RepositoryException` y `safeCall` (`data/repository/SafeCall.kt`) compartidos por los tres repositorios. Reemplazan a `AlbumRepositoryException`, `ArtistRepositoryException` y `CollectorRepositoryException`, que se borraron | Evitar código repetido en 3 repositorios | Implementado (PR #68) |
 | Imágenes | Glide con tamaño de destino ajustado a la vista, formato `RGB_565` para miniaturas, caché en disco y `clear` al reciclar | Bajar memoria por imagen (una imagen de 800 px en ARGB_8888 ocupa ~2,5 MB) | ✏️ Propuesto |
 | Ciclo de vida | `repeatOnLifecycle(STARTED)` con `viewLifecycleOwner` y `_binding = null` en `onDestroyView` en todos los fragments | Evitar fugas de vistas y trabajo con la pantalla oculta (ya se usa en HU01 y HU02) | Implementado en HU01/HU02 |
-| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | ✏️ Propuesto |
+| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | StrictMode implementado (PR #68). LeakCanary ✏️ propuesto (#63) |
 | Build de release | Activar R8 (`isMinifyEnabled` y `isShrinkResources`) en `release` | APK más pequeño y menos clases cargadas en memoria | ✏️ Propuesto |
 
 ## 2. Las capas
@@ -162,7 +162,7 @@ classDiagram
     }
     class SafeCall {
         <<función>>
-        +safeCall(dispatcher, call) Result
+        +safeCall(dispatcher, notFoundMessage, unexpectedMessage, call) Result
     }
     class AlbumServiceAdapter {
         +getAlbums() List
@@ -172,8 +172,6 @@ classDiagram
     AlbumRepository ..> SafeCall : usa
     SafeCall ..> RepositoryException : produce
 ```
-
-> ✏️ Responsable de S2-T5: actualizar este diagrama con los nombres finales.
 
 ### 5.2 HU03 – Listado de artistas (✏️ responsable: @usuario · estado: Propuesto)
 
@@ -405,8 +403,8 @@ Cosas que quedaron distintas a la propuesta con la que empezó el sprint:
 - **`CollectorDto` es más corto.** Solo trae `id`, `name`, `telephone` y `email`, que es lo que se ve en la lista. El backend también manda los comentarios, los artistas favoritos y los álbumes, pero Gson ignora lo que no esté declarado. Esos campos los agrega la HU06 cuando los necesite.
 - **Las iniciales se calculan en el modelo.** `Collector.initials` convierte «Manolo Bellon» en «MB» para el avatar. Lo dejamos en el modelo y no en el adapter de la lista porque así se prueba con una prueba unitaria sencilla, sin emulador.
 - **El contador es un adapter aparte.** `CollectorCountAdapter` dibuja «2 coleccionistas» y se une a la lista con `ConcatAdapter`, igual que en álbumes, para que se mueva junto con las tarjetas.
-- **Errores propios por ahora.** `CollectorRepositoryException` es una copia de lo que hace `AlbumRepositoryException`, sin el error de «no encontrado» porque ese es del detalle (HU06). Cuando se haga la tarea S2-T5 se cambia por la clase común.
-- **Todavía no hay caché ni `forceRefresh`.** Estaban en la propuesta, pero son parte del refactor común (tarea S2-T5), que va en la segunda semana del sprint. Hoy `getCollectors()` siempre pide a la red.
+- **Errores propios (ya no).** Al principio `CollectorRepositoryException` era una copia de la de álbumes. Con el refactor común (S2-T5, PR #68) se borró y ahora usa `RepositoryException` y `safeCall`, igual que los otros repositorios.
+- **Caché y `forceRefresh` (ya están).** Estaban en la propuesta y entraron con el refactor común (S2-T5, PR #68). Ahora `getCollectors()` devuelve la última lista guardada y solo va a la red si es la primera vez o si se pide `forceRefresh` (por ejemplo, con Reintentar).
 - **Tocar una tarjeta muestra un aviso.** Dice que el detalle estará disponible pronto. Cuando exista la HU06 se cambia por la navegación al detalle usando el id del coleccionista.
 - **No depende del rol.** La pantalla es igual para el visitante y para el coleccionista.
 
