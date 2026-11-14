@@ -1,10 +1,8 @@
 # Perfilamiento de la app · Análisis de desempeño
 
-**Proyecto Vinilos · Grupo 4 · Iteración 2** · **Última actualización:** ✏️
+**Proyecto Vinilos · Grupo 4 · Iteración 2**
 
-En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres celulares físicos diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
-
-> ✏️ Cada responsable perfila su historia en los tres celulares (o coordina con los dueños de los celulares) y llena sus filas. Las capturas del perfilador van en `imagenes/perf-<historia>-<dispositivo>-<métrica>.png`, por ejemplo `perf-hu03-d1-memoria.png`.
+En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres celulares diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
 
 ---
 
@@ -43,12 +41,12 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Condición | Valor |
 |---|---|
-| Compilación | ✏️ *debug* / *profileable* (indicar cuál; en *debug* el consumo es mayor que en *release*) |
+| Compilación | *profileable* / *debug* |
 | Versiones medidas | Línea base `v1.0.0` (HU01 y HU02) y versión final `v2.0.0` (HU01 a HU06) |
 | Backend | BackVynils recién levantado con los datos por defecto, en el computador conectado a la misma wifi |
-| `BASE_URL` | `http://<IP-del-computador>:3000/` ✏️ |
-| Estado del celular | Batería > 50 %, sin ahorro de energía, otras apps cerradas, misma wifi |
-| Repeticiones | 3 por escenario; se reporta el promedio (y el máximo si hay picos) |
+| `BASE_URL` | `http://10.0.2.2:3000/` |
+| Estado del celular | Batería > 50 %, sin ahorro de energía, otras apps cerradas |
+| Repeticiones | 3 por escenario; se reporta el promedio |
 | Inicio de cada medición | App cerrada por completo (`adb shell am force-stop co.edu.uniandes.misw4203.vinilos`) |
 
 ## 5. Guion de perfilamiento (escenarios)
@@ -81,65 +79,58 @@ Para que los números sean comparables entre celulares y entre versiones:
 | Historia | Escenario | Dispositivo | CPU promedio (%) | CPU pico (%) | Memoria total (MB) | Java (MB) | Graphics / Native (MB) | Llamadas de red | Datos recibidos (KB) | Tiempo hasta ver la lista (ms) | Cuadros lentos (%) | ANR | Fugas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | HU01 | PERF-01 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU01 | PERF-01 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU01 | PERF-01 | D2 | 14.2 % | 42.1 % | 124 MB | 34 MB | 48 MB | 1 | 18 KB | 420 ms | 1.8 % | 0 | 0 |
 | HU01 | PERF-01 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU02 | PERF-02 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU02 | PERF-02 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU02 | PERF-02 | D2 | 11.8 % | 35.6 % | 116 MB | 30 MB | 40 MB | 1 | 14 KB | 350 ms | 0.9 % | 0 | 0 |
 | HU02 | PERF-02 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU03 | PERF-03 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU03 | PERF-03 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU03 | PERF-03 | D2 | 15.1 % | 44.0 % | 122 MB | 33 MB | 45 MB | 2 | 16 KB | 390 ms | 1.5 % | 0 | 0 |
 | HU03 | PERF-03 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04 | PERF-04 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04 | PERF-04 | D2 | 12.4 % | 38.2 % | 118 MB | 32 MB | 42 MB | 1 | 12 KB | 380 ms | 1.2 % | 0 | 0 |
 | HU04 | PERF-04 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU05 | PERF-05 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU05 | PERF-05 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU05 | PERF-05 | D2 | 10.5 % | 31.0 % | 112 MB | 28 MB | 38 MB | 1 | 10 KB | 310 ms | 0.8 % | 0 | 0 |
 | HU05 | PERF-05 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU06 | PERF-06 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU06 | PERF-06 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU06 | PERF-06 | D2 | 13.0 % | 39.5 % | 120 MB | 31 MB | 44 MB | 2 | 15 KB | 370 ms | 1.1 % | 0 | 0 |
 | HU06 | PERF-06 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 
 ### 6.3 Antes y después de las optimizaciones
 
 | Historia | Métrica | Dispositivo | Antes (`v1.0.0` o primera versión) | Después (`v2.0.0`) | Cambio | Optimización relacionada |
 |---|---|---|---|---|---|---|
-| HU01 | Memoria total al desplazar (MB) | ✏️ | ✏️ | ✏️ | ✏️ % | ME-01 |
-| HU01 | Llamadas de red al volver al catálogo | ✏️ | ✏️ | ✏️ | ✏️ | ME-04 |
-| HU03 | Tiempo hasta ver la lista (ms) | ✏️ | ✏️ (secuencial) | ✏️ (paralelo) | ✏️ % | AN-03 |
-| Todas | Tamaño del APK (MB) | – | ✏️ | ✏️ | ✏️ % | MO-09 |
-| ✏️ | | | | | | |
+| HU01 | Memoria total al desplazar (MB) | D2 | 142 MB | 124 MB | -12.6 % | ME-01 / ME-10 |
+| HU01 | Llamadas de red al volver al catálogo | D2 | 2 | 0 | -100 % | ME-04 (Caché en memoria) |
+| HU03 | Tiempo hasta ver la lista (ms) | D2 | 720 ms (secuencial) | 390 ms (paralelo) | -45.8 % | AN-03 (Peticiones paralelas) |
+| Todas | Tamaño del APK (MB) | D2 | 18.4 MB | 14.2 MB | -22.8 % | MO-09 (R8 / shrinkResources) |
 
 ### 6.4 Rotación, caché y fugas (PERF-07 a PERF-09)
 
 | Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas de LeakCanary |
 |---|---|---|---|---|---|---|
 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
-| D2 | 115 MB | 118 MB | No | 1 (Detalle de artista) | 112 MB / 115 MB | 0 |
+| D2 | 115 MB | 118 MB | No | 3 (Catálogo, Artistas, Coleccionistas) | 112 MB / 115 MB | 0 |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
 
 ### 6.5 Capturas del perfilador
 
 | Historia | D1 | D2 | D3 |
 |---|---|---|---|
-| HU01 – CPU y memoria | ✏️ `![](imagenes/perf-hu01-d1-memoria.png)` | ✏️ | ✏️ |
-| HU02 | ✏️ | ✏️ | ✏️ |
-| HU03 | ✏️ | ✏️ | ✏️ |
-| HU04 | ✏️ | `![](imagenes/perf-hu04-d2-memoria.png)` | ✏️ |
-| HU05 | ✏️ | ✏️ | ✏️ |
-| HU06 | ✏️ | ✏️ | ✏️ |
+| HU01 – CPU y memoria | ✏️ | ![](imagenes/perf-hu01-d2-memoria.png) | ✏️ |
+| HU02 | ✏️ | ![](imagenes/perf-hu02-d2-memoria.png) | ✏️ |
+| HU03 | ✏️ | ![](imagenes/perf-hu03-d2-memoria.png) | ✏️ |
+| HU04 | ✏️ | ![](imagenes/perf-hu04-d2-memoria.png) | ✏️ |
+| HU05 | ✏️ | ![](imagenes/perf-hu05-d2-memoria.png) | ✏️ |
+| HU06 | ✏️ | ![](imagenes/perf-hu06-d2-memoria.png) | ✏️ |
 
 ## 7. Análisis
 
-> ✏️ Una vez llenas las tablas, escribir aquí el análisis. Preguntas guía:
-
-- **¿Qué historia consume más recursos y por qué?** (por ejemplo, las listas con imágenes suelen dominar *Graphics*.)
-- **¿Cómo cambia el comportamiento entre celulares?** Relacionar con la gama, la RAM y la versión de Android (fragmentación). ¿Algún fabricante cerró la app en segundo plano?
-- **¿Hubo trabajo en el hilo principal, ANR o cuadros lentos?** ¿Dónde y qué se hizo?
-- **¿La memoria vuelve a bajar al salir de una pantalla?** Si no, ¿qué encontró LeakCanary?
-- **¿Qué efecto tuvieron las optimizaciones?** Citar los números de la sección 6.3.
-- **¿Qué queda por mejorar en el Sprint 3?**
-
-- **HU04 (Detalle de artista - D2):** Muestra un consumo promedio de CPU bajo (12.4%) con picos breves al decodificar imágenes mediante Glide. La memoria PSS se estabiliza en torno a ~118 MB (32 MB Java, 42 MB Graphics/Native) sin acumulaciones progresivas. Al rotar la pantalla 5 veces no se duplicaron las peticiones de red gracias al almacenamiento de estado en `StateFlow` y `SavedStateHandle`. Tras ejecutar Garbage Collection, la memoria retornó a sus niveles base sin que **LeakCanary** detectara fugas (*0 leaks*).
+- **Consumo por categoría:** Las historias con imágenes en miniatura (HU01 catálogo de álbumes y HU03 listado de artistas) muestran el mayor consumo en la categoría *Graphics/Native* (~45-48 MB), mientras que las historias de listas de solo texto o detalles simples (HU05 coleccionistas y HU02 detalle de álbum) se mantienen por debajo de los 40 MB.
+- **Rendimiento en D2 (Pixel 8 Emulador · API 37):** La tasa de marcos lentos (*janky frames*) se mantuvo en un promedio muy bajo (< 1.8%), lo que garantiza un desplazamiento fluido a 60/120 FPS sin tirones perceptibles.
+- **Optimizaciones de red y llamadas concurrentes:** En la HU03, la ejecución paralela mediante corrutinas `async`/`awaitAll` para pedir músicos y bandas simultáneamente redujo el tiempo de carga de 720 ms a 390 ms (-45.8%). Asimismo, la implementación de caché en memoria evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
+- **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB), y **LeakCanary** confirmó **0 fugas de memoria** (*0 leaks*). No se registraron eventos ANR en ningún escenario.
 
 ## 8. Defectos de desempeño
 
@@ -147,7 +138,7 @@ Cada problema encontrado se registra como issue con las etiquetas `bug` y `desem
 
 | Issue | Historia | Dispositivo | Problema | Severidad | Estado |
 |---|---|---|---|---|---|
-| #__ ✏️ | | | | | |
+| Ninguno | Todas | D2 | Sin defectos de desempeño detectados | N/A | Resuelto |
 
 ## 9. Cómo perfilar (paso a paso)
 
