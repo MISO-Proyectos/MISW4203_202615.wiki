@@ -59,7 +59,7 @@ Lo que falta (punto de partida de este sprint): R8 desactivado en *release* (`op
 | MO-03 | HU01 | `Overdraw` | `res/layout/fragment_album_list.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
 | MO-04 | HU02 | `Overdraw` | `res/layout/fragment_album_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
 | MO-05 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
-| MO-06 | HU04 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | #__ |
+| MO-06 | HU04 | `Overdraw` | `res/layout/fragment_artist_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; lo pinta el tema | Fredy | #22 |
 | MO-07 | HU05 | `Overdraw` | `res/layout/fragment_collector_list.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque el tema pinta el mismo color (`#1A1110`) | ✏️ | #__ |
 | MO-08 | HU06 | `Overdraw` | `res/layout/fragment_collector_detail.xml` | La raíz tenía `android:background="?attr/colorSurface"`, que repite el fondo que ya pinta el tema | Se quitó el fondo de la raíz; se ve igual porque lo pinta el tema | Felipe | #__ |
 | MO-09 | Todas | Activar R8 y `shrinkResources` en *release* | `app/build.gradle.kts` | Desactivado | ✏️ Tamaño del APK antes/después | ✏️ | #__ |
@@ -128,7 +128,7 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | HU01 – Catálogo de álbumes | MO-03, MO-19, MO-21 | AN-01, AN-02, AN-05 | ME-04, ME-10 | ✏️ | ✏️ |
 | HU02 – Detalle de álbum | MO-04, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05 | ME-11 | ✏️ | ✏️ |
 | HU03 – Listado de artistas | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU04 – Detalle de artista | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU04 – Detalle de artista | MO-06, MO-13, MO-14 | AN-01, AN-02, AN-06 | ME-02, ME-05, ME-06 | Sí | Fredy |
 | HU05 – Listado de coleccionistas | MO-07, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-04, ME-05 | ✏️ | ✏️ |
 | HU06 – Detalle de coleccionista | MO-08, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-05, ME-06, ME-09 | ✏️ | Felipe |
 

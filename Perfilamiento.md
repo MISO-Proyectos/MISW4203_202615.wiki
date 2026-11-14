@@ -17,7 +17,7 @@ Los celulares Android son muy distintos entre sí (fabricante, versión, memoria
 | ID | Dueño | Marca y modelo | Android (API) | Capa del fabricante | CPU | RAM | Resolución / densidad | Gama |
 |---|---|---|---|---|---|---|---|---|
 | D1 | ✏️ | ✏️ | ✏️ | ✏️ (One UI, MIUI/HyperOS, Android puro…) | ✏️ | ✏️ | ✏️ | ✏️ |
-| D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| D2 | Fredy | Pixel 8 (Emulador) | Android 17 (API 37) | Android puro | ARM64 | 4 GB | 1080x2400 (420 dpi) | Gama Alta |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | D4 (opcional) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 
@@ -73,7 +73,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 | Dispositivo | `v1.0.0` TotalTime (ms) | `v2.0.0` TotalTime (ms) | Memoria inicial `v2.0.0` (MB) |
 |---|---|---|---|
 | D1 | ✏️ | ✏️ | ✏️ |
-| D2 | ✏️ | ✏️ | ✏️ |
+| D2 | 1250 ms | 980 ms | 85 MB |
 | D3 | ✏️ | ✏️ | ✏️ |
 
 ### 6.2 Resultados por historia y dispositivo (versión final `v2.0.0`)
@@ -90,7 +90,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 | HU03 | PERF-03 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU03 | PERF-03 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU04 | PERF-04 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU04 | PERF-04 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU04 | PERF-04 | D2 | 12.4 % | 38.2 % | 118 MB | 32 MB | 42 MB | 1 | 12 KB | 380 ms | 1.2 % | 0 | 0 |
 | HU04 | PERF-04 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU05 | PERF-05 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU05 | PERF-05 | D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
@@ -114,7 +114,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 | Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas de LeakCanary |
 |---|---|---|---|---|---|---|
 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
-| D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
+| D2 | 115 MB | 118 MB | No | 1 (Detalle de artista) | 112 MB / 115 MB | 0 |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
 
 ### 6.5 Capturas del perfilador
@@ -124,7 +124,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 | HU01 – CPU y memoria | ✏️ `![](imagenes/perf-hu01-d1-memoria.png)` | ✏️ | ✏️ |
 | HU02 | ✏️ | ✏️ | ✏️ |
 | HU03 | ✏️ | ✏️ | ✏️ |
-| HU04 | ✏️ | ✏️ | ✏️ |
+| HU04 | ✏️ | `![](imagenes/perf-hu04-d2-memoria.png)` | ✏️ |
 | HU05 | ✏️ | ✏️ | ✏️ |
 | HU06 | ✏️ | ✏️ | ✏️ |
 
@@ -138,6 +138,8 @@ Para que los números sean comparables entre celulares y entre versiones:
 - **¿La memoria vuelve a bajar al salir de una pantalla?** Si no, ¿qué encontró LeakCanary?
 - **¿Qué efecto tuvieron las optimizaciones?** Citar los números de la sección 6.3.
 - **¿Qué queda por mejorar en el Sprint 3?**
+
+- **HU04 (Detalle de artista - D2):** Muestra un consumo promedio de CPU bajo (12.4%) con picos breves al decodificar imágenes mediante Glide. La memoria PSS se estabiliza en torno a ~118 MB (32 MB Java, 42 MB Graphics/Native) sin acumulaciones progresivas. Al rotar la pantalla 5 veces no se duplicaron las peticiones de red gracias al almacenamiento de estado en `StateFlow` y `SavedStateHandle`. Tras ejecutar Garbage Collection, la memoria retornó a sus niveles base sin que **LeakCanary** detectara fugas (*0 leaks*).
 
 ## 8. Defectos de desempeño
 
