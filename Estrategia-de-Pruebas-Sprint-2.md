@@ -151,7 +151,7 @@ erDiagram
 
 | Integrante | Historia que construye | Historia que prueba (revisión cruzada) | Tareas de desempeño | Horas de pruebas |
 |---|---|---|---|---|
-| @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ |
+| @fredy-alberto-varonguzman | HU04 (Detalle de artista) | HU03 (Listado de artistas) | Micro-optimizaciones, memoria y perfilamiento de HU04 (#63, #65) | 6 |
 | @jframirezp | HU06 | Ninguna en la primera semana del sprint | Refactor común e hilos (#62) y micro-optimizaciones de HU06 (#63) | 5 |
 | @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
@@ -315,18 +315,18 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU03-09 | `ArtistRepository` une músicos y bandas y usa la caché | U | Devuelve 2 artistas; la segunda llamada no llama a la API | Pendiente |
 | ✏️ | | | | |
 
-### 10.2 HU04 – Detalle de un artista (✏️ diseña: @usuario · prueba: @usuario)
+### 10.2 HU04 – Detalle de un artista (diseña: @fredy-alberto-varonguzman · prueba: @sguerrero3)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU04-01 | Abrir el detalle de Rubén Blades | A | Se ven nombre, descripción y fecha de nacimiento | Pendiente |
-| CP-HU04-02 | Ver los álbumes del músico | A | Aparecen «Buscando América» y «Poeta del pueblo» | Pendiente |
-| CP-HU04-03 | Abrir el detalle de Queen | A | Se ven nombre, descripción, fecha de creación y sus álbumes | Pendiente |
-| CP-HU04-04 | Tocar un álbum del artista | A | Se abre el detalle del álbum (HU02) | Pendiente |
-| CP-HU04-05 | Volver al listado | A | El botón atrás regresa a Artistas | Pendiente |
-| CP-HU04-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
-| CP-HU04-07 | Rotar la pantalla | M | El detalle se mantiene | Pendiente |
-| ✏️ | | | | |
+| CP-HU04-01 | Abrir el detalle de Rubén Blades | A | Se ven nombre, descripción y fecha de nacimiento | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-02 | Ver los álbumes del músico | A | Aparecen «Buscando América» y «Poeta del pueblo» | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-03 | Abrir el detalle de Queen | A | Se ven nombre, descripción, fecha de creación y sus álbumes | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-04 | Tocar un álbum del artista | A | Se abre el detalle del álbum (HU02) | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-05 | Volver al listado | A | El botón atrás regresa a Artistas | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-07 | Rotar la pantalla | M | El detalle se mantiene | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU04-08 | `ArtistDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el detalle o en `Error`; Reintentar vuelve a pedir el artista | Pasó (JVM local, 15 nov.) |
 
 ### 10.3 HU05 – Listado de coleccionistas (diseña: @EduardVillamilUA · prueba: @sguerrero3)
 
@@ -433,7 +433,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | ✏️ | ✏️ |
 | AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | ✏️ | ✏️ |
 | ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | ✏️ | Pasaron (15 nov.) |
-| ArtistDetailE2ETest | 4 pruebas de la HU04 | CP-HU04-01 a 05 | ✏️ | Pasaron (15 nov.) |
+| ArtistDetailE2ETest | 4 pruebas de la HU04 | CP-HU04-01 a 05 | Pasaron (15 nov.) | Pasaron (15 nov.) |
 | CollectorListE2ETest | 5 pruebas: lista, datos de la tarjeta, toque, título y contador | CP-HU05-01 a 04 y 09 | Pasaron 5 de 5 | Pasaron 5 de 5 |
 | CollectorTest | 6 pruebas unitarias de `Collector.initials` | CP-HU05-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
@@ -459,10 +459,10 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Caso | API 22 | API 37 / celular |
 |---|---|---|
-| CP-HU04-01, 02, 03 y 04: detalle de un artista |  | ![](imagenes/CP-HU04-01-Detalle-Album.png)|
-|CP-HU04-05: Volver al listado| | ![](imagenes/CP-HU04-05-Volver-Listado.png)|
-| CP-HU04-06: Error al cargar el detalle | | ![](imagenes/CP-HU04-06-Error-Detalle-Conexion-Backend.png)|
-| CP-HU04-07: Rotar pantalla | | ![](imagenes/CP-HU04-07-Rotar-Pantalla.png)|
+| CP-HU04-01, 02, 03 y 04: detalle de un artista | ![](imagenes/cp-hu02-01-detalle-api22.png) | ![](imagenes/CP-HU04-01-Detalle-Album.png) |
+| CP-HU04-05: Volver al listado | ![](imagenes/cp-hu02-05-reintento-api22.png) | ![](imagenes/CP-HU04-05-Volver-Listado.png) |
+| CP-HU04-06: Error al cargar el detalle | ![](imagenes/cp-hu02-05-error-api22.png) | ![](imagenes/CP-HU04-06-Error-Detalle-Conexion-Backend.png) |
+| CP-HU04-07: Rotar pantalla | ![](imagenes/cp-hu02-08-rotacion-api22.png) | ![](imagenes/CP-HU04-07-Rotar-Pantalla.png) |
 | CP-HU05-01, 02, 04 y 09: lista de coleccionistas | ![](imagenes/cp-hu05-01-lista-api22.png) | ![](imagenes/cp-hu05-01-lista-api37.png) |
 | CP-HU05-03: aviso al tocar un coleccionista | ![](imagenes/cp-hu05-03-toque-api22.png) | ![](imagenes/cp-hu05-03-toque-api37.png) |
 | CP-HU05-05: estado de carga | ![](imagenes/cp-hu05-05-carga-api22.png) | No aplica |
