@@ -1,10 +1,10 @@
 # Diseño arquitectónico · Sprint 2
 
-**Proyecto Vinilos · Grupo 4 · Iteración 2** · **Última actualización:** 7 de noviembre de 2026
+**Proyecto Vinilos · Grupo 4 · Iteración 2** · **Última actualización:** 15 de noviembre de 2026
 
 Esta página continúa el [diseño del Sprint 1](Diseno-Arquitectonico) y lo amplía a las seis historias implementadas al cierre de la iteración 2 (HU01 a HU06). Además documenta las decisiones de diseño para el **desempeño**: hilos y corrutinas para evitar ANR, uso de memoria y micro-optimizaciones.
 
-> **Estado del diseño.** Lo de HU01 y HU02 está implementado (release `v1.0.0`). Lo de HU03 a HU06 es la **propuesta de diseño** con la que arranca el sprint, siguiendo el mismo patrón. ✏️ Cada responsable actualiza el diagrama de clases de su historia cuando la implemente (nombres reales de clases y métodos) y cambia su estado a «Implementada». El diseño y el código deben coincidir: es un criterio de evaluación.
+> **Estado del diseño.** Las seis historias están implementadas: HU01 y HU02 en `v1.0.0`, HU03 a HU06 en `v1.1.0`, y las optimizaciones de desempeño en los PR #68 a #71 (ya en `develop`) y #72 a #76 (pendientes de aprobación al 15 de noviembre). Los diagramas de clases los revisamos contra el código de `develop` (nombres reales de clases, métodos y estados), porque el diseño y el código tienen que coincidir.
 
 ## 1. Decisiones principales
 
@@ -12,26 +12,28 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 
 | Tema | Qué elegimos | Por qué | Estado |
 |---|---|---|---|
-| Artistas | Un solo modelo `Artist` con un tipo (`MUSICIAN` o `BAND`) | La API separa `/musicians` y `/bands`, pero la pantalla los muestra juntos. El Service Adapter une las dos respuestas | ✏️ Propuesto |
-| Llamadas en paralelo | `coroutineScope { async {...}; async {...} }` para pedir músicos y bandas a la vez | El tiempo de carga es el de la llamada más lenta, no la suma de las dos | ✏️ Propuesto |
+| Artistas | Un solo modelo `Artist` con un tipo (`MUSICIAN` o `BAND`) | La API separa `/musicians` y `/bands`, pero la pantalla los muestra juntos. El Service Adapter une las dos respuestas | Implementado (HU03, PR #56) |
+| Llamadas en paralelo | `coroutineScope { async {...}; async {...} }` para pedir músicos y bandas a la vez | El tiempo de carga es el de la llamada más lenta, no la suma de las dos | Implementado (HU03, PR #56; HU06, PR #58) |
 | Hilos | Red con las funciones `suspend` de Retrofit; conversión de DTO a modelo dentro de `withContext(dispatcher)` en los Service Adapters (por defecto `Dispatchers.Default`); nada de red, disco ni JSON en el hilo principal | Evitar ANR (el sistema lo lanza si el hilo principal se bloquea 5 s) | Implementado (PR #68) |
 | Inyección del despachador | Cada repositorio recibe el `CoroutineDispatcher` por el constructor (por defecto `Dispatchers.IO`) y cada Service Adapter recibe el suyo (por defecto `Dispatchers.Default`). `AppContainer` los recibe y se los pasa | Permite probar con un despachador de prueba (`InjectedDispatcherTest`) | Implementado (PR #68) |
 | Caché en memoria | Los repositorios de álbumes, artistas y coleccionistas guardan la última lista descargada y la devuelven al volver a la pantalla; `forceRefresh` (Reintentar y, en artistas, deslizar para recargar) fuerza la red. Los detalles (HU02, HU04 y HU06) no se cachean | Menos llamadas de red, menos objetos creados y menos tiempo de carga | Implementado (PR #68) |
 | Errores comunes | `RepositoryException` y `safeCall` (`data/repository/SafeCall.kt`) compartidos por los tres repositorios. Reemplazan a `AlbumRepositoryException`, `ArtistRepositoryException` y `CollectorRepositoryException`, que se borraron | Evitar código repetido en 3 repositorios | Implementado (PR #68) |
-| Imágenes | Glide con tamaño de destino ajustado a la vista, formato `RGB_565` para miniaturas, caché en disco y `clear` al reciclar | Bajar memoria por imagen (una imagen de 800 px en ARGB_8888 ocupa ~2,5 MB) | ✏️ Propuesto |
-| Ciclo de vida | `repeatOnLifecycle(STARTED)` con `viewLifecycleOwner` y `_binding = null` en `onDestroyView` en todos los fragments | Evitar fugas de vistas y trabajo con la pantalla oculta (ya se usa en HU01 y HU02) | Implementado en HU01/HU02 |
-| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | StrictMode implementado (PR #68). LeakCanary ✏️ propuesto (#63) |
-| Build de release | Activar R8 (`isMinifyEnabled` y `isShrinkResources`) en `release` | APK más pequeño y menos clases cargadas en memoria | ✏️ Propuesto |
+| Imágenes | Glide con `override` al tamaño de la vista (un solo recurso `dimen` por pantalla), formato `RGB_565` en miniaturas, caché en disco y `clear` al reciclar | Bajar memoria por imagen (una imagen de 800 px en ARGB_8888 ocupa ~2,5 MB) | Implementado (#69, #70 y #71; HU03 en #72) |
+| Ciclo de vida | `repeatOnLifecycle(STARTED)` con `viewLifecycleOwner` y `_binding = null` en `onDestroyView` en todos los fragments | Evitar fugas de vistas y trabajo con la pantalla oculta (ya se usa en HU01 y HU02) | Implementado en las seis historias |
+| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | StrictMode implementado (PR #68). LeakCanary 2.14 en el PR #73 (pendiente de aprobación) |
+| Build de release | Activar R8 (`isMinifyEnabled` y `isShrinkResources`) en `release` | APK más pequeño y menos clases cargadas en memoria | No aplicado en esta iteración: el APK que se entrega es *debug*, donde R8 no actúa, y activarlo exige reglas *keep* para Gson |
+| Liberación de memoria | `onTrimMemory` y `onLowMemory` en `VinilosApplication`: Glide libera sus cachés y, desde `TRIM_MEMORY_BACKGROUND`, los repositorios borran la lista guardada con `clearCache()`. No crea el `AppContainer` si todavía no existe | La app reacciona cuando el sistema pide memoria, en vez de esperar a que mate el proceso | Implementado en el PR #73 (pendiente de aprobación) |
+| Dirección del backend | `BASE_URL` se lee de `vinilos.baseUrl` en `local.properties` (no versionado); sin esa línea se usa `http://10.0.2.2:3000/` | Probar en celulares físicos sin editar ni subir archivos del repositorio | Implementado en el PR #74 (pendiente de aprobación) |
 
 ## 2. Las capas
 
 | Capa | Para qué sirve | Clases (Sprint 1 + Sprint 2) |
 |---|---|---|
-| **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `AlbumDetailFragment`, ✏️ `ArtistListFragment`, `ArtistAdapter`, `ArtistDetailFragment`, `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorDetailFragment` |
-| **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel`, `AlbumDetailViewModel`, `SessionViewModel`, ✏️ `ArtistListViewModel`, `ArtistDetailViewModel`, `CollectorListViewModel`, `CollectorDetailViewModel` (cada uno con su `UiState`) |
-| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, ✏️ `ArtistRepository`, `CollectorRepository`, con `RepositoryException` y `safeCall` compartidos |
-| **Service Adapter** | Llama a la API REST y convierte el JSON en modelos | `AlbumServiceAdapter`, ✏️ `ArtistServiceAdapter`, `CollectorServiceAdapter`, `BackendApi` |
-| **Model** | Los objetos que usa toda la app | `Album`, `Performer`, `Track`, `Comment`, `ReleaseDate`, `UserRole`, ✏️ `Artist`, `ArtistType`, `Collector`, `CollectorAlbum` |
+| **View** | Dibuja la pantalla y avisa lo que hace el usuario | `MainActivity`, `RoleSelectionFragment`, `AlbumListFragment`, `AlbumAdapter`, `AlbumDetailFragment`, `ArtistListFragment`, `ArtistAdapter`, `ArtistCountAdapter`, `ArtistDetailFragment`, `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorDetailFragment` |
+| **ViewModel** | Guarda el estado de la pantalla y pide los datos | `AlbumListViewModel`, `AlbumDetailViewModel`, `SessionViewModel`, `ArtistListViewModel`, `ArtistDetailViewModel`, `CollectorListViewModel`, `CollectorDetailViewModel` (cada uno con su `UiState`) |
+| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | `AlbumRepository`, `ArtistRepository`, `CollectorRepository`, con `RepositoryException` y `safeCall` compartidos |
+| **Service Adapter** | Llama a la API REST y convierte el JSON en modelos | `AlbumServiceAdapter`, `ArtistServiceAdapter`, `CollectorServiceAdapter`, `BackendApi` |
+| **Model** | Los objetos que usa toda la app | `Album`, `Performer`, `Track`, `Comment`, `ReleaseDate`, `UserRole`, `Artist`, `ArtistDetail`, `ArtistType`, `Collector`, `CollectorAlbum` |
 | **Configuración** | Arma las piezas y las comparte | `AppContainer`, `VinilosApplication` |
 
 Cada capa solo conoce a la que tiene debajo: **View → ViewModel → Repository → Service Adapter → API**.
@@ -86,7 +88,6 @@ flowchart TB
 | `ui.albums`, `ui.albums.detail` | Catálogo y detalle de álbumes | HU01, HU02 |
 | `ui.artists`, `ui.artists.detail` | Listado y detalle de artistas | HU03, HU04 |
 | `ui.collectors`, `ui.collectors.detail` | Listado y detalle de coleccionistas | HU05, HU06 |
-| `ui.placeholder` | ✏️ Se elimina cuando Artistas y Coleccionistas tengan pantalla real | – |
 | `data.repository` | `AlbumRepository`, `ArtistRepository`, `CollectorRepository`, `RepositoryException` | Todas |
 | `data.adapter` | Service Adapters y funciones `toModel()` | Todas |
 | `data.dto` | `AlbumDto`, `PerformerDto`, `TrackDto`, `CommentDto`, `MusicianDto`, `BandDto`, `CollectorDto`, `CollectorAlbumDto` | Todas |
@@ -173,15 +174,22 @@ classDiagram
     SafeCall ..> RepositoryException : produce
 ```
 
-### 5.2 HU03 – Listado de artistas (✏️ responsable: @usuario · estado: Propuesto)
+### 5.2 HU03 – Listado de artistas (responsable: @sguerrero3 · estado: Implementada)
 
 ```mermaid
 classDiagram
     direction LR
     class ArtistListFragment {
         -viewModel
-        -adapter
+        -countAdapter
+        -artistAdapter
+        -setUpSwipeRefresh()
+        -openArtist(artist)
         -render(state)
+    }
+    class ArtistCountAdapter {
+        <<RecyclerView.Adapter>>
+        +count
     }
     class ArtistAdapter {
         <<ListAdapter>>
@@ -191,6 +199,8 @@ classDiagram
     class ArtistListViewModel {
         +uiState
         +loadArtists(forceRefresh)
+        +refresh()
+        +refreshErrorShown()
         +Factory
     }
     class ArtistListUiState {
@@ -203,6 +213,7 @@ classDiagram
     class ArtistRepository {
         -cachedArtists
         +getArtists(forceRefresh) Result
+        +clearCache()
     }
     class ArtistServiceAdapter {
         +getArtists() List
@@ -227,16 +238,12 @@ classDiagram
         description
         creationDate
         albums
-        musicians
     }
     class Artist {
         id
         name
         image
-        description
         type
-        date
-        albums
     }
     class ArtistType {
         <<enumeration>>
@@ -244,6 +251,7 @@ classDiagram
         BAND
     }
     ArtistListFragment --> ArtistListViewModel : observa
+    ArtistListFragment --> ArtistCountAdapter : usa
     ArtistListFragment --> ArtistAdapter : usa
     ArtistListViewModel --> ArtistListUiState : emite
     ArtistListViewModel --> ArtistRepository : usa
@@ -256,19 +264,22 @@ classDiagram
     ArtistAdapter ..> Artist : muestra
 ```
 
-### 5.3 HU04 – Detalle de un artista (✏️ responsable: @usuario · estado: Propuesto)
+### 5.3 HU04 – Detalle de un artista (responsable: @fredy-alberto-varonguzman · estado: Implementada)
 
 ```mermaid
 classDiagram
     direction LR
     class ArtistDetailFragment {
         -viewModel
-        -albumsAdapter
         -render(state)
+        -showArtist(artist)
+        -showAlbums(albums)
+        -openAlbumDetail(albumId)
     }
     class ArtistDetailViewModel {
         +uiState
-        +loadArtist(id, type)
+        +loadArtistDetail()
+        +Factory
     }
     class ArtistDetailUiState {
         <<sealed interface>>
@@ -276,26 +287,41 @@ classDiagram
         Success
         Error
     }
+    class ArtistDetailFormatter {
+        <<object>>
+        +formatDate(date, monthsShort)
+    }
     class ArtistRepository {
-        +getArtist(id, type) Result
+        +getArtistDetail(id, type) Result
     }
     class ArtistServiceAdapter {
-        +getArtist(id, type) Artist
+        +getArtistDetail(id, type) ArtistDetail
     }
     class BackendApi {
         <<interface>>
         +getMusician(id) MusicianDto
         +getBand(id) BandDto
     }
+    class ArtistDetail {
+        id
+        name
+        image
+        type
+        description
+        date
+        albums
+    }
     class ArtistListFragment
     class AlbumDetailFragment
     ArtistListFragment ..> ArtistDetailFragment : navega con id y tipo
     ArtistDetailFragment ..> AlbumDetailFragment : navega con el id del álbum (HU02)
     ArtistDetailFragment --> ArtistDetailViewModel : observa
+    ArtistDetailFragment --> ArtistDetailFormatter : usa
     ArtistDetailViewModel --> ArtistDetailUiState : emite
     ArtistDetailViewModel --> ArtistRepository : usa
     ArtistRepository --> ArtistServiceAdapter : usa
     ArtistServiceAdapter --> BackendApi : usa
+    ArtistServiceAdapter ..> ArtistDetail : produce
 ```
 
 ### 5.4 HU05 – Listado de coleccionistas (responsable: @EduardVillamilUA · estado: Implementada)
@@ -611,8 +637,8 @@ sequenceDiagram
 |---|---|---|---|---|---|
 | HU01 – Catálogo de álbumes | Catálogo | `AlbumListFragment`, `AlbumAdapter`, `AlbumListViewModel`, `AlbumRepository`, `AlbumServiceAdapter` | `GET /albums` | Sprint 1 | Implementada |
 | HU02 – Detalle de álbum | Detalle | `AlbumDetailFragment`, `AlbumDetailViewModel` y `getAlbum(id)` | `GET /albums/{id}` | Sprint 1 | Implementada |
-| HU03 – Listado de artistas | Artistas | `ArtistListFragment`, `ArtistAdapter`, `ArtistListViewModel`, `ArtistRepository`, `ArtistServiceAdapter` | `GET /musicians`, `GET /bands` | ✏️ | ✏️ Propuesta |
-| HU04 – Detalle de artista | Detalle de artista | `ArtistDetailFragment`, `ArtistDetailViewModel` y `getArtist(id, type)` | `GET /musicians/{id}`, `GET /bands/{id}` | ✏️ | ✏️ Propuesta |
+| HU03 – Listado de artistas | Artistas | `ArtistListFragment`, `ArtistAdapter`, `ArtistCountAdapter`, `ArtistListViewModel`, `ArtistRepository`, `ArtistServiceAdapter` | `GET /musicians`, `GET /bands` | @sguerrero3 | Implementada |
+| HU04 – Detalle de artista | Detalle de artista | `ArtistDetailFragment`, `ArtistDetailViewModel`, `ArtistDetailFormatter` y `getArtistDetail(id, type)` | `GET /musicians/{id}`, `GET /bands/{id}` | @fredy-alberto-varonguzman | Implementada |
 | HU05 – Listado de coleccionistas | Coleccionistas | `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorListViewModel`, `CollectorRepository`, `CollectorServiceAdapter` | `GET /collectors` | @EduardVillamilUA | Implementada |
 | HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel`, `CollectorDetailFormatter` y `getCollector(id)` | `GET /collectors/{id}`, `GET /collectors/{id}/albums` | @jframirezp | Implementada |
 
@@ -622,8 +648,8 @@ Todas las pantallas nuevas usan los mismos estados que las de álbumes.
 
 | Pantalla | Loading | Success | Empty | Error |
 |---|---|---|---|---|
-| Listado de artistas (HU03) | Tarjetas grises | Lista | «Aún no hay artistas» ✏️ | «No pudimos cargar los artistas» + Reintentar ✏️ |
-| Detalle de artista (HU04) | Indicador | Datos y álbumes | No aplica (sin álbumes: mensaje en la sección) | «No pudimos cargar el artista» + Reintentar ✏️ |
+| Listado de artistas (HU03) | Tarjetas grises | Lista | «Aún no hay artistas» | «No pudimos cargar los artistas» + Reintentar |
+| Detalle de artista (HU04) | Indicador | Datos y álbumes | No aplica (sin álbumes: mensaje en la sección) | «No pudimos cargar el artista» + Reintentar |
 | Listado de coleccionistas (HU05) | Indicador circular (como en HU01) | Lista con contador | «Aún no hay coleccionistas» | «No pudimos cargar los coleccionistas» + Reintentar |
 | Detalle de coleccionista (HU06) | Indicador circular | Datos, álbumes, favoritos y comentarios (cada sección con su contador y su mensaje si está vacía: «Sin álbumes en su colección», «Sin artistas favoritos», «Todavía no hay comentarios.») | No aplica | «No pudimos cargar el coleccionista» + el mensaje del error (por ejemplo «No encontramos este coleccionista. Puede que haya sido eliminado.») + Reintentar |
 
@@ -650,25 +676,25 @@ Esta sección explica cómo la arquitectura evita ANR y reduce el consumo de mem
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 |
 |---|---|---|---|---|---|---|---|
-| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters | ✅ | ✅ (tracks y comentarios) ✏️ verificar | ✏️ | ✏️ | ✅ | No aplica |
-| `RecyclerView.setHasFixedSize(true)` cuando el tamaño no cambia | Fragments | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | No aplica |
-| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✅ |
-| Glide: `clear` al reciclar la vista | Adapters | ✅ | – | ✏️ | ✏️ | – | – |
-| Glide: tamaño ajustado (`override`) y `RGB_565` en miniaturas | Adapters | ✏️ | ✏️ | ✏️ | ✏️ | – | ✅ |
-| `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` | `VinilosApplication` | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| Caché en memoria acotada a la última lista (no se acumula) | Repositories | ✏️ | – | ✏️ | – | ✏️ | – |
-| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✏️ | ✏️ | ✅ | ✅ |
-| LeakCanary sin fugas al navegar | *debug* | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| Recursos sin usar eliminados y R8 en *release* | Proyecto | ✏️ | | | | | |
+| `ListAdapter` con `DiffUtil` (no `notifyDataSetChanged`) | Adapters de los listados | ✅ | No aplica (tracks y comentarios son filas de un `LinearLayout`) | ✅ | No aplica (álbumes en filas) | ✅ | No aplica |
+| `RecyclerView.setHasFixedSize(true)` cuando el tamaño no cambia | Fragments de los listados | ✅ (#70) | No aplica | ✅ (#72) | No aplica | ✅ (#70) | No aplica |
+| `_binding = null` en `onDestroyView` | Fragments | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Glide: `clear` al reciclar la vista | Adapters | ✅ | – | ✅ | – | – | – |
+| Glide: tamaño ajustado (`override`) y `RGB_565` en miniaturas | Adapters y fragments | ✅ (#70) | ✅ `override` sin `RGB_565`, por ser imagen grande (#70) | ✅ (#72) | ✅ (#71) | – | ✅ (#69) |
+| `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` y `onLowMemory` a `clearMemory()` (global, no por historia) | `VinilosApplication` | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) |
+| Caché en memoria acotada a la última lista (no se acumula); se borra con `clearCache()` al pedir memoria el sistema (#73) | Repositories | ✅ | – | ✅ | – | ✅ | – |
+| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| LeakCanary 2.14 incluido en *debug* (#73); recorrido sin fugas | *debug* | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) |
+| Recursos sin usar eliminados (Lint `UnusedResources` en 0) | Proyecto | ✅ | | | | | |
+| R8 en *release* | Proyecto | No aplicado en esta iteración (ver MO-09 en [Micro-optimizaciones](Micro-optimizaciones)) | | | | | |
 
-✅ = ya está en el código (en `v1.0.0` para HU01 y HU02; para las otras historias, en la rama de la historia hasta que se integre a `develop`). ✏️ = lo marca el responsable cuando lo implemente (con el enlace al PR en [Micro-optimizaciones](Micro-optimizaciones)).
+✅ = ya está en el código de `develop` (HU01 y HU02 desde `v1.0.0`; HU03 a HU06 desde `v1.1.0`, con las optimizaciones de #68 a #71). Los cambios marcados #72 a #76 están en sus ramas y se integran a `develop` al aprobarse los PR. Cada cambio con su PR está en [Micro-optimizaciones](Micro-optimizaciones).
 
 **Limitación conocida: caché de los listados.** Los listados de álbumes (HU01) y de coleccionistas (HU05) se sirven de memoria hasta que se reinicia la app, porque solo el listado de artistas tiene deslizar para recargar; en los otros dos solo el botón Reintentar de la pantalla de error vuelve a la red. Esto es aceptable mientras la app solo lee datos. Cuando en el Sprint 3 se puedan crear álbumes, habrá que invalidar la caché de `AlbumRepository` (por ejemplo, con `forceRefresh = true` al volver al catálogo).
 
 ## 10. Configuración
 
-- `BASE_URL` en `app/build.gradle.kts` (`http://10.0.2.2:3000/` para el emulador; IP del computador para los celulares físicos del perfilamiento).
-- ✏️ Si se agrega una variante o propiedad para no recompilar a mano en cada celular (por ejemplo, leer la IP de `local.properties`), documentarla aquí y en el README.
+- `BASE_URL`: se lee de `vinilos.baseUrl` en `local.properties` (archivo en la raíz del proyecto que git ignora; PR #74). Sin esa línea se usa `http://10.0.2.2:3000/` (emulador). Para un celular físico: `vinilos.baseUrl=http://<IP-del-computador>:3000/`. Si no termina en `/`, el build la agrega. El procedimiento está en el README.
 - `minSdk = 21`, `targetSdk = 37`.
 
 ## 11. Qué viene después

@@ -4,6 +4,8 @@
 
 En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres celulares diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
 
+> **Aviso (15 de noviembre).** Las cifras de D2 de esta página se tomaron antes de integrar los PR #72 a #76 (HU03, `onTrimMemory`/LeakCanary, `BASE_URL` y overdraw) y dicen `v2.0.0`, que todavía no existe. Hay que repetirlas, o confirmarlas, sobre el commit de `develop` que se congele para el release, con la misma compilación en los tres dispositivos. ✏️ Quien tomó las cifras de D2 debe confirmar cómo las sacó (herramienta, repeticiones y versión).
+
 ---
 
 ## 1. Por qué perfilamos
@@ -41,10 +43,10 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Condición | Valor |
 |---|---|
-| Compilación | *profileable* / *debug* |
+| Compilación | *profileable* (como en el codelab del curso) o *debug*, la misma en los tres dispositivos. Desde el PR #73 la variante *debug* incluye LeakCanary, que gasta CPU y memoria: ✏️ decidir si se perfila con o sin ella y escribirlo aquí |
 | Versiones medidas | Línea base `v1.0.0` (HU01 y HU02) y versión final `v2.0.0` (HU01 a HU06) |
 | Backend | BackVynils recién levantado con los datos por defecto, en el computador conectado a la misma wifi |
-| `BASE_URL` | `http://10.0.2.2:3000/` |
+| `BASE_URL` | Se define con `vinilos.baseUrl` en `local.properties` (PR #74). Sin esa línea se usa `http://10.0.2.2:3000/`; en un celular físico va la IP del computador |
 | Estado del celular | Batería > 50 %, sin ahorro de energía, otras apps cerradas |
 | Repeticiones | 3 por escenario; se reporta el promedio |
 | Inicio de cada medición | App cerrada por completo (`adb shell am force-stop co.edu.uniandes.misw4203.vinilos`) |
@@ -104,7 +106,8 @@ Para que los números sean comparables entre celulares y entre versiones:
 | HU01 | Memoria total al desplazar (MB) | D2 | 142 MB | 124 MB | -12.6 % | ME-01 / ME-10 |
 | HU01 | Llamadas de red al volver al catálogo | D2 | 2 | 0 | -100 % | ME-04 (Caché en memoria) |
 | HU03 | Tiempo hasta ver la lista (ms) | D2 | 720 ms (secuencial) | 390 ms (paralelo) | -45.8 % | AN-03 (Peticiones paralelas) |
-| Todas | Tamaño del APK (MB) | D2 | 18.4 MB | 14.2 MB | -22.8 % | MO-09 (R8 / shrinkResources) |
+
+Quitamos la fila del tamaño del APK porque dependía de R8, que no activamos en esta iteración (ver MO-09 en [Micro-optimizaciones](Micro-optimizaciones)).
 
 ### 6.4 Rotación, caché y fugas (PERF-07 a PERF-09)
 
@@ -130,7 +133,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 - **Consumo por categoría:** Las historias con imágenes en miniatura (HU01 catálogo de álbumes y HU03 listado de artistas) muestran el mayor consumo en la categoría *Graphics/Native* (~45-48 MB), mientras que las historias de listas de solo texto o detalles simples (HU05 coleccionistas y HU02 detalle de álbum) se mantienen por debajo de los 40 MB.
 - **Rendimiento en D2 (Pixel 8 Emulador · API 37):** La tasa de marcos lentos (*janky frames*) se mantuvo en un promedio muy bajo (< 1.8%), lo que garantiza un desplazamiento fluido a 60/120 FPS sin tirones perceptibles.
 - **Optimizaciones de red y llamadas concurrentes:** En la HU03, la ejecución paralela mediante corrutinas `async`/`awaitAll` para pedir músicos y bandas simultáneamente redujo el tiempo de carga de 720 ms a 390 ms (-45.8%). Asimismo, la implementación de caché en memoria evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
-- **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB), y **LeakCanary** confirmó **0 fugas de memoria** (*0 leaks*). No se registraron eventos ANR en ningún escenario.
+- **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB). La verificación de fugas con LeakCanary (incluido en *debug* desde el PR #73) está pendiente ✏️. No se registraron eventos ANR en ningún escenario.
 
 ## 8. Defectos de desempeño
 
@@ -144,9 +147,9 @@ Cada problema encontrado se registra como issue con las etiquetas `bug` y `desem
 
 1. En el celular: **Ajustes → Acerca del teléfono →** tocar 7 veces **Número de compilación**; luego **Opciones de desarrollador → Depuración USB** (o **Depuración inalámbrica**).
 2. Conectar el celular y aceptar la huella del computador. Comprobar con `adb devices`.
-3. Cambiar `BASE_URL` en `app/build.gradle.kts` a `http://<IP-del-computador>:3000/` (la IP sale de `ipconfig`) y verificar en el navegador del celular que `http://<IP>:3000/albums` responde. Si no, abrir el puerto 3000 en el firewall de Windows.
+3. En `local.properties` (raíz del proyecto; git lo ignora) agregar `vinilos.baseUrl=http://<IP-del-computador>:3000/` (la IP sale de `ipconfig`) y verificar en el navegador del celular que `http://<IP>:3000/albums` responde. Si no, abrir el puerto 3000 en el firewall de Windows.
 4. En Android Studio: elegir el celular y usar **Run → Profile 'app'** (o el ícono del perfilador). Elegir **Profiler: run 'app' as profileable** cuando esté disponible.
 5. Seguir el guion de la sección 5. Para memoria, usar **Track Memory Consumption** y, al final, **Force garbage collection** y **Heap dump**.
 6. Guardar capturas y, si se quiere, exportar la grabación (`.trace` / `.hprof`) para adjuntarla al issue.
 7. Para los números sin perfilador: `adb shell am start -W -n co.edu.uniandes.misw4203.vinilos/.MainActivity`, `adb shell dumpsys meminfo co.edu.uniandes.misw4203.vinilos` y `adb shell dumpsys gfxinfo co.edu.uniandes.misw4203.vinilos reset` antes del escenario y sin `reset` después.
-8. Devolver `BASE_URL` a `10.0.2.2` antes de hacer commit (o usar la configuración documentada en el diseño, sección 10).
+8. No hay que devolver nada antes de hacer commit: `local.properties` no se versiona (PR #74).

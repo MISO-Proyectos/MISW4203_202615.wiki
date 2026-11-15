@@ -306,7 +306,7 @@ Evidencia: captura, video o captura del perfilador
 |---|---|---|---|---|
 | CP-HU03-01 | Ir a «Artistas» desde la barra inferior | A | Se ve la lista con al menos un artista | Pendiente |
 | CP-HU03-02 | Ver un músico y una banda en la lista | A | Aparecen «Rubén Blades Bellido de Luna» y «Queen» | Pendiente |
-| CP-HU03-03 | Tocar un artista | A | Se abre su detalle (HU04) | Pendiente |
+| CP-HU03-03 | Tocar un artista | A | Se abre su detalle (HU04) | Pasó (emulador API 37, 15 nov., con la prueba corregida en #76) |
 | CP-HU03-04 | Título de la pantalla | A | La barra superior dice «Artistas» ✏️ | Pendiente |
 | CP-HU03-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pendiente |
 | CP-HU03-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pendiente |
@@ -412,10 +412,15 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 ### 13.1 Resumen por ciclo
 
+**Pruebas unitarias (15 nov. 2026, `testDebugUnitTest`):** 138 de 138 pasan con #72 a #76 integrados (136 antes). Se eliminó 1 plantilla (`ExampleUnitTest`) y se agregaron 3 pruebas de `clearCache()` de los repositorios (#73).
+
+**Análisis estático (`lintDebug`):** 0 errores; de 36 a 34 advertencias y `Overdraw` de 3 a 0. Detalle en [Micro-optimizaciones](Micro-optimizaciones).
+
+
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
 | ✏️ | Emulador API 22 | ✏️ | ✏️ | ✏️ | ✏️ |
-| ✏️ | Emulador API 37 | ✏️ | ✏️ | ✏️ | ✏️ |
+| 15 nov. 2026 | Emulador API 37, con #72 a #76 integrados en una prueba local | 38 de 38 pasan (antes de #76 pasaban 36 de 37 y fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
 | ✏️ | D1 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D3 | ✏️ | ✏️ | ✏️ | ✏️ |
@@ -427,8 +432,8 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | AlbumCatalogE2ETest | (9 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso)) | CP-HU01 | ✏️ | ✏️ |
 | RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | ✏️ | ✏️ |
 | AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | ✏️ | ✏️ |
-| ✏️ ArtistListE2ETest | ✏️ | CP-HU03-xx | ✏️ | ✏️ |
-| ✏️ ArtistDetailE2ETest | ✏️ | CP-HU04-xx | ✏️ | ✏️ |
+| ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | ✏️ | Pasaron (15 nov.) |
+| ArtistDetailE2ETest | 4 pruebas de la HU04 | CP-HU04-01 a 05 | ✏️ | Pasaron (15 nov.) |
 | CollectorListE2ETest | 5 pruebas: lista, datos de la tarjeta, toque, título y contador | CP-HU05-01 a 04 y 09 | Pasaron 5 de 5 | Pasaron 5 de 5 |
 | CollectorTest | 6 pruebas unitarias de `Collector.initials` | CP-HU05-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
@@ -446,7 +451,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 |---|---|---|---|
 | HU05: ninguno | – | Con los casos ejecutados no encontramos defectos en el listado de coleccionistas | – |
 | HU06: ninguno | – | Con los casos ejecutados no encontramos defectos en el detalle de un coleccionista | – |
-| ✏️ | #__ | ✏️ | ✏️ |
+| HU03: la prueba CP-HU03-03 estaba desactualizada | PR #76 | Esperaba el aviso «el detalle del artista estará disponible muy pronto», pero desde la HU04 al tocar un artista se abre su detalle. Ya fallaba en `develop`, no por las optimizaciones | Se actualizó la prueba (ahora `tocar_un_artista_abre_su_detalle`, que revisa el nombre en el detalle) y se borró el string `artist_detail_coming_soon`, que ya no se usaba |
 
 ### 13.4 Capturas
 

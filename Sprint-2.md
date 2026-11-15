@@ -103,8 +103,8 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | ✏️ |
 | S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | ✏️ | ✏️ | ✏️ | ✏️ |
 | S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | Felipe | 4 | #62 | En revisión (PR #68) |
-| S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | ✏️ | #63 | Sin iniciar |
+| S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | Felipe | 4 | #62 | Terminada (PR #68) |
+| S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | ✏️ | #63 | En revisión: PR #69, #70 y #71 integrados; #72 a #76 pendientes de aprobación |
 | S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | ✏️ | #64 | Sin iniciar |
 | S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | ✏️ | #65 | Sin iniciar |
 | S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | ✏️ | #66 | Sin iniciar |
