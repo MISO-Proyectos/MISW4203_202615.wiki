@@ -167,7 +167,7 @@ erDiagram
 | Cable USB o depuración inalámbrica | Conectar los celulares al perfilador |
 | Android Studio Profiler (CPU, Memory, Network, Energy) | Perfilamiento |
 | Android Lint (y ✏️ SonarQube/SonarLint si se usa) | Micro-optimizaciones |
-| LeakCanary (solo *debug*) | Detectar fugas de memoria |
+| LeakCanary (solo *debug*) | Apoyo en desarrollo para detectar fugas; la verificación se hace con el Profiler |
 | GitHub | Código, defectos, resultados y wiki |
 
 #### Restricciones
@@ -412,7 +412,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 ### 13.1 Resumen por ciclo
 
-**Pruebas unitarias (15 nov. 2026, `testDebugUnitTest`):** 138 de 138 pasan con #72 a #76 integrados (136 antes). Se eliminó 1 plantilla (`ExampleUnitTest`) y se agregaron 3 pruebas de `clearCache()` de los repositorios (#73).
+**Pruebas unitarias (15 nov. 2026, `testDebugUnitTest`, `develop` en `ae08362`):** 138 de 138 pasan con #72 a #76 (136 antes). Se eliminó 1 plantilla (`ExampleUnitTest`) y se agregaron 3 pruebas de `clearCache()` de los repositorios (#73).
 
 **Análisis estático (`lintDebug`):** 0 errores; de 36 a 34 advertencias y `Overdraw` de 3 a 0. Detalle en [Micro-optimizaciones](Micro-optimizaciones).
 
@@ -420,7 +420,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
 | ✏️ | Emulador API 22 | ✏️ | ✏️ | ✏️ | ✏️ |
-| 15 nov. 2026 | Emulador API 37, con #72 a #76 integrados en una prueba local | 38 de 38 pasan (antes de #76 pasaban 36 de 37 y fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
+| 15 nov. 2026 | Emulador API 37 (AVD «Reciente», 4 GB de RAM), `develop` en `ae08362` con #68 a #76 | 37 de 37 pasan, según el reporte HTML (antes de #76 fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
 | ✏️ | D1 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D3 | ✏️ | ✏️ | ✏️ | ✏️ |

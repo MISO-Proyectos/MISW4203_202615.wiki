@@ -12,7 +12,7 @@ El efecto de los cambios se mide en [Perfilamiento](Perfilamiento). El diseño q
 
 Cada fila de las tablas termina con el PR que hizo el cambio. ✏️ = lo completa quien hizo el cambio.
 
-**PR de la iteración (estado al 15 de noviembre):**
+**PR de la iteración (estado al 15 de noviembre, ya integrados todos):**
 
 | PR | Qué incluye | Estado |
 |---|---|---|
@@ -20,13 +20,13 @@ Cada fila de las tablas termina con el PR que hizo el cambio. ✏️ = lo comple
 | #69 | Micro-optimizaciones y memoria de HU06 | Integrado en `develop` |
 | #70 | Micro-optimizaciones y memoria de HU01, HU02 y HU05 | Integrado en `develop` |
 | #71 | Micro-optimizaciones y memoria de HU04 | Integrado en `develop` |
-| #72 | Micro-optimizaciones y memoria de HU03 | Pendiente de aprobación ✏️ |
-| #73 | `onTrimMemory`/`onLowMemory`, `clearCache()` en los repositorios y LeakCanary en *debug* | Pendiente de aprobación ✏️ |
-| #74 | `BASE_URL` se lee de `local.properties` | Pendiente de aprobación ✏️ |
-| #75 | Overdraw de `activity_main` y `fragment_role_selection`; plantillas de prueba eliminadas | Pendiente de aprobación ✏️ |
-| #76 | Prueba de Espresso de artistas desactualizada desde la HU04 | Pendiente de aprobación ✏️ |
+| #72 | Micro-optimizaciones y memoria de HU03 | Integrado en `develop` |
+| #73 | `onTrimMemory`/`onLowMemory`, `clearCache()` en los repositorios y LeakCanary en *debug* | Integrado en `develop` |
+| #74 | `BASE_URL` se lee de `local.properties` | Integrado en `develop` |
+| #75 | Overdraw de `activity_main` y `fragment_role_selection`; plantillas de prueba eliminadas | Integrado en `develop` |
+| #76 | Prueba de Espresso de artistas desactualizada desde la HU04 | Integrado en `develop` |
 
-Cuando un PR se integre, se cambia su estado a «Integrado en `develop`».
+Los PR #68 a #76 ya están integrados en `develop`.
 
 ---
 
@@ -67,7 +67,7 @@ Lo que ya hace bien `v1.0.0` (revisado en el código):
 
 Lo que falta (punto de partida de este sprint): R8 desactivado en *release* (`optimization { enable = false }`), sin `Dispatchers` explícitos para la conversión de datos, sin caché en memoria, Glide sin tamaño de destino ni `RGB_565`, sin `onTrimMemory`, sin StrictMode ni LeakCanary, y plantillas sin usar (`ExampleUnitTest`, `ExampleInstrumentedTest`, recursos de la plantilla).
 
-**Estado al 15 de noviembre.** Con los PR #68 a #76 quedaron hechos: `Dispatchers` explícitos y caché en memoria (#68), Glide con tamaño y `RGB_565` (#69, #70, #71 y #72), `onTrimMemory`/`onLowMemory` y LeakCanary en *debug* (#73), StrictMode (#68) y plantillas sin uso eliminadas (#75). **R8 sigue desactivado:** no se aplicó en esta iteración porque el APK que se entrega es de tipo *debug*, donde R8 no actúa, y activarlo exige reglas *keep* para Gson (ver MO-09).
+**Estado al 15 de noviembre.** Con los PR #68 a #76, ya integrados en `develop`, quedaron hechos: `Dispatchers` explícitos y caché en memoria (#68), Glide con tamaño y `RGB_565` (#69, #70, #71 y #72), `onTrimMemory`/`onLowMemory` y LeakCanary en *debug* (#73), StrictMode (#68) y plantillas sin uso eliminadas (#75). **R8 sigue desactivado:** no se aplicó en esta iteración porque el APK que se entrega es de tipo *debug*, donde R8 no actúa, y activarlo exige reglas *keep* para Gson (ver MO-09).
 
 ## 3. Micro-optimizaciones (Lint / SonarQube)
 
@@ -91,7 +91,7 @@ Lint sobre la rama `feature/S2-T6-microopt-HU06` (`lintDebug`): de 46 a 42 adver
 
 Lint sobre la rama `feature/S2-T6-microopt-HU01-HU02-HU05` (`lintDebug`, partiendo de `develop` con el PR #69): de 36 a 32 advertencias y 0 errores. Las de HU01, HU02 y HU05 pasan de 4 a 0 (3 `Overdraw` y 1 `SetTextI18n`). Las 32 que quedan son de otras historias o transversales (versiones de dependencias, `UseTomlInstead`, `Overdraw` de HU03, HU04 y de las pantallas de rol y principal, y la configuración de red).
 
-Lint sobre `develop` con las ramas #72 a #75 integradas (`lintDebug`, prueba local del 15 de noviembre): de 36 a 34 advertencias y 0 errores. `Overdraw` pasa de 3 a 0 (HU03, pantalla principal y selección de rol). El total baja 2 y no 3 porque LeakCanary agrega 1 aviso de `UseTomlInstead`. Las 34 que quedan son: 10 `GradleDependency`, 3 `NewerVersionAvailable` y 1 `AndroidGradlePluginVersion` (versiones de dependencias, que no se actualizaron para no cambiar el comportamiento), 16 `UseTomlInstead`, 2 `UnusedAttribute` (por el `minSdk`), 1 `InsecureBaseConfiguration` (el tráfico sin cifrar hace falta para llegar al backend en la red local) y 1 `Typos` (falso positivo en español). El efecto de cada rama por separado solo se midió en #75 (`Overdraw` de 3 a 1).
+Lint sobre `develop` en `ae08362` con #72 a #76 integrados (`lintDebug`, 15 de noviembre): de 36 a 34 advertencias y 0 errores. `Overdraw` pasa de 3 a 0 (HU03, pantalla principal y selección de rol). El total baja 2 y no 3 porque LeakCanary agrega 1 aviso de `UseTomlInstead`. Las 34 que quedan son: 10 `GradleDependency`, 3 `NewerVersionAvailable` y 1 `AndroidGradlePluginVersion` (versiones de dependencias, que no se actualizaron para no cambiar el comportamiento), 16 `UseTomlInstead`, 2 `UnusedAttribute` (por el `minSdk`), 1 `InsecureBaseConfiguration` (el tráfico sin cifrar hace falta para llegar al backend en la red local) y 1 `Typos` (falso positivo en español). El efecto de cada rama por separado solo se midió en #75 (`Overdraw` de 3 a 1).
 
 Otras micro-optimizaciones de código (no necesariamente marcadas por Lint):
 
@@ -131,9 +131,9 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | ME-02 | HU02, HU04 | Glide en el detalle con `override` al tamaño de la vista; en HU04 las carátulas de los álbumes del artista también usan `RGB_565`. No se usa `thumbnail()` | Fragments de detalle | No se midió de forma aislada | Eduard (HU02) y Fredy (HU04) | #70, #71 |
 | ME-03 | Todas | `onTrimMemory(level)`: `Glide.get(this).trimMemory(level)` y, desde `TRIM_MEMORY_BACKGROUND`, `clearCache()` de los tres repositorios. `onLowMemory`: `Glide.get(this).clearMemory()` y `clearCache()`. No crea el `AppContainer` si todavía no existe | `VinilosApplication` y los tres repositorios | 3 pruebas unitarias de `clearCache` (138 unitarias en verde). Prueba manual del 15 de noviembre en el emulador API 37: con la app en segundo plano, `am send-trim-memory BACKGROUND` no la cierra y el proceso sigue vivo | Eduard | #73 |
 | ME-04 | HU01, HU03, HU05 | Caché en memoria de la última lista en el repositorio (una sola referencia, se reemplaza al recargar; `forceRefresh` fuerza la red y un fallo no se guarda). Los detalles no se cachean. Desde #73 la caché se borra con `clearCache()` cuando el sistema pide memoria | `AlbumRepository`, `ArtistRepository`, `CollectorRepository` | `RepositoryCacheTest`. Llamadas de red evitadas: ver [Perfilamiento](Perfilamiento) (PERF-08) | Felipe | #68, #73 |
-| ME-05 | Todas | `_binding = null` en `onDestroyView` en todos los fragments y `adapter = null` del `RecyclerView` en los tres listados | `ui.albums`, `ui.artists`, `ui.collectors`, `ui.role` | Revisión de código. La verificación con LeakCanary está pendiente (PERF-09) | Cada responsable de su historia | #54, #56, #57, #58 |
-| ME-06 | Todas | Ningún ViewModel ni repositorio guarda un `Context` de actividad, una vista o un *binding* | Todas | Revisión de código: no hay referencias a `Context`, vistas ni *binding* en `ui/*ViewModel` ni en `data.repository`. LeakCanary pendiente (PERF-09) | – | – |
-| ME-07 | Todas | LeakCanary 2.14 en *debug*: se incluye como `debugImplementation`. Pendiente navegar todas las pantallas y rotar para ver si reporta fugas | `app/build.gradle.kts` | Fugas encontradas: pendiente (PERF-09). ✏️ Decidir y escribir en [Perfilamiento](Perfilamiento) si se perfila con o sin LeakCanary | Eduard | #73 |
+| ME-05 | Todas | `_binding = null` en `onDestroyView` en todos los fragments y `adapter = null` del `RecyclerView` en los tres listados | `ui.albums`, `ui.artists`, `ui.collectors`, `ui.role` | Revisión de código. La verificación de fugas con el Profiler (*Force GC* y *heap dump*) está pendiente (PERF-09) | Cada responsable de su historia | #54, #56, #57, #58 |
+| ME-06 | Todas | Ningún ViewModel ni repositorio guarda un `Context` de actividad, una vista o un *binding* | Todas | Revisión de código: no hay referencias a `Context`, vistas ni *binding* en `ui/*ViewModel` ni en `data.repository`. verificación con el Profiler pendiente (PERF-09) | – | – |
+| ME-07 | Todas | LeakCanary 2.14 en *debug*: se incluye como `debugImplementation`, como apoyo en desarrollo. Pendiente navegar todas las pantallas y rotar para ver si avisa de fugas | `app/build.gradle.kts` | Fugas encontradas: pendiente (PERF-09). La medición oficial de fugas se hace con el Profiler, como en el curso (ver [Perfilamiento](Perfilamiento)) | Eduard | #73 |
 | ME-08 | Todas | R8 / `shrinkResources` (MO-09) | – | **No aplicado en esta iteración** (ver MO-09) | – | – |
 | ME-10 | HU01 | Glide de las carátulas del catálogo con `override(coverSize)` al tamaño de la vista (76 dp) y `format(DecodeFormat.PREFER_RGB_565)` | `AlbumAdapter` | No se midió de forma aislada | Eduard | #70 |
 | ME-11 | HU02 | Glide de la carátula grande del detalle con `override` a 232 dp, sin `RGB_565` para no perder calidad en una imagen grande. La petición se ata a la vista (`Glide.with(binding.albumCover)`) y no al fragment, para que se cancele al destruir la vista | `AlbumDetailFragment` | No se midió de forma aislada | Eduard | #70 |

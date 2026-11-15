@@ -4,7 +4,7 @@
 
 En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres celulares diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
 
-> **Aviso (15 de noviembre).** Las cifras de D2 de esta página se tomaron antes de integrar los PR #72 a #76 (HU03, `onTrimMemory`/LeakCanary, `BASE_URL` y overdraw) y dicen `v2.0.0`, que todavía no existe. Hay que repetirlas, o confirmarlas, sobre el commit de `develop` que se congele para el release, con la misma compilación en los tres dispositivos. ✏️ Quien tomó las cifras de D2 debe confirmar cómo las sacó (herramienta, repeticiones y versión).
+> **Aviso (15 de noviembre).** Las cifras de D2 de esta página se tomaron antes de integrar los PR #72 a #76 (HU03, `onTrimMemory`/LeakCanary, `BASE_URL` y overdraw) y dicen `v2.0.0`, que todavía no existe. Hay que repetirlas, o confirmarlas, sobre el commit de `develop` que congelamos para el release (`ae08362`), con la misma compilación en los tres dispositivos. ✏️ Quien tomó las cifras de D2 debe confirmar cómo las sacó (herramienta, repeticiones y versión).
 
 ---
 
@@ -34,7 +34,8 @@ Los datos salen de **Ajustes → Acerca del teléfono** o de `adb shell getprop 
 | `adb shell am start -W` | Tiempo de arranque en frío (`TotalTime`) |
 | `adb shell dumpsys gfxinfo co.edu.uniandes.misw4203.vinilos` | Cuadros dibujados y cuadros lentos (*janky frames*) al desplazar |
 | `adb shell dumpsys meminfo co.edu.uniandes.misw4203.vinilos` | Memoria total (PSS) para comparar sin el perfilador |
-| LeakCanary | Fugas de memoria |
+| Android Studio Profiler – *Force GC* y *Capture Heap Dump* | Revisar si hay fugas (como en el material del curso): rotar la pantalla varias veces, forzar el GC y ver si la memoria baja; si no baja, tomar el *heap dump* y buscar fugas de Activity/Fragment |
+| LeakCanary (solo *debug*) | Apoyo en desarrollo: avisa si una pantalla destruida sigue en memoria. No se usa como medición oficial |
 | Logcat (filtro `ANR`, `StrictMode`) | ANR y violaciones en el hilo principal |
 
 ## 4. Condiciones de medición
@@ -43,7 +44,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Condición | Valor |
 |---|---|
-| Compilación | *profileable* (como en el codelab del curso) o *debug*, la misma en los tres dispositivos. Desde el PR #73 la variante *debug* incluye LeakCanary, que gasta CPU y memoria: ✏️ decidir si se perfila con o sin ella y escribirlo aquí |
+| Compilación | La misma en los tres dispositivos: la variante *debug* de `develop`, ejecutada con **Run as profileable** como en el codelab del curso. Esa variante trae LeakCanary desde el PR #73, así que la CPU y la memoria salen algo más altas que en un uso normal. Como los tres dispositivos usan la misma compilación, las cifras se pueden comparar entre sí |
 | Versiones medidas | Línea base `v1.0.0` (HU01 y HU02) y versión final `v2.0.0` (HU01 a HU06) |
 | Backend | BackVynils recién levantado con los datos por defecto, en el computador conectado a la misma wifi |
 | `BASE_URL` | Se define con `vinilos.baseUrl` en `local.properties` (PR #74). Sin esa línea se usa `http://10.0.2.2:3000/`; en un celular físico va la IP del computador |
@@ -64,7 +65,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 | PERF-06 | HU06 | Abrir Manolo Bellon y Jaime Monsalve → volver | Memoria, red, fugas |
 | PERF-07 | Todas | Rotar la pantalla 5 veces en cada listado | Memoria (no debe crecer), que no se repitan las llamadas de red |
 | PERF-08 | Todas | Volver a un listado ya visitado (caché) | Llamadas de red evitadas |
-| PERF-09 | Todas | Recorrido completo de las 6 historias durante 3 minutos y luego **Force GC** | Memoria final frente a la inicial (detección de fugas) |
+| PERF-09 | Todas | Recorrido completo de las 6 historias durante 3 minutos y luego **Force GC** | Memoria final frente a la inicial. Si no baja tras *Force GC*, *heap dump* para buscar fugas de Activity/Fragment |
 
 ## 6. Resultados
 
@@ -111,7 +112,7 @@ Quitamos la fila del tamaño del APK porque dependía de R8, que no activamos en
 
 ### 6.4 Rotación, caché y fugas (PERF-07 a PERF-09)
 
-| Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas de LeakCanary |
+| Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas (Profiler / *heap dump*) |
 |---|---|---|---|---|---|---|
 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
 | D2 | 115 MB | 118 MB | No | 3 (Catálogo, Artistas, Coleccionistas) | 112 MB / 115 MB | 0 |

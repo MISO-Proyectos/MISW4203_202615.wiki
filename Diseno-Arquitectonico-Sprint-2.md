@@ -4,7 +4,7 @@
 
 Esta página continúa el [diseño del Sprint 1](Diseno-Arquitectonico) y lo amplía a las seis historias implementadas al cierre de la iteración 2 (HU01 a HU06). Además documenta las decisiones de diseño para el **desempeño**: hilos y corrutinas para evitar ANR, uso de memoria y micro-optimizaciones.
 
-> **Estado del diseño.** Las seis historias están implementadas: HU01 y HU02 en `v1.0.0`, HU03 a HU06 en `v1.1.0`, y las optimizaciones de desempeño en los PR #68 a #71 (ya en `develop`) y #72 a #76 (pendientes de aprobación al 15 de noviembre). Los diagramas de clases los revisamos contra el código de `develop` (nombres reales de clases, métodos y estados), porque el diseño y el código tienen que coincidir.
+> **Estado del diseño.** Las seis historias están implementadas: HU01 y HU02 en `v1.0.0`, HU03 a HU06 en `v1.1.0`, y las optimizaciones de desempeño en los PR #68 a #76 (todos ya en `develop` al 15 de noviembre). Los diagramas de clases los revisamos contra el código de `develop` (nombres reales de clases, métodos y estados), porque el diseño y el código tienen que coincidir.
 
 ## 1. Decisiones principales
 
@@ -20,10 +20,10 @@ Se mantienen todas las del Sprint 1 (MVVM, Repository, Service Adapter, Kotlin, 
 | Errores comunes | `RepositoryException` y `safeCall` (`data/repository/SafeCall.kt`) compartidos por los tres repositorios. Reemplazan a `AlbumRepositoryException`, `ArtistRepositoryException` y `CollectorRepositoryException`, que se borraron | Evitar código repetido en 3 repositorios | Implementado (PR #68) |
 | Imágenes | Glide con `override` al tamaño de la vista (un solo recurso `dimen` por pantalla), formato `RGB_565` en miniaturas, caché en disco y `clear` al reciclar | Bajar memoria por imagen (una imagen de 800 px en ARGB_8888 ocupa ~2,5 MB) | Implementado (#69, #70 y #71; HU03 en #72) |
 | Ciclo de vida | `repeatOnLifecycle(STARTED)` con `viewLifecycleOwner` y `_binding = null` en `onDestroyView` en todos los fragments | Evitar fugas de vistas y trabajo con la pantalla oculta (ya se usa en HU01 y HU02) | Implementado en las seis historias |
-| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | StrictMode implementado (PR #68). LeakCanary 2.14 en el PR #73 (pendiente de aprobación) |
+| Detección en desarrollo | `StrictMode` en la variante *debug* y LeakCanary como `debugImplementation` | Detectar trabajo en el hilo principal y fugas de memoria antes del perfilamiento | StrictMode implementado (PR #68). LeakCanary 2.14 en el PR #73 (integrado) |
 | Build de release | Activar R8 (`isMinifyEnabled` y `isShrinkResources`) en `release` | APK más pequeño y menos clases cargadas en memoria | No aplicado en esta iteración: el APK que se entrega es *debug*, donde R8 no actúa, y activarlo exige reglas *keep* para Gson |
-| Liberación de memoria | `onTrimMemory` y `onLowMemory` en `VinilosApplication`: Glide libera sus cachés y, desde `TRIM_MEMORY_BACKGROUND`, los repositorios borran la lista guardada con `clearCache()`. No crea el `AppContainer` si todavía no existe | La app reacciona cuando el sistema pide memoria, en vez de esperar a que mate el proceso | Implementado en el PR #73 (pendiente de aprobación) |
-| Dirección del backend | `BASE_URL` se lee de `vinilos.baseUrl` en `local.properties` (no versionado); sin esa línea se usa `http://10.0.2.2:3000/` | Probar en celulares físicos sin editar ni subir archivos del repositorio | Implementado en el PR #74 (pendiente de aprobación) |
+| Liberación de memoria | `onTrimMemory` y `onLowMemory` en `VinilosApplication`: Glide libera sus cachés y, desde `TRIM_MEMORY_BACKGROUND`, los repositorios borran la lista guardada con `clearCache()`. No crea el `AppContainer` si todavía no existe | La app reacciona cuando el sistema pide memoria, en vez de esperar a que mate el proceso | Implementado en el PR #73 (integrado) |
+| Dirección del backend | `BASE_URL` se lee de `vinilos.baseUrl` en `local.properties` (no versionado); sin esa línea se usa `http://10.0.2.2:3000/` | Probar en celulares físicos sin editar ni subir archivos del repositorio | Implementado en el PR #74 (integrado) |
 
 ## 2. Las capas
 
@@ -684,11 +684,11 @@ Esta sección explica cómo la arquitectura evita ANR y reduce el consumo de mem
 | `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` y `onLowMemory` a `clearMemory()` (global, no por historia) | `VinilosApplication` | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) |
 | Caché en memoria acotada a la última lista (no se acumula); se borra con `clearCache()` al pedir memoria el sistema (#73) | Repositories | ✅ | – | ✅ | – | ✅ | – |
 | Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| LeakCanary 2.14 incluido en *debug* (#73); recorrido sin fugas | *debug* | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) |
+| Sin fugas tras el recorrido (se revisa con el Profiler; LeakCanary 2.14 está en *debug* desde #73 como apoyo) | *debug* | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) |
 | Recursos sin usar eliminados (Lint `UnusedResources` en 0) | Proyecto | ✅ | | | | | |
 | R8 en *release* | Proyecto | No aplicado en esta iteración (ver MO-09 en [Micro-optimizaciones](Micro-optimizaciones)) | | | | | |
 
-✅ = ya está en el código de `develop` (HU01 y HU02 desde `v1.0.0`; HU03 a HU06 desde `v1.1.0`, con las optimizaciones de #68 a #71). Los cambios marcados #72 a #76 están en sus ramas y se integran a `develop` al aprobarse los PR. Cada cambio con su PR está en [Micro-optimizaciones](Micro-optimizaciones).
+✅ = ya está en el código de `develop` (HU01 y HU02 desde `v1.0.0`; HU03 a HU06 desde `v1.1.0`, con las optimizaciones de #68 a #71). Cada cambio con su PR está en [Micro-optimizaciones](Micro-optimizaciones).
 
 **Limitación conocida: caché de los listados.** Los listados de álbumes (HU01) y de coleccionistas (HU05) se sirven de memoria hasta que se reinicia la app, porque solo el listado de artistas tiene deslizar para recargar; en los otros dos solo el botón Reintentar de la pantalla de error vuelve a la red. Esto es aceptable mientras la app solo lee datos. Cuando en el Sprint 3 se puedan crear álbumes, habrá que invalidar la caché de `AlbumRepository` (por ejemplo, con `forceRefresh = true` al volver al catálogo).
 
