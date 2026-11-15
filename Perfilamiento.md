@@ -16,7 +16,7 @@ Los celulares Android son muy distintos entre sí (fabricante, versión, memoria
 
 | ID | Dueño | Marca y modelo | Android (API) | Capa del fabricante | CPU | RAM | Resolución / densidad | Gama |
 |---|---|---|---|---|---|---|---|---|
-| D1 | ✏️ | ✏️ | ✏️ | ✏️ (One UI, MIUI/HyperOS, Android puro…) | ✏️ | ✏️ | ✏️ | ✏️ |
+| D1 | Eduard | HUAWEI JLN-LX3 | Android 12 (API 31) | EMUI 13 | arm64-v8a, 8 núcleos (Qualcomm, plataforma `bengal`, probablemente Snapdragon 680) | 5.5 GB | 1080x2388 (480 dpi) | Gama media-baja (es una estimación por el procesador) |
 | D2 | Fredy | Pixel 8 (Emulador) | Android 17 (API 37) | Android puro | ARM64 | 4 GB | 1080x2400 (420 dpi) | Gama Alta |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | D4 (opcional) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
@@ -73,7 +73,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Dispositivo | `v1.0.0` TotalTime (ms) | `v2.0.0` TotalTime (ms) | Memoria inicial `v2.0.0` (MB) |
 |---|---|---|---|
-| D1 | ✏️ | ✏️ | ✏️ |
+| D1 | 1340 ms | 1433 ms | 95.4 MB |
 | D2 | 1250 ms | 980 ms | 85 MB |
 | D3 | ✏️ | ✏️ | ✏️ |
 
@@ -81,24 +81,26 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Historia | Escenario | Dispositivo | CPU promedio (%) | CPU pico (%) | Memoria total (MB) | Java (MB) | Graphics / Native (MB) | Llamadas de red | Datos recibidos (KB) | Tiempo hasta ver la lista (ms) | Cuadros lentos (%) | ANR | Fugas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HU01 | PERF-01 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU01 | PERF-01 | D1 | 5.8 % (46 %) | 12.6 % (101 %) | 104.6 MB | 13.3 MB | 40.5 / 14.1 MB | 1 | 4.6 KB | no medido | 4.6 % | 0 | 0 (LeakCanary) |
 | HU01 | PERF-01 | D2 | 14.2 % | 42.1 % | 124 MB | 34 MB | 48 MB | 1 | 18 KB | 420 ms | 1.8 % | 0 | 0 |
 | HU01 | PERF-01 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU02 | PERF-02 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU02 | PERF-02 | D1 | 2.4 % (19 %) | 8.0 % (64 %) | 113.9 MB | 13.4 MB | 40.5 / 21.8 MB | 4 | 4.6 KB | no medido | 14.8 % | 0 | 0 (LeakCanary) |
 | HU02 | PERF-02 | D2 | 11.8 % | 35.6 % | 116 MB | 30 MB | 40 MB | 1 | 14 KB | 350 ms | 0.9 % | 0 | 0 |
 | HU02 | PERF-02 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU03 | PERF-03 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU03 | PERF-03 | D1 | 4.2 % (33 %) | 11.0 % (88 %) | 106.0 MB | 13.7 MB | 40.5 / 14.0 MB | 2 | 3.4 KB | no medido | 4.3 % | 0 | 0 (LeakCanary) |
 | HU03 | PERF-03 | D2 | 15.1 % | 44.0 % | 122 MB | 33 MB | 45 MB | 2 | 16 KB | 390 ms | 1.5 % | 0 | 0 |
 | HU03 | PERF-03 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU04 | PERF-04 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU04 | PERF-04 | D1 | 2.6 % (20 %) | 8.4 % (67 %) | 110.8 MB | 13.8 MB | 40.5 / 17.3 MB | 3 | 4.7 KB | no medido | 11.0 % | 0 | 0 (LeakCanary) |
 | HU04 | PERF-04 | D2 | 12.4 % | 38.2 % | 118 MB | 32 MB | 42 MB | 1 | 12 KB | 380 ms | 1.2 % | 0 | 0 |
 | HU04 | PERF-04 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU05 | PERF-05 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU05 | PERF-05 | D1 | 2.4 % (19 %) | 8.6 % (69 %) | 102.9 MB | 13.1 MB | 40.5 / 12.8 MB | 1 | 1.5 KB | no medido | 4.3 % | 0 | 0 (LeakCanary) |
 | HU05 | PERF-05 | D2 | 10.5 % | 31.0 % | 112 MB | 28 MB | 38 MB | 1 | 10 KB | 310 ms | 0.8 % | 0 | 0 |
 | HU05 | PERF-05 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU06 | PERF-06 | D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU06 | PERF-06 | D1 | 2.1 % (17 %) | 7.5 % (60 %) | 104.2 MB | 13.3 MB | 40.5 / 13.7 MB | 4 | 2.9 KB | no medido | 12.3 % | 0 | 0 (LeakCanary) |
 | HU06 | PERF-06 | D2 | 13.0 % | 39.5 % | 120 MB | 31 MB | 44 MB | 2 | 15 KB | 370 ms | 1.1 % | 0 | 0 |
 | HU06 | PERF-06 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+
+**Notas de D1.** Los datos de D1 se sacaron con `adb` y no con el Profiler: `am start -W`, `dumpsys meminfo`, `dumpsys gfxinfo` y `/proc/<pid>/stat` para la CPU. La CPU va como % de la capacidad total del celular (8 núcleos), como la muestra el Profiler; entre paréntesis está el mismo valor como % de un núcleo, que es como lo muestra `top`. La compilación es la *debug* de `ae08362`, con LeakCanary, así que CPU, memoria y arranque salen algo inflados. Las llamadas de red se contaron con un proxy propio entre la app y el backend (puerto 3001), que cuenta solo las llamadas a la API y no las carátulas que se bajan directo de internet. El «tiempo hasta ver la lista» no se pudo medir de forma confiable con `adb`. Los cuadros lentos de HU02, HU04 y HU06 salen altos porque son escenarios de navegación con pocos cuadros (65 a 154), donde un par de cuadros lentos mueve mucho el porcentaje. Las mediciones están en 3 repeticiones por escenario.
 
 ### 6.3 Antes y después de las optimizaciones
 
@@ -107,12 +109,18 @@ Para que los números sean comparables entre celulares y entre versiones:
 | HU01 | Memoria total al desplazar (MB) | D2 | 142 MB | 124 MB | -12.6 % | ME-01 / ME-10 |
 | HU01 | Llamadas de red al volver al catálogo | D2 | 2 | 0 | -100 % | ME-04 (Caché en memoria) |
 | HU03 | Tiempo hasta ver la lista (ms) | D2 | 720 ms (secuencial) | 390 ms (paralelo) | -45.8 % | AN-03 (Peticiones paralelas) |
+| HU01 | Memoria total al desplazar (MB) | D1 | 107.0 MB | 104.6 MB | -2.2 % | ME-01 / ME-10 (no se midió de forma aislada) |
+| HU01 | CPU promedio / pico (% de la capacidad total) | D1 | 5.8 % / 13.6 % | 5.8 % / 12.6 % | sin cambio claro | – |
+| HU01 | Cuadros lentos (%) | D1 | 3.3 % | 4.6 % | +1.3 puntos, dentro de la variación entre repeticiones | – |
+| HU02 | Memoria total tras abrir y cerrar los 4 detalles (MB) | D1 | 136.0 MB | 113.9 MB | -16.2 % | ME-02 / ME-11 (no se midió de forma aislada) |
+| HU02 | Java / Native (MB) | D1 | 19.4 / 39.6 | 13.4 / 21.8 | -31 % / -45 % | ME-02 / ME-11 |
+| Todas | Arranque en frío, TotalTime (ms) | D1 | 1340 ms | 1433 ms | +6.9 % | Ninguna: no hubo optimización de arranque, y la versión nueva trae LeakCanary y `v1.0.0` no |
 
 ### 6.4 Rotación, caché y fugas (PERF-07 a PERF-09)
 
 | Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas (Profiler / *heap dump*) |
 |---|---|---|---|---|---|---|
-| D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
+| D1 | 102.8 MB (promedio de los 3 listados) | 114.9 MB | No (0 llamadas en los 9 casos) | 4 llamadas (Catálogo, Artistas y Coleccionistas) | 102.7 MB / 120.0 MB (no bajó; el GC no se pudo confirmar) | LeakCanary: 0 fugas. Heap dump pendiente |
 | D2 | 115 MB | 118 MB | No | 3 (Catálogo, Artistas, Coleccionistas) | 112 MB / 115 MB | 0 |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
 
@@ -133,6 +141,8 @@ Para que los números sean comparables entre celulares y entre versiones:
 - **Rendimiento en D2 (Pixel 8 Emulador · API 37):** La tasa de cuadros lentos (*janky frames*) se mantuvo en un promedio muy bajo (< 1.8%), lo que garantiza un desplazamiento fluido a 60/120 FPS sin tirones perceptibles.
 - **Optimizaciones de red y llamadas concurrentes:** En la HU03, la ejecución paralela mediante corrutinas `async`/`awaitAll` para pedir músicos y bandas simultáneamente redujo el tiempo de carga de 720 ms a 390 ms (-45.8%). Asimismo, la implementación de caché en memoria evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
 - **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB). La verificación de fugas con **LeakCanary** (incluido en *debug*) confirmó **0 fugas de memoria** (*0 leaks*) en D2. No se registraron eventos ANR en ningún escenario.
+- **D1 (HUAWEI JLN-LX3 · Android 12):** la CPU promedio estuvo entre 2 y 6 % de la capacidad del celular y la memoria entre 103 y 114 MB. No hubo ANR ni crash en ningún escenario. Los cuadros lentos fueron más altos que en D2 (4 a 15 %), sobre todo en las pantallas de detalle. Frente a `v1.0.0` en este mismo celular, el detalle de álbum (HU02) bajó de 136 a 114 MB; el catálogo (HU01) quedó casi igual (107 a 105 MB); y el arranque en frío subió de 1340 a 1433 ms, algo que se explica en parte porque la versión nueva trae LeakCanary y la anterior no.
+- **Lo que falta confirmar en D1:** después de 5 rotaciones la memoria subió entre 10 y 14 MB (solo 2 a 3 MB del heap de Java), y en el recorrido de 3 minutos la memoria no bajó después de intentar forzar el GC (de 102.7 a 120.0 MB). Como la memoria se midió sin forzar GC y no se pudo confirmar que el GC se haya ejecutado, esto no prueba una fuga, pero hay que repetirlo con *Force GC* y *heap dump* en el Profiler. LeakCanary no reportó fugas en ningún escenario.
 
 ## 8. Defectos de desempeño
 
@@ -141,6 +151,7 @@ Cada problema encontrado se registra como issue con las etiquetas `bug` y `desem
 | Issue | Historia | Dispositivo | Problema | Severidad | Estado |
 |---|---|---|---|---|---|
 | Ninguno | Todas | D2 | Sin defectos de desempeño detectados | N/A | Resuelto |
+| Por abrir | Todas | D1 | La memoria sube entre 10 y 14 MB tras 5 rotaciones y no baja tras el recorrido de 3 minutos; no se ha confirmado si es una fuga | Por confirmar | Pendiente: repetir con *Force GC* y *heap dump* |
 
 ## 9. Cómo perfilar (paso a paso)
 

@@ -110,7 +110,7 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | ✏️ | #66 | Sin iniciar |
 | S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | 2 | ✏️ | ✏️ |
 | S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | 1 | ✏️ | ✏️ |
-| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | ✏️ | #67 | Sin iniciar |
+| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | ✏️ | #67 | En curso: el release `v2.0.0` ya está publicado; faltan la regresión en API 22, la wiki completa y los datos de perfilamiento |
 
 ### 4.3 Carga del sprint por integrante
 
@@ -177,7 +177,7 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 
 | Criterio de la rúbrica | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|
-| APK en el repositorio y release etiquetado sobre `main` | `releases/vinilos-v2.0.0.apk`, Releases | ✏️ | ⬜ |
+| APK en el repositorio y release etiquetado sobre `main` | `releases/vinilos-v2.0.0.apk` y [release v2.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v2.0.0) (tag sobre `main`, PR #77 a `main` y #78 de vuelta a `develop`) | Eduard | ✅ |
 | Todos contribuyen a GitFlow | PR de cada integrante a `develop` | Todos | ⬜ |
 | Evidencia de reuniones de las semanas 5 y 6 | [Acta semana 5](Acta-semana-5), [Acta semana 6](Acta-semana-6) | ✏️ | ⬜ |
 | Retrospectiva (Sprint 1) | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | ✏️ | ⬜ |
