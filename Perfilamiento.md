@@ -19,7 +19,7 @@ Los celulares Android son muy distintos entre sí (fabricante, versión, memoria
 | D1 | Eduard | HUAWEI JLN-LX3 | Android 12 (API 31) | EMUI 13 | arm64-v8a, 8 núcleos (Qualcomm, plataforma `bengal`, probablemente Snapdragon 680) | 5.5 GB | 1080x2388 (480 dpi) | Gama media-baja (es una estimación por el procesador) |
 | D2 | Fredy | Pixel 8 (Emulador) | Android 17 (API 37) | Android puro | ARM64 | 4 GB | 1080x2400 (420 dpi) | Gama Alta |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| D4 (opcional) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| D4 (opcional) | – | – | – | – | – | – | – | – |
 
 Los datos salen de **Ajustes → Acerca del teléfono** o de `adb shell getprop ro.product.model`, `ro.build.version.release`, `ro.build.version.sdk` y `adb shell cat /proc/meminfo`.
 

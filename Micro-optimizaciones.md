@@ -143,12 +143,12 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 
 | Historia | Micro-optimizaciones | ANR | Memoria | Perfilada en 3 celulares | Responsable |
 |---|---|---|---|---|---|
-| HU01 – Catálogo de álbumes | MO-03, MO-11, MO-13, MO-19, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-01, ME-03, ME-04, ME-10 | ✏️ | Sebastián (PR #70 hecho por Eduard) |
-| HU02 – Detalle de álbum | MO-04, MO-14, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-02, ME-03, ME-11 | ✏️ | Sebastián (PR #70 hecho por Eduard) |
-| HU03 – Listado de artistas | MO-05, MO-11, MO-13, MO-19 | AN-01, AN-02, AN-03, AN-06, AN-07 | ME-01, ME-03, ME-04, ME-05 | ✏️ | Sebastián (PR #72 hecho por Eduard) |
+| HU01 – Catálogo de álbumes | MO-03, MO-11, MO-13, MO-19, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-01, ME-03, ME-04, ME-10 | D1 y D2 (D3 pendiente) | Sebastián (PR #70 hecho por Eduard) |
+| HU02 – Detalle de álbum | MO-04, MO-14, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-02, ME-03, ME-11 | D1 y D2 (D3 pendiente) | Sebastián (PR #70 hecho por Eduard) |
+| HU03 – Listado de artistas | MO-05, MO-11, MO-13, MO-19 | AN-01, AN-02, AN-03, AN-06, AN-07 | ME-01, ME-03, ME-04, ME-05 | D1 y D2 (D3 pendiente) | Sebastián (PR #72 hecho por Eduard) |
 | HU04 – Detalle de artista | MO-06, MO-13, MO-14 | AN-01, AN-02, AN-06, AN-07 | ME-02, ME-03, ME-05, ME-06 | Sí | Fredy |
-| HU05 – Listado de coleccionistas | MO-07, MO-11, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-03, ME-04, ME-05 | ✏️ | Eduard |
-| HU06 – Detalle de coleccionista | MO-08, MO-13, MO-14, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-03, ME-05, ME-06, ME-09 | ✏️ | Felipe |
+| HU05 – Listado de coleccionistas | MO-07, MO-11, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-03, ME-04, ME-05 | D1 y D2 (D3 pendiente) | Eduard |
+| HU06 – Detalle de coleccionista | MO-08, MO-13, MO-14, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-03, ME-05, ME-06, ME-09 | D1 y D2 (D3 pendiente) | Felipe |
 
 Cambios que no son de una sola historia: MO-10 y MO-22 (plantillas y overdraw transversal, #75), ME-07 (LeakCanary, #73) y la configuración de `BASE_URL` con `local.properties` (#74, ver [Perfilamiento](Perfilamiento)). MO-09 y ME-08 (R8) no se aplicaron.
 

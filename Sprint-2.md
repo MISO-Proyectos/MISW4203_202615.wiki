@@ -43,17 +43,17 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 | Reparto | Cada tarea de una historia a una persona distinta | **Cada integrante toma una historia completa** (datos, pantalla, optimización y perfilamiento) | Decisión de la reunión de la semana 5. Reduce las dependencias entre personas que en el Sprint 1 concentraron la integración en el último día |
 | Pruebas | Las prueba alguien distinto a quien hizo la pantalla | Se mantiene la regla con revisión cruzada (ver tabla de la sección 3) | Para no probar el propio trabajo |
 | Trabajo nuevo | No estaba en el Inception | Micro-optimizaciones, ANR, memoria y perfilamiento de **las 6 historias** | Lo pide el enunciado de la iteración 2 |
-| Horas | Ver «Carga por integrante» del Inception (14 a 15 h por persona) | ✏️ Re-estimar con las tareas nuevas de desempeño (sección 4) | |
+| Horas | Ver «Carga por integrante» del Inception (14 a 15 h por persona) | Entre 17 y 25 h por persona con las tareas nuevas de desempeño (sección 4.3) | |
 
 ## 3. Historias y responsables
 
 | Id | Historia | Puntos | Responsable | Prueba (revisión cruzada) | Issue | Rama base |
 |---|---|---|---|---|---|---|
-| HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | ✏️ @usuario | ✏️ #__ | `feature/HU03-...` |
-| HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | ✏️ #__ | `feature/HU04-...` |
+| HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | @fredy-alberto-varonguzman | #3 (tareas #18, #19 y #20) | `feature/HU03` |
+| HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | #4 (tareas #21, #22 y #23) | `feature/HU04` |
 | HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @sguerrero3 | #5 | `feature/HU05-T1-datos-coleccionistas` |
 | HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | @EduardVillamilUA | #6 (tareas #27, #28 y #29) | `feature/HU06-detalle-coleccionista` |
-| HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | ✏️ (repartido o un responsable) | – | ✏️ #__ | `feature/HU01-perf-...` |
+| HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | Todos (S2-T6) | – | #63 | `feature/HU01-perf-...` |
 
 **Dependencias:** HU04 depende de HU03 (se abre desde el listado) y enlaza con HU02 (álbumes del artista). HU06 depende de HU05. Por eso las capas de datos de HU03 y HU05 deben estar en `develop` primero (ver cronograma).
 
@@ -74,16 +74,14 @@ Las tareas de cada historia salen del [Inception](Inception) y se agregan las de
 
 ### 4.1 Tareas por historia
 
-> ✏️ Cada responsable completa las horas y el número del issue de sus tareas.
-
 | ID | Tarea | Responsable | Horas estimadas | Horas reales | Issue | Estado |
 |---|---|---|---|---|---|---|
-| HU03-T1 | Capa de datos del listado de artistas (músicos y bandas) | Sebastián | 5 | ✏️ | ✏️ | ✏️ |
-| HU03-T2 | Pantalla del listado de artistas, con estados de carga, vacío y error | Sebastián | 6 | ✏️ | ✏️ | ✏️ |
-| HU03-T3 | Pruebas de la HU03 (Espresso y manuales) | Sebastián | 4 | ✏️ | ✏️ | ✏️ |
-| HU04-T1 | Capa de datos del detalle de un artista | Fredy | 5 | ✏️ | ✏️ | ✏️ |
-| HU04-T2 | Pantalla de detalle del artista, navegación desde el listado y hacia sus álbumes | Fredy | 7 | ✏️ | ✏️ | ✏️ |
-| HU04-T3 | Pruebas de la HU04 | Fredy | 4 | ✏️ | ✏️ | ✏️ |
+| HU03-T1 | Capa de datos del listado de artistas (músicos y bandas) | Sebastián | 5 | ≈5 | #18 | Terminada (PR #56) |
+| HU03-T2 | Pantalla del listado de artistas, con estados de carga, vacío y error | Sebastián | 6 | ≈6 | #19 | Terminada (PR #56) |
+| HU03-T3 | Pruebas de la HU03 (Espresso y manuales) | Sebastián | 4 | ≈4 | #20 | Terminada (PR #56) |
+| HU04-T1 | Capa de datos del detalle de un artista | Fredy | 5 | ≈5 | #21 | Terminada (PR #57) |
+| HU04-T2 | Pantalla de detalle del artista, navegación desde el listado y hacia sus álbumes | Fredy | 7 | ≈7 | #22 | Terminada (PR #57) |
+| HU04-T3 | Pruebas de la HU04 | Fredy | 4 | ≈4 | #23 | Terminada (PR #57 y #71) |
 | HU05-T1 | Capa de datos del listado de coleccionistas | Eduard | 3 | 4 | #24 | Terminada (PR #54) |
 | HU05-T2 | Pantalla del listado de coleccionistas, con estados de carga, vacío y error | Eduard | 5 | 6 | #25 | Terminada (PR #54) |
 | HU05-T3 | Pruebas de la HU05 | Eduard | 3 | 4 | #26 | Terminada (PR #54) |
@@ -99,26 +97,26 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 
 | ID | Tarea | Responsable | Horas estimadas | Issue | Estado |
 |---|---|---|---|---|---|
-| S2-T1 | Retrospectiva del Sprint 1: estimación vs. real, *burn down* y reflexión | Eduard (planeación) | 2 | ✏️ | ✏️ |
-| S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | ✏️ |
-| S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | ✏️ | ✏️ | ✏️ | ✏️ |
-| S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | ✏️ | ✏️ | ✏️ | ✏️ |
+| S2-T1 | Retrospectiva del Sprint 1: estimación vs. real, *burn down* y reflexión | Eduard (planeación) | 2 | – | Terminada ([Retrospectiva Sprint 1](Retrospectiva-Sprint-1)) |
+| S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | Terminada |
+| S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | Eduard | 3 | – | Terminada ([Diseño · Sprint 2](Diseno-Arquitectonico-Sprint-2)) |
+| S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | Eduard | 3 | – | En curso (falta el D3; ver [Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2)) |
 | S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | Felipe | 4 | #62 | Terminada (PR #68) |
-| S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | ✏️ | #63 | Terminada (PR #69 a #76 integrados en `develop`); falta la parte de perfilamiento |
-| S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | ✏️ | #64 | Sin iniciar |
-| S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | ✏️ | #65 | Sin iniciar |
-| S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | ✏️ | #66 | Sin iniciar |
-| S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | 2 | ✏️ | ✏️ |
-| S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | 1 | ✏️ | ✏️ |
-| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | ✏️ | #67 | En curso: el release `v2.0.0` ya está publicado; faltan la regresión en API 22, la wiki completa y los datos de perfilamiento |
+| S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | 2 c/u | #63 | Terminada (PR #69 a #76 integrados en `develop`); falta la parte de perfilamiento |
+| S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | 4 | #64 | Terminada (medido en el HUAWEI JLN-LX3 sobre `ae08362`, ver [Perfilamiento](Perfilamiento)) |
+| S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | 4 | #65 | Terminada (issue cerrado; ver el estado de los datos de D2 en [Perfilamiento](Perfilamiento)) |
+| S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | 4 | #66 | En curso (Sebastián; el issue sigue abierto) |
+| S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | 2 | – | Terminada ([acta 5](Acta-semana-5) y [acta 6](Acta-semana-6)) |
+| S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | 1 | – | Terminada |
+| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | 6 | #67 | Terminada: release `v2.0.0` publicado (PR #77 y #78), regresión 16 de 16 en API 22 y API 37, Espresso en verde. La wiki queda con el D3 de Sebastián pendiente |
 
 ### 4.3 Carga del sprint por integrante
 
 | Integrante | Historia | Horas de la historia | Horas transversales | Total estimado | Horas disponibles declaradas (acción 2) |
 |---|---|---|---|---|---|
-| @fredy-alberto-varonguzman | HU04 | ✏️ | ✏️ | ✏️ | ✏️ |
+| @fredy-alberto-varonguzman | HU04 | 16 | 6 (2 de las micro-optimizaciones #63 y 4 del perfilamiento en D2 #65) | 22 | ✏️ |
 | @jframirezp | HU06 | 16 | 6 (4 del refactor #62 y 2 de las micro-optimizaciones de HU06 #63) | 22 | 20 |
-| @sguerrero3 | HU03 | ✏️ | ✏️ | ✏️ | ✏️ |
+| @sguerrero3 | HU03 | 15 | 10 (6 de las micro-optimizaciones de HU01 a HU03 en #63 y 4 del perfilamiento en D3 #66) | 25 | ✏️ |
 | @EduardVillamilUA | HU05 | 11 | 6 | 17 | 20 |
 
 ## 5. Cronograma
@@ -148,7 +146,7 @@ El enunciado pide perfilar en **al menos 3 celulares físicos diferentes**. El d
 | D1 | Eduard | HUAWEI JLN-LX3 | Android 12 (API 31) | 5.5 GB | Media-baja |
 | D2 | Fredy | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| D4 (opcional) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| D4 (opcional) | – | – | – | – | – |
 
 Qué celulares usamos y quién perfila cada historia se define en la reunión del lunes 9 de noviembre (ver [Acta semana 5](Acta-semana-5)). Conviene que los celulares sean de gamas y versiones distintas (fragmentación). Recordatorio: en un celular físico el APK debe compilarse con la IP del computador que corre el backend (ver README, «URL del backend»).
 
@@ -179,18 +177,18 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 |---|---|---|---|
 | APK en el repositorio y release etiquetado sobre `main` | `releases/vinilos-v2.0.0.apk` y [release v2.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v2.0.0) (tag sobre `main`, PR #77 a `main` y #78 de vuelta a `develop`) | Eduard | ✅ |
 | Todos contribuyen a GitFlow | PR de cada integrante a `develop` | Todos | ⬜ |
-| Evidencia de reuniones de las semanas 5 y 6 | [Acta semana 5](Acta-semana-5), [Acta semana 6](Acta-semana-6) | ✏️ | ⬜ |
-| Retrospectiva (Sprint 1) | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | ✏️ | ⬜ |
+| Evidencia de reuniones de las semanas 5 y 6 | [Acta semana 5](Acta-semana-5), [Acta semana 6](Acta-semana-6) | Eduard | ✅ |
+| Retrospectiva (Sprint 1) | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Eduard | ✅ |
 | Diseño con clases, paquetes y componentes para ≥ 5 HU | [Diseño · Sprint 2](Diseno-Arquitectonico-Sprint-2) | ✏️ | ⬜ |
 | Estrategia de pruebas (E2E de HU01–HU06 y desempeño) | [Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2) | ✏️ | ⬜ |
-| Reflexión de la estimación y gráfica de velocidad | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | ✏️ | ⬜ |
+| Reflexión de la estimación y gráfica de velocidad | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Eduard | ✅ |
 | Detalle de micro-optimizaciones | [Micro-optimizaciones](Micro-optimizaciones) | ✏️ | ⬜ |
 | Reporte de perfilamiento | [Perfilamiento](Perfilamiento) | ✏️ | ⬜ |
 | MVVM, Repository y Service Adapter en el código | Paquetes `ui`, `data.repository`, `data.adapter` | Todos | ⬜ |
 | Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ⬜ |
-| README suficiente para construir | `README.md` | ✏️ | ⬜ |
+| README suficiente para construir | `README.md` | Eduard | ✅ |
 | Sin errores desde Android 5.0 (API 21) | Regresión de HU01 y HU02 en API 22 y API 37: 16 de 16 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); D1 y D2 sin ANR ni crash en el [perfilamiento](Perfilamiento); falta D3 | Eduard | ⬜ |
-| Espresso de HU01–HU06 en verde | Estrategia, sección de resultados | ✏️ | ⬜ |
+| Espresso de HU01–HU06 en verde | [Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2): 37 de 37 en API 37 sobre `ae08362`; 16 de 16 de HU01 y HU02 en API 22 y API 37 sobre `v2.0.0` | Todos | ✅ |
 | Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ⬜ |
 
 ## 9. Evidencia de reuniones
@@ -213,4 +211,10 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 
 **Acta completa:** [Acta de la semana 6](Acta-semana-6)
 
-✏️ Fecha, asistentes, objetivo, decisiones principales y compromisos (se completa después de la reunión del lunes 9 de noviembre).
+**Fecha y medio:** lunes 9 de noviembre de 2026, desde las 18:00, por Zoom.
+
+**Asistentes:** los cuatro integrantes.
+
+**Objetivo:** revisar los pendientes de la semana anterior del Sprint 2 y aprobar cómo se reparten las actividades de manejo de recursos de esta segunda semana.
+
+**Decisiones:** se aprobó la propuesta de siete issues (#61 a #67), repartidos por tipo de trabajo y no por historia. Felipe es el único dueño del refactor común y los hilos (#62). Cada autor hace las micro-optimizaciones de su historia (#63; Sebastián también las de HU01 y HU02). El perfilamiento se reparte por celular: D1 Eduard (#64), D2 Fredy (#65) y D3 Sebastián (#66). Eduard coordina la regresión, la wiki y el release (#67). La fecha límite de todo es el domingo 15 de noviembre. Se llevó a la clase del 11 de noviembre la duda sobre si el perfilamiento exige dispositivos físicos; el docente respondió que se puede hacer con dispositivos virtuales o emuladores.

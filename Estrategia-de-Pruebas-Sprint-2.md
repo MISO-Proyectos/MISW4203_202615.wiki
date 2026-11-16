@@ -153,8 +153,8 @@ erDiagram
 |---|---|---|---|---|
 | @fredy-alberto-varonguzman | HU04 (Detalle de artista) | HU03 (Listado de artistas) | Micro-optimizaciones, memoria y perfilamiento de HU04 (#63, #65) | 6 |
 | @jframirezp | HU06 | Ninguna en la primera semana del sprint | Refactor común e hilos (#62) y micro-optimizaciones de HU06 (#63) | 5 |
-| @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
-| @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
+| @sguerrero3 | HU03 (Listado de artistas) | HU05 (Listado de coleccionistas) | Micro-optimizaciones de HU01 a HU03 (#63) y perfilamiento en D3 (#66) | 10 |
+| @EduardVillamilUA | HU05 (Listado de coleccionistas) | HU06 (Detalle de coleccionista) | Micro-optimizaciones de HU05 (#63), perfilamiento en D1 (#64) y regresión y release (#67) | 6 |
 
 #### Recursos computacionales
 
@@ -216,8 +216,8 @@ erDiagram
 | 5 (2–8 nov.) | Línea base: Lint y perfilamiento de `v1.0.0` (HU01 y HU02) en los 3 celulares | ✏️ | Estático, desempeño |
 | 5–6 | Pruebas unitarias de las capas de datos de HU03–HU06 | Cada responsable | Unidad |
 | 6 (9–15 nov.) | Espresso y casos manuales de HU03–HU06 | Revisión cruzada | Sistema |
-| 6 (9–15 nov.) | Regresión completa en API 22 y API 37 | ✏️ | Regresión, compatibilidad |
-| 6 (9–15 nov.) | Perfilamiento final de las 6 historias en los 3 celulares | ✏️ | Desempeño |
+| 6 (9–15 nov.) | Regresión completa en API 22 y API 37 | Eduard | Regresión, compatibilidad |
+| 6 (9–15 nov.) | Perfilamiento final de las 6 historias en los 3 celulares | Dueño de cada celular | Desempeño |
 | 6 (9–15 nov.) | Resultados, defectos como issues y release `v2.0.0` | Todos | Aceptación |
 
 ## 5. Cómo probamos durante el sprint
@@ -233,9 +233,9 @@ Se mantiene el flujo del Sprint 1 (casos escritos antes de programar, prueba man
 |---|---|---|
 | Emulador «Lollipop» (Pixel) | 5.1 (API 22) | Versión mínima, regresión |
 | Emulador «Reciente» (Pixel) | 17 (API 37) | Día a día |
-| D1 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
-| D2 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
-| D3 ✏️ marca/modelo | ✏️ | Perfilamiento y compatibilidad |
+| D1 HUAWEI JLN-LX3 (Eduard) | Android 12 (API 31) | Perfilamiento y compatibilidad |
+| D2 Pixel 8, emulador (Fredy) | Android 17 (API 37) | Perfilamiento y compatibilidad |
+| D3 (Sebastián, pendiente de registrar) | ✏️ | Perfilamiento y compatibilidad |
 
 ## 7. Datos de prueba
 
@@ -369,14 +369,14 @@ Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backe
 
 ### 10.5 Regresión (HU01, HU02, rol y navegación)
 
-Se ejecutan **todos** los casos del [inventario del Sprint 1](Estrategia-de-Pruebas#10-inventario-de-pruebas) (CP-HU01-01 a 14 y CP-HU02-01 a 08). Cambio esperado: CP-HU01-05 ahora navega a la pantalla real de Artistas o Coleccionistas, no a la provisional; ✏️ actualizar la aserción de `AlbumCatalogE2ETest`.
+Se ejecutan **todos** los casos del [inventario del Sprint 1](Estrategia-de-Pruebas#10-inventario-de-pruebas) (CP-HU01-01 a 14 y CP-HU02-01 a 08). Cambio esperado: CP-HU01-05 ahora navega a la pantalla real de Artistas o Coleccionistas, no a la provisional. La prueba `se_puede_navegar_a_otra_seccion_y_volver_al_catalogo` pasó con las pantallas reales en API 22 y API 37 (15 nov.).
 
 | Momento | Rama / commit | Suite | API 22 | API 37 | Responsable |
 |---|---|---|---|---|---|
 | Después de integrar HU03-T1 y HU05-T1 | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
 | Después de integrar las pantallas | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
-| Después de las optimizaciones de HU01/HU02 | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
-| Cierre (`release/v2.0.0`) | ✏️ | Todo | ✏️ | ✏️ | ✏️ |
+| Después de las optimizaciones de HU01/HU02 | `ae08362` | Unitarias + Espresso | Se cubrió en la corrida de cierre (mismo código) | 37 de 37 | Eduard |
+| Cierre (`release/v2.0.0`) | `26b3e56` (`main`) | Espresso de HU01 y HU02 | 16 de 16 | 16 de 16 | Eduard |
 
 ### 10.6 Desempeño
 
@@ -403,7 +403,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 |---|---|
 | Los cambios de desempeño (caché, despachadores) rompen pantallas que ya funcionaban | Regresión automática en cada PR; pruebas unitarias del repositorio con caché |
 | Los celulares físicos no llegan al backend | Misma wifi, IP correcta en `BASE_URL`, firewall del computador abierto para el puerto 3000 |
-| No conseguir 3 celulares distintos | ✏️ Plan B: pedir prestado; registrar desde ya los celulares en [Sprint 2](Sprint-2#6-dispositivos-físicos-para-el-perfilamiento) |
+| No conseguir 3 celulares distintos | El equipo tiene dos dispositivos Android; el docente aclaró el 11 de noviembre que el perfilamiento se puede hacer con dispositivos virtuales o emuladores, así que D2 y D3 pueden ser emuladores. Los dispositivos se registran en [Sprint 2](Sprint-2#6-dispositivos-físicos-para-el-perfilamiento) |
 | Los números del perfilador varían entre ejecuciones | Mismo guion, mismos datos, 3 repeticiones y se reporta el promedio |
 | Imágenes externas (Queen) caídas | Se verifica la imagen de respaldo; no se cuenta como defecto |
 | Poco tiempo para pruebas al final | Fechas internas del cronograma del [Sprint 2](Sprint-2#5-cronograma) |
@@ -430,7 +430,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Clase | Prueba | Caso | API 22 | API 37 |
 |---|---|---|---|---|
-| AlbumCatalogE2ETest | (9 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso)) | CP-HU01 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
+| AlbumCatalogE2ETest | 6 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso) | CP-HU01 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | ✏️ | Pasaron (15 nov.) |
