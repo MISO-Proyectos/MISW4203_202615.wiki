@@ -184,10 +184,10 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 | Reflexión de la estimación y gráfica de velocidad | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Eduard | ✅ |
 | Detalle de micro-optimizaciones | [Micro-optimizaciones](Micro-optimizaciones) | ✏️ | ⬜ |
 | Reporte de perfilamiento | [Perfilamiento](Perfilamiento) | ✏️ | ⬜ |
-| MVVM, Repository y Service Adapter en el código | Paquetes `ui`, `data.repository`, `data.adapter` | Todos | ⬜ |
-| Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ⬜ |
+| MVVM, Repository y Service Adapter en el código | Paquetes `ui`, `data.repository`, `data.adapter` | Todos | ✅ |
+| Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ✅ |
 | README suficiente para construir | `README.md` | Eduard | ✅ |
-| Sin errores desde Android 5.0 (API 21) | Regresión de HU01 y HU02 en API 22 y API 37: 16 de 16 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); D1 y D2 sin ANR ni crash en el [perfilamiento](Perfilamiento); falta D3 | Eduard | ⬜ |
+| Sin errores desde Android 5.0 (API 21) | Suite completa de Espresso (37 pruebas) en API 22 y API 37 sobre `v2.0.0`: 37 de 37 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); sin ANR ni crash en el [perfilamiento](Perfilamiento) de D1 | Eduard | ✅ |
 | Espresso de HU01–HU06 en verde | [Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2): 37 de 37 en API 37 sobre `ae08362`; 16 de 16 de HU01 y HU02 en API 22 y API 37 sobre `v2.0.0` | Todos | ✅ |
 | Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ⬜ |
 

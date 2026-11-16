@@ -1,7 +1,7 @@
 # Estrategia de pruebas · Sprint 2
 
 **Proyecto Vinilos · Grupo 4 · Iteración 2 (Sprint 2)**
-**Responsable de esta página:** ✏️ @usuario · **Última actualización:** 7 de noviembre de 2026
+**Responsable de esta página:** @EduardVillamilUA (con los datos de cada responsable) · **Última actualización:** 15 de noviembre de 2026
 
 Esta estrategia continúa la del [Sprint 1](Estrategia-de-Pruebas) y conserva su estructura (aplicación bajo pruebas, contexto, TNT, distribución del esfuerzo, inventario, defectos y resultados). En este sprint hay tres frentes:
 
@@ -135,7 +135,7 @@ erDiagram
 | OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 celulares físicos, con antes y después de las optimizaciones | 15 nov. |
 | OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 celulares | 15 nov. |
 | OBJ-05 | Defectos controlados | Todo defecto es un issue `bug`; ninguno de severidad alta o crítica abierto al cierre | 15 nov. |
-| OBJ-06 | Cubrir con pruebas unitarias la lógica nueva | ✏️ ViewModels y Repositories de HU03–HU06 con pruebas unitarias (meta: ✏️ %) | 13 nov. |
+| OBJ-06 | Cubrir con pruebas unitarias la lógica nueva | Cada ViewModel y cada Repository de HU03–HU06 tiene su clase de pruebas unitarias (138 de 138 pasan en el proyecto) | 13 nov. |
 
 ### 2.2 Duración
 
@@ -166,7 +166,7 @@ erDiagram
 | **3 celulares físicos** (ver [Perfilamiento](Perfilamiento)) | Perfilamiento y compatibilidad con fabricantes reales |
 | Cable USB o depuración inalámbrica | Conectar los celulares al perfilador |
 | Android Studio Profiler (CPU, Memory, Network, Energy) | Perfilamiento |
-| Android Lint (y ✏️ SonarQube/SonarLint si se usa) | Micro-optimizaciones |
+| Android Lint | Micro-optimizaciones |
 | LeakCanary (solo *debug*) | Apoyo en desarrollo para detectar fugas; la verificación se hace con el Profiler |
 | GitHub | Código, defectos, resultados y wiki |
 
@@ -180,7 +180,7 @@ erDiagram
 
 | Concepto | Detalle | Costo |
 |---|---|---|
-| Horas del equipo | ✏️ h dedicadas a pruebas y perfilamiento | Tiempo propio |
+| Horas del equipo | Ver la carga por integrante en [Sprint 2](Sprint-2) | Tiempo propio |
 | Recursos computacionales | Computadores y celulares propios, herramientas gratuitas | $0 |
 | Servicios externos | Ninguno | $0 |
 
@@ -197,7 +197,7 @@ erDiagram
 | Sistema | Funcional, exploratoria | Sesión exploratoria de 30 min por historia | OBJ-01, OBJ-05 |
 | Sistema | No funcional, desempeño | Perfilamiento de CPU, memoria, red y energía con Android Studio Profiler; búsqueda de ANR y fugas | OBJ-03 |
 | Sistema | No funcional, compatibilidad | Suite en API 22, API 37 y 3 celulares físicos de distintas marcas/versiones | OBJ-04 |
-| Código | Estático | Android Lint (y ✏️ SonarQube) antes y después de las micro-optimizaciones | OBJ-03 |
+| Código | Estático | Android Lint antes y después de las micro-optimizaciones | OBJ-03 |
 | Aceptación | Funcional | Revisión contra los criterios de aceptación por quien no construyó la historia | OBJ-01 |
 
 **Novedad frente al Sprint 1:** en el Sprint 1 dejamos fuera las pruebas unitarias y las de rendimiento. En este sprint entran las dos. (Ya existen pruebas unitarias de álbumes y rol en `app/src/test`, que se mantienen.)
@@ -251,9 +251,15 @@ Se usan los datos que el backend carga por defecto (migración `DataSetup`, o `s
 | Favoritos | Manolo Bellon → Rubén Blades; Jaime Monsalve → Queen | HU06 |
 | Comentarios | Manolo Bellon en Buscando América; Jaime Monsalve en A Night at the Opera | HU06 |
 
-✏️ Verificar estos datos contra `http://localhost:3000/musicians`, `/bands` y `/collectors` antes de escribir las aserciones.
+Estos datos se verificaron con las pruebas de Espresso, que los usan en sus aserciones y pasaron el 15 de noviembre.
 
-- Listado vacío de artistas: ✏️ comando para vaciar `performer` (cuidando las relaciones) y luego recargar con `sql/data.sql`.
+- Listado vacío de artistas: con el backend en Docker, desde la carpeta `BackVynils`, primero se borran las tablas que apuntan a `performer` (`performer_albums_album`, `performer_collectors_collector` y `performer_prize`) y al final los artistas. Antes de borrar sacamos un respaldo de esas cuatro tablas:
+
+  ```
+  docker compose exec -T db psql -U postgres -d vinyls -c "BEGIN; DELETE FROM public.performer_albums_album; DELETE FROM public.performer_collectors_collector; DELETE FROM public.performer_prize; DELETE FROM public.performer; COMMIT;"
+  ```
+
+  Los álbumes, coleccionistas, premios y comentarios no se tocan. Para volver a los datos por defecto se recarga el respaldo de esas tablas (o `sql/data.sql`) y se revisan `/musicians`, `/bands` y `/collectors`. Lo ejecutamos en el caso CP-HU03-07 en los dos emuladores.
 - Listado vacío de coleccionistas: con el backend en Docker, desde la carpeta `BackVynils`:
 
   ```
@@ -300,20 +306,21 @@ Evidencia: captura, video o captura del perfilador
 
 **Tipo:** A = automática (Espresso), M = manual, U = unitaria. **Resultado:** Pendiente, Pasó o Falló, con el dispositivo entre paréntesis.
 
-### 10.1 HU03 – Listado de artistas (✏️ diseña: @usuario · prueba: @usuario)
+### 10.1 HU03 – Listado de artistas (diseña: @sguerrero3 · prueba: @fredy-alberto-varonguzman)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU03-01 | Ir a «Artistas» desde la barra inferior | A | Se ve la lista con al menos un artista | Pendiente |
-| CP-HU03-02 | Ver un músico y una banda en la lista | A | Aparecen «Rubén Blades Bellido de Luna» y «Queen» | Pendiente |
-| CP-HU03-03 | Tocar un artista | A | Se abre su detalle (HU04) | Pasó (emulador API 37, 15 nov., con la prueba corregida en #76) |
-| CP-HU03-04 | Título de la pantalla | A | La barra superior dice «Artistas» ✏️ | Pendiente |
-| CP-HU03-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pendiente |
-| CP-HU03-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pendiente |
-| CP-HU03-07 | Listado vacío | M | Mensaje de lista vacía | Pendiente |
-| CP-HU03-08 | Rotar la pantalla | M | La lista se mantiene y no se vuelve a pedir a la red | Pendiente |
-| CP-HU03-09 | `ArtistRepository` une músicos y bandas y usa la caché | U | Devuelve 2 artistas; la segunda llamada no llama a la API | Pendiente |
-| ✏️ | | | | |
+| CP-HU03-01 | Ir a «Artistas» desde la barra inferior | A | Se ve la lista con al menos un artista | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-02 | Ver un músico y una banda en la lista | A | Aparecen «Rubén Blades Bellido de Luna» y «Queen» | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-03 | Tocar un artista | A | Se abre su detalle (HU04) | Pasó (API 22 y API 37, 15 nov., con la prueba corregida en #76) |
+| CP-HU03-04 | Título de la pantalla | A | La barra superior dice «Artistas» | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-07 | Listado vacío | M | Mensaje de lista vacía | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-08 | Rotar la pantalla | M | La lista se mantiene y no se vuelve a pedir a la red | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-09 | `ArtistRepository` une músicos y bandas y usa la caché | U | Devuelve 2 artistas; la segunda llamada no llama a la API | Pasó (JVM local, 15 nov.) |
+| CP-HU03-10 | Contador de la lista | A | Arriba de la lista aparece el número de artistas | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU03-11 | Deslizar hacia abajo para recargar | A | La lista se recarga y se sigue viendo | Pasó (API 22 y API 37, 15 nov.) |
 
 ### 10.2 HU04 – Detalle de un artista (diseña: @fredy-alberto-varonguzman · prueba: @sguerrero3)
 
@@ -352,20 +359,20 @@ Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son p
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pasó (API 36, 12 nov.) |
-| CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pasó (API 36, 12 nov.) |
-| CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pasó (API 36, 12 nov.) |
-| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» | Pasó (API 36, 12 nov.) |
-| CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pasó (API 36, 12 nov.) |
-| CP-HU06-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pendiente |
-| CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene y no se vuelve a pedir a la red | Pendiente |
-| CP-HU06-08 | Tocar un álbum de la colección | A | Al tocar «Buscando América» se abre el detalle del álbum (HU02) con ese nombre | Pasó (API 36, 12 nov.) |
+| CP-HU06-01 | Abrir el detalle de Manolo Bellon | A | Se ven nombre, teléfono y correo | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
+| CP-HU06-02 | Ver la colección del coleccionista | A | Aparece «Buscando América» | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
+| CP-HU06-03 | Ver los artistas favoritos | A | Aparece «Rubén Blades Bellido de Luna» | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
+| CP-HU06-04 | Ver los comentarios | A | Aparece «The most relevant album of Ruben Blades» | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
+| CP-HU06-05 | Volver al listado | A | El botón atrás regresa a Coleccionistas | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
+| CP-HU06-06 | Error al cargar el detalle | M | Mensaje de error y Reintentar | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU06-07 | Rotar la pantalla | M | El detalle se mantiene y no se vuelve a pedir a la red | Pasó (API 22 y API 37, 15 nov.) |
+| CP-HU06-08 | Tocar un álbum de la colección | A | Al tocar «Buscando América» se abre el detalle del álbum (HU02) con ese nombre | Pasó (API 36, 12 nov.; API 22 y API 37, 15 nov.) |
 | CP-HU06-09 | `CollectorServiceAdapter` arma el detalle | U | Convierte comentarios, favoritos y colección; `getCollector` une `GET /collectors/{id}` con `GET /collectors/{id}/albums`; descarta al que no trae id y los álbumes sin id o sin álbum; si no llegan listas quedan vacías, el precio en 0 y el estado vacío; si el coleccionista no existe propaga el error | Pasó (JVM local, 12 nov.) |
 | CP-HU06-10 | `CollectorRepository.getCollector` traduce los errores | U | Devuelve el coleccionista con su colección; un HTTP 404 da `NotFound` con el mensaje «No encontramos este coleccionista»; sin conexión da `NoConnection`; un HTTP 500 da `Server` con el código; un JSON inválido da `Unexpected` | Pasó (JVM local, 12 nov.) |
 | CP-HU06-11 | `CollectorDetailViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success` con el coleccionista y su colección o en `Error` (no existe, sin conexión); Reintentar vuelve a `Loading` y luego a `Success`; sin el argumento `collectorId` no se puede crear | Pasó (JVM local, 12 nov.) |
 | CP-HU06-12 | `CollectorDetailFormatter` | U | El precio 35 se muestra como «35»; el contador muestra la cantidad como número; «Active» es activo sin importar mayúsculas; cualquier otro estado es inactivo | Pasó (JVM local, 12 nov.) |
 
-Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). El 12 de noviembre corrimos las seis pruebas de Espresso en el emulador API 36 (Android 16) y las pruebas unitarias en el computador (135 en total en el proyecto, todas pasaron). Siguen pendientes la corrida en API 22 y los casos manuales 06 y 07.
+Los casos 01 a 05 y 08 están en `CollectorDetailE2ETest`, que necesita el backend recién levantado con los datos por defecto de la sección 7. Los casos 09 a 12 son pruebas unitarias en `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `CollectorDetailViewModelTest` y `CollectorDetailFormatterTest`; las dos primeras clases también tienen las pruebas de la HU05. Los casos manuales 06 y 07 se hacen con el backend como se explica en la sección 7 (el 06 se prueba con el backend apagado). El 12 de noviembre corrimos las seis pruebas de Espresso en el emulador API 36 (Android 16) y las pruebas unitarias en el computador (135 en total en el proyecto, todas pasaron). El 15 de noviembre corrimos la suite completa en API 22 y API 37 (6 de 6 en `CollectorDetailE2ETest` en cada una) y los casos manuales 06 y 07 en los dos emuladores.
 
 ### 10.5 Regresión (HU01, HU02, rol y navegación)
 
@@ -373,10 +380,10 @@ Se ejecutan **todos** los casos del [inventario del Sprint 1](Estrategia-de-Prue
 
 | Momento | Rama / commit | Suite | API 22 | API 37 | Responsable |
 |---|---|---|---|---|---|
-| Después de integrar HU03-T1 y HU05-T1 | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
-| Después de integrar las pantallas | ✏️ | Unitarias + Espresso | ✏️ | ✏️ | ✏️ |
+| Después de integrar HU03-T1 y HU05-T1 | – | Unitarias + Espresso | No se corrió en ese punto | No se corrió en ese punto | – |
+| Después de integrar las pantallas | – | Unitarias + Espresso | No se corrió en ese punto | No se corrió en ese punto | – |
 | Después de las optimizaciones de HU01/HU02 | `ae08362` | Unitarias + Espresso | Se cubrió en la corrida de cierre (mismo código) | 37 de 37 | Eduard |
-| Cierre (`release/v2.0.0`) | `26b3e56` (`main`) | Espresso de HU01 y HU02 | 16 de 16 | 16 de 16 | Eduard |
+| Cierre (`release/v2.0.0`) | `26b3e56` (`main`) | Espresso completo (37) y unitarias (138) | 37 de 37 | 37 de 37 | Eduard |
 
 ### 10.6 Desempeño
 
@@ -387,11 +394,11 @@ Los casos de perfilamiento (PERF-xx) y sus resultados están en [Perfilamiento](
 | Funcionalidad | Casos | Objetivo |
 |---|---|---|
 | F1–F4 (Sprint 1) | CP-HU01-01 a 14, CP-HU02-01 a 08 | OBJ-02, OBJ-04 |
-| F5 – HU03 | CP-HU03-01 a ✏️ | OBJ-01, OBJ-06 |
-| F6 – HU04 | CP-HU04-01 a ✏️ | OBJ-01 |
+| F5 – HU03 | CP-HU03-01 a 11 | OBJ-01, OBJ-06 |
+| F6 – HU04 | CP-HU04-01 a 08 | OBJ-01 |
 | F7 – HU05 | CP-HU05-01 a 13 | OBJ-01, OBJ-06 |
 | F8 – HU06 | CP-HU06-01 a 12 | OBJ-01, OBJ-06 |
-| F9 – Desempeño | PERF-01 a ✏️ | OBJ-03 |
+| F9 – Desempeño | PERF-01 a 09 | OBJ-03 |
 
 ## 11. Convenciones de Espresso
 
@@ -422,9 +429,12 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | 15 nov. 2026 | Emulador API 22 (Android 5.1.1), regresión de HU01 y HU02 sobre `v2.0.0` (`26b3e56`) | 16 (`AlbumCatalogE2ETest`, `AlbumDetailE2ETest` y `RoleSelectionE2ETest`) | 16 | 0 | Ninguno |
 | 15 nov. 2026 | Emulador API 37 (Android 17), regresión de HU01 y HU02 sobre `v2.0.0` (`26b3e56`) | 16 (las mismas tres clases) | 16 (en la segunda corrida; la primera falló 16 por la pantalla apagada del emulador, ver 13.3) | 0 | Ninguno |
 | 15 nov. 2026 | Emulador API 37 (AVD «Reciente», 4 GB de RAM), `develop` en `ae08362` con #68 a #76 | 37 de 37 pasan, según el reporte HTML (antes de #76 fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
-| ✏️ | D1 | ✏️ | ✏️ | ✏️ | ✏️ |
+| 15 nov. 2026 | D1 (HUAWEI JLN-LX3, Android 12) | Perfilamiento de HU01 a HU06 sobre `ae08362` (ver [Perfilamiento](Perfilamiento)) | – | – | Ninguno |
 | ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D3 | ✏️ | ✏️ | ✏️ | ✏️ |
+| 15 nov. 2026 | Emulador API 22 (Android 5.1.1), suite completa sobre `v2.0.0` (`26b3e56`) | 37 (las 7 clases de Espresso) | 37 | 0 | Ninguno |
+| 15 nov. 2026 | Emulador API 37 (Android 17), suite completa sobre `v2.0.0` (`26b3e56`) | 37 (las mismas 7 clases) | 37 (en la segunda corrida; la primera falló 37 por un diálogo del sistema, ver 13.3) | 0 | Ninguno |
+| 15 nov. 2026 | Computador (JVM), pruebas unitarias sobre `v2.0.0` | 138 | 138 | 0 | Ninguno |
 
 ### 13.2 Resultado de cada prueba de Espresso
 
@@ -433,14 +443,14 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | AlbumCatalogE2ETest | 6 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso) | CP-HU01 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
-| ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | ✏️ | Pasaron (15 nov.) |
+| ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | Pasaron 6 de 6 (15 nov.) | Pasaron 6 de 6 (15 nov.) |
 | ArtistDetailE2ETest | 4 pruebas de la HU04 | CP-HU04-01 a 05 | Pasaron (15 nov.) | Pasaron (15 nov.) |
 | CollectorListE2ETest | 5 pruebas: lista, datos de la tarjeta, toque, título y contador | CP-HU05-01 a 04 y 09 | Pasaron 5 de 5 | Pasaron 5 de 5 |
 | CollectorTest | 6 pruebas unitarias de `Collector.initials` | CP-HU05-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorServiceAdapterTest | 4 pruebas unitarias del adapter | CP-HU05-11 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 7 pruebas unitarias del repositorio | CP-HU05-12 | No aplica (JVM) | No aplica (JVM) |
 | CollectorListViewModelTest | 5 pruebas unitarias del ViewModel | CP-HU05-13 | No aplica (JVM) | No aplica (JVM) |
-| CollectorDetailE2ETest | 6 pruebas: nombre, teléfono y correo; álbum de la colección; artista favorito; comentario; flecha de volver y toque en un álbum | CP-HU06-01 a 05 y 08 | ✏️ | Pasaron 6 de 6 (API 36) |
+| CollectorDetailE2ETest | 6 pruebas: nombre, teléfono y correo; álbum de la colección; artista favorito; comentario; flecha de volver y toque en un álbum | CP-HU06-01 a 05 y 08 | Pasaron 6 de 6 (15 nov.) | Pasaron 6 de 6 (API 36, 12 nov.; API 37, 15 nov.) |
 | CollectorServiceAdapterTest | 8 pruebas unitarias de la HU06 (la clase tiene 12; las otras 4 son de la HU05) | CP-HU06-09 | No aplica (JVM) | No aplica (JVM) |
 | CollectorRepositoryTest | 5 pruebas unitarias de `getCollector` (la clase tiene 12; las otras 7 son de la HU05) | CP-HU06-10 | No aplica (JVM) | No aplica (JVM) |
 | CollectorDetailViewModelTest | 6 pruebas unitarias del ViewModel | CP-HU06-11 | No aplica (JVM) | No aplica (JVM) |
@@ -452,17 +462,30 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 |---|---|---|---|
 | HU05: ninguno | – | Con los casos ejecutados no encontramos defectos en el listado de coleccionistas | – |
 | HU06: ninguno | – | Con los casos ejecutados no encontramos defectos en el detalle de un coleccionista | – |
-| Regresión API 37: la primera corrida falló 16 de 16 | – | Todas las pruebas fallaron con `NoActivityResumedException` porque la pantalla del emulador estaba apagada (`mWakefulness=Asleep`); la app abría bien y no hubo crash ni ANR | Se despertó el emulador y se repitió una vez sin tocar nada más: pasaron 16 de 16. Es un problema del entorno, no de la app |
-| Portadas: los emuladores muestran el placeholder en lugar de la imagen | ✏️ #__ | En API 22 y en API 37 Glide no logra descargar las 4 portadas por https (error sin código de estado) y la app muestra el disco por defecto. Las mismas URL responden desde el computador. Las pruebas no lo detectan. No se sabe todavía si los emuladores tienen salida a Internet, así que la causa **no está confirmada** | Por confirmar. En el celular D1 las portadas sí se ven (ver captura de HU01 en Perfilamiento) |
+| Regresión API 37 (HU01 y HU02): la primera corrida falló 16 de 16 | – | Todas las pruebas fallaron con `NoActivityResumedException` porque la pantalla del emulador estaba apagada (`mWakefulness=Asleep`); la app abría bien y no hubo crash ni ANR | Se despertó el emulador y se repitió una vez sin tocar nada más: pasaron 16 de 16. Es un problema del entorno, no de la app |
+| Portadas: en la primera regresión los emuladores mostraron el disco por defecto | – | En la primera regresión de la mañana fallaron las 4 portadas en API 22 y en API 37 y no logramos explicar por qué. Al repetir el diagnóstico en la noche, en API 37 cargan las 4 y en API 22 cargan 3 de 4. La que falla es la de «A Night at the Opera» (`upload.wikimedia.org`) con `Trust anchor for certification path not found`: el Android 5.1.1 del emulador no tiene las raíces de Let's Encrypt (ISRG). El DNS y el reloj están bien y arrancar con `-dns-server 8.8.8.8` no cambia nada | Es una limitación de Android 5.1.1 y no del código; la app y la red funcionan. En el celular D1 las 4 se ven |
+| La imagen de Queen no existe | – | La URL de la imagen de Queen en `/bands` (`pm1.narvii.com`) no resuelve en el DNS, ni desde los emuladores ni desde el computador, así que los artistas siempre muestran el micrófono por defecto | Es un dato del backend, no un defecto de la app. Se verifica que se vea la imagen de respaldo |
+| Suite completa API 37: la primera corrida falló 37 de 37 | – | Todas las pruebas fallaron con `RootViewWithoutFocusException`. La pantalla estaba encendida; un diálogo del sistema «System UI isn't responding» tomó el foco después del arranque en frío del emulador | Se pulsó «Wait» y se repitió una vez sin tocar nada más: pasaron 37 de 37. Es un problema del emulador, no de la app |
 | API 37: en una instalación limpia aparece el permiso de «dispositivos cercanos» | – | La app declara `ACCESS_LOCAL_NETWORK` y en Android 17 el sistema pregunta al abrirla. Las pruebas no se afectan, porque Gradle instala con permisos concedidos | En una demostración manual hay que pulsar «Allow» |
 | El APK *debug* trae LeakCanary y un segundo ícono «Leaks» | – | `monkey -p` abre LeakCanary en vez de la app | Se abre la app con `am start -n co.edu.uniandes.misw4203.vinilos/.MainActivity` |
 | HU03: la prueba CP-HU03-03 estaba desactualizada | PR #76 | Esperaba el aviso «el detalle del artista estará disponible muy pronto», pero desde la HU04 al tocar un artista se abre su detalle. Ya fallaba en `develop`, no por las optimizaciones | Se actualizó la prueba (ahora `tocar_un_artista_abre_su_detalle`, que revisa el nombre en el detalle) y se borró el string `artist_detail_coming_soon`, que ya no se usaba |
 
 ### 13.4 Capturas
 
-> ✏️ Guardar las imágenes en `imagenes/` con el nombre `cp-hu03-01-lista-api22.png` (caso + dispositivo), como en el Sprint 1.
+**HU03 (15 nov.).**
 
-**Regresión de HU01 y HU02 sobre `v2.0.0` (15 nov.).** En las dos APIs las portadas aparecen como el disco por defecto (ver hallazgo en 13.3).
+| Caso | API 22 (Android 5.1.1) | API 37 (Android 17) |
+|---|---|---|
+| CP-HU03-01, 02 y 04: lista de artistas | ![](imagenes/cp-hu03-01-lista-api22.png) | ![](imagenes/cp-hu03-01-lista-api37.png) |
+| CP-HU03-05: estado de carga | ![](imagenes/cp-hu03-05-carga-api22.png) | ![](imagenes/cp-hu03-05-carga-api37.png) |
+| CP-HU03-06: error con el backend apagado | ![](imagenes/cp-hu03-06-error-api22.png) | ![](imagenes/cp-hu03-06-error-api37.png) |
+| CP-HU03-06: Reintentar con el backend encendido | ![](imagenes/cp-hu03-06-reintento-api22.png) | ![](imagenes/cp-hu03-06-reintento-api37.png) |
+| CP-HU03-07: listado vacío | ![](imagenes/cp-hu03-07-vacio-api22.png) | ![](imagenes/cp-hu03-07-vacio-api37.png) |
+| CP-HU03-08: rotar la pantalla | ![](imagenes/cp-hu03-08-rotacion-api22.png) | ![](imagenes/cp-hu03-08-rotacion-api37.png) |
+
+En CP-HU03-08 medimos los bytes de red del contenedor del backend antes y después de rotar y no cambiaron, así que la rotación no vuelve a pedir la lista. Las capturas horizontales de API 22 se giraron 90° para poder leerlas.
+
+**Regresión de HU01 y HU02 sobre `v2.0.0` (15 nov.).** En esta corrida de la mañana las portadas aparecen como el disco por defecto en las dos APIs; al repetir la revisión en la noche cargaron (ver hallazgo en 13.3).
 
 | Pantalla | API 22 (Android 5.1.1) | API 37 (Android 17) |
 |---|---|---|
@@ -484,10 +507,9 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | CP-HU05-06: Reintentar con el backend encendido | ![](imagenes/cp-hu05-06-reintento-api22.png) | ![](imagenes/cp-hu05-06-reintento-api37.png) |
 | CP-HU05-07: listado vacío | ![](imagenes/cp-hu05-07-vacio-api22.png) | ![](imagenes/cp-hu05-07-vacio-api37.png) |
 | CP-HU05-08: rotar la pantalla | ![](imagenes/cp-hu05-08-rotacion-api22.png) | ![](imagenes/cp-hu05-08-rotacion-api37.png) |
-| CP-HU06-01 a 04: detalle de un coleccionista | ✏️ `cp-hu06-01-detalle-api22.png` | ✏️ `cp-hu06-01-detalle-api37.png` |
-| CP-HU06-05: volver al listado | ✏️ `cp-hu06-05-volver-api22.png` | ✏️ `cp-hu06-05-volver-api37.png` |
-| CP-HU06-06: error con el backend apagado | ✏️ `cp-hu06-06-error-api22.png` | ✏️ `cp-hu06-06-error-api37.png` |
-| CP-HU06-06: Reintentar con el backend encendido | ✏️ `cp-hu06-06-reintento-api22.png` | ✏️ `cp-hu06-06-reintento-api37.png` |
-| CP-HU06-07: rotar la pantalla | ✏️ `cp-hu06-07-rotacion-api22.png` | ✏️ `cp-hu06-07-rotacion-api37.png` |
-| CP-HU06-08: tocar un álbum de la colección | ✏️ `cp-hu06-08-album-api22.png` | ✏️ `cp-hu06-08-album-api37.png` |
-| ✏️ | | |
+| CP-HU06-01 a 04: detalle de un coleccionista | ![](imagenes/cp-hu06-01-detalle-api22.png) ![](imagenes/cp-hu06-01b-detalle-api22.png) | ![](imagenes/cp-hu06-01-detalle-api37.png) |
+| CP-HU06-05: volver al listado | ![](imagenes/cp-hu06-05-volver-api22.png) | ![](imagenes/cp-hu06-05-volver-api37.png) |
+| CP-HU06-06: error con el backend apagado | ![](imagenes/cp-hu06-06-error-api22.png) | ![](imagenes/cp-hu06-06-error-api37.png) |
+| CP-HU06-06: Reintentar con el backend encendido | ![](imagenes/cp-hu06-06-reintento-api22.png) | ![](imagenes/cp-hu06-06-reintento-api37.png) |
+| CP-HU06-07: rotar la pantalla | ![](imagenes/cp-hu06-07-rotacion-api22.png) | ![](imagenes/cp-hu06-07-rotacion-api37.png) |
+| CP-HU06-08: tocar un álbum de la colección | ![](imagenes/cp-hu06-08-album-api22.png) | ![](imagenes/cp-hu06-08-album-api37.png) |
