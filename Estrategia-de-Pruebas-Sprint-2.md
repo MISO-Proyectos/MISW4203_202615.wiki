@@ -419,7 +419,8 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
-| ✏️ | Emulador API 22 | ✏️ | ✏️ | ✏️ | ✏️ |
+| 15 nov. 2026 | Emulador API 22 (Android 5.1.1), regresión de HU01 y HU02 sobre `v2.0.0` (`26b3e56`) | 16 (`AlbumCatalogE2ETest`, `AlbumDetailE2ETest` y `RoleSelectionE2ETest`) | 16 | 0 | Ninguno |
+| 15 nov. 2026 | Emulador API 37 (Android 17), regresión de HU01 y HU02 sobre `v2.0.0` (`26b3e56`) | 16 (las mismas tres clases) | 16 (en la segunda corrida; la primera falló 16 por la pantalla apagada del emulador, ver 13.3) | 0 | Ninguno |
 | 15 nov. 2026 | Emulador API 37 (AVD «Reciente», 4 GB de RAM), `develop` en `ae08362` con #68 a #76 | 37 de 37 pasan, según el reporte HTML (antes de #76 fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
 | ✏️ | D1 | ✏️ | ✏️ | ✏️ | ✏️ |
 | ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
@@ -429,9 +430,9 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 
 | Clase | Prueba | Caso | API 22 | API 37 |
 |---|---|---|---|---|
-| AlbumCatalogE2ETest | (9 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso)) | CP-HU01 | ✏️ | ✏️ |
-| RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | ✏️ | ✏️ |
-| AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | ✏️ | ✏️ |
+| AlbumCatalogE2ETest | (9 pruebas del Sprint 1, ver [13.3 del Sprint 1](Estrategia-de-Pruebas#133-resultado-de-cada-prueba-de-espresso)) | CP-HU01 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
+| RoleSelectionE2ETest | (3 pruebas) | CP-HU01-12 a 14 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
+| AlbumDetailE2ETest | (7 pruebas) | CP-HU02 | Pasó (16 de 16 entre las tres clases, 15 nov.) | Pasó (16 de 16 entre las tres clases, 15 nov.) |
 | ArtistListE2ETest | 6 pruebas de la HU03; `tocar_un_artista_abre_su_detalle` se actualizó en #76 | CP-HU03-01 a 04 | ✏️ | Pasaron (15 nov.) |
 | ArtistDetailE2ETest | 4 pruebas de la HU04 | CP-HU04-01 a 05 | Pasaron (15 nov.) | Pasaron (15 nov.) |
 | CollectorListE2ETest | 5 pruebas: lista, datos de la tarjeta, toque, título y contador | CP-HU05-01 a 04 y 09 | Pasaron 5 de 5 | Pasaron 5 de 5 |
@@ -451,11 +452,24 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 |---|---|---|---|
 | HU05: ninguno | – | Con los casos ejecutados no encontramos defectos en el listado de coleccionistas | – |
 | HU06: ninguno | – | Con los casos ejecutados no encontramos defectos en el detalle de un coleccionista | – |
+| Regresión API 37: la primera corrida falló 16 de 16 | – | Todas las pruebas fallaron con `NoActivityResumedException` porque la pantalla del emulador estaba apagada (`mWakefulness=Asleep`); la app abría bien y no hubo crash ni ANR | Se despertó el emulador y se repitió una vez sin tocar nada más: pasaron 16 de 16. Es un problema del entorno, no de la app |
+| Portadas: los emuladores muestran el placeholder en lugar de la imagen | ✏️ #__ | En API 22 y en API 37 Glide no logra descargar las 4 portadas por https (error sin código de estado) y la app muestra el disco por defecto. Las mismas URL responden desde el computador. Las pruebas no lo detectan. No se sabe todavía si los emuladores tienen salida a Internet, así que la causa **no está confirmada** | Por confirmar. En el celular D1 las portadas sí se ven (ver captura de HU01 en Perfilamiento) |
+| API 37: en una instalación limpia aparece el permiso de «dispositivos cercanos» | – | La app declara `ACCESS_LOCAL_NETWORK` y en Android 17 el sistema pregunta al abrirla. Las pruebas no se afectan, porque Gradle instala con permisos concedidos | En una demostración manual hay que pulsar «Allow» |
+| El APK *debug* trae LeakCanary y un segundo ícono «Leaks» | – | `monkey -p` abre LeakCanary en vez de la app | Se abre la app con `am start -n co.edu.uniandes.misw4203.vinilos/.MainActivity` |
 | HU03: la prueba CP-HU03-03 estaba desactualizada | PR #76 | Esperaba el aviso «el detalle del artista estará disponible muy pronto», pero desde la HU04 al tocar un artista se abre su detalle. Ya fallaba en `develop`, no por las optimizaciones | Se actualizó la prueba (ahora `tocar_un_artista_abre_su_detalle`, que revisa el nombre en el detalle) y se borró el string `artist_detail_coming_soon`, que ya no se usaba |
 
 ### 13.4 Capturas
 
 > ✏️ Guardar las imágenes en `imagenes/` con el nombre `cp-hu03-01-lista-api22.png` (caso + dispositivo), como en el Sprint 1.
+
+**Regresión de HU01 y HU02 sobre `v2.0.0` (15 nov.).** En las dos APIs las portadas aparecen como el disco por defecto (ver hallazgo en 13.3).
+
+| Pantalla | API 22 (Android 5.1.1) | API 37 (Android 17) |
+|---|---|---|
+| Selección de rol | ![](imagenes/reg-v200-api22-01-rol.png) | ![](imagenes/reg-v200-api37-01-rol.png) |
+| Catálogo (4 álbumes) | ![](imagenes/reg-v200-api22-02-catalogo.png) | ![](imagenes/reg-v200-api37-02-catalogo.png) |
+| Detalle de «Buscando América» | ![](imagenes/reg-v200-api22-03-detalle.png) | ![](imagenes/reg-v200-api37-03-detalle.png) |
+
 
 | Caso | API 22 | API 37 / celular |
 |---|---|---|

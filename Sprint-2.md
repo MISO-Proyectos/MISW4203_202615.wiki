@@ -145,8 +145,8 @@ El enunciado pide perfilar en **al menos 3 celulares físicos diferentes**. El d
 
 | # | Dueño | Marca y modelo | Versión de Android (API) | RAM | Gama |
 |---|---|---|---|---|---|
-| D1 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| D2 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| D1 | Eduard | HUAWEI JLN-LX3 | Android 12 (API 31) | 5.5 GB | Media-baja |
+| D2 | Fredy | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | D4 (opcional) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 
@@ -189,7 +189,7 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 | MVVM, Repository y Service Adapter en el código | Paquetes `ui`, `data.repository`, `data.adapter` | Todos | ⬜ |
 | Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ⬜ |
 | README suficiente para construir | `README.md` | ✏️ | ⬜ |
-| Sin errores desde Android 5.0 (API 21) | Resultados en API 22 + versión reciente + 3 celulares | ✏️ | ⬜ |
+| Sin errores desde Android 5.0 (API 21) | Regresión de HU01 y HU02 en API 22 y API 37: 16 de 16 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); D1 y D2 sin ANR ni crash en el [perfilamiento](Perfilamiento); falta D3 | Eduard | ⬜ |
 | Espresso de HU01–HU06 en verde | Estrategia, sección de resultados | ✏️ | ⬜ |
 | Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ⬜ |
 
