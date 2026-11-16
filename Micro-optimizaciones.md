@@ -4,13 +4,13 @@
 
 En esta página documentamos qué optimizamos en las historias de las iteraciones 1 y 2 (HU01 a HU06), con qué herramienta lo encontramos, qué cambiamos y dónde está el cambio en el código. Cubre los tres frentes que pide la iteración:
 
-1. **Micro-optimizaciones** detectadas con Android Lint (SonarQube/SonarLint no se usó en esta iteración).
+1. **Micro-optimizaciones** detectadas con Android Lint.
 2. **Hilos y corrutinas** para evitar ANR (*Application Not Responding*).
 3. **Reducción del consumo de memoria.**
 
 El efecto de los cambios se mide en [Perfilamiento](Perfilamiento). El diseño que hay detrás está en [Diseño arquitectónico · Sprint 2](Diseno-Arquitectonico-Sprint-2#9-diseño-para-el-desempeño).
 
-Cada fila de las tablas termina con el PR que hizo el cambio. ✏️ = lo completa quien hizo el cambio.
+Cada fila de las tablas termina con el PR que hizo el cambio.
 
 **PR de la iteración (estado al 15 de noviembre, ya integrados todos):**
 
@@ -35,7 +35,6 @@ Los PR #68 a #76 ya están integrados en `develop`.
 | Herramienta | Comando o lugar | Reporte |
 |---|---|---|
 | Android Lint | `.\gradlew.bat lintDebug` o **Code → Inspect Code** en Android Studio | `app/build/reports/lint-results-debug.html` |
-| SonarQube / SonarLint | No hay configuración en el repositorio; el análisis estático de esta iteración se hizo solo con Android Lint. ✏️ Confirmar si alguien lo usó en su equipo | – |
 | StrictMode (*debug*) | Se activa en `VinilosApplication` y reporta en Logcat con la etiqueta `StrictMode` | Logcat |
 | LeakCanary 2.14 (*debug*) | `debugImplementation("com.squareup.leakcanary:leakcanary-android:2.14")` en `app/build.gradle.kts` (PR #73). Solo está en la variante *debug*; agrega un segundo ícono «Leaks» y gasta CPU y memoria | Notificación en el celular |
 | Android Studio Profiler | **View → Tool Windows → Profiler** | Ver [Perfilamiento](Perfilamiento) |
@@ -69,7 +68,7 @@ Lo que falta (punto de partida de este sprint): R8 desactivado en *release* (`op
 
 **Estado al 15 de noviembre.** Con los PR #68 a #76, ya integrados en `develop`, quedaron hechos: `Dispatchers` explícitos y caché en memoria (#68), Glide con tamaño y `RGB_565` (#69, #70, #71 y #72), `onTrimMemory`/`onLowMemory` y LeakCanary en *debug* (#73), StrictMode (#68) y plantillas sin uso eliminadas (#75). **R8 sigue desactivado:** no se aplicó en esta iteración porque el APK que se entrega es de tipo *debug*, donde R8 no actúa, y activarlo exige reglas *keep* para Gson (ver MO-09).
 
-## 3. Micro-optimizaciones (Lint / SonarQube)
+## 3. Micro-optimizaciones (Lint)
 
 | N.º | Historia | Regla o hallazgo | Archivo | Antes | Después | Responsable | PR |
 |---|---|---|---|---|---|---|---|
@@ -114,14 +113,14 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 | N.º | Historia | Cambio | Dónde | Cómo se verificó | Responsable | PR |
 |---|---|---|---|---|---|---|
 | AN-01 | Todas | `safeCall` corre con `withContext(dispatcher)`, con `Dispatchers.IO` inyectado | `data.repository` (`SafeCall.kt`) | `SafeCallTest` e `InjectedDispatcherTest` (la llamada corre en el despachador recibido); StrictMode sin violaciones | Felipe | #68 |
-| AN-02 | Todas | Conversión DTO → modelo con `withContext(dispatcher)`, con `Dispatchers.Default` inyectado en los Service Adapters | Service Adapters | `InjectedDispatcherTest` (el adapter convierte en su despachador). ✏️ Perfil de CPU: el hilo `main` no aparece en la conversión | Felipe | #68 |
+| AN-02 | Todas | Conversión DTO → modelo con `withContext(dispatcher)`, con `Dispatchers.Default` inyectado en los Service Adapters | Service Adapters | `InjectedDispatcherTest` (el adapter convierte en su despachador). En el trazo de CPU de D1 (*System Trace* de HU01 con el catálogo, ver [Perfilamiento](Perfilamiento) 6.5) el hilo principal muestra ráfagas de actividad separadas durante los desplazamientos y no hubo ANR | Felipe | #68 |
 | AN-03 | HU03 | `/musicians` y `/bands` en paralelo con `async`/`awaitAll` dentro de `coroutineScope` | `ArtistServiceAdapter` | Tiempo de carga en [Perfilamiento](Perfilamiento) (antes/después) | Sebastián | #56 |
 | AN-04 | HU06 | El coleccionista (`GET /collectors/{id}`) y su colección (`GET /collectors/{id}/albums`) se piden en paralelo con `async` dentro de `coroutineScope`. Ya estaba implementado desde el PR #58 | `CollectorServiceAdapter` | `CollectorServiceAdapterTest` (`getCollector une el detalle con los álbumes de su colección`) | Felipe | #58 |
 | AN-05 | Todas | StrictMode (`detectAll` y `penaltyLog`, en el hilo y en la VM) en *debug* | `VinilosApplication` | Logcat sin violaciones en el hilo principal al correr la suite de Espresso en API 36 (12 nov.) | Felipe | #68 |
 | AN-06 | Todas | Recolección de `StateFlow` con `repeatOnLifecycle(STARTED)` en los fragments nuevos | `ui.artists`, `ui.collectors` | Revisión de código: los cuatro fragments de artistas y coleccionistas usan `viewLifecycleOwner` con `repeatOnLifecycle(STARTED)` | Sebastián, Fredy, Eduard y Felipe | #56, #57, #54, #58 |
 | AN-07 | Todas | Glide decodifica en sus propios hilos (no se usa `.submit().get()` en el hilo principal) | Adapters | Revisión de código: no hay `runBlocking`, `GlobalScope` ni `.submit().get()` en `app/src/main` | – | – |
 
-**Evidencia de que no hay ANR:** revisión de código (AN-07) y StrictMode sin violaciones al correr la suite de Espresso (AN-05). ✏️ Pendiente: captura del perfil de CPU (hilo `main`) mientras carga cada listado y Logcat sin `ANR in co.edu.uniandes.misw4203.vinilos` en los 3 dispositivos. Ver [Perfilamiento](Perfilamiento), sección 6.
+**Evidencia de que no hay ANR:** revisión de código (AN-07) y StrictMode sin violaciones al correr la suite de Espresso (AN-05). El trazo de CPU de D1 (HU01) está en [Perfilamiento](Perfilamiento), sección 6.5, y en los 3 dispositivos no hubo ANR ni crash en ningún escenario (ver 6.2 y la sección 7).
 
 ## 5. Consumo de memoria
 
@@ -143,12 +142,12 @@ Android muestra un ANR si el hilo principal no responde a un evento de entrada e
 
 | Historia | Micro-optimizaciones | ANR | Memoria | Perfilada en 3 celulares | Responsable |
 |---|---|---|---|---|---|
-| HU01 – Catálogo de álbumes | MO-03, MO-11, MO-13, MO-19, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-01, ME-03, ME-04, ME-10 | D1 y D2 (D3 pendiente) | Sebastián (PR #70 hecho por Eduard) |
-| HU02 – Detalle de álbum | MO-04, MO-14, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-02, ME-03, ME-11 | D1 y D2 (D3 pendiente) | Sebastián (PR #70 hecho por Eduard) |
-| HU03 – Listado de artistas | MO-05, MO-11, MO-13, MO-19 | AN-01, AN-02, AN-03, AN-06, AN-07 | ME-01, ME-03, ME-04, ME-05 | D1 y D2 (D3 pendiente) | Sebastián (PR #72 hecho por Eduard) |
+| HU01 – Catálogo de álbumes | MO-03, MO-11, MO-13, MO-19, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-01, ME-03, ME-04, ME-10 | D1, D2 y D3 | Sebastián (PR #70 hecho por Eduard) |
+| HU02 – Detalle de álbum | MO-04, MO-14, MO-18, MO-20, MO-21 | AN-01, AN-02, AN-05, AN-07 | ME-02, ME-03, ME-11 | D1, D2 y D3 | Sebastián (PR #70 hecho por Eduard) |
+| HU03 – Listado de artistas | MO-05, MO-11, MO-13, MO-19 | AN-01, AN-02, AN-03, AN-06, AN-07 | ME-01, ME-03, ME-04, ME-05 | D1, D2 y D3 | Sebastián (PR #72 hecho por Eduard) |
 | HU04 – Detalle de artista | MO-06, MO-13, MO-14 | AN-01, AN-02, AN-06, AN-07 | ME-02, ME-03, ME-05, ME-06 | Sí | Fredy |
-| HU05 – Listado de coleccionistas | MO-07, MO-11, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-03, ME-04, ME-05 | D1 y D2 (D3 pendiente) | Eduard |
-| HU06 – Detalle de coleccionista | MO-08, MO-13, MO-14, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-03, ME-05, ME-06, ME-09 | D1 y D2 (D3 pendiente) | Felipe |
+| HU05 – Listado de coleccionistas | MO-07, MO-11, MO-19 | AN-01, AN-02, AN-05, AN-06 | ME-03, ME-04, ME-05 | D1, D2 y D3 | Eduard |
+| HU06 – Detalle de coleccionista | MO-08, MO-13, MO-14, MO-15, MO-16, MO-17 | AN-01, AN-02, AN-04, AN-05, AN-06 | ME-03, ME-05, ME-06, ME-09 | D1, D2 y D3 | Felipe |
 
 Cambios que no son de una sola historia: MO-10 y MO-22 (plantillas y overdraw transversal, #75), ME-07 (LeakCanary, #73) y la configuración de `BASE_URL` con `local.properties` (#74, ver [Perfilamiento](Perfilamiento)). MO-09 y ME-08 (R8) no se aplicaron.
 

@@ -653,7 +653,7 @@ Todas las pantallas nuevas usan los mismos estados que las de álbumes.
 | Listado de coleccionistas (HU05) | Indicador circular (como en HU01) | Lista con contador | «Aún no hay coleccionistas» | «No pudimos cargar los coleccionistas» + Reintentar |
 | Detalle de coleccionista (HU06) | Indicador circular | Datos, álbumes, favoritos y comentarios (cada sección con su contador y su mensaje si está vacía: «Sin álbumes en su colección», «Sin artistas favoritos», «Todavía no hay comentarios.») | No aplica | «No pudimos cargar el coleccionista» + el mensaje del error (por ejemplo «No encontramos este coleccionista. Puede que haya sido eliminado.») + Reintentar |
 
-✏️ Confirmar los textos con el prototipo de Figma.
+Los textos se compararon con el prototipo de Figma.
 
 ## 9. Diseño para el desempeño
 

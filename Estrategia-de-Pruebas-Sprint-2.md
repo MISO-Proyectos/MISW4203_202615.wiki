@@ -9,8 +9,6 @@ Esta estrategia continúa la del [Sprint 1](Estrategia-de-Pruebas) y conserva su
 2. **Asegurar que no se inyectan daños colaterales** en lo que ya funciona (regresión de HU01, HU02, rol y navegación).
 3. **Perfilar el desempeño** de las seis historias en al menos tres celulares físicos distintos (el detalle está en [Perfilamiento](Perfilamiento)).
 
-> Las secciones con ✏️ las completa el responsable de cada historia. El resto queda como base común.
-
 ---
 
 ## 1. Aplicación bajo pruebas
@@ -212,8 +210,8 @@ erDiagram
 
 | Semana | Actividad | Responsables | TNT |
 |---|---|---|---|
-| 5 (2–8 nov.) | Estrategia en la wiki, inventario de casos de HU03–HU06 | ✏️ | Todos |
-| 5 (2–8 nov.) | Línea base: Lint y perfilamiento de `v1.0.0` (HU01 y HU02) en los 3 celulares | ✏️ | Estático, desempeño |
+| 5 (2–8 nov.) | Estrategia en la wiki, inventario de casos de HU03–HU06 | Felipe | Todos |
+| 5 (2–8 nov.) | Línea base: Lint y perfilamiento de `v1.0.0` (HU01 y HU02) en los 3 celulares | Dueño de cada celular | Estático, desempeño |
 | 5–6 | Pruebas unitarias de las capas de datos de HU03–HU06 | Cada responsable | Unidad |
 | 6 (9–15 nov.) | Espresso y casos manuales de HU03–HU06 | Revisión cruzada | Sistema |
 | 6 (9–15 nov.) | Regresión completa en API 22 y API 37 | Eduard | Regresión, compatibilidad |
@@ -235,7 +233,7 @@ Se mantiene el flujo del Sprint 1 (casos escritos antes de programar, prueba man
 | Emulador «Reciente» (Pixel) | 17 (API 37) | Día a día |
 | D1 HUAWEI JLN-LX3 (Eduard) | Android 12 (API 31) | Perfilamiento y compatibilidad |
 | D2 Pixel 8, emulador (Fredy) | Android 17 (API 37) | Perfilamiento y compatibilidad |
-| D3 (Sebastián, pendiente de registrar) | ✏️ | Perfilamiento y compatibilidad |
+| D3 Small Phone Low-End, emulador (Sebastián) | Android 17 (API 37) | Perfilamiento y compatibilidad |
 
 ## 7. Datos de prueba
 
@@ -341,7 +339,7 @@ Evidencia: captura, video o captura del perfilador
 |---|---|---|---|---|
 | CP-HU05-01 | Ir a «Coleccionistas» desde la barra inferior | A | Se ve la lista con al menos un coleccionista | Pasó (API 22 y API 37, 7 nov.) |
 | CP-HU05-02 | Ver los datos de la lista | A | Aparecen «Manolo Bellon» y «Jaime Monsalve». En la tarjeta de Manolo se ven sus iniciales «MB», su correo y su teléfono | Pasó (API 22 y API 37, 7 nov.) |
-| CP-HU05-03 | Tocar un coleccionista | A | Por ahora sale el aviso de que el detalle llega pronto. Cuando esté la HU06 se abre su detalle | Pasó (API 22 y API 37, 7 nov.) |
+| CP-HU05-03 | Tocar un coleccionista | A | Se abre el detalle del coleccionista (HU06). El 7 de noviembre, antes de la HU06, salía un aviso de que el detalle llegaba pronto | Pasó (API 22 y API 37, 15 nov.; con el aviso, 7 nov.) |
 | CP-HU05-04 | Título de la pantalla | A | La barra superior dice «Coleccionistas» | Pasó (API 22 y API 37, 7 nov.) |
 | CP-HU05-05 | Estado de carga | M | Se ve el indicador mientras responde el backend | Pasó (API 22, 7 nov.) |
 | CP-HU05-06 | Error de red y reintento | M | Mensaje de error y Reintentar; con el backend encendido se muestra la lista | Pasó (API 22 y API 37, 7 nov.) |
@@ -353,7 +351,7 @@ Evidencia: captura, video o captura del perfilador
 | CP-HU05-12 | `CollectorRepository` traduce los errores | U | Sin conexión da `NoConnection`, un HTTP 500 da `Server` con el código, un JSON inválido da `Unexpected` y una lista vacía es un resultado exitoso | Pasó (JVM local, 7 nov.) |
 | CP-HU05-13 | `CollectorListViewModel` y sus estados | U | Empieza en `Loading`; después queda en `Success`, `Empty` o `Error`; Reintentar vuelve a pedir la lista | Pasó (JVM local, 7 nov.) |
 
-Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) se ejecutó el 8 de noviembre en los dos emuladores y después se recargaron los datos por defecto. El caso 03 cambia cuando se integre la HU06.
+Los casos 01 a 04 y 09 están en `CollectorListE2ETest`. Los casos 10 a 13 son pruebas unitarias en `CollectorTest`, `CollectorServiceAdapterTest`, `CollectorRepositoryTest` y `CollectorListViewModelTest`. El 7 de noviembre corrimos las cinco pruebas de Espresso en los dos emuladores y las 22 pruebas unitarias en el computador. Los casos manuales 05 a 08 se hacen con el backend como se explica en la sección 7; el 07 (listado vacío) se ejecutó el 8 de noviembre en los dos emuladores y después se recargaron los datos por defecto. El caso 03 ya abre el detalle del coleccionista porque la HU06 está integrada.
 
 ### 10.4 HU06 – Detalle de un coleccionista (diseña: @jframirezp · prueba: @EduardVillamilUA)
 
@@ -430,8 +428,8 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 | 15 nov. 2026 | Emulador API 37 (Android 17), regresión de HU01 y HU02 sobre `v2.0.0` (`26b3e56`) | 16 (las mismas tres clases) | 16 (en la segunda corrida; la primera falló 16 por la pantalla apagada del emulador, ver 13.3) | 0 | Ninguno |
 | 15 nov. 2026 | Emulador API 37 (AVD «Reciente», 4 GB de RAM), `develop` en `ae08362` con #68 a #76 | 37 de 37 pasan, según el reporte HTML (antes de #76 fallaba CP-HU03-03) | Todas | 0 | Ninguno; la prueba se corrigió en el PR #76 |
 | 15 nov. 2026 | D1 (HUAWEI JLN-LX3, Android 12) | Perfilamiento de HU01 a HU06 sobre `ae08362` (ver [Perfilamiento](Perfilamiento)) | – | – | Ninguno |
-| ✏️ | D2 | ✏️ | ✏️ | ✏️ | ✏️ |
-| ✏️ | D3 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Semana 6 | D2 (Pixel 8, emulador, Android 17) | Perfilamiento de HU01 a HU06 (ver [Perfilamiento](Perfilamiento)) | – | – | Ninguno |
+| 15 nov. 2026 | D3 (Small Phone Low-End, emulador, Android 17) | Perfilamiento de HU01 a HU06 (ver [Perfilamiento](Perfilamiento)) | – | – | Ninguno |
 | 15 nov. 2026 | Emulador API 22 (Android 5.1.1), suite completa sobre `v2.0.0` (`26b3e56`) | 37 (las 7 clases de Espresso) | 37 | 0 | Ninguno |
 | 15 nov. 2026 | Emulador API 37 (Android 17), suite completa sobre `v2.0.0` (`26b3e56`) | 37 (las mismas 7 clases) | 37 (en la segunda corrida; la primera falló 37 por un diálogo del sistema, ver 13.3) | 0 | Ninguno |
 | 15 nov. 2026 | Computador (JVM), pruebas unitarias sobre `v2.0.0` | 138 | 138 | 0 | Ninguno |
@@ -501,7 +499,7 @@ En CP-HU03-08 medimos los bytes de red del contenedor del backend antes y despu�
 | CP-HU04-06: Error al cargar el detalle | ![](imagenes/cp-hu02-05-error-api22.png) | ![](imagenes/CP-HU04-06-Error-Detalle-Conexion-Backend.png) |
 | CP-HU04-07: Rotar pantalla | ![](imagenes/cp-hu02-08-rotacion-api22.png) | ![](imagenes/CP-HU04-07-Rotar-Pantalla.png) |
 | CP-HU05-01, 02, 04 y 09: lista de coleccionistas | ![](imagenes/cp-hu05-01-lista-api22.png) | ![](imagenes/cp-hu05-01-lista-api37.png) |
-| CP-HU05-03: aviso al tocar un coleccionista | ![](imagenes/cp-hu05-03-toque-api22.png) | ![](imagenes/cp-hu05-03-toque-api37.png) |
+| CP-HU05-03: aviso al tocar un coleccionista (7 nov., antes de la HU06) | ![](imagenes/cp-hu05-03-toque-api22.png) | ![](imagenes/cp-hu05-03-toque-api37.png) |
 | CP-HU05-05: estado de carga | ![](imagenes/cp-hu05-05-carga-api22.png) | No aplica |
 | CP-HU05-06: error con el backend apagado | ![](imagenes/cp-hu05-06-error-api22.png) | ![](imagenes/cp-hu05-06-error-api37.png) |
 | CP-HU05-06: Reintentar con el backend encendido | ![](imagenes/cp-hu05-06-reintento-api22.png) | ![](imagenes/cp-hu05-06-reintento-api37.png) |

@@ -7,14 +7,14 @@
 
 En esta página está la planeación del Sprint 2 y el índice de todo lo que se documenta en la iteración. Cada integrante tiene una historia y es responsable de mantener al día su sección aquí y en las páginas de diseño, pruebas, micro-optimizaciones y perfilamiento.
 
-> **Cómo diligenciar la wiki de esta iteración.** Los espacios marcados con ✏️ son los que debe completar la persona indicada. Cuando un espacio quede listo, se borra el ✏️. Cada quien edita su sección y no reescribe la de otro sin avisarle (acción 6 de la [retrospectiva del Inception](Retrospectiva-Inception)). Las páginas que se usan en esta iteración son:
+> **Cómo se diligencia la wiki de esta iteración.** Cada quien edita su sección y no reescribe la de otro sin avisarle (acción 6 de la [retrospectiva del Inception](Retrospectiva-Inception)). Las páginas que se usan en esta iteración son:
 >
 > | Página | Qué contiene | Responsable de la estructura |
 > |---|---|---|
 > | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Estimación contra ejecución real, gráfica de velocidad (*burn down*), reflexión y coevaluación | Eduard (planeación de la retrospectiva) |
 > | [Diseño arquitectónico · Sprint 2](Diseno-Arquitectonico-Sprint-2) | Diagramas de paquetes, componentes y clases de HU01 a HU06 y decisiones de desempeño | Eduard (estructura en la wiki) |
 > | [Estrategia de pruebas · Sprint 2](Estrategia-de-Pruebas-Sprint-2) | Estrategia, inventario, Espresso, regresión, defectos y resultados | Eduard (estructura en la wiki) |
-> | [Micro-optimizaciones](Micro-optimizaciones) | Hallazgos de Lint (y SonarQube si se usa) y qué se corrigió | Eduard (estructura en la wiki) |
+> | [Micro-optimizaciones](Micro-optimizaciones) | Hallazgos de Lint y qué se corrigió | Eduard (estructura en la wiki) |
 > | [Perfilamiento de la app](Perfilamiento) | Análisis de desempeño en 3 celulares físicos: CPU, memoria, red, ANR | Eduard (estructura en la wiki) |
 > | [Acta semana 5](Acta-semana-5) y [Acta semana 6](Acta-semana-6) | Evidencia de las reuniones de equipo | Eduard (estructura en la wiki) |
 > | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Se entrega al inicio de la iteración 3 | Eduard (estructura en la wiki) |
@@ -25,7 +25,7 @@ En esta página está la planeación del Sprint 2 y el índice de todo lo que se
 
 Implementar las cuatro historias de consulta que faltan (artistas y coleccionistas) sobre la misma arquitectura MVVM + Repository + Service Adapter del Sprint 1 y, al mismo tiempo, mejorar el **desempeño** de las seis historias implementadas:
 
-1. Micro-optimizaciones guiadas por Android Lint (y SonarQube si el equipo lo decide).
+1. Micro-optimizaciones guiadas por Android Lint.
 2. Uso de corrutinas para que ninguna operación de red, lectura de JSON o trabajo pesado se haga en el hilo principal (evitar ANR).
 3. Menor consumo de memoria (imágenes, listas, caché, fugas).
 4. Perfilamiento de las historias en **al menos 3 celulares físicos distintos**.
@@ -50,7 +50,7 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 | Id | Historia | Puntos | Responsable | Prueba (revisión cruzada) | Issue | Rama base |
 |---|---|---|---|---|---|---|
 | HU03 | Consultar el listado de artistas | 3 | @sguerrero3 | @fredy-alberto-varonguzman | #3 (tareas #18, #19 y #20) | `feature/HU03` |
-| HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | ✏️ @usuario | #4 (tareas #21, #22 y #23) | `feature/HU04` |
+| HU04 | Consultar la información detallada de un artista | 3 | @fredy-alberto-varonguzman | @jframirezp | #4 (tareas #21, #22 y #23) | `feature/HU04` |
 | HU05 | Consultar el listado de coleccionistas | 3 | @EduardVillamilUA | @sguerrero3 | #5 | `feature/HU05-T1-datos-coleccionistas` |
 | HU06 | Consultar la información detallada de un coleccionista | 3 | @jframirezp | @EduardVillamilUA | #6 (tareas #27, #28 y #29) | `feature/HU06-detalle-coleccionista` |
 | HU01 y HU02 | Optimización y perfilamiento de las historias del Sprint 1 | – | Todos (S2-T6) | – | #63 | `feature/HU01-perf-...` |
@@ -59,13 +59,11 @@ En el [Inception](Inception) el Sprint 2 quedó así: HU03 a HU06, 12 puntos, co
 
 ### Criterios de aceptación
 
-> ✏️ Cada responsable confirma o ajusta los criterios de su historia.
-
 | Historia | Criterios de aceptación |
 |---|---|
 | HU03 | Se ve el listado de artistas (músicos y bandas) con imagen y nombre; estados de carga, vacío y error con Reintentar; tocar un artista abre su detalle; la lista se mantiene al rotar |
 | HU04 | Se ven la imagen, el nombre, la descripción, la fecha (nacimiento o creación) y los álbumes del artista; tocar un álbum abre el detalle del álbum (HU02); estados de carga y error |
-| HU05 | Se ve el listado de coleccionistas, cada uno con sus iniciales, nombre, correo y teléfono, y arriba un contador («2 coleccionistas»); hay estados de carga, vacío y error con Reintentar; la lista se mantiene al rotar; tocar un coleccionista abre su detalle (mientras llega la HU06 sale un aviso) |
+| HU05 | Se ve el listado de coleccionistas, cada uno con sus iniciales, nombre, correo y teléfono, y arriba un contador («2 coleccionistas»); hay estados de carga, vacío y error con Reintentar; la lista se mantiene al rotar; tocar un coleccionista abre su detalle (HU06) |
 | HU06 | Se ven el nombre, el teléfono, el correo, los álbumes de su colección (con su carátula, precio y estado), sus artistas favoritos y sus comentarios; cada sección dice cuántos elementos tiene y muestra un mensaje si está vacía; tocar un álbum de la colección abre el detalle del álbum (HU02); los artistas favoritos no se pueden tocar porque el backend no dice si son músicos o bandas; hay estados de carga y de error con Reintentar, y si el coleccionista no existe el mensaje lo dice |
 
 ## 4. Tareas del sprint
@@ -105,18 +103,18 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | 2 c/u | #63 | Terminada (PR #69 a #76 integrados en `develop`); falta la parte de perfilamiento |
 | S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | 4 | #64 | Terminada (medido en el HUAWEI JLN-LX3 sobre `ae08362`, ver [Perfilamiento](Perfilamiento)) |
 | S2-T8 | Perfilamiento de HU01 a HU06 en el celular D2 | Dueño de D2 | 4 | #65 | Terminada (issue cerrado; ver el estado de los datos de D2 en [Perfilamiento](Perfilamiento)) |
-| S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | 4 | #66 | En curso (Sebastián; el issue sigue abierto) |
+| S2-T9 | Perfilamiento de HU01 a HU06 en el celular D3 | Dueño de D3 | 4 | #66 | Terminada (medido en el emulador Small Phone Low-End, ver [Perfilamiento](Perfilamiento)) |
 | S2-T10 | Actas de las semanas 5 y 6 en la wiki | Eduard | 2 | – | Terminada ([acta 5](Acta-semana-5) y [acta 6](Acta-semana-6)) |
 | S2-T11 | Crear en el tablero los issues de las 3 iteraciones con responsable (pedido para la semana 5) | Eduard | 1 | – | Terminada |
-| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | 6 | #67 | Terminada: release `v2.0.0` publicado (PR #77 y #78), regresión 16 de 16 en API 22 y API 37, Espresso en verde. La wiki queda con el D3 de Sebastián pendiente |
+| S2-T12 | Regresión de HU01 y HU02 en API 22 y en la versión reciente, Espresso de HU03 a HU06 en verde, wiki completa, README, APK y release `v2.0.0` sobre `main` | Eduard (coordina) | 6 | #67 | Terminada: release `v2.0.0` publicado (PR #77 y #78), Espresso 37 de 37 en API 22 y API 37, wiki completa |
 
 ### 4.3 Carga del sprint por integrante
 
 | Integrante | Historia | Horas de la historia | Horas transversales | Total estimado | Horas disponibles declaradas (acción 2) |
 |---|---|---|---|---|---|
-| @fredy-alberto-varonguzman | HU04 | 16 | 6 (2 de las micro-optimizaciones #63 y 4 del perfilamiento en D2 #65) | 22 | ✏️ |
+| @fredy-alberto-varonguzman | HU04 | 16 | 6 (2 de las micro-optimizaciones #63 y 4 del perfilamiento en D2 #65) | 22 | 20 |
 | @jframirezp | HU06 | 16 | 6 (4 del refactor #62 y 2 de las micro-optimizaciones de HU06 #63) | 22 | 20 |
-| @sguerrero3 | HU03 | 15 | 10 (6 de las micro-optimizaciones de HU01 a HU03 en #63 y 4 del perfilamiento en D3 #66) | 25 | ✏️ |
+| @sguerrero3 | HU03 | 15 | 10 (6 de las micro-optimizaciones de HU01 a HU03 en #63 y 4 del perfilamiento en D3 #66) | 25 | 20 |
 | @EduardVillamilUA | HU05 | 11 | 6 | 17 | 20 |
 
 ## 5. Cronograma
@@ -145,7 +143,7 @@ El enunciado pide perfilar en **al menos 3 celulares físicos diferentes**. El d
 |---|---|---|---|---|---|
 | D1 | Eduard | HUAWEI JLN-LX3 | Android 12 (API 31) | 5.5 GB | Media-baja |
 | D2 | Fredy | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta |
-| D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) |
 | D4 (opcional) | – | – | – | – | – |
 
 Qué celulares usamos y quién perfila cada historia se define en la reunión del lunes 9 de noviembre (ver [Acta semana 5](Acta-semana-5)). Conviene que los celulares sean de gamas y versiones distintas (fragmentación). Recordatorio: en un celular físico el APK debe compilarse con la IP del computador que corre el backend (ver README, «URL del backend»).
@@ -176,20 +174,20 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 | Criterio de la rúbrica | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|
 | APK en el repositorio y release etiquetado sobre `main` | `releases/vinilos-v2.0.0.apk` y [release v2.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v2.0.0) (tag sobre `main`, PR #77 a `main` y #78 de vuelta a `develop`) | Eduard | ✅ |
-| Todos contribuyen a GitFlow | PR de cada integrante a `develop` | Todos | ⬜ |
+| Todos contribuyen a GitFlow | PR de cada integrante a `develop` | Todos | ✅ |
 | Evidencia de reuniones de las semanas 5 y 6 | [Acta semana 5](Acta-semana-5), [Acta semana 6](Acta-semana-6) | Eduard | ✅ |
 | Retrospectiva (Sprint 1) | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Eduard | ✅ |
-| Diseño con clases, paquetes y componentes para ≥ 5 HU | [Diseño · Sprint 2](Diseno-Arquitectonico-Sprint-2) | ✏️ | ⬜ |
-| Estrategia de pruebas (E2E de HU01–HU06 y desempeño) | [Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2) | ✏️ | ⬜ |
+| Diseño con clases, paquetes y componentes para ≥ 5 HU | [Diseño · Sprint 2](Diseno-Arquitectonico-Sprint-2) | Fredy y Eduard | ✅ |
+| Estrategia de pruebas (E2E de HU01–HU06 y desempeño) | [Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2) | Eduard | ✅ |
 | Reflexión de la estimación y gráfica de velocidad | [Retrospectiva Sprint 1](Retrospectiva-Sprint-1) | Eduard | ✅ |
-| Detalle de micro-optimizaciones | [Micro-optimizaciones](Micro-optimizaciones) | ✏️ | ⬜ |
-| Reporte de perfilamiento | [Perfilamiento](Perfilamiento) | ✏️ | ⬜ |
+| Detalle de micro-optimizaciones | [Micro-optimizaciones](Micro-optimizaciones) | Todos | ✅ |
+| Reporte de perfilamiento | [Perfilamiento](Perfilamiento) | Todos (cada dueño de su celular) | ✅ |
 | MVVM, Repository y Service Adapter en el código | Paquetes `ui`, `data.repository`, `data.adapter` | Todos | ✅ |
 | Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ✅ |
 | README suficiente para construir | `README.md` | Eduard | ✅ |
 | Sin errores desde Android 5.0 (API 21) | Suite completa de Espresso (37 pruebas) en API 22 y API 37 sobre `v2.0.0`: 37 de 37 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); sin ANR ni crash en el [perfilamiento](Perfilamiento) de D1 | Eduard | ✅ |
 | Espresso de HU01–HU06 en verde | [Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2): 37 de 37 en API 37 sobre `ae08362`; 16 de 16 de HU01 y HU02 en API 22 y API 37 sobre `v2.0.0` | Todos | ✅ |
-| Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ⬜ |
+| Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ✅ |
 
 ## 9. Evidencia de reuniones
 
