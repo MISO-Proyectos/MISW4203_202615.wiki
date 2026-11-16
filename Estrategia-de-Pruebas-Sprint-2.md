@@ -7,7 +7,7 @@ Esta estrategia continúa la del [Sprint 1](Estrategia-de-Pruebas) y conserva su
 
 1. **Probar las funcionalidades nuevas** (HU03 a HU06).
 2. **Asegurar que no se inyectan daños colaterales** en lo que ya funciona (regresión de HU01, HU02, rol y navegación).
-3. **Perfilar el desempeño** de las seis historias en al menos tres celulares físicos distintos (el detalle está en [Perfilamiento](Perfilamiento)).
+3. **Perfilar el desempeño** de las seis historias en al menos tres dispositivos distintos, físicos o virtuales (el detalle está en [Perfilamiento](Perfilamiento)).
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
         manual["Pruebas manuales"]
         espresso["Espresso E2E<br/>nuevas + regresión"]
         unit["Pruebas unitarias<br/>ViewModel, Repository, Adapter"]
-        profiler["Android Studio Profiler<br/>3 celulares físicos"]
+        profiler["Android Studio Profiler<br/>3 dispositivos"]
     end
     app["App Android Vinilos 2.0.0"]
     backend["Backend REST BackVynils<br/>puerto 3000"]
@@ -130,8 +130,8 @@ erDiagram
 |---|---|---|---|
 | OBJ-01 | Comprobar que HU03 a HU06 cumplen sus criterios de aceptación | Cada criterio tiene al menos un caso; mínimo 3 escenarios Espresso por historia | 13 nov. |
 | OBJ-02 | Que los cambios del sprint no rompan HU01, HU02, rol ni navegación | La suite completa del Sprint 1 pasa sobre `develop` después de cada integración y al cierre | Continuo / 15 nov. |
-| OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 celulares físicos, con antes y después de las optimizaciones | 15 nov. |
-| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 celulares | 15 nov. |
+| OBJ-03 | Conocer el consumo de recursos de las 6 historias y comprobar que no hay ANR ni fugas | Perfilamiento de CPU, memoria y red en 3 dispositivos, con antes y después de las optimizaciones | 15 nov. |
+| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos fabricantes | Suite en emulador API 22, emulador reciente y los 3 dispositivos | 15 nov. |
 | OBJ-05 | Defectos controlados | Todo defecto es un issue `bug`; ninguno de severidad alta o crítica abierto al cierre | 15 nov. |
 | OBJ-06 | Cubrir con pruebas unitarias la lógica nueva | Cada ViewModel y cada Repository de HU03–HU06 tiene su clase de pruebas unitarias (138 de 138 pasan en el proyecto) | 13 nov. |
 
@@ -161,7 +161,7 @@ erDiagram
 | 4 computadores personales | Android Studio, backend y emuladores |
 | Emulador «Lollipop» (API 22) | Versión mínima y regresión |
 | Emulador «Reciente» (API 37) | Pruebas del día a día |
-| **3 celulares físicos** (ver [Perfilamiento](Perfilamiento)) | Perfilamiento y compatibilidad con fabricantes reales |
+| **3 dispositivos** (ver [Perfilamiento](Perfilamiento)) | Perfilamiento (D1 es un celular físico; D2 y D3, emuladores) |
 | Cable USB o depuración inalámbrica | Conectar los celulares al perfilador |
 | Android Studio Profiler (CPU, Memory, Network, Energy) | Perfilamiento |
 | Android Lint | Micro-optimizaciones |
@@ -194,7 +194,7 @@ erDiagram
 | Sistema | Funcional, caja negra | Casos manuales de los estados de carga, vacío, error y rotación | OBJ-01 |
 | Sistema | Funcional, exploratoria | Sesión exploratoria de 30 min por historia | OBJ-01, OBJ-05 |
 | Sistema | No funcional, desempeño | Perfilamiento de CPU, memoria, red y energía con Android Studio Profiler; búsqueda de ANR y fugas | OBJ-03 |
-| Sistema | No funcional, compatibilidad | Suite en API 22, API 37 y 3 celulares físicos de distintas marcas/versiones | OBJ-04 |
+| Sistema | No funcional, compatibilidad | Suite en API 22, API 37 y 3 dispositivos de distintas marcas y versiones | OBJ-04 |
 | Código | Estático | Android Lint antes y después de las micro-optimizaciones | OBJ-03 |
 | Aceptación | Funcional | Revisión contra los criterios de aceptación por quien no construyó la historia | OBJ-01 |
 
@@ -273,7 +273,7 @@ Estos datos se verificaron con las pruebas de Espresso, que los usan en sus aser
 |---|---|
 | Empezar a probar una tarea | Está en `develop`, compila y el backend tiene los datos por defecto |
 | Historia terminada | Pasan sus Espresso y unitarias, se ejecutaron sus casos manuales, la regresión sigue en verde, está perfilada y no hay defectos altos o críticos abiertos |
-| Release `v2.0.0` aprobado | Todo pasa en API 22, API 37 y los 3 celulares; el APK se instala y abre en un celular físico |
+| Release `v2.0.0` aprobado | Todo pasa en API 22, API 37 y los 3 dispositivos; el APK se instala y abre en un celular físico |
 
 ## 9. Registro de defectos
 
@@ -408,7 +408,7 @@ Las mismas del Sprint 1: clases que terminan en `E2ETest` en `app/src/androidTes
 |---|---|
 | Los cambios de desempeño (caché, despachadores) rompen pantallas que ya funcionaban | Regresión automática en cada PR; pruebas unitarias del repositorio con caché |
 | Los celulares físicos no llegan al backend | Misma wifi, IP correcta en `BASE_URL`, firewall del computador abierto para el puerto 3000 |
-| No conseguir 3 celulares distintos | El equipo tiene dos dispositivos Android; el docente aclaró el 11 de noviembre que el perfilamiento se puede hacer con dispositivos virtuales o emuladores, así que D2 y D3 pueden ser emuladores. Los dispositivos se registran en [Sprint 2](Sprint-2#6-dispositivos-físicos-para-el-perfilamiento) |
+| No conseguir 3 celulares distintos | El equipo tiene dos dispositivos Android; el docente aclaró el 11 de noviembre que el perfilamiento se puede hacer con dispositivos virtuales o emuladores, así que D2 y D3 pueden ser emuladores. Los dispositivos se registran en [Sprint 2](Sprint-2#6-dispositivos-para-el-perfilamiento) |
 | Los números del perfilador varían entre ejecuciones | Mismo guion, mismos datos, 3 repeticiones y se reporta el promedio |
 | Imágenes externas (Queen) caídas | Se verifica la imagen de respaldo; no se cuenta como defecto |
 | Poco tiempo para pruebas al final | Fechas internas del cronograma del [Sprint 2](Sprint-2#5-cronograma) |

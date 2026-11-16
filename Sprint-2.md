@@ -15,7 +15,7 @@ En esta página está la planeación del Sprint 2 y el índice de todo lo que se
 > | [Diseño arquitectónico · Sprint 2](Diseno-Arquitectonico-Sprint-2) | Diagramas de paquetes, componentes y clases de HU01 a HU06 y decisiones de desempeño | Eduard (estructura en la wiki) |
 > | [Estrategia de pruebas · Sprint 2](Estrategia-de-Pruebas-Sprint-2) | Estrategia, inventario, Espresso, regresión, defectos y resultados | Eduard (estructura en la wiki) |
 > | [Micro-optimizaciones](Micro-optimizaciones) | Hallazgos de Lint y qué se corrigió | Eduard (estructura en la wiki) |
-> | [Perfilamiento de la app](Perfilamiento) | Análisis de desempeño en 3 celulares físicos: CPU, memoria, red, ANR | Eduard (estructura en la wiki) |
+> | [Perfilamiento de la app](Perfilamiento) | Análisis de desempeño en 3 dispositivos: CPU, memoria, red, ANR | Eduard (estructura en la wiki) |
 > | [Acta semana 5](Acta-semana-5) y [Acta semana 6](Acta-semana-6) | Evidencia de las reuniones de equipo | Eduard (estructura en la wiki) |
 > | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Se entrega al inicio de la iteración 3 | Eduard (estructura en la wiki) |
 
@@ -28,7 +28,7 @@ Implementar las cuatro historias de consulta que faltan (artistas y coleccionist
 1. Micro-optimizaciones guiadas por Android Lint.
 2. Uso de corrutinas para que ninguna operación de red, lectura de JSON o trabajo pesado se haga en el hilo principal (evitar ANR).
 3. Menor consumo de memoria (imágenes, listas, caché, fugas).
-4. Perfilamiento de las historias en **al menos 3 celulares físicos distintos**.
+4. Perfilamiento de las historias en **al menos 3 dispositivos distintos** (físicos o virtuales, como aclaró el docente el 11 de noviembre).
 
 Todo esto sin romper lo que ya funciona: las pruebas de HU01 y HU02 se vuelven pruebas de regresión.
 
@@ -98,7 +98,7 @@ Las tareas S2-T5 a S2-T9 y S2-T12 son sub-issues del issue [#61](https://github.
 | S2-T1 | Retrospectiva del Sprint 1: estimación vs. real, *burn down* y reflexión | Eduard (planeación) | 2 | – | Terminada ([Retrospectiva Sprint 1](Retrospectiva-Sprint-1)) |
 | S2-T2 | Coevaluación (cada integrante evalúa a sus compañeros en el formulario de Uniandes) | Todos | 1 c/u | – | Terminada |
 | S2-T3 | Diseño arquitectónico del Sprint 2 en la wiki (estructura y partes comunes) | Eduard | 3 | – | Terminada ([Diseño · Sprint 2](Diseno-Arquitectonico-Sprint-2)) |
-| S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | Eduard | 3 | – | En curso (falta el D3; ver [Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2)) |
+| S2-T4 | Estrategia de pruebas del Sprint 2 en la wiki (estructura, regresión y desempeño) | Eduard | 3 | – | Terminada ([Estrategia · Sprint 2](Estrategia-de-Pruebas-Sprint-2)) |
 | S2-T5 | Refactor común e hilos: excepción y `safeCall` compartidos por todos los repositorios, caché en memoria, `Dispatchers` inyectables y revisión de ANR con StrictMode en todas las pantallas (ver diseño, sección 9) | Felipe | 4 | #62 | Terminada (PR #68) |
 | S2-T6 | Micro-optimizaciones y memoria de HU01 a HU06 (Lint, Glide, recursos, fugas), con una lista por historia que marca cada responsable | Todos | 2 c/u | #63 | Terminada (PR #69 a #76 integrados en `develop`); falta la parte de perfilamiento |
 | S2-T7 | Perfilamiento de HU01 a HU06 en el celular D1 | Dueño de D1 | 4 | #64 | Terminada (medido en el HUAWEI JLN-LX3 sobre `ae08362`, ver [Perfilamiento](Perfilamiento)) |
@@ -135,9 +135,9 @@ Las semanas del sprint se cuentan como en el curso: la primera semana del sprint
 | Segunda (9–15 nov.) | Lunes 9 nov. | Reunión de planeación de la semana 7: reparto de las actividades de manejo de recursos |
 | Segunda (9–15 nov.) | Domingo 15 nov., 11:59 p. m. | **Entrega:** todas las tareas de manejo de recursos cerradas (S2-T5 a S2-T9: refactor e hilos, micro-optimizaciones y memoria, perfilamiento en los 3 celulares), regresión y Espresso de HU03 a HU06 en verde, wiki completa, defectos como issues, PR `develop → main`, release `v2.0.0` en `main` con el APK y acta de la semana 6 |
 
-## 6. Dispositivos físicos para el perfilamiento
+## 6. Dispositivos para el perfilamiento
 
-El enunciado pide perfilar en **al menos 3 celulares físicos diferentes**. El detalle y los resultados están en [Perfilamiento de la app](Perfilamiento).
+El enunciado pide perfilar en **al menos 3 dispositivos diferentes**, y el 11 de noviembre el docente aclaró que pueden ser físicos o virtuales. D1 es un celular físico y D2 y D3 son emuladores. El detalle y los resultados están en [Perfilamiento de la app](Perfilamiento).
 
 | # | Dueño | Marca y modelo | Versión de Android (API) | RAM | Gama |
 |---|---|---|---|---|---|
@@ -162,12 +162,12 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 ### Primera entrega (corte: domingo 8 de noviembre)
 
 - [ ] El equipo Uniandes puede acceder al repositorio
-- [ ] Gráfica de velocidad del Sprint 1 y reflexión en la wiki ([Retrospectiva Sprint 1](Retrospectiva-Sprint-1))
-- [ ] Estrategia de pruebas y diseño arquitectónico del Sprint 2 en la wiki
-- [ ] GitFlow visible: PR a `develop` con *squash and merge*
-- [ ] Código de HU03 a HU06 (desarrollo, implementación y pruebas) en `develop`, cada una con su pull request
-- [ ] Tablero con los issues de las 3 iteraciones, asignados
-- [ ] Acta de la semana 5
+- [x] Gráfica de velocidad del Sprint 1 y reflexión en la wiki ([Retrospectiva Sprint 1](Retrospectiva-Sprint-1))
+- [x] Estrategia de pruebas y diseño arquitectónico del Sprint 2 en la wiki
+- [x] GitFlow visible: PR a `develop` (se integraron con *merge commit*, no con *squash*)
+- [x] Código de HU03 a HU06 (desarrollo, implementación y pruebas) en `develop`, cada una con su pull request (#56, #57, #54 y #58)
+- [x] Tablero con los issues de las 3 iteraciones, asignados
+- [x] Acta de la semana 5
 
 ### Segunda entrega (domingo 15 de noviembre)
 
@@ -186,7 +186,7 @@ Se mantiene lo acordado en el Sprint 1, corrigiendo lo que no se cumplió (ver r
 | Buenas prácticas de memoria y ANR en el código | Ver diseño, sección 9 | Todos | ✅ |
 | README suficiente para construir | `README.md` | Eduard | ✅ |
 | Sin errores desde Android 5.0 (API 21) | Suite completa de Espresso (37 pruebas) en API 22 y API 37 sobre `v2.0.0`: 37 de 37 en cada una ([Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2)); sin ANR ni crash en el [perfilamiento](Perfilamiento) de D1 | Eduard | ✅ |
-| Espresso de HU01–HU06 en verde | [Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2): 37 de 37 en API 37 sobre `ae08362`; 16 de 16 de HU01 y HU02 en API 22 y API 37 sobre `v2.0.0` | Todos | ✅ |
+| Espresso de HU01–HU06 en verde | [Estrategia · sección 13](Estrategia-de-Pruebas-Sprint-2): 37 de 37 en API 22 y en API 37 sobre `v2.0.0` (las 7 clases, HU01 a HU06 y selección de rol) | Todos | ✅ |
 | Defectos reportados como issues | Issues con etiqueta `bug` y milestone Sprint 2 | Todos | ✅ |
 
 ## 9. Evidencia de reuniones

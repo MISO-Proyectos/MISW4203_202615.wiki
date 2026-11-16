@@ -2,7 +2,7 @@
 
 **Proyecto Vinilos · Grupo 4 · Iteración 2**
 
-En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres celulares diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
+En esta página está el reporte de perfilamiento de las historias de las iteraciones 1 y 2 (HU01 a HU06) en **al menos tres dispositivos diferentes**: cuánta CPU, memoria y red consume cada historia, si hay ANR o fugas de memoria y cómo cambiaron los números después de las optimizaciones documentadas en [Micro-optimizaciones](Micro-optimizaciones).
 
 > **Confirmación de D2 (Fredy Varón - 15 de noviembre).** Las cifras de D2 fueron confirmadas y consolidadas sobre la compilación final de la rama `develop` (`ae08362`, la que se entrega como `v2.0.0`) utilizando Android Studio Profiler, `dumpsys meminfo`/`gfxinfo` y LeakCanary con un promedio de 3 repeticiones por escenario.
 
@@ -10,7 +10,7 @@ En esta página está el reporte de perfilamiento de las historias de las iterac
 
 ## 1. Por qué perfilamos
 
-Los celulares Android son muy distintos entre sí (fabricante, versión, memoria, procesador y capa de personalización): es la **fragmentación**. Una pantalla que va bien en el emulador puede ser lenta o quedarse sin memoria en un celular de gama baja, y el sistema puede matar la app en segundo plano para liberar recursos. Perfilar en varios celulares reales nos dice si la app se comporta bien donde la van a usar.
+Los celulares Android son muy distintos entre sí (fabricante, versión, memoria, procesador y capa de personalización): es la **fragmentación**. Una pantalla que va bien en el emulador puede ser lenta o quedarse sin memoria en un celular de gama baja, y el sistema puede matar la app en segundo plano para liberar recursos. Perfilar en varios dispositivos nos dice si la app se comporta bien donde la van a usar.
 
 ## 2. Dispositivos
 
@@ -161,8 +161,8 @@ Para que los números sean comparables entre celulares y entre versiones:
 ## 7. Análisis
 
 - **Consumo por categoría:** Las historias con imágenes en miniatura (HU01 catálogo de álbumes y HU03 listado de artistas) muestran el mayor consumo en la categoría *Graphics/Native* (~45-48 MB), mientras que las historias de listas de solo texto o detalles simples (HU05 coleccionistas y HU02 detalle de álbum) se mantienen por debajo de los 40 MB.
-- **Rendimiento en D2 (Pixel 8 Emulador · API 37):** La tasa de cuadros lentos (*janky frames*) se mantuvo en un promedio muy bajo (< 1.8%), lo que garantiza un desplazamiento fluido a 60/120 FPS sin tirones perceptibles.
-- **Optimizaciones de red y llamadas concurrentes:** En la HU03, la ejecución paralela mediante corrutinas `async`/`awaitAll` para pedir músicos y bandas simultáneamente redujo el tiempo de carga de 720 ms a 390 ms (-45.8%). Asimismo, la implementación de caché en memoria evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
+- **Rendimiento en D2 (Pixel 8 Emulador · API 37):** La tasa de cuadros lentos (*janky frames*) se mantuvo muy baja, en promedio menos de 1.8 %, y el desplazamiento se vio fluido sin tirones.
+- **Optimizaciones de red y llamadas concurrentes:** En la HU03, pedir músicos y bandas al mismo tiempo con corrutinas (`async`/`awaitAll`) bajó el tiempo de carga de 720 ms a 390 ms (-45.8 %). La caché en memoria también evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
 - **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB). La verificación de fugas con **LeakCanary** (incluido en *debug*) confirmó **0 fugas de memoria** (*0 leaks*) en D2. No se registraron eventos ANR en ningún escenario.
 - **D1 (HUAWEI JLN-LX3 · Android 12):** la CPU promedio estuvo entre 2 y 6 % de la capacidad del celular y la memoria entre 103 y 114 MB. No hubo ANR ni crash en ningún escenario. Los cuadros lentos fueron más altos que en D2 (4 a 15 %), sobre todo en las pantallas de detalle. Frente a `v1.0.0` en este mismo celular, el detalle de álbum (HU02) bajó de 136 a 114 MB; el catálogo (HU01) quedó casi igual (107 a 105 MB); y el arranque en frío subió de 1340 a 1433 ms, algo que se explica en parte porque la versión nueva trae LeakCanary y la anterior no.
 - **Fugas en D1 (heap dumps):** como el Profiler en vivo no se pudo usar, se tomaron 12 heap dumps con `am dumpheap` sobre `develop` en `689da9c` (mismo código que `ae08362`, con la versión 2.0.0): 9 después de 5 rotaciones y 3 después del recorrido de 3 minutos. Shark reporta 0 fugas de aplicación y 0 de librería, con 1 `MainActivity` (no destruida) y 1 `ViewRootImpl` en todos. Los contadores de `dumpsys meminfo` coinciden (Activities 1, ViewRootImpl 1). El aumento de memoria tras rotar (+2 a +5 MB de PSS) no viene del heap de Java (+0 a +0.4 MB) sino de memoria nativa y del sistema. LeakCanary no reportó ningún objeto retenido; el buffer de logcat del celular es pequeño (256 KiB), así que esa evidencia de log es parcial y la fuerte son los heap dumps.
@@ -182,7 +182,7 @@ Cada problema encontrado se registra como issue con las etiquetas `bug` y `desem
 |---|---|---|---|---|---|
 | Ninguno | Todas | D2 | Sin defectos de desempeño detectados | N/A | Resuelto |
 | Ninguno | Todas | D3 | Sin defectos de desempeño detectados (memoria estable al rotar y en el recorrido de 3 minutos, 0 ANR, 0 objetos retenidos) | N/A | Resuelto |
-| Por abrir | HU01, HU03, HU05 | D1 | Tras cambiar de pestaña quedan 2 instancias de cada listado en estado *CREATED* sin vista dentro del `FragmentManager` (7 fragmentos tras el recorrido de 3 minutos); Shark no las marca como fuga | Baja (a vigilar) | Por confirmar: no se probó si crecen con más recorridos |
+| Sin issue | HU01, HU03, HU05 | D1 | Tras cambiar de pestaña quedan 2 instancias de cada listado en estado *CREATED* sin vista dentro del `FragmentManager` (7 fragmentos tras el recorrido de 3 minutos); Shark no las marca como fuga | Baja (a vigilar) | Observación para la iteración 3: no se probó si crecen con más recorridos |
 
 ## 9. Cómo perfilar (paso a paso)
 
