@@ -173,7 +173,7 @@ erDiagram
 #### Restricciones
 
 - El celular físico y el computador del backend deben estar en la misma red wifi, y el APK se compila con la IP del computador.
-- El perfilamiento se hace sobre una compilación *debug* (el perfilador lo necesita) o *profileable*; ✏️ indicar cuál se usó, porque los números de *debug* son más altos que los de *release*.
+- El perfilamiento se hace sobre la compilación *debug* de `develop`, desde Android Studio con *Profile 'app' with complete data* (modo *debuggable*); el modo de bajo impacto (*profileable*) no sirve porque la compilación trae LeakCanary. Los números de *debug* son más altos que los de *release*.
 - Los resultados de los celulares no son comparables si se miden con cargas distintas: siempre con los datos por defecto del backend y el mismo guion (sección 7 de [Perfilamiento](Perfilamiento)).
 
 #### Resumen del presupuesto

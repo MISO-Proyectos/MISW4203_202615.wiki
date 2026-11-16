@@ -684,7 +684,7 @@ Esta sección explica cómo la arquitectura evita ANR y reduce el consumo de mem
 | `onTrimMemory` llama a `Glide.get(this).trimMemory(level)` y `onLowMemory` a `clearMemory()` (global, no por historia) | `VinilosApplication` | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) | ✅ (#73) |
 | Caché en memoria acotada a la última lista (no se acumula); se borra con `clearCache()` al pedir memoria el sistema (#73) | Repositories | ✅ | – | ✅ | – | ✅ | – |
 | Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Sin fugas tras el recorrido (se revisa con el Profiler; LeakCanary 2.14 está en *debug* desde #73 como apoyo) | *debug* | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) | Pendiente (PERF-09) |
+| Sin fugas tras el recorrido (heap dumps con Shark en D1; LeakCanary 2.14 en *debug* desde #73 como apoyo) | *debug* | ✅ D1 y D2 (D3 pendiente) | ✅ D1 y D2 (D3 pendiente) | ✅ D1 y D2 (D3 pendiente) | ✅ D1 y D2 (D3 pendiente) | ✅ D1 y D2 (D3 pendiente) | ✅ D1 y D2 (D3 pendiente) |
 | Recursos sin usar eliminados (Lint `UnusedResources` en 0) | Proyecto | ✅ | | | | | |
 | R8 en *release* | Proyecto | No aplicado en esta iteración (ver MO-09 en [Micro-optimizaciones](Micro-optimizaciones)) | | | | | |
 

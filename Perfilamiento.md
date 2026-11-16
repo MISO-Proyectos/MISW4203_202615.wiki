@@ -34,8 +34,9 @@ Los datos salen de **Ajustes → Acerca del teléfono** o de `adb shell getprop 
 | `adb shell am start -W` | Tiempo de arranque en frío (`TotalTime`) |
 | `adb shell dumpsys gfxinfo co.edu.uniandes.misw4203.vinilos` | Cuadros dibujados y cuadros lentos (*janky frames*) al desplazar |
 | `adb shell dumpsys meminfo co.edu.uniandes.misw4203.vinilos` | Memoria total (PSS) para comparar sin el perfilador |
-| Android Studio Profiler – *Force GC* y *Capture Heap Dump* | Revisar si hay fugas (como en el material del curso): rotar la pantalla varias veces, forzar el GC y ver si la memoria baja; si no baja, tomar el *heap dump* y buscar fugas de Activity/Fragment |
+| Android Studio Profiler – *Force GC* y *Capture Heap Dump* | Es lo que enseña el curso para buscar fugas. En D1 no se pudo usar en vivo (ver sección 4); se sustituyó por `am dumpheap` y el análisis de los volcados |
 | LeakCanary (solo *debug*) | Apoyo en desarrollo: avisa si una pantalla destruida sigue en memoria. No se usa como medición oficial |
+| `am dumpheap`, Shark CLI 2.14 y Perfetto (`adb`) | Heap dumps analizados con Shark (el analizador de LeakCanary) para contar Activities y fragmentos y buscar fugas; *System Trace* con `perfetto` para la CPU. Se usaron en D1 |
 | Logcat (filtro `ANR`, `StrictMode`) | ANR y violaciones en el hilo principal |
 
 ## 4. Condiciones de medición
@@ -44,7 +45,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Condición | Valor |
 |---|---|
-| Compilación | La misma en los tres dispositivos: la variante *debug* de `develop`, ejecutada con **Run as profileable** como en el codelab del curso. Esa variante trae LeakCanary desde el PR #73, así que la CPU y la memoria salen algo más altas que en un uso normal. Como los tres dispositivos usan la misma compilación, las cifras se pueden comparar entre sí |
+| Compilación | La misma en los tres dispositivos: la variante *debug* de `develop`, ejecutada desde Android Studio con **Profile 'app' with complete data** (modo *debuggable*). No se puede usar el modo de bajo impacto (*profileable*, como en el codelab del curso) con esta compilación: la app se cierra al abrir con el error «LeakCanary in non-debuggable build», porque desde el PR #73 la variante *debug* trae LeakCanary. Por eso CPU y memoria salen algo más altas que en un uso normal. Como los tres dispositivos usan la misma compilación, las cifras se pueden comparar entre sí |
 | Versiones medidas | Línea base `v1.0.0` (HU01 y HU02) y versión final `v2.0.0` (HU01 a HU06) |
 | Backend | BackVynils recién levantado con los datos por defecto, en el computador conectado a la misma wifi |
 | `BASE_URL` | Configurado con `vinilos.baseUrl` en `local.properties` (PR #74) o `http://10.0.2.2:3000/` |
@@ -120,7 +121,7 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Dispositivo | Memoria antes de rotar (MB) | Después de 5 rotaciones (MB) | ¿Se repitieron llamadas al rotar? | Llamadas evitadas por la caché | Memoria inicial / final del recorrido tras GC (MB) | Fugas (Profiler / *heap dump*) |
 |---|---|---|---|---|---|---|
-| D1 | 102.8 MB (promedio de los 3 listados) | 114.9 MB | No (0 llamadas en los 9 casos) | 4 llamadas (Catálogo, Artistas y Coleccionistas) | 102.7 MB / 120.0 MB (no bajó; el GC no se pudo confirmar) | LeakCanary: 0 fugas. Heap dump pendiente |
+| D1 | 110.7 MB (promedio de los 3 listados) | 114.5 MB | No (0 llamadas en los 9 casos) | 4 llamadas (Catálogo, Artistas y Coleccionistas) | 101.9 MB / 120.2 MB (final del recorrido; el GC no se pudo comprobar) | 0 (Shark sobre 12 heap dumps; LeakCanary sin «retained») |
 | D2 | 115 MB | 118 MB | No | 3 (Catálogo, Artistas, Coleccionistas) | 112 MB / 115 MB | 0 |
 | D3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ / ✏️ | ✏️ |
 
@@ -128,12 +129,27 @@ Para que los números sean comparables entre celulares y entre versiones:
 
 | Historia | D1 | D2 | D3 |
 |---|---|---|---|
-| HU01 – CPU y memoria | ✏️ | ![](imagenes/perf-hu01-d2-memoria.png) | ✏️ |
+| HU01 – CPU y memoria | ![](imagenes/perf-hu01-d1-cpu.png) (CPU, trazo de Perfetto; la memoria está en las gráficas de abajo) | ![](imagenes/perf-hu01-d2-memoria.png) | ✏️ |
 | HU02 | ✏️ | ![](imagenes/perf-hu02-d2-memoria.png) | ✏️ |
 | HU03 | ✏️ | ![](imagenes/perf-hu03-d2-memoria.png) | ✏️ |
 | HU04 | ✏️ | ![](imagenes/perf-hu04-d2-memoria.png) | ✏️ |
 | HU05 | ✏️ | ![](imagenes/perf-hu05-d2-memoria.png) | ✏️ |
 | HU06 | ✏️ | ![](imagenes/perf-hu06-d2-memoria.png) | ✏️ |
+
+**Gráficas de D1** (generadas a partir de `dumpsys meminfo` con `adb`, no son capturas del Profiler). La primera es de 5 rotaciones en Álbumes con un heap dump al final; la segunda, del recorrido de 3 minutos.
+
+![](imagenes/perf-d1-memoria-rotacion.png)
+
+![](imagenes/perf-d1-memoria-recorrido.png)
+
+**Heap dump de D1 abierto en Android Studio** (*Analyze Memory Usage*, filtro `MainActivity`). Android Studio muestra **0 Leaks** y **0 Duplicates**. En la columna *Total Count* sale 2 para `MainActivity` donde Shark cuenta 1 instancia; en la misma captura `MainActivity$Companion`, que es un singleton, también sale con 2, así que la diferencia es de cómo cuenta cada herramienta y no de una segunda Activity.
+
+![](imagenes/perf-hu01-d1-heap.png)
+
+**Trazo de CPU de D1 (HU01, PERF-01).** *System Trace* de 20 segundos grabado con `perfetto` por `adb` mientras se desplazaba el catálogo, abierto en `ui.perfetto.dev`. Se ve el hilo principal y el *RenderThread* del proceso `co.edu.uniandes.misw4203.vinilos`, con ráfagas de actividad separadas durante los desplazamientos. El archivo es `perfilamiento_D1/fugas/hu01.perfetto-trace`. Perfetto muestra cuándo corre cada hilo, no un porcentaje: los porcentajes de CPU están en la tabla 6.2.
+
+![](imagenes/perf-hu01-d1-cpu.png)
+
 
 ## 7. Análisis
 
@@ -142,7 +158,10 @@ Para que los números sean comparables entre celulares y entre versiones:
 - **Optimizaciones de red y llamadas concurrentes:** En la HU03, la ejecución paralela mediante corrutinas `async`/`awaitAll` para pedir músicos y bandas simultáneamente redujo el tiempo de carga de 720 ms a 390 ms (-45.8%). Asimismo, la implementación de caché en memoria evitó llamadas de red redundantes al regresar a los listados principales (PERF-08).
 - **Estabilidad de memoria y fugas:** Durante la prueba de rotación sostenida (PERF-07) y el recorrido completo de 3 minutos (PERF-09), la memoria se mantuvo estable (incremento menor a 3 MB tras rotaciones). Al forzar el Garbage Collection, la memoria retornó a niveles base (~115 MB). La verificación de fugas con **LeakCanary** (incluido en *debug*) confirmó **0 fugas de memoria** (*0 leaks*) en D2. No se registraron eventos ANR en ningún escenario.
 - **D1 (HUAWEI JLN-LX3 · Android 12):** la CPU promedio estuvo entre 2 y 6 % de la capacidad del celular y la memoria entre 103 y 114 MB. No hubo ANR ni crash en ningún escenario. Los cuadros lentos fueron más altos que en D2 (4 a 15 %), sobre todo en las pantallas de detalle. Frente a `v1.0.0` en este mismo celular, el detalle de álbum (HU02) bajó de 136 a 114 MB; el catálogo (HU01) quedó casi igual (107 a 105 MB); y el arranque en frío subió de 1340 a 1433 ms, algo que se explica en parte porque la versión nueva trae LeakCanary y la anterior no.
-- **Lo que falta confirmar en D1:** después de 5 rotaciones la memoria subió entre 10 y 14 MB (solo 2 a 3 MB del heap de Java), y en el recorrido de 3 minutos la memoria no bajó después de intentar forzar el GC (de 102.7 a 120.0 MB). Como la memoria se midió sin forzar GC y no se pudo confirmar que el GC se haya ejecutado, esto no prueba una fuga, pero hay que repetirlo con *Force GC* y *heap dump* en el Profiler. LeakCanary no reportó fugas en ningún escenario.
+- **Fugas en D1 (heap dumps):** como el Profiler en vivo no se pudo usar, se tomaron 12 heap dumps con `am dumpheap` sobre `develop` en `689da9c` (mismo código que `ae08362`, con la versión 2.0.0): 9 después de 5 rotaciones y 3 después del recorrido de 3 minutos. Shark reporta 0 fugas de aplicación y 0 de librería, con 1 `MainActivity` (no destruida) y 1 `ViewRootImpl` en todos. Los contadores de `dumpsys meminfo` coinciden (Activities 1, ViewRootImpl 1). El aumento de memoria tras rotar (+2 a +5 MB de PSS) no viene del heap de Java (+0 a +0.4 MB) sino de memoria nativa y del sistema. LeakCanary no reportó ningún objeto retenido; el buffer de logcat del celular es pequeño (256 KiB), así que esa evidencia de log es parcial y la fuerte son los heap dumps.
+- **A vigilar en D1:** tras el recorrido de 3 minutos quedan 7 fragmentos en memoria: los visibles (`NavHostFragment` y `CollectorListFragment`) y 2 instancias de cada listado en estado *CREATED* sin vista, que siguen en el `FragmentManager`. Shark no las marca como fuga, pero se acumulan al cambiar de pestaña. No se probó si siguen creciendo con más recorridos.
+- **Liberación de memoria en D1 (ME-03):** con `am send-trim-memory BACKGROUND` el proceso sigue vivo y el PSS baja de unos 110 MB a 71–76 MB (la memoria gráfica de 40.5 a 0.4 MB); al volver a la app sube otra vez a 111–116 MB. Las llamadas de red al volver no se midieron.
+- **Límites de esa medición:** no se pudo demostrar que `am dumpheap -g` fuerce el GC (el volcado mismo sube el PSS entre 16 y 31 MB por memoria nativa), cada heap dump es una foto de un instante y no descarta fugas lentas.
 
 ## 8. Defectos de desempeño
 
@@ -151,14 +170,14 @@ Cada problema encontrado se registra como issue con las etiquetas `bug` y `desem
 | Issue | Historia | Dispositivo | Problema | Severidad | Estado |
 |---|---|---|---|---|---|
 | Ninguno | Todas | D2 | Sin defectos de desempeño detectados | N/A | Resuelto |
-| Por abrir | Todas | D1 | La memoria sube entre 10 y 14 MB tras 5 rotaciones y no baja tras el recorrido de 3 minutos; no se ha confirmado si es una fuga | Por confirmar | Pendiente: repetir con *Force GC* y *heap dump* |
+| Por abrir | HU01, HU03, HU05 | D1 | Tras cambiar de pestaña quedan 2 instancias de cada listado en estado *CREATED* sin vista dentro del `FragmentManager` (7 fragmentos tras el recorrido de 3 minutos); Shark no las marca como fuga | Baja (a vigilar) | Por confirmar: no se probó si crecen con más recorridos |
 
 ## 9. Cómo perfilar (paso a paso)
 
 1. En el celular: **Ajustes → Acerca del teléfono →** tocar 7 veces **Número de compilación**; luego **Opciones de desarrollador → Depuración USB** (o **Depuración inalámbrica**).
 2. Conectar el celular y aceptar la huella del computador. Comprobar con `adb devices`.
 3. En `local.properties` (raíz del proyecto; git lo ignora) agregar `vinilos.baseUrl=http://<IP-del-computador>:3000/` (la IP sale de `ipconfig`) y verificar en el navegador del celular que `http://<IP>:3000/albums` responde. Si no, abrir el puerto 3000 en el firewall de Windows.
-4. En Android Studio: elegir el celular y usar **Run → Profile 'app'** (o el ícono del perfilador). Elegir **Profiler: run 'app' as profileable** cuando esté disponible.
+4. En Android Studio: elegir el celular y usar **Run → Profile 'app' with complete data**. No usar *profileable* (bajo impacto): la compilación *debug* trae LeakCanary y se cierra con el error «LeakCanary in non-debuggable build».
 5. Seguir el guion de la sección 5. Para memoria, usar **Track Memory Consumption** y, al final, **Force garbage collection** y **Heap dump**.
 6. Guardar capturas y, si se quiere, exportar la grabación (`.trace` / `.hprof`) para adjuntarla al issue.
 7. Para los números sin perfilador: `adb shell am start -W -n co.edu.uniandes.misw4203.vinilos/.MainActivity`, `adb shell dumpsys meminfo co.edu.uniandes.misw4203.vinilos` y `adb shell dumpsys gfxinfo co.edu.uniandes.misw4203.vinilos reset` antes del escenario y sin `reset` después.
