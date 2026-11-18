@@ -1,4 +1,4 @@
-# Inception – Backlog de producto y planeación (HU01–HU08)
+# Inception – Backlog de producto y planeación (HU01–HU11)
 
 ## Equipo y responsables
 
@@ -60,7 +60,12 @@
 | HU06 | Consultar la información detallada de un coleccionista | 3 | Sprint 2 |
 | HU07 | Crear un álbum | 8 | Sprint 3 |
 | HU08 | Asociar tracks a un álbum | 5 | Sprint 3 |
-| | **Total** | **33** | |
+| HU09 | Comentar un álbum | ✏️ | Sprint 3 |
+| HU10 | Agregar artistas favoritos | ✏️ | Sprint 3 |
+| HU11 | Agregar álbum a coleccionista | ✏️ | Sprint 3 |
+| | **Total** | ✏️ | |
+
+HU09, HU10 y HU11 se agregaron en la planeación del Sprint 3 (semana 7). La revisión de la estimación del Sprint 3 está en [Sprint 3](Sprint-3#21-ajuste-de-la-estimación).
 
 ## Planeación por sprint
 
@@ -68,9 +73,9 @@
 |---|---|---|---|---|
 | Sprint 1 | 1 de noviembre de 2026 | HU01, HU02 | 8 | 2 |
 | Sprint 2 | 15 de noviembre de 2026 | HU03, HU04, HU05, HU06 | 12 | 6 |
-| Sprint 3 | 29 de noviembre de 2026 | HU07, HU08 | 13 | 8 |
+| Sprint 3 | 29 de noviembre de 2026 | HU07, HU08, HU09, HU10, HU11 | ✏️ | 11 |
 
-El sprint 1 incluye la configuración base del proyecto. Las historias de consulta se desarrollan en los sprints 1 y 2, y el sprint 3 se dedica a las historias de creación (HU07 y HU08), que dependen de las anteriores.
+El sprint 1 incluye la configuración base del proyecto. Las historias de consulta se desarrollan en los sprints 1 y 2, y el sprint 3 se dedica a las historias de creación y registro del coleccionista (HU07 a HU11), que dependen de las anteriores.
 
 ### Carga por integrante (horas estimadas)
 
@@ -184,6 +189,33 @@ Todas las tareas pasan por todas las columnas:
 | HU08-T2 | Formulario para agregar un track desde el detalle del álbum, con validaciones y actualización del detalle | @fredy-alberto-varonguzman | 7 |
 | HU08-T3 | Pruebas de la HU08 | @EduardVillamilUA | 4 |
 
+#### HU09 – Comentar un álbum · ✏️ pts
+*Como coleccionista quiero comentar un álbum para dar a conocer mi opinión.* (Depende de HU02.)
+
+| ID | Tarea | Responsable | Horas |
+|---|---|---|---|
+| HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ |
+| HU09-T2 | Formulario para comentar un álbum desde el detalle, con validaciones y actualización del detalle | ✏️ | ✏️ |
+| HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ |
+
+#### HU10 – Agregar artistas favoritos · ✏️ pts
+*Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales.* (Depende de HU04 y HU06.)
+
+| ID | Tarea | Responsable | Horas |
+|---|---|---|---|
+| HU10-T1 | Capa de datos para agregar un artista favorito | ✏️ | ✏️ |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista, con validaciones y confirmación | ✏️ | ✏️ |
+| HU10-T3 | Pruebas de la HU10 | ✏️ | ✏️ |
+
+#### HU11 – Agregar álbum a coleccionista · ✏️ pts
+*Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.* (Depende de HU02 y HU06.)
+
+| ID | Tarea | Responsable | Horas |
+|---|---|---|---|
+| HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ |
+| HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista, con precio, estado y validaciones | ✏️ | ✏️ |
+| HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ |
+
 ---
 
 ## Diseño de UX/UI
@@ -199,13 +231,18 @@ Prototipo de media fidelidad en Figma, basado en Material Design 3 y en formato 
 |---|---|---|
 | Inicio | Selección de rol (visitante / coleccionista) | Inicio → catálogo de álbumes |
 | HU01 | Catálogo de álbumes; cargando, vacío y error | Barra inferior; álbum → detalle (HU02) |
-| HU02 | Detalle de álbum; cargando y error | Volver al catálogo; agregar track (HU08, coleccionista) |
+| HU02 | Detalle de álbum; cargando y error | Volver al catálogo; agregar track (HU08), comentar (HU09) y agregar a colección (HU11), solo coleccionista |
 | HU03 | Listado de artistas; cargando, vacío y error | Barra inferior; artista → detalle (HU04) |
-| HU04 | Detalle de artista; cargando y error | Álbum del artista → detalle de álbum (HU02) |
+| HU04 | Detalle de artista; cargando y error | Álbum del artista → detalle de álbum (HU02); agregar a favoritos (HU10, coleccionista) |
 | HU05 | Listado de coleccionistas; cargando, vacío y error | Barra inferior; coleccionista → detalle (HU06) |
 | HU06 | Detalle de coleccionista; cargando y error | Volver al listado |
 | HU07 | Formulario de álbum; diligenciado, errores de validación y éxito | Catálogo → crear álbum → catálogo actualizado |
 | HU08 | Formulario de track; diligenciado, errores de validación y éxito | Detalle de álbum → agregar track → detalle actualizado |
+| HU09 | Formulario de comentario; diligenciado, errores de validación y éxito | Detalle de álbum → comentar → detalle con el comentario nuevo |
+| HU10 | Formulario de artista favorito; diligenciado, errores de validación y éxito | Detalle de artista → agregar a favoritos → detalle con confirmación |
+| HU11 | Formulario de álbum en una colección; diligenciado, errores de validación y éxito | Detalle de álbum → agregar a colección → detalle con confirmación |
+
+Como la app no tiene inicio de sesión, en HU09, HU10 y HU11 el coleccionista que hace el registro se elige en un campo del mismo formulario.
 
 ---
 

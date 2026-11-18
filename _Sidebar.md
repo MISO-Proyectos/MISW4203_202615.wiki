@@ -23,3 +23,11 @@
 * [Retrospectiva Sprint 2](Retrospectiva-Sprint-2)
 ### Tercera Iteración
 * [Sprint 3](Sprint-3)
+* [Acta Reunión de Equipo W7](Acta-semana-7)
+* [Acta Reunión de Equipo W8](Acta-semana-8)
+* [Diseño arquitectónico](Diseno-Arquitectonico-Sprint-3)
+* [Estrategia de pruebas](Estrategia-de-Pruebas-Sprint-3)
+* [Pruebas de reconocimiento](Pruebas-de-Reconocimiento)
+* [Accesibilidad](Accesibilidad)
+* [Micro-optimizaciones y buenas prácticas](Micro-optimizaciones-Sprint-3)
+* [Perfilamiento](Perfilamiento-Sprint-3)

@@ -1,0 +1,179 @@
+# Diseño arquitectónico · Sprint 3
+
+**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** ✏️
+
+Esta página continúa el [diseño del Sprint 2](Diseno-Arquitectonico-Sprint-2) y lo amplía a las historias de creación y registro del coleccionista (HU07 a HU11), para cubrir las once historias de la app.
+
+> **Estado del diseño.** ✏️
+
+## 1. Decisiones principales
+
+Se mantienen todas las decisiones del [Sprint 1](Diseno-Arquitectonico) y del [Sprint 2](Diseno-Arquitectonico-Sprint-2#1-decisiones-principales). Se agregan:
+
+| Tema | Qué elegimos | Por qué | Estado |
+|---|---|---|---|
+| Identificación del coleccionista | Sin inicio de sesión: en HU09, HU10 y HU11 el coleccionista se elige en un campo del formulario (lista de `GET /collectors`) | El enunciado pide no incluir login y el backend no maneja autenticación | ✏️ |
+| Acciones del coleccionista | ✏️ | ✏️ | ✏️ |
+| Envío de datos | ✏️ | ✏️ | ✏️ |
+| Validación de formularios | ✏️ | ✏️ | ✏️ |
+| Caché después de crear o registrar | ✏️ | ✏️ | ✏️ |
+| Accesibilidad | ✏️ | ✏️ | ✏️ |
+| ✏️ | ✏️ | ✏️ | ✏️ |
+
+## 2. Las capas
+
+| Capa | Para qué sirve | Clases (Sprint 1 a Sprint 3) |
+|---|---|---|
+| **View** | Dibuja la pantalla y avisa lo que hace el usuario | ✏️ |
+| **ViewModel** | Guarda el estado de la pantalla, valida y pide los datos | ✏️ |
+| **Repository** | Único lugar al que los ViewModel piden datos; caché en memoria; traduce errores | ✏️ |
+| **Service Adapter** | Llama a la API REST y convierte el JSON en modelos | ✏️ |
+| **Model** | Los objetos que usa toda la app | ✏️ |
+| **Configuración** | Arma las piezas y las comparte | ✏️ |
+
+Cada capa solo conoce a la que tiene debajo: **View → ViewModel → Repository → Service Adapter → API**.
+
+## 3. Diagrama de paquetes
+
+✏️
+
+## 4. Diagrama de componentes
+
+✏️
+
+### Rutas de la API por historia
+
+| Historia | Ruta | Cuerpo que se envía | Respuesta usada |
+|---|---|---|---|
+| HU01 | `GET /albums` | – | ✏️ |
+| HU02 | `GET /albums/{id}` | – | ✏️ |
+| HU03 | `GET /musicians` y `GET /bands` | – | ✏️ |
+| HU04 | `GET /musicians/{id}` o `GET /bands/{id}` | – | ✏️ |
+| HU05 | `GET /collectors` | – | ✏️ |
+| HU06 | `GET /collectors/{id}` y `GET /collectors/{id}/albums` | – | ✏️ |
+| HU07 | `POST /albums` | ✏️ | ✏️ |
+| HU08 | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
+| HU09 | `GET /collectors` y `POST /albums/{id}/comments` | ✏️ | ✏️ |
+| HU10 | `GET /collectors` y `POST /collectors/{id}/musicians/{id}` o `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
+| HU11 | `GET /collectors` y `POST /collectors/{id}/albums/{id}` | ✏️ | ✏️ |
+
+## 5. Diagramas de clases
+
+### 5.1 HU01 a HU06 – Consultas (implementadas)
+
+Los diagramas están en el [diseño del Sprint 1](Diseno-Arquitectonico#5-diagrama-de-clases) y en el [diseño del Sprint 2](Diseno-Arquitectonico-Sprint-2#5-diagramas-de-clases). Cambios en este sprint:
+
+✏️
+
+### 5.2 HU07 – Crear un álbum (responsable: ✏️ · estado: ✏️)
+
+✏️
+
+### 5.3 HU08 – Asociar tracks a un álbum (responsable: ✏️ · estado: ✏️)
+
+✏️
+
+### 5.4 HU09 – Comentar un álbum (responsable: ✏️ · estado: ✏️)
+
+✏️
+
+### 5.5 HU10 – Agregar artistas favoritos (responsable: ✏️ · estado: ✏️)
+
+✏️
+
+### 5.6 HU11 – Agregar álbum a coleccionista (responsable: ✏️ · estado: ✏️)
+
+✏️
+
+## 6. Qué pasa cuando se guarda un formulario
+
+✏️
+
+## 7. Qué clases hacen cada historia
+
+| Historia | Pantalla | Clases principales | Ruta de la API | Responsable | Estado |
+|---|---|---|---|---|---|
+| HU01 – Catálogo de álbumes | Catálogo | `AlbumListFragment`, `AlbumAdapter`, `AlbumListViewModel`, `AlbumRepository`, `AlbumServiceAdapter` | `GET /albums` | Sprint 1 | Implementada |
+| HU02 – Detalle de álbum | Detalle | `AlbumDetailFragment`, `AlbumDetailViewModel` y `getAlbum(id)` | `GET /albums/{id}` | Sprint 1 | Implementada |
+| HU03 – Listado de artistas | Artistas | `ArtistListFragment`, `ArtistAdapter`, `ArtistCountAdapter`, `ArtistListViewModel`, `ArtistRepository`, `ArtistServiceAdapter` | `GET /musicians`, `GET /bands` | @sguerrero3 | Implementada |
+| HU04 – Detalle de artista | Detalle de artista | `ArtistDetailFragment`, `ArtistDetailViewModel`, `ArtistDetailFormatter` y `getArtistDetail(id, type)` | `GET /musicians/{id}`, `GET /bands/{id}` | @fredy-alberto-varonguzman | Implementada |
+| HU05 – Listado de coleccionistas | Coleccionistas | `CollectorListFragment`, `CollectorAdapter`, `CollectorCountAdapter`, `CollectorListViewModel`, `CollectorRepository`, `CollectorServiceAdapter` | `GET /collectors` | @EduardVillamilUA | Implementada |
+| HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel`, `CollectorDetailFormatter` y `getCollector(id)` | `GET /collectors/{id}`, `GET /collectors/{id}/albums` | @jframirezp | Implementada |
+| HU07 – Crear un álbum | ✏️ | ✏️ | `POST /albums` | ✏️ | ✏️ |
+| HU08 – Asociar tracks a un álbum | ✏️ | ✏️ | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
+| HU09 – Comentar un álbum | ✏️ | ✏️ | `POST /albums/{id}/comments` | ✏️ | ✏️ |
+| HU10 – Agregar artistas favoritos | ✏️ | ✏️ | `POST /collectors/{id}/musicians/{id}`, `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
+| HU11 – Agregar álbum a coleccionista | ✏️ | ✏️ | `POST /collectors/{id}/albums/{id}` | ✏️ | ✏️ |
+
+## 8. Estados de las pantallas
+
+Los estados de las pantallas de consulta (HU01 a HU06) están en el [diseño del Sprint 2](Diseno-Arquitectonico-Sprint-2#8-estados-de-las-pantallas). Los formularios tienen estos estados:
+
+| Pantalla | Editando | Error de validación | Guardando | Éxito | Error al guardar |
+|---|---|---|---|---|---|
+| Crear álbum (HU07) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Agregar track (HU08) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Comentar álbum (HU09) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Agregar a favoritos (HU10) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Agregar a colección (HU11) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+
+## 9. Diseño para el desempeño y la accesibilidad
+
+Lo implementado se detalla con evidencia en [Micro-optimizaciones y buenas prácticas · Sprint 3](Micro-optimizaciones-Sprint-3), se mide en [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) y la accesibilidad se revisa en [Accesibilidad](Accesibilidad).
+
+### 9.1 Hilos y corrutinas (evitar ANR)
+
+| Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Las llamadas de red son `suspend` | `BackendApi` | | | | | | | | | | | |
+| Las corrutinas se lanzan en `viewModelScope` | ViewModels | | | | | | | | | | | |
+| La conversión DTO → modelo se hace con `withContext(dispatcher)` | Service Adapters | | | | | | | | | | | |
+| `safeCall` corre en el despachador inyectado | Repositories | | | | | | | | | | | |
+| `CancellationException` se vuelve a lanzar | `safeCall` | | | | | | | | | | | |
+| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | | | | | | | | | | | |
+| El botón de guardar se deshabilita mientras se envía (sin envíos dobles) | Formularios | – | – | – | – | – | – | | | | | |
+| `StrictMode` en *debug* no reporta violaciones en el hilo principal | `VinilosApplication` | | | | | | | | | | | |
+| ✏️ | | | | | | | | | | | | |
+
+### 9.2 Memoria
+
+| Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ListAdapter` con `DiffUtil` | Adapters de los listados | | | | | | | | | | | |
+| `_binding = null` en `onDestroyView` | Fragments | | | | | | | | | | | |
+| Glide con tamaño ajustado y `clear` al reciclar | Adapters y fragments | | | | | | | | | | | |
+| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | | | | | | | | | | | |
+| El estado del formulario sobrevive a la rotación sin duplicar datos | ViewModels de los formularios | – | – | – | – | – | – | | | | | |
+| Caché invalidada después de crear o registrar | Repositories | | | | | | | | | | | |
+| Sin fugas tras el recorrido | *debug* | | | | | | | | | | | |
+| ✏️ | | | | | | | | | | | | |
+
+### 9.3 Accesibilidad
+
+| Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Imágenes con `contentDescription` o marcadas como decorativas | Layouts y adapters | | | | | | | | | | | |
+| Campos con etiqueta y errores anunciados | Formularios | – | – | – | – | – | – | | | | | |
+| Áreas táctiles de mínimo 48 dp | Layouts | | | | | | | | | | | |
+| Contraste de mínimo 4.5:1 | `colors.xml` y temas | | | | | | | | | | | |
+| Títulos marcados como encabezado | Layouts | | | | | | | | | | | |
+| Estados anunciados (live region) | Fragments | | | | | | | | | | | |
+| ✏️ | | | | | | | | | | | | |
+
+## 10. Configuración
+
+- `BASE_URL`: se lee de `vinilos.baseUrl` en `local.properties` (no versionado); sin esa línea se usa `http://10.0.2.2:3000/`. El procedimiento está en el README.
+- `minSdk = 21`, `targetSdk = 37`.
+- ✏️
+
+## 11. Coherencia entre el diseño y el código
+
+| Elemento del diseño | Clase o archivo en el código | Verificado por | Commit o PR | Fecha |
+|---|---|---|---|---|
+| Diagrama de paquetes | ✏️ | ✏️ | ✏️ | ✏️ |
+| Diagrama de componentes | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU07 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU08 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU09 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU10 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU11 | ✏️ | ✏️ | ✏️ | ✏️ |
