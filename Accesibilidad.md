@@ -2,7 +2,7 @@
 
 **Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** ✏️
 
-Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU11, selección de rol y navegación). Cada vista la revisó quien implementó la historia. Issue de la actividad: ✏️
+Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU11, selección de rol y navegación). Cada vista la revisó quien implementó la historia. Issue de la actividad: #95
 
 ## 1. Criterios revisados
 

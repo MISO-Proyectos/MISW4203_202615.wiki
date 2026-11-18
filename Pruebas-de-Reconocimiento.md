@@ -2,7 +2,7 @@
 
 **Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** ✏️
 
-Resultados de las pruebas de reconocimiento de la app con las once historias: pruebas **aleatorias** con Monkey y de **exploración sistemática** con ✏️. Hacen parte de la [estrategia de pruebas del Sprint 3](Estrategia-de-Pruebas-Sprint-3). Issue de la actividad: ✏️
+Resultados de las pruebas de reconocimiento de la app con las once historias: pruebas **aleatorias** con Monkey y de **exploración sistemática** con ✏️. Hacen parte de la [estrategia de pruebas del Sprint 3](Estrategia-de-Pruebas-Sprint-3). Issue de la actividad: #109
 
 ## 1. Objetivo y alcance
 

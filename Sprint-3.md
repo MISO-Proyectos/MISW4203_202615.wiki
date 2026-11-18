@@ -70,9 +70,9 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 |---|---|---|---|---|---|---|
 | HU07 | Crear un álbum | ✏️ | ✏️ | ✏️ | #7 (tareas #30 a #34) | `feature/HU07` |
 | HU08 | Asociar tracks a un álbum | ✏️ | ✏️ | ✏️ | #8 (tareas #35 a #37) | `feature/HU08` |
-| HU09 | Comentar un álbum | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU10 | Agregar artistas favoritos | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU11 | Agregar álbum a coleccionista | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU09 | Comentar un álbum | ✏️ | ✏️ | ✏️ | #83 (tareas #84, #85 y #86) | ✏️ |
+| HU10 | Agregar artistas favoritos | ✏️ | ✏️ | ✏️ | #87 (tareas #88, #89 y #90) | ✏️ |
+| HU11 | Agregar álbum a coleccionista | ✏️ | ✏️ | ✏️ | #91 (tareas #92, #93 y #94) | ✏️ |
 
 **Dependencias:** HU08, HU09 y HU11 se abren desde el detalle de un álbum (HU02); HU10 desde el detalle de un artista (HU04). Las cinco historias dependen de la selección de rol (HU07-T1). Lo que se registra en HU10 y HU11 se ve en el detalle de un coleccionista (HU06).
 
@@ -86,7 +86,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 | HU08 | ✏️ |
 | HU09 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Comentar»; el formulario pide el coleccionista, la calificación de 1 a 5 estrellas y el comentario, todos obligatorios; si falta un dato se muestran los errores en cada campo y no se envía; al guardar se vuelve al detalle con el comentario nuevo y un mensaje de confirmación; si falla la red se muestra un error y se conservan los datos |
 | HU10 | Desde el detalle de un artista, solo con el rol de coleccionista, aparece «Agregar a favoritos»; el formulario muestra el artista y pide el coleccionista (obligatorio); al guardar se confirma con un mensaje y el artista aparece en los favoritos del coleccionista (HU06); si el artista ya es favorito de ese coleccionista se avisa y no se repite; si falla la red se muestra un error |
-| HU11 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Agregar a colección»; el formulario pide el coleccionista, el precio (número mayor que cero) y el estado (Activo o Inactivo), todos obligatorios; si falta un dato o el precio no es válido se muestran los errores y no se envía; al guardar se confirma con un mensaje y el álbum aparece en la colección del coleccionista (HU06); si falla la red se muestra un error y se conservan los datos |
+| HU11 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Agregar a colección»; el formulario pide el coleccionista, el precio (número mayor que cero) y el estado (Activo o Inactivo), todos obligatorios; si falta un dato o el precio no es válido se muestran los errores y no se envía; al guardar se confirma con un mensaje y el álbum aparece en la colección del coleccionista (HU06); si falla la red se muestra un error y se conservan los datos; si el álbum ya está en la colección de ese coleccionista se avisa y no se repite |
 
 ## 4. Tareas del sprint
 
@@ -104,15 +104,15 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | HU08-T1 | Capa de datos para asociar un track a un álbum | ✏️ | 3 | | #35 | |
 | HU08-T2 | Formulario para agregar un track desde el detalle del álbum | ✏️ | 7 | | #36 | |
 | HU08-T3 | Pruebas de la HU08 | ✏️ | 4 | | #37 | |
-| HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ | | ✏️ | |
-| HU09-T2 | Formulario para comentar un álbum desde el detalle | ✏️ | ✏️ | | ✏️ | |
-| HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ | | ✏️ | |
-| HU10-T1 | Capa de datos para agregar un artista favorito | ✏️ | ✏️ | | ✏️ | |
-| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | ✏️ | ✏️ | | ✏️ | |
-| HU10-T3 | Pruebas de la HU10 | ✏️ | ✏️ | | ✏️ | |
-| HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ | | ✏️ | |
-| HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista | ✏️ | ✏️ | | ✏️ | |
-| HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ | | ✏️ | |
+| HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ | | #84 | |
+| HU09-T2 | Formulario para comentar un álbum desde el detalle | ✏️ | ✏️ | | #85 | |
+| HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ | | #86 | |
+| HU10-T1 | Capa de datos para agregar un artista favorito | ✏️ | ✏️ | | #88 | |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | ✏️ | ✏️ | | #89 | |
+| HU10-T3 | Pruebas de la HU10 | ✏️ | ✏️ | | #90 | |
+| HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ | | #92 | |
+| HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista | ✏️ | ✏️ | | #93 | |
+| HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ | | #94 | |
 
 ### 4.2 Tareas transversales de la iteración
 
@@ -122,8 +122,8 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u | – | |
 | S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
 | S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
-| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Implementador de cada historia | ✏️ | ✏️ | |
-| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | ✏️ | ✏️ | ✏️ | |
+| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Implementador de cada historia | ✏️ | #95 (sub-issues #96 a #108) | |
+| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | ✏️ | ✏️ | #109 (sub-issues #110 a #115) | |
 | S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo | ✏️ | ✏️ | |
 | S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | ✏️ | ✏️ | ✏️ | |
 | S3-T9 | Actas de las semanas 7 y 8 en la wiki | ✏️ | ✏️ | – | |
