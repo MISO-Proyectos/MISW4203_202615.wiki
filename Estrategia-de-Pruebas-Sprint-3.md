@@ -173,7 +173,7 @@ Los datos que el backend carga por defecto están en la [estrategia del Sprint 2
 | HU08 | ✏️ | ✏️ |
 | HU09 | ✏️ | ✏️ |
 | HU10 | ✏️ | ✏️ |
-| HU11 | ✏️ | ✏️ |
+| HU11 | Un álbum y un coleccionista propios por prueba, con nombre único, creados por la API con `BackendFixtures` | No hace falta: no se tocan los datos por defecto (álbumes 100 a 103, coleccionistas 100 y 101) que usan las pruebas de HU02, HU05 y HU06 |
 
 ## 8. Criterios de entrada y salida
 
@@ -241,11 +241,20 @@ Evidencia: captura, video, log o captura del perfilador
 |---|---|---|---|---|
 | CP-HU10-01 | ✏️ | | | |
 
-### 10.5 HU11 – Agregar álbum a coleccionista (diseña: ✏️ · prueba: ✏️)
+### 10.5 HU11 – Agregar álbum a coleccionista (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU11-01 | ✏️ | | | |
+| CP-HU11-01 | El visitante no ve el botón «Agregar a colección» en el detalle del álbum | A | El botón no se muestra | Pendiente |
+| CP-HU11-02 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Precio, Estado, el botón y la X | Pendiente |
+| CP-HU11-03 | Agregar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Ingresa un precio válido» y «Selecciona el estado» | Pendiente |
+| CP-HU11-04 | Precio «0» | A | Error «Ingresa un precio válido» solo en el precio; no se envía | Pendiente |
+| CP-HU11-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
+| CP-HU11-06 | Agregar con datos válidos | A | Vuelve al detalle con el aviso «<álbum> se agregó a la colección de <coleccionista>» | Pendiente |
+| CP-HU11-07 | Repetir con el mismo coleccionista | A | Error «Este álbum ya está en la colección de <coleccionista>»; no vuelve al detalle | Pendiente |
+| CP-HU11-08 | Ver el detalle del coleccionista de prueba (HU06) | A | Muestra el álbum con «Precio: 35000» y «Activo» | Pendiente |
+| CP-HU11-09 | Cancelar y la X de la barra superior | A | Vuelven al detalle del álbum | Pendiente |
+| CP-HU11-10 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, precio y estado | Pendiente |
 
 ### 10.6 Regresión (HU01 a HU06, rol y navegación)
 
@@ -317,7 +326,16 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | AddTrackE2ETest | ✏️ | | | |
 | ✏️ (HU09) | ✏️ | | | |
 | ✏️ (HU10) | ✏️ | | | |
-| ✏️ (HU11) | ✏️ | | | |
+| AddToCollectionE2ETest | `visitante_no_ve_el_boton_agregar_a_coleccion` | CP-HU11-01 | | |
+| AddToCollectionE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU11-02 | | |
+| AddToCollectionE2ETest | `guardar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU11-03 | | |
+| AddToCollectionE2ETest | `un_precio_cero_muestra_ingresa_un_precio_valido` | CP-HU11-04 | | |
+| AddToCollectionE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU11-05 | | |
+| AddToCollectionE2ETest | `agregar_con_datos_validos_vuelve_al_detalle_con_el_aviso` | CP-HU11-06 | | |
+| AddToCollectionE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_esta_en_la_coleccion` | CP-HU11-07 | | |
+| AddToCollectionE2ETest | `el_detalle_del_coleccionista_muestra_el_album_con_su_precio_y_estado` | CP-HU11-08 | | |
+| AddToCollectionE2ETest | `cancelar_y_la_x_vuelven_al_detalle` | CP-HU11-09 | | |
+| AddToCollectionE2ETest | `al_rotar_se_conservan_coleccionista_precio_y_estado` | CP-HU11-10 | | |
 
 ### 13.3 Hallazgos
 
