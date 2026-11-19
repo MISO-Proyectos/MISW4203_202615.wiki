@@ -262,15 +262,15 @@ Evidencia: captura, video, log o captura del perfilador
 | CP-HU10-09 | Cancelar y cerrar con la «X» de la barra superior | A | En los dos casos se vuelve al detalle del artista y no se registra nada | Pasó (API 36) |
 | CP-HU10-10 | Rotar la pantalla con un coleccionista elegido | A | Se conservan el coleccionista elegido y la tarjeta del artista | Pasó (API 36) |
 | CP-HU10-11 | Error de red al guardar (backend apagado) | M | Se muestra un mensaje de error, se conserva el coleccionista elegido y «Agregar a favoritos» se habilita otra vez | Pendiente |
-| CP-HU10-12 | `FavoriteFormValidator` | U | Sin coleccionista el campo es `REQUIRED`; con coleccionista el formulario es válido; el id 0 también cuenta como elegido (`FavoriteFormValidatorTest`) | Pendiente |
-| CP-HU10-13 | `AddFavoriteArtistViewModel` y sus estados | U | La tarjeta sale de los argumentos y se cargan los coleccionistas; un tipo desconocido se toma como músico; sin coleccionista da error sin llamar al backend; elegir uno quita el error; un duplicado llena `duplicateCollectorName` sin enviar y cambiar de coleccionista lo quita; con éxito emite `Added` (músico por su ruta y banda por la suya); un fallo emite `Failed` y conserva la selección; un segundo `save()` mientras se envía se ignora; si no cargan los coleccionistas se puede reintentar; la selección se restaura desde el `SavedStateHandle` (`AddFavoriteArtistViewModelTest`) | Pendiente |
-| CP-HU10-14 | `CollectorServiceAdapter.getFavoriteArtistIds` y `addFavoriteArtist` | U | `getFavoriteArtistIds` devuelve los id de `GET /collectors/<built-in function id>/performers`, un conjunto vacío si no tiene favoritos y propaga el 404; `addFavoriteArtist` usa `POST /collectors/<built-in function id>/musicians/<built-in function id>` para un músico y `POST /collectors/<built-in function id>/bands/<built-in function id>` para una banda (`CollectorServiceAdapterTest`) | Pendiente |
-| CP-HU10-15 | `CollectorRepository.addFavoriteArtist` | U | Consulta `GET /collectors/<built-in function id>/performers` antes de enviar: si el id del artista ya está devuelve `FavoriteResult.ALREADY_FAVORITE` sin llamar al POST (y solo para el coleccionista que lo tiene); si no, lo registra y devuelve `FavoriteResult.ADDED`. Un 404 (coleccionista inexistente en el GET o artista inexistente en el POST) da `NotFound`, sin conexión da `NoConnection`, un 500 da `Server` y un JSON inválido da `Unexpected` (`CollectorRepositoryTest`) | Pendiente |
-| CP-HU10-16 | `UserRole.canAddFavorites` | U | Es `false` para el visitante y `true` para el coleccionista (ya existe en `UserRoleTest`) | Pendiente |
+| CP-HU10-12 | `FavoriteFormValidator` | U | Sin coleccionista el campo es `REQUIRED`; con coleccionista el formulario es válido; el id 0 también cuenta como elegido (`FavoriteFormValidatorTest`) | Pasó (3 de 3, suite unitaria en verde) |
+| CP-HU10-13 | `AddFavoriteArtistViewModel` y sus estados | U | La tarjeta sale de los argumentos y se cargan los coleccionistas; un tipo desconocido se toma como músico; sin coleccionista da error sin llamar al backend; elegir uno quita el error; un duplicado llena `duplicateCollectorName` sin enviar y cambiar de coleccionista lo quita; con éxito emite `Added` (músico por su ruta y banda por la suya); un fallo emite `Failed` y conserva la selección; un segundo `save()` mientras se envía se ignora; si no cargan los coleccionistas se puede reintentar; la selección se restaura desde el `SavedStateHandle` (`AddFavoriteArtistViewModelTest`) | Pasó (12 de 12, suite unitaria en verde) |
+| CP-HU10-14 | `CollectorServiceAdapter.getFavoriteArtistIds` y `addFavoriteArtist` | U | `getFavoriteArtistIds` devuelve los id de `GET /collectors/<built-in function id>/performers`, un conjunto vacío si no tiene favoritos y propaga el 404; `addFavoriteArtist` usa `POST /collectors/<built-in function id>/musicians/<built-in function id>` para un músico y `POST /collectors/<built-in function id>/bands/<built-in function id>` para una banda (`CollectorServiceAdapterTest`) | Pasó (5 de 5, suite unitaria en verde) |
+| CP-HU10-15 | `CollectorRepository.addFavoriteArtist` | U | Consulta `GET /collectors/<built-in function id>/performers` antes de enviar: si el id del artista ya está devuelve `FavoriteResult.ALREADY_FAVORITE` sin llamar al POST (y solo para el coleccionista que lo tiene); si no, lo registra y devuelve `FavoriteResult.ADDED`. Un 404 (coleccionista inexistente en el GET o artista inexistente en el POST) da `NotFound`, sin conexión da `NoConnection`, un 500 da `Server` y un JSON inválido da `Unexpected` (`CollectorRepositoryTest`) | Pasó (11 de 11, suite unitaria en verde) |
+| CP-HU10-16 | `UserRole.canAddFavorites` | U | Es `false` para el visitante y `true` para el coleccionista (ya existe en `UserRoleTest`) | Pasó (suite unitaria en verde) |
 
 Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con el mismo esquema de `AddToCollectionE2ETest`; el caso 11 se hace a mano con el backend, como en la HU06. Las pruebas unitarias son `FavoriteFormValidatorTest` y `AddFavoriteArtistViewModelTest` (nuevas) y `CollectorServiceAdapterTest` y `CollectorRepositoryTest` (ya existían y se ampliaron); `UserRoleTest` ya cubre `canAddFavorites`. Como el backend no valida el duplicado, los casos 05 a 08 usan un coleccionista creado para la prueba con `BackendFixtures.crearColeccionista`, para no ensuciar los favoritos de los datos por defecto.
 
-**Estado:** las 10 pruebas E2E pasaron en el emulador API 36 (10 de 10). Los casos manual y unitarios siguen pendientes de registrar.
+**Estado:** las 10 pruebas E2E pasaron en el emulador API 36 (10 de 10) y las pruebas unitarias (casos 12 a 16) pasaron dentro de la suite unitaria en verde. El caso manual (11) sigue pendiente de registrar.
 
 ### 10.5 HU11 – Agregar álbum a coleccionista (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
@@ -363,7 +363,16 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | AddCommentE2ETest | `publicar_con_datos_validos_vuelve_al_detalle_con_el_comentario_y_el_aviso` | CP-HU09-06 | | |
 | AddCommentE2ETest | `cancelar_y_la_x_vuelven_al_detalle_sin_publicar` | CP-HU09-07 | | |
 | AddCommentE2ETest | `al_rotar_se_conservan_coleccionista_calificacion_y_comentario` | CP-HU09-08 | | |
-| ✏️ (HU10) | ✏️ | | | |
+| AddFavoriteArtistE2ETest | `visitante_no_ve_el_boton_agregar_a_favoritos` | CP-HU10-01 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `coleccionista_ve_el_boton_y_abre_el_formulario_con_la_tarjeta_del_artista` | CP-HU10-02 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `guardar_sin_coleccionista_muestra_el_aviso_y_el_error_del_campo` | CP-HU10-03 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `elegir_el_coleccionista_quita_el_error_y_el_aviso` | CP-HU10-04 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `registrar_un_musico_vuelve_al_detalle_con_el_mensaje_de_exito` | CP-HU10-05 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `el_musico_registrado_aparece_en_los_favoritos_del_coleccionista` | CP-HU10-06 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `registrar_una_banda_la_deja_en_los_favoritos_del_coleccionista` | CP-HU10-07 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_es_favorito` | CP-HU10-08 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `cancelar_y_la_x_vuelven_al_detalle_del_artista` | CP-HU10-09 | | Pasó (API 36, 19 nov.) |
+| AddFavoriteArtistE2ETest | `al_rotar_se_conserva_el_coleccionista_elegido` | CP-HU10-10 | | Pasó (API 36, 19 nov.) |
 | AddToCollectionE2ETest | `visitante_no_ve_el_boton_agregar_a_coleccion` | CP-HU11-01 | | |
 | AddToCollectionE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU11-02 | | |
 | AddToCollectionE2ETest | `guardar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU11-03 | | |

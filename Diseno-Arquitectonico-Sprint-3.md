@@ -336,7 +336,7 @@ Diferencias con el prototipo de Figma (HU10):
 | Elemento | Figma | En la app | Por qué |
 |---|---|---|---|
 | Botón «Agregar a favoritos» del detalle del artista | Alto de 40 dp | Alto mínimo de 48 dp (`minHeight`) | Área táctil mínima recomendada para accesibilidad |
-| Flecha del campo Coleccionista y estilo del error | Distintos de los de la base común | Los de la base común de los formularios (`include_collector_field.xml`, PR #119) | Que HU09, HU10 y HU11 se vean y se comporten igual |
+| Flecha del campo Coleccionista y estilo del error | Un chevron en el campo; en error, un ícono de alerta dentro del campo y el texto en rosado | La flecha de Material y el error sin ícono, como los define la base común de los formularios (`include_collector_field.xml`, PR #119) | Que HU09, HU10 y HU11 se vean y se comporten igual |
 | Confirmación al guardar | `Snackbar` con ícono de check | `Snackbar` estándar, sin ícono | Es el componente que ya usan los demás formularios |
 | Artista que ya es favorito | No está diseñado | Error en el campo Coleccionista, igual que en la HU11 | Figma no lo cubre; se resuelve igual que el formulario que sirve de modelo |
 | Estados de carga | No están diseñados | Como en la HU11: formulario y botones bloqueados con barra de progreso al guardar, y reintento si no cargan los coleccionistas | Figma no los cubre |
