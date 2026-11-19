@@ -12,7 +12,9 @@ Se mantienen todas las decisiones del [Sprint 1](Diseno-Arquitectonico) y del [S
 
 | Tema | Qué elegimos | Por qué | Estado |
 |---|---|---|---|
-| Identificación del coleccionista | Sin inicio de sesión: en HU09, HU10 y HU11 el coleccionista se elige en un campo del formulario (lista de `GET /collectors`) | El enunciado pide no incluir login y el backend no maneja autenticación | ✏️ |
+| Identificación del coleccionista | Sin inicio de sesión: en HU09, HU10 y HU11 el coleccionista se elige en un campo del formulario (lista de `GET /collectors`) | El enunciado pide no incluir login y el backend no maneja autenticación | Base común en el PR #119 |
+| Campo de coleccionista reutilizable | `include_collector_field.xml` y `CollectorFieldBinder` (lista sin filtro, error de carga con reintentar) | HU09, HU10 y HU11 piden el mismo campo; así se escribe una sola vez y se ve igual | Base común en el PR #119 |
+| Datos de prueba E2E | `BackendFixtures`: cada prueba crea por la API su propio álbum y coleccionista con nombre único | No cambiar los datos por defecto que usan las pruebas de HU02, HU05 y HU06 | Base común en el PR #119 |
 | Acciones del coleccionista | ✏️ | ✏️ | ✏️ |
 | Envío de datos | ✏️ | ✏️ | ✏️ |
 | Validación de formularios | ✏️ | ✏️ | ✏️ |
