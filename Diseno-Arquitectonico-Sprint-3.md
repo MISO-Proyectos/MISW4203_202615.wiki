@@ -55,7 +55,7 @@ Cada capa solo conoce a la que tiene debajo: **View → ViewModel → Repository
 | HU06 | `GET /collectors/{id}` y `GET /collectors/{id}/albums` | – | ✏️ |
 | HU07 | `POST /albums` | ✏️ | ✏️ |
 | HU08 | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
-| HU09 | `GET /collectors` y `POST /albums/{id}/comments` | ✏️ | ✏️ |
+| HU09 | `GET /collectors` y `POST /albums/{id}/comments` | `{"description": "...", "rating": 4, "collector": {"id": 100}}` (la app exige `rating` de 1 a 5; el backend acepta de 0 a 5) | Comentario creado (`id`, `description`, `rating`, `collector`...); la app solo usa `id`, `description` y `rating`. El backend responde 404 si no existe el álbum o el coleccionista |
 | HU10 | `GET /collectors` y `POST /collectors/{id}/musicians/{id}` o `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
 | HU11 | `GET /collectors`, `GET /collectors/{id}/albums` (revisa si el álbum ya está) y `POST /collectors/{id}/albums/{id}` | `{"price": 35000, "status": "Active"}` (`status` es `Active` o `Inactive`) | Relación guardada (`id`, `price`, `status`, `album`, `collector`); la app solo comprueba que sea 2xx. El backend responde 404 si no existe el coleccionista o el álbum |
 
@@ -75,9 +75,84 @@ Los diagramas están en el [diseño del Sprint 1](Diseno-Arquitectonico#5-diagra
 
 ✏️
 
-### 5.4 HU09 – Comentar un álbum (responsable: ✏️ · estado: ✏️)
+### 5.4 HU09 – Comentar un álbum (responsable: `EduardVillamilUA` · estado: En PR #121)
 
-✏️
+Antes de este sprint el detalle comentaba con un diálogo (PR #117); ahora es una pantalla propia, igual que HU08 y HU11. El detalle no se cachea, así que `AlbumRepository.addComment` no invalida nada: el detalle vuelve a pedir el álbum con `loadAlbum()` y ya trae el comentario. El campo Coleccionista es el común de la base (`include_collector_field.xml` y `CollectorFieldBinder`, PR #119).
+
+```mermaid
+classDiagram
+    class AlbumDetailFragment {
+        +addCommentButton
+        +observeAddedComment()
+    }
+    class AddCommentFragment {
+        -CollectorFieldBinder collectorField
+        +render(AddCommentUiState)
+        +handleEvent(AddCommentEvent)
+    }
+    class AddCommentViewModel {
+        +StateFlow~AddCommentUiState~ uiState
+        +Flow~AddCommentEvent~ events
+        +retryCollectors()
+        +onCollectorSelected(id)
+        +onRatingChanged(value)
+        +onDescriptionChanged(value)
+        +save()
+    }
+    class AddCommentUiState {
+        +Album album
+        +List~Collector~ collectors
+        +Int selectedCollectorId
+        +Int rating
+        +Map errors
+        +Boolean isSaving
+        +showErrorBanner
+    }
+    class AddCommentEvent {
+        <<sealed>>
+        Published
+        Failed(message)
+    }
+    class CommentFormValidator {
+        <<object>>
+        +validate(collectorId, rating, description)
+    }
+    class AlbumRepository {
+        +getAlbum(albumId) Result~Album~
+        +addComment(albumId, NewComment) Result~Comment~
+    }
+    class CollectorRepository {
+        +getCollectors() Result
+    }
+    class AlbumServiceAdapter {
+        +addComment(albumId, NewComment) Comment
+    }
+    class BackendApi {
+        <<interface>>
+        +addComment(albumId, CommentCreateDto) CommentDto
+    }
+    class CommentCreateDto {
+        +String description
+        +Int rating
+        +CollectorRefDto collector
+    }
+    class NewComment {
+        +Int collectorId
+        +Int rating
+        +String description
+    }
+    AlbumDetailFragment ..> AddCommentFragment : navega (albumId)
+    AddCommentFragment --> AddCommentViewModel
+    AddCommentViewModel --> AddCommentUiState
+    AddCommentViewModel --> AddCommentEvent
+    AddCommentViewModel ..> CommentFormValidator
+    AddCommentViewModel --> AlbumRepository
+    AddCommentViewModel --> CollectorRepository
+    AlbumRepository --> AlbumServiceAdapter
+    AlbumRepository ..> NewComment
+    AlbumServiceAdapter --> BackendApi
+    AlbumServiceAdapter ..> CommentCreateDto
+```
 
 ### 5.5 HU10 – Agregar artistas favoritos (responsable: ✏️ · estado: ✏️)
 
@@ -184,7 +259,7 @@ classDiagram
 | HU06 – Detalle de coleccionista | Detalle de coleccionista | `CollectorDetailFragment`, `CollectorDetailViewModel`, `CollectorDetailFormatter` y `getCollector(id)` | `GET /collectors/{id}`, `GET /collectors/{id}/albums` | @jframirezp | Implementada |
 | HU07 – Crear un álbum | ✏️ | ✏️ | `POST /albums` | ✏️ | ✏️ |
 | HU08 – Asociar tracks a un álbum | ✏️ | ✏️ | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
-| HU09 – Comentar un álbum | ✏️ | ✏️ | `POST /albums/{id}/comments` | ✏️ | ✏️ |
+| HU09 – Comentar un álbum | Comentar álbum (se abre desde el detalle del álbum) | `AddCommentFragment`, `AddCommentViewModel`, `AddCommentUiState`, `CommentFormValidator`, `CollectorFieldBinder`, `AlbumRepository.addComment`, `AlbumServiceAdapter.addComment`, `CommentCreateDto`, `NewComment` | `GET /collectors`, `POST /albums/{id}/comments` | @EduardVillamilUA | En PR #121 |
 | HU10 – Agregar artistas favoritos | ✏️ | ✏️ | `POST /collectors/{id}/musicians/{id}`, `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
 | HU11 – Agregar álbum a coleccionista | Agregar a colección (se abre desde el detalle del álbum) | `AddToCollectionFragment`, `AddToCollectionViewModel`, `AddToCollectionUiState`, `CollectionFormValidator`, `CollectorFieldBinder`, `CollectorRepository.addAlbumToCollector`, `CollectorServiceAdapter`, `CollectorAlbumCreateDto`, `CollectorAlbumStatus`, `CollectionResult` | `GET /collectors/{id}/albums`, `POST /collectors/{id}/albums/{id}` | @EduardVillamilUA | En PR #120 |
 
@@ -196,7 +271,7 @@ Los estados de las pantallas de consulta (HU01 a HU06) están en el [diseño del
 |---|---|---|---|---|---|
 | Crear álbum (HU07) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Agregar track (HU08) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| Comentar álbum (HU09) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Comentar álbum (HU09) | Tarjeta del álbum y campos Coleccionista, Calificación (estrellas) y Comentario con contador | Aviso «Completa los campos obligatorios para guardar.» y errores «Selecciona un coleccionista», «Elige una calificación» y «Escribe tu comentario» | Campos y botones bloqueados y barra de progreso | Vuelve al detalle, que se recarga con el comentario nuevo, y muestra el aviso «Comentario publicado» | Aviso con el error y se conservan los datos; si no cargan los coleccionistas, el campo lo dice y deja reintentar |
 | Agregar a favoritos (HU10) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Agregar a colección (HU11) | Tarjeta del álbum y campos Coleccionista, Precio y Estado | Aviso «Completa los campos obligatorios para guardar.» y errores en cada campo; si el álbum ya está, error en Coleccionista | Campos y botones bloqueados y barra de progreso | Vuelve al detalle con el aviso «<álbum> se agregó a la colección de <coleccionista>» | Aviso con el error y se conservan los datos; si no cargan los coleccionistas, el campo lo dice y deja reintentar |
 
@@ -208,13 +283,13 @@ Lo implementado se detalla con evidencia en [Micro-optimizaciones y buenas prác
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Las llamadas de red son `suspend` | `BackendApi` | | | | | | | | | | | ✅ |
-| Las corrutinas se lanzan en `viewModelScope` | ViewModels | | | | | | | | | | | ✅ |
-| La conversión DTO → modelo se hace con `withContext(dispatcher)` | Service Adapters | | | | | | | | | | | ✅ |
-| `safeCall` corre en el despachador inyectado | Repositories | | | | | | | | | | | ✅ |
-| `CancellationException` se vuelve a lanzar | `safeCall` | | | | | | | | | | | ✅ |
-| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | | | | | | | | | | | ✅ |
-| El botón de guardar se deshabilita mientras se envía (sin envíos dobles) | Formularios | – | – | – | – | – | – | | | | | ✅ |
+| Las llamadas de red son `suspend` | `BackendApi` | | | | | | | | | ✅ | | ✅ |
+| Las corrutinas se lanzan en `viewModelScope` | ViewModels | | | | | | | | | ✅ | | ✅ |
+| La conversión DTO → modelo se hace con `withContext(dispatcher)` | Service Adapters | | | | | | | | | ✅ | | ✅ |
+| `safeCall` corre en el despachador inyectado | Repositories | | | | | | | | | ✅ | | ✅ |
+| `CancellationException` se vuelve a lanzar | `safeCall` | | | | | | | | | ✅ | | ✅ |
+| La UI se recolecta con `repeatOnLifecycle(STARTED)` | Fragments | | | | | | | | | ✅ | | ✅ |
+| El botón de guardar se deshabilita mientras se envía (sin envíos dobles) | Formularios | – | – | – | – | – | – | | | ✅ | | ✅ |
 | `StrictMode` en *debug* no reporta violaciones en el hilo principal | `VinilosApplication` | | | | | | | | | | | |
 | ✏️ | | | | | | | | | | | | |
 
@@ -223,11 +298,11 @@ Lo implementado se detalla con evidencia en [Micro-optimizaciones y buenas prác
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `ListAdapter` con `DiffUtil` | Adapters de los listados | | | | | | | | | | | |
-| `_binding = null` en `onDestroyView` | Fragments | | | | | | | | | | | ✅ |
-| Glide con tamaño ajustado y `clear` al reciclar | Adapters y fragments | | | | | | | | | | | ✅ |
-| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | | | | | | | | | | | ✅ |
-| El estado del formulario sobrevive a la rotación sin duplicar datos | ViewModels de los formularios | – | – | – | – | – | – | | | | | ✅ |
-| Caché invalidada después de crear o registrar | Repositories | | | | | | | | | | | |
+| `_binding = null` en `onDestroyView` | Fragments | | | | | | | | | ✅ | | ✅ |
+| Glide con tamaño ajustado y `clear` al reciclar | Adapters y fragments | | | | | | | | | ✅ | | ✅ |
+| Sin referencias a `Context` de actividad en ViewModels o repositorios | Todas | | | | | | | | | ✅ | | ✅ |
+| El estado del formulario sobrevive a la rotación sin duplicar datos | ViewModels de los formularios | – | – | – | – | – | – | | | ✅ | | ✅ |
+| Caché invalidada después de crear o registrar | Repositories | | | | | | | | | – | | |
 | Sin fugas tras el recorrido | *debug* | | | | | | | | | | | |
 | ✏️ | | | | | | | | | | | | |
 
@@ -235,12 +310,12 @@ Lo implementado se detalla con evidencia en [Micro-optimizaciones y buenas prác
 
 | Práctica | Dónde | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Imágenes con `contentDescription` o marcadas como decorativas | Layouts y adapters | | | | | | | | | | | ✅ |
-| Campos con etiqueta y errores anunciados | Formularios | – | – | – | – | – | – | | | | | ✅ |
-| Áreas táctiles de mínimo 48 dp | Layouts | | | | | | | | | | | |
+| Imágenes con `contentDescription` o marcadas como decorativas | Layouts y adapters | | | | | | | | | ✅ | | ✅ |
+| Campos con etiqueta y errores anunciados | Formularios | – | – | – | – | – | – | | | ✅ | | ✅ |
+| Áreas táctiles de mínimo 48 dp | Layouts | | | | | | | | | ✅ | | |
 | Contraste de mínimo 4.5:1 | `colors.xml` y temas | | | | | | | | | | | |
-| Títulos marcados como encabezado | Layouts | | | | | | | | | | | ✅ |
-| Estados anunciados (live region) | Fragments | | | | | | | | | | | ✅ |
+| Títulos marcados como encabezado | Layouts | | | | | | | | | ✅ | | ✅ |
+| Estados anunciados (live region) | Fragments | | | | | | | | | ✅ | | ✅ |
 | ✏️ | | | | | | | | | | | | |
 
 ## 10. Configuración
@@ -257,6 +332,6 @@ Lo implementado se detalla con evidencia en [Micro-optimizaciones y buenas prác
 | Diagrama de componentes | ✏️ | ✏️ | ✏️ | ✏️ |
 | Clases de HU07 | ✏️ | ✏️ | ✏️ | ✏️ |
 | Clases de HU08 | ✏️ | ✏️ | ✏️ | ✏️ |
-| Clases de HU09 | ✏️ | ✏️ | ✏️ | ✏️ |
+| Clases de HU09 | `ui/albums/comments/` (`AddCommentFragment`, `AddCommentViewModel`, `AddCommentUiState`, `CommentFormValidator`), `AlbumRepository.addComment`, `AlbumServiceAdapter.addComment`, `CommentCreateDto`, `NewComment` | `testDebugUnitTest` (`AddCommentViewModelTest`, `CommentFormValidatorTest`, `AlbumAddCommentTest`) | PR #121 | 2026-11-18 |
 | Clases de HU10 | ✏️ | ✏️ | ✏️ | ✏️ |
 | Clases de HU11 | `ui/albums/collection/` (`AddToCollectionFragment`, `AddToCollectionViewModel`, `AddToCollectionUiState`, `CollectionFormValidator`), `CollectorRepository`, `CollectorServiceAdapter`, `CollectorAlbumCreateDto`, `CollectorAlbumStatus`, `CollectionResult` | `testDebugUnitTest` (`AddToCollectionViewModelTest`, `CollectionFormValidatorTest`, `CollectorRepositoryTest`, `CollectorServiceAdapterTest`) | PR #120 | 2026-11-18 |

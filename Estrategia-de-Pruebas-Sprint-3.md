@@ -171,7 +171,7 @@ Los datos que el backend carga por defecto están en la [estrategia del Sprint 2
 |---|---|---|
 | HU07 | ✏️ | ✏️ |
 | HU08 | ✏️ | ✏️ |
-| HU09 | ✏️ | ✏️ |
+| HU09 | Un álbum y un coleccionista propios por prueba, con nombre único, creados por la API con `BackendFixtures` | No hace falta: no se tocan los datos por defecto (álbumes 100 a 103, coleccionistas 100 y 101) que usan las pruebas de HU02 y HU06 |
 | HU10 | ✏️ | ✏️ |
 | HU11 | Un álbum y un coleccionista propios por prueba, con nombre único, creados por la API con `BackendFixtures` | No hace falta: no se tocan los datos por defecto (álbumes 100 a 103, coleccionistas 100 y 101) que usan las pruebas de HU02, HU05 y HU06 |
 
@@ -229,11 +229,21 @@ Evidencia: captura, video, log o captura del perfilador
 |---|---|---|---|---|
 | CP-HU08-01 | ✏️ | | | |
 
-### 10.3 HU09 – Comentar un álbum (diseña: ✏️ · prueba: ✏️)
+### 10.3 HU09 – Comentar un álbum (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU09-01 | ✏️ | | | |
+| CP-HU09-01 | El coleccionista ve el botón «Comentar» debajo de los comentarios en el detalle del álbum | A | El botón se muestra | Pendiente |
+| CP-HU09-02 | El visitante no ve el botón «Comentar» en el detalle del álbum | A | El botón no se muestra | Pendiente |
+| CP-HU09-03 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Calificación, Comentario, el botón y la X | Pendiente |
+| CP-HU09-04 | Publicar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Elige una calificación» y «Escribe tu comentario»; no se envía nada | Pendiente |
+| CP-HU09-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
+| CP-HU09-06 | Publicar con datos válidos | A | Vuelve al detalle, que muestra el comentario nuevo, y aparece el aviso «Comentario publicado» | Pendiente |
+| CP-HU09-07 | Cancelar y la X de la barra superior | A | Vuelven al detalle sin publicar el comentario | Pendiente |
+| CP-HU09-08 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, calificación y comentario | Pendiente |
+| CP-HU09-09 | Validar el formulario (`CommentFormValidator`): cada error, el caso válido y el límite de 500 caracteres | U | Los errores `REQUIRED` y `TOO_LONG` salen en el campo correcto; 500 caracteres es válido y 501 no | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
+| CP-HU09-10 | ViewModel (`AddCommentViewModel`): errores sin envío, envío válido, fallo con datos conservados, sin doble envío y restauración desde `SavedStateHandle` | U | Emite `Published` o `Failed` según el caso, `isSaving` bloquea el segundo envío y los datos sobreviven a un ViewModel nuevo | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
+| CP-HU09-11 | Repositorio y adapter (`addComment`): éxito, sin conexión, 404 y error del servidor | U | Devuelve el comentario con su id, `NoConnection`, `NotFound` o `Server` con el código | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 
 ### 10.4 HU10 – Agregar artistas favoritos (diseña: ✏️ · prueba: ✏️)
 
@@ -324,7 +334,14 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | CollectorDetailE2ETest | ✏️ | | | |
 | CreateAlbumE2ETest | ✏️ | | | |
 | AddTrackE2ETest | ✏️ | | | |
-| ✏️ (HU09) | ✏️ | | | |
+| AlbumDetailE2ETest | `el_boton_comentar_aparece_para_el_coleccionista` | CP-HU09-01 | | |
+| AddCommentE2ETest | `visitante_no_ve_el_boton_comentar` | CP-HU09-02 | | |
+| AddCommentE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU09-03 | | |
+| AddCommentE2ETest | `publicar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU09-04 | | |
+| AddCommentE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU09-05 | | |
+| AddCommentE2ETest | `publicar_con_datos_validos_vuelve_al_detalle_con_el_comentario_y_el_aviso` | CP-HU09-06 | | |
+| AddCommentE2ETest | `cancelar_y_la_x_vuelven_al_detalle_sin_publicar` | CP-HU09-07 | | |
+| AddCommentE2ETest | `al_rotar_se_conservan_coleccionista_calificacion_y_comentario` | CP-HU09-08 | | |
 | ✏️ (HU10) | ✏️ | | | |
 | AddToCollectionE2ETest | `visitante_no_ve_el_boton_agregar_a_coleccion` | CP-HU11-01 | | |
 | AddToCollectionE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU11-02 | | |
