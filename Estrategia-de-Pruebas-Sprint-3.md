@@ -167,6 +167,8 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 
 Los datos que el backend carga por defecto están en la [estrategia del Sprint 2](Estrategia-de-Pruebas-Sprint-2#7-datos-de-prueba).
 
+> **Antes de correr todas las pruebas, recrear el backend.** Los datos por defecto entran con ids fijos (100 a 103) y la secuencia de PostgreSQL arranca en 1; con la base recreada, las pruebas que crean datos chocan con esos ids después de unas pocas corridas. Hay que bajar los contenedores, borrar `pgdata`, volver a levantar con `docker compose up --build` y, cuando `http://localhost:3000/albums` responda, subir cada secuencia a 1000 con `SELECT setval(pg_get_serial_sequence('<tabla>','id'), 1000);` (`album`, `collector`, `collector_album`, `comment`, `performer`, `performer_prize`, `prize` y `track`). Los comandos para PowerShell están en el [README, sección «Preparar el backend para correr todas las pruebas»](https://github.com/MISO-Proyectos/MISW4203_202615#preparar-el-backend-para-correr-todas-las-pruebas).
+
 | Historia | Datos que crea | Cómo se vuelve a los datos por defecto |
 |---|---|---|
 | HU07 | ✏️ | ✏️ |
