@@ -86,6 +86,8 @@ El sprint 1 incluye la configuración base del proyecto. Las historias de consul
 | @sguerrero3 | 12 | 14 | 9 | 35 |
 | @EduardVillamilUA | 9 | 14 | 9 | 32 |
 
+La carga del Sprint 3 se ajustó al agregar HU09, HU10 y HU11 (ver [Sprint 3](Sprint-3#43-carga-del-sprint-por-integrante)).
+
 Para la distribución buscamos una carga similar por sprint, que cada integrante participe en tareas de datos, interfaz y pruebas, y que las pruebas de cada historia las realice alguien distinto a quien construyó su pantalla. La distribución se revisa en la reunión de los lunes.
 
 ## Flujo de cada tarea en el tablero
