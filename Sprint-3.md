@@ -107,9 +107,9 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ | | #84 | |
 | HU09-T2 | Formulario para comentar un álbum desde el detalle | ✏️ | ✏️ | | #85 | |
 | HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ | | #86 | |
-| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 | | #88 | |
-| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | @jframirezp | 5 | | #89 | |
-| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 | | #90 | |
+| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 | ✏️ | #88 | En revisión |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | @jframirezp | 5 | ✏️ | #89 | En revisión |
+| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 | ✏️ | #90 | En revisión |
 | HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ | | #92 | |
 | HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista | ✏️ | ✏️ | | #93 | |
 | HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ | | #94 | |
