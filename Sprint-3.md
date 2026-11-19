@@ -245,13 +245,13 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 
 **Acta completa:** [Acta de la semana 7](Acta-semana-7)
 
-**Fecha y medio:** ✏️
+**Fecha y medio:** lunes 16 de noviembre de 2026, desde las 18:00, por Zoom.
 
-**Asistentes:** ✏️
+**Asistentes:** los cuatro integrantes.
 
-**Objetivo:** ✏️
+**Objetivo:** revisar el entregable de la iteración 3, repartir las historias de usuario, definir las fechas de implementación, accesibilidad, coevaluación y retrospectiva, y preparar la última semana del curso.
 
-**Decisiones:** ✏️
+**Decisiones:** se desarrollan cinco historias (HU07 a HU11) en lugar de las dos del Inception, para aprovechar el bonus del equipo docente. Reparto: Sebastián HU07 y HU08, Fredy HU09, Felipe HU10 y Eduard HU11, cada una con su documentación en la wiki y sus pruebas. La implementación termina el viernes 20 de noviembre, la accesibilidad se revisa el sábado 21 y el domingo 22, la coevaluación es a más tardar el 17 de noviembre y la retrospectiva el 18 de noviembre, que lidera Eduard. Las pruebas de reconocimiento se planean en la reunión del lunes 23 de noviembre a las 18:00.
 
 ### Reunión 8 – Semana 8
 
