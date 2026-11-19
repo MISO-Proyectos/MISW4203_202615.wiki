@@ -87,7 +87,7 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 | Integrante | Historia que construye | Historia que prueba (revisión cruzada) | Tareas de calidad del sprint | Horas de pruebas |
 |---|---|---|---|---|
 | @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ |
-| @jframirezp | ✏️ | ✏️ | ✏️ | ✏️ |
+| @jframirezp | HU10 | ✏️ | Accesibilidad de HU06 y HU10 (S3-T5, #95) | 4 (HU10-T3) |
 | @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
 | @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
 
@@ -247,11 +247,25 @@ Evidencia: captura, video, log o captura del perfilador
 | CP-HU09-10 | ViewModel (`AddCommentViewModel`): errores sin envío, envío válido, fallo con datos conservados, sin doble envío y restauración desde `SavedStateHandle` | U | Emite `Published` o `Failed` según el caso, `isSaving` bloquea el segundo envío y los datos sobreviven a un ViewModel nuevo | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 | CP-HU09-11 | Repositorio y adapter (`addComment`): éxito, sin conexión, 404 y error del servidor | U | Devuelve el comentario con su id, `NoConnection`, `NotFound` o `Server` con el código | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 
-### 10.4 HU10 – Agregar artistas favoritos (diseña: ✏️ · prueba: ✏️)
+### 10.4 HU10 – Agregar artistas favoritos (diseña: @jframirezp · prueba: @EduardVillamilUA)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU10-01 | ✏️ | | | |
+| CP-HU10-01 | Entrar como visitante y abrir el detalle de un artista | A | No aparece el botón «Agregar a favoritos» | Pendiente |
+| CP-HU10-02 | Entrar como coleccionista y abrir el detalle de un artista | A | Aparece el botón «Agregar a favoritos» y abre el formulario con el nombre del artista | Pendiente |
+| CP-HU10-03 | Guardar con el formulario vacío (sin elegir coleccionista) | A | Se muestra el error en el campo del coleccionista y no se envía nada | Pendiente |
+| CP-HU10-04 | Registro exitoso: elegir un coleccionista y guardar | A | Aparece el mensaje de confirmación y se vuelve al detalle del artista | Pendiente |
+| CP-HU10-05 | Verificar el favorito en el detalle del coleccionista (HU06) | A | En la sección de favoritos del coleccionista aparece el artista agregado | Pendiente |
+| CP-HU10-06 | Agregar el mismo artista al mismo coleccionista por segunda vez | A | Se avisa que ya es favorito, no se envía el POST y en HU06 el artista aparece una sola vez | Pendiente |
+| CP-HU10-07 | Cancelar: tocar atrás en el formulario | A | Se vuelve al detalle del artista y no se registra nada | Pendiente |
+| CP-HU10-08 | Error de red al guardar (backend apagado) | M | Se muestra un mensaje de error, se conserva el coleccionista elegido y «Guardar» se habilita otra vez | Pendiente |
+| CP-HU10-09 | Rotar la pantalla con un coleccionista elegido | M | El coleccionista elegido se mantiene y no se vuelve a enviar | Pendiente |
+| CP-HU10-10 | `CollectorServiceAdapter.addFavoriteArtist` elige la ruta | U | Para un músico llama a `POST /collectors/{id}/musicians/{id}` y para una banda a `POST /collectors/{id}/bands/{id}`; propaga los errores de red | Pendiente |
+| CP-HU10-11 | `CollectorRepository.addFavoriteArtist` | U | Si el artista ya está en los favoritos devuelve «ya era favorito» sin llamar al POST; si no, lo registra y devuelve «agregado»; un 404 da `NotFound`, sin conexión da `NoConnection` y un 500 da `Server` | Pendiente |
+| CP-HU10-12 | `AddFavoriteArtistViewModel` y sus estados | U | Sin coleccionista da error y no envía; con coleccionista envía y emite `Added`; un duplicado emite `AlreadyFavorite`; un fallo emite `Failed` y deja `isSaving` en falso; un segundo `save()` mientras se envía se ignora | Pendiente |
+| CP-HU10-13 | `UserRole.canAddFavorites` | U | Es `false` para el visitante y `true` para el coleccionista | Pendiente |
+
+Los casos 01 a 07 se automatizan con Espresso en `AddFavoriteArtistE2ETest` (clase prevista) y los casos 08 y 09 se hacen a mano con el backend, como en la HU06. Las pruebas unitarias previstas son `CollectorServiceAdapterTest`, `CollectorRepositoryTest`, `AddFavoriteArtistViewModelTest` y `UserRoleTest` (las dos primeras ya existen y se amplían). Como el backend no valida el duplicado, los casos 04 a 06 usan un coleccionista creado para la prueba, para no ensuciar los favoritos de los datos por defecto.
 
 ### 10.5 HU11 – Agregar álbum a coleccionista (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
@@ -295,7 +309,7 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | F7 – HU07 | ✏️ | ✏️ |
 | F8 – HU08 | ✏️ | ✏️ |
 | F9 – HU09 | ✏️ | ✏️ |
-| F10 – HU10 | ✏️ | ✏️ |
+| F10 – HU10 | CP-HU10-01 a 13 | OBJ-01, OBJ-07 |
 | F11 – HU11 | ✏️ | ✏️ |
 | Desempeño | PERF-xx | OBJ-03 |
 | Reconocimiento | REC-01 a REC-05 | OBJ-05 |

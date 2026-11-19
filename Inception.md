@@ -61,7 +61,7 @@
 | HU07 | Crear un álbum | 8 | Sprint 3 |
 | HU08 | Asociar tracks a un álbum | 5 | Sprint 3 |
 | HU09 | Comentar un álbum | ✏️ | Sprint 3 |
-| HU10 | Agregar artistas favoritos | ✏️ | Sprint 3 |
+| HU10 | Agregar artistas favoritos | 3 | Sprint 3 |
 | HU11 | Agregar álbum a coleccionista | ✏️ | Sprint 3 |
 | | **Total** | ✏️ | |
 
@@ -200,14 +200,14 @@ Todas las tareas pasan por todas las columnas:
 | HU09-T2 | Formulario para comentar un álbum desde el detalle, con validaciones y actualización del detalle | ✏️ | ✏️ |
 | HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ |
 
-#### HU10 – Agregar artistas favoritos · ✏️ pts
+#### HU10 – Agregar artistas favoritos · 3 pts
 *Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales.* (Depende de HU04 y HU06.)
 
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
-| HU10-T1 | Capa de datos para agregar un artista favorito | ✏️ | ✏️ |
-| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista, con validaciones y confirmación | ✏️ | ✏️ |
-| HU10-T3 | Pruebas de la HU10 | ✏️ | ✏️ |
+| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista, con validaciones y confirmación | @jframirezp | 5 |
+| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 |
 
 #### HU11 – Agregar álbum a coleccionista · ✏️ pts
 *Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.* (Depende de HU02 y HU06.)

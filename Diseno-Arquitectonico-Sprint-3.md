@@ -56,7 +56,7 @@ Cada capa solo conoce a la que tiene debajo: **View → ViewModel → Repository
 | HU07 | `POST /albums` | ✏️ | ✏️ |
 | HU08 | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
 | HU09 | `GET /collectors` y `POST /albums/{id}/comments` | `{"description": "...", "rating": 4, "collector": {"id": 100}}` (la app exige `rating` de 1 a 5; el backend acepta de 0 a 5) | Comentario creado (`id`, `description`, `rating`, `collector`...); la app solo usa `id`, `description` y `rating`. El backend responde 404 si no existe el álbum o el coleccionista |
-| HU10 | `GET /collectors` y `POST /collectors/{id}/musicians/{id}` o `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
+| HU10 | `GET /collectors` y `POST /collectors/{id}/musicians/{id}` o `POST /collectors/{id}/bands/{id}` | Ninguno: el id del coleccionista y el del artista van en la ruta. Antes de enviar, la app pide `GET /collectors/{id}` para saber si el artista ya es favorito | Solo se usa que el servidor responda con éxito; el favorito se ve después en el detalle del coleccionista (HU06) |
 | HU11 | `GET /collectors`, `GET /collectors/{id}/albums` (revisa si el álbum ya está) y `POST /collectors/{id}/albums/{id}` | `{"price": 35000, "status": "Active"}` (`status` es `Active` o `Inactive`) | Relación guardada (`id`, `price`, `status`, `album`, `collector`); la app solo comprueba que sea 2xx. El backend responde 404 si no existe el coleccionista o el álbum |
 
 ## 5. Diagramas de clases
@@ -154,9 +154,189 @@ classDiagram
     AlbumServiceAdapter ..> CommentCreateDto
 ```
 
-### 5.5 HU10 – Agregar artistas favoritos (responsable: ✏️ · estado: ✏️)
+### 5.5 HU10 – Agregar artistas favoritos (responsable: @jframirezp · estado: Planeada, sin implementar)
 
-✏️
+La HU10 está en diseño: todavía no hay rama ni código. Los nombres de las clases nuevas son una propuesta que se confirma al implementar (la sección 11 se actualiza entonces). Las clases que ya existen aparecen con su nombre real.
+
+La HU10 sigue el mismo camino del formulario de la HU08. El botón «Agregar a favoritos» está en el detalle del artista (HU04) y solo se ve con el rol de coleccionista. El formulario muestra el artista y pide el coleccionista, que se elige en una lista de `GET /collectors` porque la app no tiene inicio de sesión. Al guardar, el ViewModel le pide al repositorio registrar el favorito y el repositorio llama al Service Adapter, que usa Retrofit.
+
+El backend elige la ruta según el tipo de artista: `POST /collectors/{id}/musicians/{id}` para un músico y `POST /collectors/{id}/bands/{id}` para una banda. **El backend no valida el duplicado**: si se envía dos veces el mismo artista, no responde con error. Por eso la app lo evita: antes de enviar, el repositorio pide `GET /collectors/{id}` y mira si el artista ya está en `favoritePerformers`. En el backend los músicos y las bandas comparten la secuencia de id, así que basta comparar el id.
+
+```mermaid
+classDiagram
+    direction LR
+    class ArtistDetailFragment {
+        -viewModel
+        -sessionViewModel
+        -showAddFavoriteButton(role)
+        -openAddFavorite()
+    }
+    class UserRole {
+        <<enum>>
+        +canAddFavorites
+    }
+    class SessionViewModel {
+        +role
+    }
+    class AddFavoriteArtistFragment {
+        <<propuesta>>
+        -viewModel
+        -render(state)
+        -handleEvent(event)
+    }
+    class AddFavoriteArtistViewModel {
+        <<propuesta>>
+        +uiState
+        +events
+        +onCollectorSelected(id)
+        +save()
+        +ARG_ARTIST_ID
+        +ARG_ARTIST_TYPE
+        +Factory
+    }
+    class AddFavoriteArtistUiState {
+        <<propuesta>>
+        artist
+        collectors
+        collectorError
+        isSaving
+    }
+    class AddFavoriteArtistEvent {
+        <<sealed interface>>
+        Added
+        AlreadyFavorite
+        Failed
+    }
+    class ArtistRepository {
+        +getArtistDetail(id, type) Result
+    }
+    class CollectorRepository {
+        +getCollectors() Result
+        +getCollector(id) Result
+        +addFavoriteArtist(collectorId, artistId, type) Result
+    }
+    class safeCall {
+        <<función compartida>>
+    }
+    class RepositoryException {
+        <<sealed>>
+        NoConnection
+        NotFound
+        Server
+        Unexpected
+    }
+    class CollectorServiceAdapter {
+        +getCollectors() List
+        +getCollector(id) Collector
+        +addFavoriteArtist(collectorId, artistId, type)
+    }
+    class BackendApi {
+        <<interface>>
+        +getCollectors() List
+        +getCollector(id) CollectorDto
+        +addFavoriteMusician(collectorId, musicianId)
+        +addFavoriteBand(collectorId, bandId)
+    }
+    class Collector {
+        id
+        name
+        favoritePerformers
+    }
+    class ArtistType {
+        <<enum>>
+        MUSICIAN
+        BAND
+    }
+    class CollectorDetailFragment
+    ArtistDetailFragment ..> UserRole : pregunta canAddFavorites
+    ArtistDetailFragment --> SessionViewModel : observa el rol
+    ArtistDetailFragment ..> AddFavoriteArtistFragment : navega con artistId y artistType
+    AddFavoriteArtistFragment --> AddFavoriteArtistViewModel : observa
+    AddFavoriteArtistViewModel --> AddFavoriteArtistUiState : emite
+    AddFavoriteArtistViewModel --> AddFavoriteArtistEvent : envía
+    AddFavoriteArtistViewModel --> ArtistRepository : usa
+    AddFavoriteArtistViewModel --> CollectorRepository : usa
+    CollectorRepository --> CollectorServiceAdapter : usa
+    CollectorRepository ..> safeCall : usa
+    safeCall ..> RepositoryException : produce
+    CollectorServiceAdapter --> BackendApi : usa
+    CollectorServiceAdapter ..> Collector : produce
+    CollectorServiceAdapter ..> ArtistType : elige la ruta
+    AddFavoriteArtistFragment ..> CollectorDetailFragment : el favorito se ve aquí (HU06)
+```
+
+Clases por capa:
+
+| Capa | Clases | Qué hace en la HU10 |
+|---|---|---|
+| View | `ArtistDetailFragment` (cambia), `AddFavoriteArtistFragment` (nueva), `fragment_add_favorite_artist.xml` (nuevo) y el campo de coleccionista común del [PR #119](Diseno-Arquitectonico-Sprint-3#1-decisiones-principales) | Muestra el botón solo al coleccionista, dibuja el formulario y atiende los avisos (confirmación, duplicado o error) |
+| ViewModel | `AddFavoriteArtistViewModel`, `AddFavoriteArtistUiState` y `AddFavoriteArtistEvent` (nuevos); `SessionViewModel` y `UserRole.canAddFavorites` (nueva propiedad) | Carga el artista y los coleccionistas, valida que haya un coleccionista, evita el doble envío y guarda lo elegido para que sobreviva a la rotación |
+| Repository | `CollectorRepository.addFavoriteArtist` (nuevo); `getCollectors`, `getCollector` y `ArtistRepository.getArtistDetail` (existentes) | Comprueba el duplicado, registra el favorito y traduce los errores con `safeCall` |
+| Service Adapter | `CollectorServiceAdapter.addFavoriteArtist` (nuevo) | Elige `musicians` o `bands` según `ArtistType` y llama a `BackendApi` |
+| API | `BackendApi.addFavoriteMusician` y `addFavoriteBand` (nuevas, `@POST`, `suspend`) | Una función por ruta |
+| Model | `Collector.favoritePerformers`, `Performer` y `ArtistType` (existentes) | Se usan para comprobar el duplicado y elegir la ruta; no se crean modelos nuevos |
+| Navegación | `nav_graph.xml`: destino nuevo y acción `action_artistDetail_to_addFavoriteArtist` con `artistId` y `artistType` | Del detalle del artista al formulario |
+
+`addFavoriteArtist` devuelve `Result` con un resultado de dos valores: **agregado** o **ya era favorito**. Así el duplicado no es un error técnico y no se agrega una clase nueva a `RepositoryException`. `CollectorRepository` no guarda en caché el detalle de un coleccionista (HU06), por eso al registrar un favorito no hay nada que invalidar; el favorito aparece la próxima vez que se abre el detalle.
+
+Qué pasa desde el detalle del artista hasta la confirmación:
+
+```mermaid
+sequenceDiagram
+    actor U as Coleccionista
+    participant AD as ArtistDetailFragment
+    participant F as AddFavoriteArtistFragment
+    participant VM as AddFavoriteArtistViewModel
+    participant AR as ArtistRepository
+    participant CR as CollectorRepository
+    participant SA as CollectorServiceAdapter
+    participant API as BackendApi
+    participant B as Backend REST
+    U->>AD: Toca «Agregar a favoritos» (solo se ve con el rol de coleccionista)
+    AD->>F: navega con artistId y artistType
+    F->>VM: observa uiState
+    VM->>AR: getArtistDetail(artistId, type)
+    VM->>CR: getCollectors()
+    CR->>SA: getCollectors()
+    SA->>API: GET /collectors
+    API->>B: GET /collectors
+    B-->>VM: artista y lista de coleccionistas
+    VM-->>F: uiState con el artista y los coleccionistas
+    U->>F: Elige el coleccionista y toca «Guardar»
+    F->>VM: save()
+    alt No eligió coleccionista
+        VM-->>F: error en el campo, no se envía nada
+    else Eligió coleccionista
+        VM->>CR: addFavoriteArtist(collectorId, artistId, type)
+        CR->>SA: getCollector(collectorId)
+        SA->>API: GET /collectors/{id}
+        alt El artista ya está en favoritePerformers
+            CR-->>VM: Success(ya era favorito)
+            VM-->>F: evento AlreadyFavorite (aviso, no se envía el POST)
+        else No es favorito todavía
+            CR->>SA: addFavoriteArtist(collectorId, artistId, type)
+            SA->>API: POST /collectors/{id}/musicians/{id} o /bands/{id}
+            API->>B: POST
+            B-->>CR: 200 OK
+            CR-->>VM: Success(agregado)
+            VM-->>F: evento Added
+            F-->>U: mensaje de confirmación y vuelve al detalle del artista
+        end
+    end
+```
+
+Casos que maneja el diseño:
+
+| Situación | Qué hace la app |
+|---|---|
+| Visitante | No se ve el botón: `UserRole.VISITOR.canAddFavorites` es `false` |
+| Formulario sin coleccionista | `collectorError` muestra el error en el campo y no se envía nada |
+| Artista ya favorito del coleccionista | Aviso «ya es favorito», no se envía el POST y el formulario sigue abierto |
+| Sin conexión o error del servidor | Mensaje de `RepositoryException` en un aviso, se conserva lo elegido y el botón se habilita otra vez |
+| Falla la carga de coleccionistas | El campo muestra el error con la opción de reintentar |
+| Cancelar o volver | Vuelve al detalle del artista sin registrar nada |
+| Rotación | El coleccionista elegido se guarda en `SavedStateHandle` y no se envía dos veces |
+| Doble toque en «Guardar» | `isSaving` bloquea el segundo envío, igual que en `AddTrackViewModel` |
 
 ### 5.6 HU11 – Agregar álbum a coleccionista (responsable: `EduardVillamilUA` · estado: En PR #120)
 
@@ -260,7 +440,7 @@ classDiagram
 | HU07 – Crear un álbum | ✏️ | ✏️ | `POST /albums` | ✏️ | ✏️ |
 | HU08 – Asociar tracks a un álbum | ✏️ | ✏️ | `POST /albums/{id}/tracks` | ✏️ | ✏️ |
 | HU09 – Comentar un álbum | Comentar álbum (se abre desde el detalle del álbum) | `AddCommentFragment`, `AddCommentViewModel`, `AddCommentUiState`, `CommentFormValidator`, `CollectorFieldBinder`, `AlbumRepository.addComment`, `AlbumServiceAdapter.addComment`, `CommentCreateDto`, `NewComment` | `GET /collectors`, `POST /albums/{id}/comments` | @EduardVillamilUA | En PR #121 |
-| HU10 – Agregar artistas favoritos | ✏️ | ✏️ | `POST /collectors/{id}/musicians/{id}`, `POST /collectors/{id}/bands/{id}` | ✏️ | ✏️ |
+| HU10 – Agregar artistas favoritos | Agregar a favoritos (desde el detalle del artista) | `ArtistDetailFragment`, `AddFavoriteArtistFragment`, `AddFavoriteArtistViewModel`, `CollectorRepository.addFavoriteArtist`, `CollectorServiceAdapter.addFavoriteArtist` (los nombres nuevos son propuestos) | `POST /collectors/{id}/musicians/{id}`, `POST /collectors/{id}/bands/{id}` | @jframirezp | Planeada (sin implementar) |
 | HU11 – Agregar álbum a coleccionista | Agregar a colección (se abre desde el detalle del álbum) | `AddToCollectionFragment`, `AddToCollectionViewModel`, `AddToCollectionUiState`, `CollectionFormValidator`, `CollectorFieldBinder`, `CollectorRepository.addAlbumToCollector`, `CollectorServiceAdapter`, `CollectorAlbumCreateDto`, `CollectorAlbumStatus`, `CollectionResult` | `GET /collectors/{id}/albums`, `POST /collectors/{id}/albums/{id}` | @EduardVillamilUA | En PR #120 |
 
 ## 8. Estados de las pantallas
@@ -272,7 +452,7 @@ Los estados de las pantallas de consulta (HU01 a HU06) están en el [diseño del
 | Crear álbum (HU07) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Agregar track (HU08) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Comentar álbum (HU09) | Tarjeta del álbum y campos Coleccionista, Calificación (estrellas) y Comentario con contador | Aviso «Completa los campos obligatorios para guardar.» y errores «Selecciona un coleccionista», «Elige una calificación» y «Escribe tu comentario» | Campos y botones bloqueados y barra de progreso | Vuelve al detalle, que se recarga con el comentario nuevo, y muestra el aviso «Comentario publicado» | Aviso con el error y se conservan los datos; si no cargan los coleccionistas, el campo lo dice y deja reintentar |
-| Agregar a favoritos (HU10) | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| Agregar a favoritos (HU10, planeada) | Se ven el artista y el campo de coleccionista; «Guardar» habilitado | Falta el coleccionista: error en el campo y no se envía | «Guardar» deshabilitado mientras se envía | Mensaje de confirmación y vuelve al detalle del artista | Ya es favorito: aviso y no se envía; sin red o error del servidor: aviso y se conserva lo elegido |
 | Agregar a colección (HU11) | Tarjeta del álbum y campos Coleccionista, Precio y Estado | Aviso «Completa los campos obligatorios para guardar.» y errores en cada campo; si el álbum ya está, error en Coleccionista | Campos y botones bloqueados y barra de progreso | Vuelve al detalle con el aviso «<álbum> se agregó a la colección de <coleccionista>» | Aviso con el error y se conservan los datos; si no cargan los coleccionistas, el campo lo dice y deja reintentar |
 
 ## 9. Diseño para el desempeño y la accesibilidad

@@ -58,7 +58,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 | HU07 – Crear un álbum | 8 | ✏️ | ✏️ |
 | HU08 – Asociar tracks a un álbum | 5 | ✏️ | ✏️ |
 | HU09 – Comentar un álbum | – | ✏️ | ✏️ |
-| HU10 – Agregar artistas favoritos | – | ✏️ | ✏️ |
+| HU10 – Agregar artistas favoritos | – | 3 | ✏️ |
 | HU11 – Agregar álbum a coleccionista | – | ✏️ | ✏️ |
 | **Total** | **13** | ✏️ | |
 
@@ -71,7 +71,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 | HU07 | Crear un álbum | ✏️ | ✏️ | ✏️ | #7 (tareas #30 a #34) | `feature/HU07` |
 | HU08 | Asociar tracks a un álbum | ✏️ | ✏️ | ✏️ | #8 (tareas #35 a #37) | `feature/HU08` |
 | HU09 | Comentar un álbum | ✏️ | ✏️ | ✏️ | #83 (tareas #84, #85 y #86) | ✏️ |
-| HU10 | Agregar artistas favoritos | ✏️ | ✏️ | ✏️ | #87 (tareas #88, #89 y #90) | ✏️ |
+| HU10 | Agregar artistas favoritos | 3 | @jframirezp | @EduardVillamilUA | #87 (tareas #88, #89 y #90) | `feature/HU10` |
 | HU11 | Agregar álbum a coleccionista | ✏️ | ✏️ | ✏️ | #91 (tareas #92, #93 y #94) | ✏️ |
 
 **Dependencias:** HU08, HU09 y HU11 se abren desde el detalle de un álbum (HU02); HU10 desde el detalle de un artista (HU04). Las cinco historias dependen de la selección de rol (HU07-T1). Lo que se registra en HU10 y HU11 se ve en el detalle de un coleccionista (HU06).
@@ -107,9 +107,9 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ | | #84 | |
 | HU09-T2 | Formulario para comentar un álbum desde el detalle | ✏️ | ✏️ | | #85 | |
 | HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ | | #86 | |
-| HU10-T1 | Capa de datos para agregar un artista favorito | ✏️ | ✏️ | | #88 | |
-| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | ✏️ | ✏️ | | #89 | |
-| HU10-T3 | Pruebas de la HU10 | ✏️ | ✏️ | | #90 | |
+| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 | | #88 | |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | @jframirezp | 5 | | #89 | |
+| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 | | #90 | |
 | HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ | | #92 | |
 | HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista | ✏️ | ✏️ | | #93 | |
 | HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ | | #94 | |
@@ -122,7 +122,7 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u | – | |
 | S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
 | S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
-| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Implementador de cada historia | ✏️ | #95 (sub-issues #96 a #108) | |
+| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Implementador de cada historia | ✏️ (@jframirezp: 3 h, HU06 y HU10) | #95 (sub-issues #96 a #108) | |
 | S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | ✏️ | ✏️ | #109 (sub-issues #110 a #115) | |
 | S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo | ✏️ | ✏️ | |
 | S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | ✏️ | ✏️ | ✏️ | |
@@ -135,7 +135,7 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 | Integrante | Historia(s) | Horas de historias | Horas transversales | Total estimado | Horas disponibles declaradas |
 |---|---|---|---|---|---|
 | @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| @jframirezp | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| @jframirezp | HU10 (y la accesibilidad de HU06 y HU10) | 12 | 3 (S3-T5) | 15 | 12 |
 | @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 
