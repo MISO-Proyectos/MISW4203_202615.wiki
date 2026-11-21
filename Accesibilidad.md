@@ -146,7 +146,7 @@ Un hallazgo es un defecto (issue `bug`) cuando está en código ya integrado en 
 | #127 | HU02 · `trackNumber` con ancho fijo (A11Y-13; vista de otra historia, ya entregada en `v1.0.0`) | Baja | Abierto, asignado a Eduard Villamil Avellaneda; PR abierto, pendiente de revisión | #152 |
 | #136 | Barra superior (`activity_main.xml`, todas las vistas) · con fuente 2.0 el título se cortaba con «…»; ahora usa hasta dos líneas y el chip del rol baja a otra fila si no cabe (A11Y-30) | Media | Abierto, asignado a Eduard Villamil Avellaneda; PR abierto, pendiente de revisión | #153 |
 | #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum (A11Y-29) | Media | Cerrado | #144, #149 |
-| ✏️ | HU10 · botón de guardar con alto fijo, indicador de envío sin anunciar y aviso de error sin foco (A11Y-27, A11Y-28 y A11Y-31) | Baja | Corregido | #148 |
+| #154 | HU10 · botón de guardar con alto fijo, indicador de envío sin anunciar y aviso de error sin foco (A11Y-27, A11Y-28 y A11Y-31) | Baja | Corregido | #148 |
 
 ## 8. Reporte consolidado (avance de #108)
 
