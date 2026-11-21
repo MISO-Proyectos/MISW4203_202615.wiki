@@ -355,6 +355,8 @@ Issue con etiqueta `bug`, milestone **Sprint 3**, etiqueta de la historia (`HU01
 
 Ejemplo de defecto: #140, el aviso del detalle del álbum que seguía visible al salir y tapaba la barra inferior (`showMessage()` es código compartido por HU08, HU09 y HU11). Ejemplo que no es defecto: A11Y-11, el botón de HU11 con alto fijo, que Eduard encontró al revisar su propia historia y corrigió en la misma tarea.
 
+El criterio aplica desde el Sprint 3. Los defectos de los Sprints 1 y 2 (#44, #45 y #51) se dejan como se registraron, porque así los citan sus retrospectivas.
+
 Plantilla:
 
 ```
