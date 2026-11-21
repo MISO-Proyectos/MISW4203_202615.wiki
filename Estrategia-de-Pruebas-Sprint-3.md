@@ -1,7 +1,7 @@
 # Estrategia de pruebas · Sprint 3
 
 **Proyecto Vinilos · Grupo 4 · Iteración 3 (Sprint 3)**
-**Responsable de esta página:** ✏️ · **Última actualización:** ✏️
+**Responsable de esta página:** ✏️ (lo decide el equipo) · **Última actualización:** 20 de noviembre de 2026
 
 Esta estrategia continúa la del [Sprint 2](Estrategia-de-Pruebas-Sprint-2) y conserva su estructura. En este sprint hay cinco frentes:
 
@@ -26,20 +26,24 @@ Esta estrategia continúa la del [Sprint 2](Estrategia-de-Pruebas-Sprint-2) y co
 
 ### 1.2 Funcionalidades a probar
 
+**Criterio de prioridad:** *Alta* si la historia es nueva o si la pantalla escribe datos o muestra lo que otras historias escriben (un fallo ahí daña otras funciones); *Media* si es una consulta con un cambio puntual en el sprint (un botón o un aviso); *Baja* si es una consulta sin cambios de lógica (solo accesibilidad).
+
+Las historias nuevas (F7 a F11) se prueban con E2E y aceptación; las de consulta (F1 a F6) y F12 con regresión. Todas pasan además por desempeño, reconocimiento y accesibilidad.
+
 | ID | Funcionalidad | Qué permite | Prioridad | Tipo de prueba en el sprint |
 |---|---|---|---|---|
-| F1 | HU01 – Catálogo de álbumes | Ver la lista de álbumes y sus estados | ✏️ | ✏️ |
-| F2 | HU02 – Detalle de un álbum | Ver la información completa de un álbum | ✏️ | ✏️ |
-| F3 | HU03 – Listado de artistas | Ver músicos y bandas | ✏️ | ✏️ |
-| F4 | HU04 – Detalle de un artista | Ver la información y los álbumes de un artista | ✏️ | ✏️ |
-| F5 | HU05 – Listado de coleccionistas | Ver los coleccionistas | ✏️ | ✏️ |
-| F6 | HU06 – Detalle de un coleccionista | Ver colección, favoritos y comentarios | ✏️ | ✏️ |
-| F7 | HU07 – Crear un álbum | Agregar un álbum al catálogo | ✏️ | ✏️ |
-| F8 | HU08 – Asociar tracks a un álbum | Agregar un track a un álbum | ✏️ | ✏️ |
-| F9 | HU09 – Comentar un álbum | Publicar un comentario con calificación | ✏️ | ✏️ |
-| F10 | HU10 – Agregar artistas favoritos | Agregar un artista a los favoritos de un coleccionista | ✏️ | ✏️ |
-| F11 | HU11 – Agregar álbum a coleccionista | Agregar un álbum a la colección con precio y estado | ✏️ | ✏️ |
-| F12 | Selección de rol y navegación | Entrar como visitante o coleccionista y moverse entre secciones | ✏️ | ✏️ |
+| F1 | HU01 – Catálogo de álbumes | Ver la lista de álbumes y sus estados | Media (botón «Agregar álbum» y recarga al crear) | Regresión; desempeño, reconocimiento y accesibilidad |
+| F2 | HU02 – Detalle de un álbum | Ver la información completa de un álbum | Alta (tres botones nuevos y avisos; muestra tracks y comentarios que escriben HU08 y HU09) | Regresión; desempeño, reconocimiento y accesibilidad |
+| F3 | HU03 – Listado de artistas | Ver músicos y bandas | Baja | Regresión; desempeño, reconocimiento y accesibilidad |
+| F4 | HU04 – Detalle de un artista | Ver la información y los álbumes de un artista | Media (botón «Agregar a favoritos» y aviso) | Regresión; desempeño, reconocimiento y accesibilidad |
+| F5 | HU05 – Listado de coleccionistas | Ver los coleccionistas | Baja | Regresión; desempeño, reconocimiento y accesibilidad |
+| F6 | HU06 – Detalle de un coleccionista | Ver colección, favoritos y comentarios | Alta (muestra lo que registran HU10 y HU11) | Regresión; desempeño, reconocimiento y accesibilidad |
+| F7 | HU07 – Crear un álbum | Agregar un álbum al catálogo | Alta | E2E y aceptación, con unitarias; desempeño, reconocimiento y accesibilidad |
+| F8 | HU08 – Asociar tracks a un álbum | Agregar un track a un álbum | Alta | E2E y aceptación, con unitarias; desempeño, reconocimiento y accesibilidad |
+| F9 | HU09 – Comentar un álbum | Publicar un comentario con calificación | Alta | E2E y aceptación, con unitarias; desempeño, reconocimiento y accesibilidad |
+| F10 | HU10 – Agregar artistas favoritos | Agregar un artista a los favoritos de un coleccionista | Alta | E2E y aceptación, con unitarias; desempeño, reconocimiento y accesibilidad |
+| F11 | HU11 – Agregar álbum a coleccionista | Agregar un álbum a la colección con precio y estado | Alta | E2E y aceptación, con unitarias; desempeño, reconocimiento y accesibilidad |
+| F12 | Selección de rol y navegación | Entrar como visitante o coleccionista y moverse entre secciones | Alta (de ella dependen los permisos de las cinco acciones) | Regresión; desempeño, reconocimiento y accesibilidad |
 
 ### 1.3 Arquitectura
 
@@ -47,15 +51,136 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 
 ### 1.4 Diagrama de contexto
 
-✏️
+```mermaid
+flowchart LR
+    usuario(["Usuario<br/>visitante o coleccionista"])
+    subgraph dispositivos["Emuladores y dispositivos"]
+        emu22["Emulador API 22<br/>Lollipop-22"]
+        emu37["Emulador API 37<br/>Reciente-GPS"]
+        dev["D1 (físico), D2 y D3 (emuladores)"]
+    end
+    app["App Vinilos<br/>Android, minSdk 21"]
+    backend["Backend REST BackVynils<br/>NestJS y PostgreSQL 16 en Docker<br/>localhost:3000, 10.0.2.2:3000 desde el emulador"]
+    imagenes["Servidores de imágenes<br/>portadas y fotos"]
+    pruebas["Herramientas de prueba<br/>Espresso, ATF, Monkey, Droidbot,<br/>Profiler, LeakCanary y Lint"]
+
+    usuario --> app
+    app -->|corre en| dispositivos
+    app -->|HTTP JSON| backend
+    app -->|HTTP| imagenes
+    pruebas -.ejercitan.-> app
+    pruebas -.BackendFixtures y datos por defecto.-> backend
+```
 
 ### 1.5 Modelo de datos usado en el sprint
 
-✏️
+Entidades del backend (BackVynils) que usan las historias del sprint:
+
+```mermaid
+erDiagram
+    ALBUM ||--o{ TRACK : "tiene (HU08)"
+    ALBUM ||--o{ COMMENT : "recibe (HU09)"
+    COLLECTOR ||--o{ COMMENT : "escribe (HU09)"
+    ALBUM ||--o{ COLLECTOR_ALBUM : "está en"
+    COLLECTOR ||--o{ COLLECTOR_ALBUM : "colecciona (HU11)"
+    PERFORMER }o--o{ ALBUM : "interpreta"
+    COLLECTOR }o--o{ PERFORMER : "favoritos (HU10)"
+    PERFORMER ||--o| MUSICIAN : "es"
+    PERFORMER ||--o| BAND : "es"
+    BAND ||--o{ MUSICIAN : "integrantes"
+
+    ALBUM {
+        int id
+        string name
+        string cover
+        date releaseDate
+        string description
+        enum genre
+        enum recordLabel
+    }
+    TRACK {
+        int id
+        string name
+        string duration
+    }
+    COMMENT {
+        int id
+        string description
+        int rating
+    }
+    COLLECTOR {
+        int id
+        string name
+        string telephone
+        string email
+    }
+    COLLECTOR_ALBUM {
+        int id
+        int price
+        enum status
+    }
+    PERFORMER {
+        int id
+        string name
+        string image
+        string description
+    }
+    MUSICIAN {
+        date birthDate
+    }
+    BAND {
+        date creationDate
+    }
+```
+
+El género acepta Classical, Salsa, Rock y Folk; el sello, Sony Music, EMI, Discos Fuentes, Elektra y Fania Records; el estado de una colección, Active e Inactive. El backend no valida duplicados: se puede agregar dos veces el mismo álbum a una colección o el mismo artista a los favoritos, por eso la app lo comprueba antes de enviar (HU10 y HU11). Tampoco restringe la calificación a 1 a 5 (acepta de 0 a 5), pero la app sí.
 
 ### 1.6 Modelo de la interfaz
 
-✏️
+Grafo de navegación real (`res/navigation/nav_graph.xml`). Las secciones de la barra inferior son Álbumes, Artistas y Coleccionistas; las pantallas de formulario ocultan la barra inferior y muestran la «X».
+
+```mermaid
+flowchart TB
+    rol["Selección de rol<br/>(inicio)"]
+    subgraph albumes["Álbumes"]
+        catalogo["Catálogo<br/>HU01"]
+        detalle["Detalle del álbum<br/>HU02"]
+        crear["Agregar álbum<br/>HU07"]
+        track["Agregar track<br/>HU08"]
+        comentar["Comentar álbum<br/>HU09"]
+        coleccion["Agregar a colección<br/>HU11"]
+    end
+    subgraph artistas["Artistas"]
+        listaArt["Listado de artistas<br/>HU03"]
+        detalleArt["Detalle del artista<br/>HU04"]
+        favorito["Agregar a favoritos<br/>HU10"]
+    end
+    subgraph coleccionistas["Coleccionistas"]
+        listaCol["Listado de coleccionistas<br/>HU05"]
+        detalleCol["Detalle del coleccionista<br/>HU06"]
+    end
+    rol -->|elige rol| catalogo
+    catalogo --> detalle
+    catalogo -->|solo coleccionista| crear
+    detalle -->|solo coleccionista| track
+    detalle -->|solo coleccionista| comentar
+    detalle -->|solo coleccionista| coleccion
+    listaArt --> detalleArt
+    detalleArt --> detalle
+    detalleArt -->|solo coleccionista| favorito
+    listaCol --> detalleCol
+    detalleCol --> detalle
+    catalogo <-.barra inferior.-> listaArt
+    listaArt <-.barra inferior.-> listaCol
+    catalogo <-.barra inferior.-> listaCol
+    crear -.vuelve con aviso.-> catalogo
+    track -.vuelve con aviso.-> detalle
+    comentar -.vuelve con aviso.-> detalle
+    coleccion -.vuelve con aviso.-> detalle
+    favorito -.vuelve con aviso.-> detalleArt
+```
+
+Desde cualquier pantalla se puede volver a elegir el rol (acción global `action_global_roleSelection`, que borra la pila).
 
 ## 2. Contexto de la estrategia
 
@@ -63,14 +188,14 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 
 | ID | Objetivo | Cómo lo medimos | Fecha |
 |---|---|---|---|
-| OBJ-01 | Comprobar que HU07 a HU11 cumplen sus criterios de aceptación | ✏️ | ✏️ |
-| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | ✏️ | ✏️ |
-| OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | ✏️ | ✏️ |
-| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | ✏️ | ✏️ |
-| OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | ✏️ | ✏️ |
-| OBJ-06 | La app es accesible | ✏️ | ✏️ |
-| OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | ✏️ | ✏️ |
-| OBJ-08 | Defectos controlados | ✏️ | ✏️ |
+| OBJ-01 | Comprobar que HU07 a HU11 cumplen sus criterios de aceptación | Las 48 E2E de HU07 a HU11 (CP-HU07-01 a 10, CP-HU08-01 a 09, CP-HU09-01 a 08, CP-HU10-01 a 10 y CP-HU11-01 a 11) pasan en API 22 y API 37, y otra persona revisa cada historia contra sus criterios | Implementación: viernes 20 de noviembre. Corrida completa: semana 8 (antes del 29 de noviembre) |
+| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las 37 E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado (en `v2.0.0` pasaron 37 de 37) | Regresión de la semana 8 (antes del 29 de noviembre) |
+| OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug* | Semana 8 (antes del 29 de noviembre) |
+| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3 | Semana 8 (antes del 29 de noviembre) |
+| OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | Monkey: tres corridas de 5000 eventos con semillas distintas en D1, D2 y D3 (REC-01 a REC-03); ripper en API 37 y en API 22 (REC-04 y REC-05); cada cierre o ANR queda como issue `bug` | Se planea el lunes 23 de noviembre (18:00) y se ejecuta en la semana 8 |
+| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). Hoy quedan abiertos #127 y #136 | Sábado 21 y domingo 22 de noviembre |
+| OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
+| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 14 (12 cerrados y 2 abiertos, #127 y #136) | 29 de noviembre |
 
 ### 2.2 Duración
 
@@ -86,10 +211,10 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 
 | Integrante | Historia que construye | Historia que prueba (revisión cruzada) | Tareas de calidad del sprint | Horas de pruebas |
 |---|---|---|---|---|
-| @fredy-alberto-varonguzman | ✏️ | ✏️ | ✏️ | ✏️ |
-| @jframirezp | HU10 | ✏️ | Accesibilidad de HU06 y HU10 (S3-T5, #95) | 4 (HU10-T3) |
-| @sguerrero3 | ✏️ | ✏️ | ✏️ | ✏️ |
-| @EduardVillamilUA | ✏️ | ✏️ | ✏️ | ✏️ |
+| @fredy-alberto-varonguzman | HU09 (#83; tareas #84, #85 y #86) | Revisó e integró HU10 (PR #148) y los ajustes de accesibilidad de HU11 (#149 y #150) | Accesibilidad de HU04 (#99) y HU09 (#104); REC-02, Monkey en D2 (#111) | 4 (HU09-T3, #86). El resto ✏️ (Fredy) |
+| @jframirezp | HU10 (#87; tareas #88, #89 y #90) | Revisó e integró HU07 (PR #80), HU09 (#121) y HU11 (#119, #120, #135, #141 y #144) | Accesibilidad de HU06 (#101), HU10 (#105) y rol y navegación (#107, #136); REC-05, ripper en API 22 (#114) | 4 (HU10-T3) y 3 de accesibilidad (HU06 y HU10) |
+| @sguerrero3 | HU07 y HU08 (#7 y #8; tareas #30 a #37) | ✏️ (Sebastián: GitHub no muestra revisiones suyas desde el PR #116) | Accesibilidad de HU01 (#96), HU02 (#97, #127), HU03 (#98), HU07 (#102) y HU08 (#103); REC-03, Monkey en D3 (#112) | 9 (HU07-T5, 5 h, y HU08-T3, 4 h). El resto ✏️ (Sebastián) |
+| @EduardVillamilUA | HU11 (#91; tareas #92, #93 y #94) y la pantalla de HU09 (PR #121) | Revisó e integró HU08 (PR #116), HU10 (#123, #124 y #146) y HU06 (#147) | Accesibilidad de HU05 (#100) y HU11 (#106), reporte (#108); REC-01, Monkey en D1 (#110), REC-04, ripper en la versión reciente (#113) y REC-06 (#115); defectos #138, #140 y #143 | 4 estimadas y 3 reales (HU11-T3, #94). El resto ✏️ (Eduard) |
 
 #### Recursos computacionales
 
@@ -102,23 +227,30 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 | Android Studio Profiler | Perfilamiento |
 | Android Lint | Micro-optimizaciones y avisos de accesibilidad |
 | Monkey (`adb shell monkey`) | Pruebas aleatorias |
-| ✏️ ripper para la exploración sistemática | Exploración sistemática |
+| Droidbot (ripper) | Exploración sistemática: REC-04 en la versión reciente (#113) y REC-05 en API 22 (#114); lo dicen los dos issues |
 | Accessibility Scanner | Revisión de accesibilidad |
+| Accessibility Test Framework (`espresso-accessibility` 3.7.0) | `revisarAccesibilidad()` dentro de las E2E de accesibilidad: mismo motor del Scanner, sin abrir el celular |
 | TalkBack | Recorrido con lector de pantalla |
+| LeakCanary 2.14 (solo *debug*) | Detectar fugas de memoria durante el recorrido |
+| `adb shell uiautomator events` | Ver qué anuncia TalkBack cuando algo no se lee bien (se usó en el #143) |
+| Docker y PostgreSQL 16 | Backend BackVynils local, que se recrea antes de cada corrida completa |
 | GitHub | Código, defectos, resultados y wiki |
-| ✏️ | ✏️ |
 
 #### Restricciones
 
-✏️
+- **Backend local por integrante.** Cada persona corre su propio BackVynils y los datos de las pruebas se acumulan (álbumes y coleccionistas de las E2E, comentarios, favoritos). Antes de la regresión hay que recrearlo: bajar los contenedores, borrar `pgdata`, subir con PostgreSQL 16 y fijar las secuencias en 1000 (sección 7).
+- **Sin inicio de sesión.** El enunciado lo prohíbe: el coleccionista se elige en un campo del formulario. No se prueba autenticación ni permisos del backend; el rol es solo de la app.
+- **Emuladores con poca RAM.** El emulador API 22 tiene 2 GB y el reciente de Eduard 3 GB; con el backend, Android Studio y Docker abiertos el sistema puede quedarse sin memoria («System UI no responde») y hay que reiniciar el emulador antes de repetir una prueba.
+- **Tiempo.** El sprint dura dos semanas y la implementación termina el viernes 20; la regresión, el perfilamiento, el reconocimiento y el release caben en la semana 8.
+- **La suite tarda.** En el emulador reciente, correr una sola clase de E2E con Gradle tomó de 4 a 5 minutos el 20 de noviembre; la suite completa en dos versiones de Android con el backend limpio consume buena parte de una tarde.
 
 #### Resumen del presupuesto
 
 | Concepto | Detalle | Costo |
 |---|---|---|
 | Horas del equipo | Ver la carga por integrante en [Sprint 3](Sprint-3#43-carga-del-sprint-por-integrante) | Tiempo propio |
-| Recursos computacionales | ✏️ | ✏️ |
-| Servicios externos | ✏️ | ✏️ |
+| Recursos computacionales | Los 4 computadores de los integrantes, el celular D1, los emuladores y herramientas gratuitas (Android Studio, Docker, Droidbot, LeakCanary, ATF, GitHub) | Propios del equipo, sin costo adicional |
+| Servicios externos | GitHub (código, tablero y wiki). No se usa ningún servicio de pago ni Firebase | Sin costo |
 
 ---
 
@@ -126,42 +258,61 @@ Ver [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3).
 
 | Nivel | Tipo | Técnica | Objetivo |
 |---|---|---|---|
-| Unidad | Funcional, caja blanca | ✏️ | OBJ-07 |
-| Sistema | Funcional, caja negra | Pruebas E2E con Espresso de HU07 a HU11 | OBJ-01 |
-| Sistema | Funcional, regresión | ✏️ | OBJ-02 |
-| Sistema | Funcional, caja negra | ✏️ casos manuales | OBJ-01 |
-| Sistema | Reconocimiento, aleatoria | Monkey | OBJ-05 |
-| Sistema | Reconocimiento, exploración sistemática | ✏️ ripper | OBJ-05 |
-| Sistema | No funcional, desempeño | ✏️ | OBJ-03 |
-| Sistema | No funcional, compatibilidad | ✏️ | OBJ-04 |
-| Sistema | No funcional, accesibilidad | Accessibility Scanner y TalkBack | OBJ-06 |
-| Código | Estático | ✏️ | OBJ-03, OBJ-06 |
+| Unidad | Funcional, caja blanca | JUnit 4 con `kotlinx-coroutines-test` y un doble escrito a mano (`FakeBackendApi`); no se usa MockK. Validadores, ViewModels, repositorios y adaptadores (286 pruebas) | OBJ-07 |
+| Sistema | Funcional, caja negra | Pruebas E2E con Espresso de HU07 a HU11 (48 casos) | OBJ-01 |
+| Sistema | Funcional, regresión | E2E de HU01 a HU06 y del rol (37 casos) en API 22 y API 37, con el backend recién creado | OBJ-02 |
+| Sistema | Funcional, caja negra | Casos manuales (tipo M del inventario): hoy CP-HU10-11, el error de red con el backend apagado | OBJ-01 |
+| Sistema | Reconocimiento, aleatoria | Monkey (`adb shell monkey`) | OBJ-05 |
+| Sistema | Reconocimiento, exploración sistemática | Droidbot (ripper) | OBJ-05 |
+| Sistema | No funcional, desempeño | Android Studio Profiler y LeakCanary; `StrictMode` en *debug* | OBJ-03 |
+| Sistema | No funcional, compatibilidad | Suite en API 22 y API 37 y recorrido en D1, D2 y D3 | OBJ-04 |
+| Sistema | No funcional, accesibilidad | Accessibility Scanner, ATF (`revisarAccesibilidad()`) y TalkBack | OBJ-06 |
+| Código | Estático | Android Lint (`lintDebug`) | OBJ-03, OBJ-06 |
 | Aceptación | Funcional | Revisión contra los criterios de aceptación por quien no construyó la historia | OBJ-01 |
 
 ## 4. Distribución del esfuerzo
 
-✏️
+Se calcula con las horas estimadas que hoy tienen los issues del sprint. Solo dos tipos de prueba tienen horas escritas: las tareas «Pruebas de la HUxx» (E2E y aceptación, 5 + 4 + 4 + 4 + 4 = 21 h) y la accesibilidad de HU06 y HU10 (3 h de @jframirezp). Con esas 24 h:
+
+| Tipo de prueba | Horas estimadas | % |
+|---|---|---|
+| E2E y aceptación de HU07 a HU11 (tareas #34, #37, #86, #90 y #94) | 21 | 87,5 % |
+| Accesibilidad (3 h declaradas, HU06 y HU10) | 3 | 12,5 % |
+| Unitarias (van dentro de las tareas de capa de datos y formulario) | ✏️ equipo (no se separan en los issues) | ✏️ |
+| Regresión, perfilamiento y reconocimiento | ✏️ equipo (los issues #110 a #115 y el S3-T10 no tienen horas) | ✏️ |
+
+Los porcentajes se recalculan cuando el equipo escriba las horas que faltan.
 
 ### 4.1 Cronograma
 
 | Semana | Actividad | Responsables | TNT |
 |---|---|---|---|
-| 7 (16–22 nov.) | ✏️ | ✏️ | ✏️ |
-| 8 (23–29 nov.) | ✏️ | ✏️ | ✏️ |
+| 7 (16–22 nov.) | Implementación de HU07 a HU11 con sus pruebas unitarias y E2E, hasta el viernes 20 de noviembre | Sebastián (HU07 y HU08), Fredy (HU09), Felipe (HU10), Eduard (HU11) | Unidad, E2E y aceptación |
+| 7 (16–22 nov.) | Revisión de accesibilidad el sábado 21 y el domingo 22 (Scanner, ATF y TalkBack) | Todos | Accesibilidad |
+| 7 (16–22 nov.) | Estrategia de pruebas y diseño en la wiki; corte del domingo 22, 11:59 p. m. | ✏️ (equipo) | – |
+| 8 (23–29 nov.) | Lunes 23, 18:00: reunión de la semana 8; se planean y se reparten las pruebas de reconocimiento | Todos | Reconocimiento |
+| 8 (23–29 nov.) | Reconocimiento: Monkey en D1, D2 y D3 y ripper en API 37 y API 22 | Eduard (#110 y #113), Fredy (#111), Sebastián (#112) y Felipe (#114) | Reconocimiento |
+| 8 (23–29 nov.) | Regresión completa con el backend limpio en API 22 y API 37 (sección 10.6) | ✏️ (equipo) | Regresión, compatibilidad |
+| 8 (23–29 nov.) | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo (en el Sprint 2: Eduard D1, Fredy D2 y Sebastián D3) | Desempeño |
+| 8 (23–29 nov.) | Release `v3.0.0`, resultados (sección 13) y coevaluación | ✏️ (equipo) | – |
 
 ## 5. Cómo probamos durante el sprint
 
-✏️
+- **Quien implementa corre sus pruebas.** Antes de abrir el PR, cada integrante corre `testDebugUnitTest` y las E2E de su historia contra su backend recién creado.
+- **Otra persona revisa e integra.** El PR va contra `develop` y lo revisa, aprueba e integra con *squash and merge* alguien distinto (nadie integra su propio PR, según el [Acta semana 7](Acta-semana-7)).
+- **Accesibilidad al final de cada historia.** Se revisa con el Accessibility Scanner, ATF y TalkBack cuando la historia está terminada; los hallazgos quedan como issues `bug` con la etiqueta `accessibility`.
+- **Regresión completa antes del release.** Se corre toda la suite E2E (HU01 a HU11 y accesibilidad) con el backend limpio (sección 7) en API 22 y en API 37; los resultados van en la sección 13.
+- **Defectos como issues.** Todo defecto se registra como se explica en la sección 9 y el PR que lo corrige lo cita.
 
 ## 6. Dispositivos
 
 | Dispositivo | Versión de Android (API) | Para qué |
 |---|---|---|
-| Emulador «Lollipop» | 5.1 (API 22) | ✏️ |
-| Emulador reciente | ✏️ | ✏️ |
-| D1 ✏️ | ✏️ | ✏️ |
-| D2 ✏️ | ✏️ | ✏️ |
-| D3 ✏️ | ✏️ | ✏️ |
+| Emulador «Lollipop» (`Lollipop-22`, Pixel 2, 2 GB de RAM) | 5.1 (API 22) | Versión mínima y regresión |
+| Emulador reciente («Reciente-GPS», Pixel 10, 3 GB de RAM, de Eduard) | Android 17 (API 37) | Día a día, accesibilidad con TalkBack y regresión |
+| D1 HUAWEI JLN-LX3 (físico, Eduard, 5.5 GB de RAM, gama media-baja) | Android 12 (API 31) | Perfilamiento, compatibilidad y reconocimiento (REC-01) |
+| D2 Pixel 8 (emulador, Fredy, 4 GB de RAM, gama alta) | Android 17 (API 37) | Perfilamiento, compatibilidad y reconocimiento (REC-02) |
+| D3 Small Phone Low-End (emulador, Sebastián, 4 GB de RAM, gama baja emulada) | Android 17 (API 37) | Perfilamiento, compatibilidad y reconocimiento (REC-03) |
 
 ## 7. Datos de prueba
 
@@ -171,8 +322,8 @@ Los datos que el backend carga por defecto están en la [estrategia del Sprint 2
 
 | Historia | Datos que crea | Cómo se vuelve a los datos por defecto |
 |---|---|---|
-| HU07 | ✏️ | ✏️ |
-| HU08 | ✏️ | ✏️ |
+| HU07 | Un álbum con nombre único («Álbum E2E» y los milisegundos) que crea CP-HU07-10 desde el formulario. No toca los álbumes por defecto (100 a 103), pero el álbum queda al final del catálogo | No se borra: sigue en el backend hasta que se recrea (ver el cuadro de arriba). Las pruebas de HU01 y HU02 no dependen de él |
+| HU08 | Un álbum con nombre único («Álbum HU08 E2E» y los milisegundos) que la clase crea una vez por la API (`POST /albums`, con su propio código y no con `BackendFixtures`) y las canciones que agrega CP-HU08-09. No escribe sobre los datos por defecto | No hace falta: no se tocan los álbumes 100 a 103, cuyas canciones cuenta HU02. Las canciones y el álbum de prueba solo desaparecen al recrear el backend |
 | HU09 | Un álbum y un coleccionista propios por prueba, con nombre único, creados por la API con `BackendFixtures` | No hace falta: no se tocan los datos por defecto (álbumes 100 a 103, coleccionistas 100 y 101) que usan las pruebas de HU02 y HU06 |
 | HU10 | Un coleccionista propio por prueba, con nombre único, creado por la API con `BackendFixtures`; solo recibe los favoritos de la prueba | No hace falta: no se tocan los favoritos de los coleccionistas por defecto (100 y 101) que revisa HU06 |
 | HU11 | Un álbum y un coleccionista propios por prueba, con nombre único, creados por la API con `BackendFixtures` | No hace falta: no se tocan los datos por defecto (álbumes 100 a 103, coleccionistas 100 y 101) que usan las pruebas de HU02, HU05 y HU06 |
@@ -181,9 +332,9 @@ Los datos que el backend carga por defecto están en la [estrategia del Sprint 2
 
 | Momento | Condición |
 |---|---|
-| Empezar a probar una tarea | ✏️ |
-| Historia terminada | ✏️ |
-| Release `v3.0.0` aprobado | ✏️ |
+| Empezar a probar una tarea | El PR de la tarea está abierto contra `develop`, compila, `testDebugUnitTest` está en verde y el backend se recreó (sección 7) |
+| Historia terminada | Criterios de aceptación cumplidos, E2E y unitarias en verde, Lint sin errores nuevos, accesibilidad revisada y PR integrado por otra persona |
+| Release `v3.0.0` aprobado | Regresión completa en verde en API 22 y API 37 con el backend limpio; `testDebugUnitTest` y `lintDebug` sin errores nuevos; ningún `bug` de severidad Crítica o Alta abierto; accesibilidad, perfilamiento y reconocimiento registrados en la wiki; README y APK listos; `release/v3.0.0` integrado en `main` con PR y etiqueta `v3.0.0` |
 
 ## 9. Registro de defectos
 
@@ -213,23 +364,66 @@ Evidencia: captura, video, log o captura del perfilador
 
 | Issue | Historia | Origen | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| ✏️ | | | | | |
+| #125 | HU11 | Accesibilidad (Scanner, *Text Scaling*) | Media | Cerrado | #135 |
+| #126 | HU11 | Accesibilidad (Scanner, *Text Scaling*) | Media | Cerrado | #135 |
+| #127 | HU02 | Accesibilidad (Scanner, *Text Scaling*) | Baja | Abierto (@sguerrero3) | – |
+| #128 | HU11 | Accesibilidad (revisión del código y del árbol de accesibilidad) | Media | Cerrado | #135 |
+| #129 | HU11 (campo común: también HU09 y HU10) | Accesibilidad (ATF y revisión del código) | Media | Cerrado | #135 y #142 |
+| #130 | HU11 | Accesibilidad (revisión del código) | Media | Cerrado | #135 y #142 |
+| #131 | HU11 | Accesibilidad (revisión del código) | Baja | Cerrado | #135 |
+| #132 | HU11 | Accesibilidad (fuente grande, `font_scale` 2.0) | Baja | Cerrado | #135 |
+| #133 | HU05 | Accesibilidad (revisión del código) | Media | Cerrado | #135 |
+| #134 | HU05 | Accesibilidad (fuente grande, `font_scale` 2.0) | Baja | Cerrado | #135 |
+| #136 | Barra superior, todas las vistas (el issue no trae etiqueta de historia) | Accesibilidad (fuente grande, `font_scale` 2.0) | Media | Abierto (@jframirezp) | – |
+| #138 | HU11 | E2E (CP-HU11-08) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 (y #139 para el README) |
+| #140 | HU11 (también HU08 y HU09: el aviso del detalle) | E2E (hallado por CP-HU11-08, #138) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 |
+| #143 | HU11 (también HU08 y HU09) | Accesibilidad (recorrido con TalkBack) | Media | Cerrado | #144 y #149 |
+
+Son 14 issues `bug` del milestone Sprint 3: 12 cerrados y 2 abiertos. La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #138 y #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
 
 ## 10. Inventario de pruebas
 
 **Tipo:** A = automática (Espresso), M = manual, U = unitaria. **Resultado:** Pendiente, Pasó o Falló, con el dispositivo entre paréntesis.
 
-### 10.1 HU07 – Crear un álbum (diseña: ✏️ · prueba: ✏️)
+### 10.1 HU07 – Crear un álbum (diseña: @sguerrero3 · prueba: @sguerrero3)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU07-01 | ✏️ | | | |
+| CP-HU07-01 | Entrar como visitante y ver el catálogo | A | No aparece el botón «Agregar álbum» | Pendiente |
+| CP-HU07-02 | Entrar como coleccionista, tocar «Agregar álbum» | A | Se ve el formulario con Nombre, Portada, Fecha, Género, Sello, Descripción y «Guardar»; la barra superior muestra la «X» y la barra inferior se oculta | Pendiente |
+| CP-HU07-03 | Guardar con el formulario vacío | A | Los seis campos muestran su error («El nombre es obligatorio.», «La URL de la portada es obligatoria.», «La fecha de lanzamiento es obligatoria.», «El género es obligatorio.», «El sello discográfico es obligatorio.» y «La descripción es obligatoria.»); sigue en el formulario | Pendiente |
+| CP-HU07-04 | Portada «portada.jpg» (no es un enlace) | A | Error «Ingresa un enlace válido que empiece por http:// o https://.» | Pendiente |
+| CP-HU07-05 | Corregir un campo después del error | A | Desaparece el error del nombre y del género (queda elegido «Clásica»); el sello sigue con su error | Pendiente |
+| CP-HU07-06 | Elegir la fecha en el calendario | A | El campo muestra la fecha elegida (hoy) como DD/MM/AAAA | Pendiente |
+| CP-HU07-07 | Tocar «Cancelar» | A | Vuelve al catálogo con el botón «Agregar álbum» visible | Pendiente |
+| CP-HU07-08 | Cerrar con la «X» de la barra superior | A | Vuelve al catálogo | Pendiente |
+| CP-HU07-09 | Atrás del sistema | A | Vuelve al catálogo | Pendiente |
+| CP-HU07-10 | Crear un álbum válido (nombre único, género Salsa, sello Fania Records) | A | Vuelve al catálogo con el aviso «Álbum «<nombre>» creado» y el álbum aparece en la lista | Pendiente |
+| CP-HU07-11 | Validador (`AlbumFormValidatorTest`, 7 pruebas) | U | Marca cada campo obligatorio (también los que solo tienen espacios), la portada que no es enlace (acepta http y https) y la fecha futura (la de hoy vale); el formulario completo no da errores | Pasó (suite unitaria en verde, 20 nov.) |
+| CP-HU07-12 | `CreateAlbumViewModel` (10 pruebas) | U | Empieza vacío; guardar vacío da errores sin llamar al backend; portada inválida y fecha futura dan su error; corregir un campo borra solo su error; un formulario válido crea el álbum y avisa `Created`; si el backend falla avisa `Failed` y deja editar; guardar dos veces crea un solo álbum; los valores sobreviven al cierre del proceso | Pasó (suite unitaria en verde, 20 nov.) |
+| CP-HU07-13 | `CreateAlbumFormatter` (4 pruebas) | U | Muestra la fecha como DD/MM/AAAA, convierte los milisegundos del calendario sin correr el día y da la medianoche UTC; la ida y vuelta devuelve la misma fecha | Pasó (suite unitaria en verde, 20 nov.) |
+| CP-HU07-14 | Adaptador y repositorio, `createAlbum` (`AlbumCreateTest`, 10 pruebas) | U | La fecha va en ISO 8601 a medianoche UTC, el cuerpo usa los valores del backend, devuelve el álbum con su id, el catálogo se pide de nuevo a la red tras crear, la caché se conserva si falla, y sin conexión o error del servidor devuelve `NoConnection` o `Server` | Pasó (suite unitaria en verde, 20 nov.) |
 
-### 10.2 HU08 – Asociar tracks a un álbum (diseña: ✏️ · prueba: ✏️)
+Los casos 01 a 10 son `CreateAlbumE2ETest`; los 11 a 14 son pruebas unitarias. El error de red al guardar no tiene caso E2E ni manual hoy (✏️ Sebastián).
+
+### 10.2 HU08 – Asociar tracks a un álbum (diseña: @sguerrero3 · prueba: @sguerrero3)
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU08-01 | ✏️ | | | |
+| CP-HU08-01 | Entrar como visitante y abrir el detalle de un álbum | A | No aparece el botón «Agregar track» | Pendiente |
+| CP-HU08-02 | Entrar como coleccionista, abrir el detalle y tocar «Agregar track» | A | Se ve la tarjeta del álbum (nombre y número de tracks), el campo Nombre, el campo Duración, «Guardar track» y la «X»; el aviso de errores está oculto | Pendiente |
+| CP-HU08-03 | Guardar con el formulario vacío | A | Aviso de campos obligatorios y errores «Este campo es obligatorio» (nombre) y «Usa el formato MM:SS» (duración); sigue en el formulario | Pendiente |
+| CP-HU08-04 | Nombre válido y duración «5:75» | A | Solo la duración muestra «Usa el formato MM:SS» | Pendiente |
+| CP-HU08-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
+| CP-HU08-06 | Tocar «Cancelar» | A | Vuelve al detalle del álbum | Pendiente |
+| CP-HU08-07 | Cerrar con la «X» de la barra superior | A | Vuelve al detalle del álbum | Pendiente |
+| CP-HU08-08 | Atrás del sistema | A | Vuelve al detalle del álbum | Pendiente |
+| CP-HU08-09 | Agregar un track válido (nombre único y duración «7:41») | A | Vuelve al detalle con el aviso «Track «<nombre>» agregado»; el track aparece en la lista con «07:41» | Pendiente |
+| CP-HU08-10 | Validador (`TrackFormValidatorTest`, 6 pruebas) | U | Nombre obligatorio (solo espacios cuenta como vacío); rechaza las duraciones que no son `MM:SS`; normaliza «5:03» a «05:03»; cero segundos no es válido | Pasó (suite unitaria en verde, 20 nov.) |
+| CP-HU08-11 | `AddTrackViewModel` (11 pruebas) | U | Carga la tarjeta del álbum (si no carga, el formulario sigue sin tarjeta); guardar vacío da errores y aviso sin llamar al backend; una duración inválida marca solo la duración; un formulario válido guarda y avisa `Added`; si el backend falla avisa `Failed` y deja editar; guardar dos veces agrega una sola canción; lo escrito sobrevive al cierre del proceso; sin el argumento `albumId` no se puede crear | Pasó (suite unitaria en verde, 20 nov.) |
+| CP-HU08-12 | Adaptador y repositorio, `addTrack` (`AlbumAddTrackTest`, 7 pruebas) | U | El cuerpo lleva nombre y duración sin espacios; devuelve la canción con su id; el detalle ya trae la canción al pedirlo de nuevo; álbum inexistente da `NotFound`; sin conexión da `NoConnection`; error del servidor da `Server` | Pasó (suite unitaria en verde, 20 nov.) |
+
+Los casos 01 a 09 son `AddTrackE2ETest`; los 10 a 12 son pruebas unitarias. El error de red al guardar no tiene caso E2E ni manual hoy (✏️ Sebastián).
 
 ### 10.3 HU09 – Comentar un álbum (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
@@ -286,12 +480,13 @@ Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con
 | CP-HU11-08 | Ver el detalle del coleccionista de prueba (HU06) | A | Muestra el álbum con «Precio: 35000» y «Activo» | Pendiente |
 | CP-HU11-09 | Cancelar y la X de la barra superior | A | Vuelven al detalle del álbum | Pendiente |
 | CP-HU11-10 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, precio y estado | Pendiente |
+| CP-HU11-11 | Agregar con datos válidos y volver de inmediato al catálogo | A | El aviso se ve en el detalle y se cierra al salir: no queda sobre la barra inferior del catálogo (issue #140) | Pendiente |
 
 ### 10.6 Regresión (HU01 a HU06, rol y navegación)
 
 | Momento | Rama / commit | Suite | API 22 | Versión reciente | Responsable |
 |---|---|---|---|---|---|
-| ✏️ | | | | | |
+| Regresión de la semana 8, backend limpio | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | Cierre (`release/v3.0.0`) | | | | | |
 
 ### 10.7 Desempeño
@@ -310,27 +505,46 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 
 | Funcionalidad | Casos | Objetivo |
 |---|---|---|
-| F1–F6 y F12 (Sprints 1 y 2) | ✏️ | OBJ-02, OBJ-04 |
-| F7 – HU07 | ✏️ | ✏️ |
-| F8 – HU08 | ✏️ | ✏️ |
-| F9 – HU09 | ✏️ | ✏️ |
+| F1–F6 y F12 (Sprints 1 y 2) | CP-HU01-01 a 05 y 11, CP-HU01-12 a 14 (rol), CP-HU02-01 a 04, 06 y 07, CP-HU03-01 a 06, CP-HU04-01 a 04, CP-HU05-01 a 04 y 09 y CP-HU06-01 a 05 (37 E2E en total) | OBJ-02, OBJ-04 |
+| F7 – HU07 | CP-HU07-01 a 14 (10 E2E en `CreateAlbumE2ETest` y 31 unitarias) | OBJ-01, OBJ-07 |
+| F8 – HU08 | CP-HU08-01 a 12 (9 E2E en `AddTrackE2ETest` y 24 unitarias) | OBJ-01, OBJ-07 |
+| F9 – HU09 | CP-HU09-01 a 11 (CP-HU09-01 en `AlbumDetailE2ETest`, 02 a 08 en `AddCommentE2ETest` y 09 a 11 unitarias) | OBJ-01, OBJ-07 |
 | F10 – HU10 | CP-HU10-01 a 16 | OBJ-01, OBJ-07 |
-| F11 – HU11 | ✏️ | ✏️ |
+| F11 – HU11 | CP-HU11-01 a 11 (11 E2E en `AddToCollectionE2ETest`) y las unitarias de `CollectionFormValidatorTest`, `AddToCollectionViewModelTest`, `CollectorRepositoryTest` y `CollectorServiceAdapterTest` | OBJ-01, OBJ-07 |
 | Desempeño | PERF-xx | OBJ-03 |
 | Reconocimiento | REC-01 a REC-05 | OBJ-05 |
-| Accesibilidad | ✏️ | OBJ-06 |
+| Accesibilidad | A11Y-01 a A11Y-29 (ver [Accesibilidad](Accesibilidad)); revisión automática con ATF (`revisarAccesibilidad()`) en `AccesibilidadColeccionistasE2ETest` (HU05 y HU11) y `AccesibilidadFavoritosE2ETest` (HU10), más `CollectorDetailAccessibilityTest` (A11Y-21 a A11Y-26, HU06) | OBJ-06 |
 
 ## 11. Convenciones de Espresso
 
-✏️
+Salen del código de `app/src/androidTest` y se aplican en todas las E2E:
+
+- **Nombres en español con guion bajo**, que dicen lo que pasa: `visitante_no_ve_el_boton_agregar_track`, `guardar_vacio_muestra_el_aviso_y_los_tres_errores`.
+- **Un comentario `// CP-HUxx-nn` encima de cada `@Test`**, con el id del inventario. Así cada caso se rastrea de la tabla a la clase y de la clase al resultado.
+- **Una clase por pantalla o flujo**, con `ActivityScenarioRule(MainActivity::class.java)` y `grantLocalNetworkAccess()` (el permiso de red local de Android 17) como primera regla.
+- **`waitFor { ... }`** (de `TestUtils`, 10 s de plazo por defecto) para esperar la red y las transiciones, en vez de `Thread.sleep`.
+- **`clicDirecto()`** para tocar la «X» y el botón de volver de la barra superior, cuyo toque no siempre pasa por el clic normal de Espresso.
+- **`conError(mensaje)` y `sinError()`** para revisar el error de un `TextInputLayout`.
+- **Datos propios con nombre único.** Los álbumes y coleccionistas de prueba se crean por la API con `BackendFixtures` (`crearAlbum` y `crearColeccionista`, con milisegundos o `nanoTime` en el nombre y datos únicos). **Nunca se escribe sobre los datos por defecto** (álbumes 100 a 103 y coleccionistas 100 y 101). La excepción de forma es `AddTrackE2ETest`, que crea su álbum con su propio código HTTP y también con nombre único.
+- **`revisarAccesibilidad()`** (de `AccessibilityTestUtils`) revisa la vista raíz con ATF solo cuando la prueba la pide; no se usa `AccessibilityChecks.enable()` porque dejaría la revisión activa para todo el proceso.
+- **Animaciones desactivadas** en el emulador (`window_animation_scale`, `transition_animation_scale` y `animator_duration_scale` en 0) y backend recién creado, como dice el README.
 
 ## 12. Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
-| ✏️ | ✏️ |
+| Datos del backend contaminados (ids fijos 100 a 103, secuencia en 1, álbumes y comentarios de corridas viejas) | Recrear el backend antes de cada corrida completa (sección 7); las E2E crean sus datos con `BackendFixtures` y no escriben sobre los datos por defecto. La aserción de HU02 sobre el número de comentarios (CP-HU02-07) se restauró para detectar una contaminación así (PR #151) |
+| Emulador sin memoria («System UI no responde») o dormido: las pruebas fallan con `NoActivityResumedException` sin ser un defecto de la app | Cerrar lo que no se use, reiniciar el emulador, dejar la pantalla encendida y repetir antes de abrir un issue; un fallo se confirma en dos corridas |
+| Falsos positivos del Accessibility Scanner y de ATF (por ejemplo el botón de volver, que mide 48 dp aunque ATF lo marque de 36 dp) | Comprobar con el tamaño real y con TalkBack; suprimir solo ese chequeo para ese id en `AccessibilityTestUtils` y dejarlo escrito en [Accesibilidad](Accesibilidad) |
+| Poco tiempo para la regresión en API 22: el emulador es lento y la suite tarda | Correr la suite completa en la semana 8 con el backend limpio y empezar con las clases de las historias nuevas |
+| Un PR integrado en la rama equivocada (el #137 entró a `main` en vez de `develop`, se corrigió con el revert #145 y el #146) | Los PR de tarea van siempre contra `develop`; `main` solo recibe `release/*` (ver [Sprint 3, reglas de integración](Sprint-3#7-reglas-de-integración-gitflow)); quien aprueba revisa la rama base antes de integrar |
+| Diferencias entre el backend y la app: `rating` de 0 a 5 en el backend y de 1 a 5 en la app; el backend no impide duplicados (álbum en una colección, artista en favoritos) | La app valida antes de enviar (calificación de 1 a 5) y comprueba el duplicado con un `GET` antes del `POST`; hay casos E2E de duplicado (CP-HU10-08 y CP-HU11-07) |
+| Falla de red al guardar sin caso de prueba en HU07, HU08, HU09 y HU11 (solo está CP-HU10-11, manual) | Escribir los casos manuales M con el backend apagado antes de la regresión (✏️ responsables de cada historia) |
+| Datos de prueba que se acumulan en el catálogo (CP-HU07-10 deja un álbum nuevo en cada corrida) | Contarlos como ruido esperado; las pruebas de HU01 usan `hasMinimumChildCount` y no dependen del total; recrear el backend al cerrar el ciclo |
 
 ## 13. Resultados
+
+> **Pendiente.** Esta sección se llena después de la regresión de la semana 8, con el backend limpio, en API 22 y en la versión reciente. Hoy no hay resultados de ciclo que registrar.
 
 ### 13.1 Resumen por ciclo
 
