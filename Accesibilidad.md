@@ -173,7 +173,7 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 | Historia | Revisa | Estado |
 |---|---|---|
 | HU01 a HU03 | Sebastián Guerrero Ríos | Scanner revisado y corregido; falta el recorrido con TalkBack. A11Y-13 de HU02 ya está corregido (#152) |
-| HU04 | Fredy Alberto Varón Guzmán | Scanner revisado y corregido en la primera pasada (Sebastián); su verificación (#99) está pendiente de su responsable |
+| HU04 | Fredy Alberto Varón Guzmán | Scanner revisado y corregido en la primera pasada (Sebastián); Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU06 | Javier Felipe Ramírez Páez | Hallazgos corregidos (#147); falta el recorrido con TalkBack |
 | HU07 y HU08 | Sebastián Guerrero Ríos | HU07 con Scanner revisado; HU08 pendiente (#103) |
@@ -190,7 +190,7 @@ Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los t
 | Persona | Pendiente |
 |---|---|
 | Sebastián Guerrero Ríos | Revisión y recorrido con TalkBack de HU01, HU02, HU03, HU07 y HU08; probar con TalkBack el aviso de HU07 y el de HU08 |
-| Fredy Alberto Varón Guzmán | Revisión de HU04 y HU09 (recorrido con TalkBack) |
+| Fredy Alberto Varón Guzmán | Sin pendientes (HU04 y HU09 verificadas con TalkBack y 100% integradas)|
 | Javier Felipe Ramírez Páez | Recorrido con TalkBack de HU06 y HU10; probar con TalkBack el aviso de HU10 |
 | Eduard Villamil Avellaneda | Sin pendientes de A11Y-13 ni de A11Y-30 |
 
