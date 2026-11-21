@@ -177,7 +177,7 @@ Los diagramas están en el [diseño del Sprint 1](Diseno-Arquitectonico#5-diagra
 - **`showMessage()` del detalle del álbum.** Guarda el `Snackbar` y lo cierra en `onDestroyView()`, para que no se quede sobre la barra inferior del catálogo (issue #140, PR #141). Con TalkBack encendido, el aviso dura según el largo del texto y lleva el foco al aviso (A11Y-29, PR #144 y #149).
 - **Catálogo (HU01).** `AlbumListFragment` muestra el botón «Agregar álbum» según `canAddAlbums` y recibe el nombre del álbum creado para mostrar el aviso sobre ese botón (PR #80). Al crear un álbum, `AlbumRepository.createAlbum` borra la caché del catálogo.
 - **Detalle del artista (HU04).** `ArtistDetailFragment` tiene el botón «Agregar a favoritos» según `canAddFavorites`, abre el formulario con el id, el tipo, el nombre y la cantidad de álbumes, y muestra la confirmación con un `Snackbar` (PR #124).
-- **Listado de coleccionistas (HU05).** El estado vacío y el de error se anuncian con TalkBack y las tarjetas no cortan el nombre ni el correo con fuente grande (PR #135, issues #133 y #134).
+- **Listado de coleccionistas (HU05).** El estado vacío y el de error se anuncian con TalkBack y las tarjetas no cortan el nombre ni el correo con fuente grande (PR #135; hallazgos A11Y-19 y A11Y-20 de la revisión de accesibilidad de la historia).
 - **Detalle del coleccionista (HU06).** Los favoritos se dibujan con `item_favorite_performer.xml` y los encabezados se marcan para TalkBack con `markHeadings()` (PR #147, accesibilidad).
 - **Barra superior (`MainActivity`).** `onFormScreen` incluye los destinos de los formularios, que muestran la «X» en vez de la flecha; en las secciones principales el título se anuncia como «Sección …» con TalkBack (PR #118 y #124).
 
