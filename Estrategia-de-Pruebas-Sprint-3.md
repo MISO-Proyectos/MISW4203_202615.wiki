@@ -193,9 +193,9 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug* | Semana 8 (antes del 29 de noviembre) |
 | OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3 | Semana 8 (antes del 29 de noviembre) |
 | OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | Monkey: tres corridas de 5000 eventos con semillas distintas en D1, D2 y D3 (REC-01 a REC-03); ripper en API 37 y en API 22 (REC-04 y REC-05); cada cierre o ANR queda como issue `bug` | Se planea el lunes 23 de noviembre (18:00) y se ejecuta en la semana 8 |
-| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). Hoy quedan dos pendientes de integrar: A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) | Sábado 21 y domingo 22 de noviembre |
+| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
-| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 4: #140 y #143 cerrados, y #127 y #136 abiertos con su PR pendiente de integrar (#152 y #153) | 29 de noviembre |
+| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 4 y 0 abiertos: #127 (PR #152), #136 (PR #153), #140 (PR #141) y #143 (PR #144 y #149), todos cerrados | 29 de noviembre |
 
 ### 2.2 Duración
 
@@ -374,14 +374,14 @@ Evidencia: captura, video, log o captura del perfilador
 
 | Issue | Historia | Origen | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| #127 | HU02 (vista ya entregada en `v1.0.0`) | Accesibilidad (Scanner, *Text Scaling*; A11Y-13) | Baja | Abierto (@EduardVillamilUA); PR abierto, pendiente de revisión | #152 |
-| #136 | Barra superior, todas las vistas (`transversal`) | Accesibilidad (fuente grande, `font_scale` 2.0; A11Y-30) | Media | Abierto (@EduardVillamilUA); PR abierto, pendiente de revisión | #153 |
+| #127 | HU02 (vista ya entregada en `v1.0.0`) | Accesibilidad (Scanner, *Text Scaling*; A11Y-13) | Baja | Cerrado | #152 |
+| #136 | Barra superior, todas las vistas (`transversal`) | Accesibilidad (fuente grande, `font_scale` 2.0; A11Y-30) | Media | Cerrado | #153 |
 | #140 | HU11 (también HU08 y HU09: el aviso del detalle, código compartido) | E2E (hallado por CP-HU11-08) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 |
 | #143 | HU11 (también HU08 y HU09) | Accesibilidad (recorrido con TalkBack; A11Y-29) | Media | Cerrado | #144 y #149 |
 
 Los hallazgos que cada integrante encontró y corrigió en su propia historia (A11Y-11 a A11Y-20 y la falla de CP-HU11-08) no son defectos. Están en [Accesibilidad](Accesibilidad#4-hallazgos-y-correcciones) y en los PR de cada tarea.
 
-Son 4 issues `bug` del milestone Sprint 3: 2 cerrados y 2 abiertos con su PR. La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
+Son 4 issues `bug` del milestone Sprint 3, los 4 cerrados (21/11). La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
 
 ## 10. Inventario de pruebas
 
