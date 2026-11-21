@@ -40,7 +40,7 @@ Las vistas se revisaron con el rol **Coleccionista**, porque el visitante ve las
 | Detalle de coleccionista | HU06 | Sebastián Guerrero Ríos | 4 | 4 (A11Y-01, A11Y-02, A11Y-09, A11Y-10)<br><sub>La revisión manual de HU06 sumó 6 hallazgos más: A11Y-21 a A11Y-26</sub> | 0 | <a href="imagenes/a11y-scanner-06-detalle-coleccionista.png"><img src="imagenes/a11y-scanner-06-detalle-coleccionista.png" alt="Detalle de coleccionista, antes" width="140"></a> | <a href="imagenes/a11y-scanner-despues-06-detalle-coleccionista.png"><img src="imagenes/a11y-scanner-despues-06-detalle-coleccionista.png" alt="Detalle de coleccionista, después" width="140"></a><br><sub>0 sugerencias</sub> | |
 | Crear álbum | HU07 | Sebastián Guerrero Ríos | 6 (5 con el formulario vacío y 1 más con errores de validación) | 5 (A11Y-01, A11Y-02, A11Y-05, A11Y-06, A11Y-07) | 1 (A11Y-04, falso positivo de contraste) | <a href="imagenes/a11y-scanner-07-crear-album-vacio.png"><img src="imagenes/a11y-scanner-07-crear-album-vacio.png" alt="Crear álbum (vacío), antes" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-07-crear-album-errores.png"><img src="imagenes/a11y-scanner-07-crear-album-errores.png" alt="Crear álbum (con errores), antes" width="140"></a><br><sub>Con errores</sub> | <a href="imagenes/a11y-scanner-despues-07-crear-album-vacio.png"><img src="imagenes/a11y-scanner-despues-07-crear-album-vacio.png" alt="Crear álbum (vacío), después" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-despues-07-crear-album-errores.png"><img src="imagenes/a11y-scanner-despues-07-crear-album-errores.png" alt="Crear álbum (con errores), después" width="140"></a><br><sub>Con errores</sub><br><sub>solo falsos positivos, ver nota</sub> | |
 | Agregar track | HU08 |  | – (aún no hay pantalla) | | | – | | |
-| Comentar álbum | HU09 |  | – (aún no hay pantalla) | | | – | | |
+| Comentar álbum | HU09 | Fredy Alberto Varon Guzman | – (aún no hay pantalla) | - | - | – | | |
 | Agregar a favoritos | HU10 | Javier Felipe Ramírez Páez | 0 | – | – | – | – | |
 | Agregar a colección | HU11 | Eduard Villamil Avellaneda | 7 (6 en esta vista: 2 en el formulario vacío y 4 con errores de validación; 1 más en el detalle del álbum, que es de HU02) | 6 (A11Y-11 y A11Y-12)<br><sub>Más 5 hallazgos de ATF, código y fuente grande: A11Y-14 a A11Y-18</sub> | 1 (A11Y-13, es de la fila de tracks de HU02: corregido en #152, integrado y verificado el 21/11)<br><sub>Segunda pasada (19/11): 0 en el formulario vacío y con errores; 1 en el detalle (A11Y-13, de HU02). La primera instantánea del formulario vacío marcó 3 *Unexposed Text* («Record», «Snapshot», «Collapse»), pero eran textos del menú flotante del Scanner; con el menú en otra posición salió 0 (falso positivo)</sub> | <a href="imagenes/a11y-scanner-11-detalle-boton.png"><img src="imagenes/a11y-scanner-11-detalle-boton.png" alt="Detalle con botón, antes" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), antes" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), antes" width="140"></a><br><sub>Con errores</sub> | <a href="imagenes/a11y-scanner-despues-11-detalle-boton.png"><img src="imagenes/a11y-scanner-despues-11-detalle-boton.png" alt="Detalle con botón, después" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), después" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), después" width="140"></a><br><sub>Con errores</sub><br><sub>capturas de pantalla de la app corregida; falta la segunda pasada del Scanner</sub> | #125, #126, #128, #129, #130, #131, #132 (y #127 de HU02, cerrado con el PR #152) |
 | **Total** | | | **29** (13 hallazgos distintos del Scanner, ver sección 4) | **27** | **2** (1 falso positivo de contraste, A11Y-04, y 1 de HU02, A11Y-13, corregido en #152, integrado y verificado el 21/11) | | Segunda pasada (19/11) en HU05 y HU11: 0 en el listado y en el formulario (vacío y con errores) y 1 en el detalle (A11Y-13, de HU02, ya contada arriba) | |
@@ -117,7 +117,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | Ver coleccionistas y abrir uno | HU05, HU06 | HU05: Emulador *Reciente-GPS* (Android 17, API 37)<br>HU06: ✏️ | HU05: Sí<br>HU06: ✏️ | HU05: el contador y cada tarjeta se leen como una unidad<br>HU06: ✏️ | HU05: Eduard Villamil Avellaneda<br>HU06: su responsable |
 | Crear un álbum | HU07 | | | | |
 | Agregar un track | HU08 | | | | |
-| Comentar un álbum | HU09 | | | | |
+| Comentar un álbum | HU09 | Emulador API 37| Si | Las estrellas se anuncian por nivel y el aviso de éxito se lee completo | Fredy Alberto Varon Guzman |
 | Agregar un artista a favoritos | HU10 | | | | |
 | Agregar un álbum a una colección | HU11 | Emulador *Reciente-GPS* (Android 17, API 37) | Sí, el aviso de éxito se lee completo | La tarjeta del álbum se lee de una vez, las etiquetas se leen como «obligatorio», el campo de precio dice «Precio», se oye «Estado, obligatorio» antes de los botones y al guardar vacío se anuncia el aviso. Al guardar con éxito, TalkBack no leía el aviso de éxito completo (A11Y-29, #143): corregido en #144 y #149 y verificado con TalkBack; el aviso se lee completo (lo usan también HU08 y HU09) | Eduard Villamil Avellaneda |
 
@@ -125,13 +125,13 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 
 | Criterio | Rol | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A11Y-C1 Descripciones |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C2 Etiquetas de campos | – | – | – | – | – | – | – |  |  |  | ✅ | ✅ |
-| A11Y-C3 Áreas táctiles |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C4 Contraste |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C5 Texto escalable |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C6 Encabezados y orden |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C7 Estados anunciados |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
+| A11Y-C1 Descripciones |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C2 Etiquetas de campos | – | – | – | – | – | – | – |  |  | ✅ | ✅ | ✅ |
+| A11Y-C3 Áreas táctiles |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C4 Contraste |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C5 Texto escalable |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C6 Encabezados y orden |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C7 Estados anunciados |  |  |  |  |  | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
 
 **HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 quedó en ✅ al integrarse #144 y #149 (A11Y-29) y verificarse con TalkBack: el aviso de éxito ahora se lee completo.
 
