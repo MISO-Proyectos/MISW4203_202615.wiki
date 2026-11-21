@@ -20,10 +20,10 @@ Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU1
 
 | Herramienta | Versión | Dispositivo | Para qué |
 |---|---|---|---|
-| Accessibility Scanner | 2.5.1 | Emulador *Medium Phone API 37* (Android 17, API 37) | Revisar cada vista con *Snapshot*: en las vistas largas se revisó arriba y abajo, y en Crear álbum el formulario vacío y con errores de validación |
+| Accessibility Scanner | 2.5.1 | Emuladores *Medium Phone API 37* (Sebastián, primera revisión) y *Reciente-GPS*, API 37 (Eduard, HU05 y HU11) | Revisar cada vista con *Snapshot*: en las vistas largas se revisó arriba y abajo, y en Crear álbum el formulario vacío y con errores de validación |
 | TalkBack | 17.0.0.889642762 | Emulador *Reciente-GPS* (Android 17, API 37) | Recorrido manual de cada flujo solo con TalkBack (un toque lee el elemento, doble toque lo activa) |
 | Android Lint (categoría *Accessibility*) | lint 9.3.3 (AGP 9.3.3) | – | Revisión estática del código y los layouts con `./gradlew lintDebug`, sobre `develop` (antes) y `feature/accesibilidad` (después). Incluye los chequeos de la categoría *Accessibility*, como `ContentDescription`, `LabelFor`, `ClickableViewAccessibility`, `KeyboardInaccessibleWidget` y `GetContentDescriptionOverride` |
-| Accessibility Test Framework (espresso-accessibility 3.7.0) | 3.7.0 (ATF 3.1.2) | Emulador *Medium Phone API 37* (Android 17) | Revisión automática en `AccesibilidadColeccionistasE2ETest`, con el mismo motor del Accessibility Scanner, sobre HU05 (lista, vacío y error) y HU11 (detalle, formulario vacío, con errores, con duplicado y con datos válidos). Es una dependencia solo de pruebas y no usa `AccessibilityChecks.enable()` |
+| Accessibility Test Framework (espresso-accessibility 3.7.0) | 3.7.0 (ATF 3.1.2) | Emulador *Reciente-GPS* (API 37) | Revisión automática en `AccesibilidadColeccionistasE2ETest`, con el mismo motor del Accessibility Scanner, sobre HU05 (lista, vacío y error) y HU11 (detalle, formulario vacío, con errores, con duplicado y con datos válidos). Es una dependencia solo de pruebas y no usa `AccessibilityChecks.enable()` |
 
 ## 3. Resultados del Accessibility Scanner por vista
 
@@ -92,7 +92,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | A11Y-26 | Detalle de coleccionista (también detalle de álbum, HU02 y HU09) | A11Y-C6 | Las estrellas y el texto de un comentario eran dos elementos | La fila del comentario se lee junta: «5 de 5 estrellas, …» | `item_comment.xml` | Javier Felipe Ramírez Páez | ✏️ (`feature/S3-T5-accesibilidad-HU06`) |
 | A11Y-27 | Agregar a favoritos | A11Y-C5 | El botón *Agregar a favoritos* (`saveButton`) tiene alto fijo de `56dp` con texto escalable | Pendiente, en rama aparte | `fragment_add_favorite_artist.xml` | Javier Felipe Ramírez Páez | – |
 | A11Y-28 | Agregar a favoritos | A11Y-C7 | El indicador de envío no se anuncia | Pendiente, en rama aparte | `fragment_add_favorite_artist.xml` | Javier Felipe Ramírez Páez | – |
-| A11Y-29 | Detalle del álbum: aviso de éxito (HU11, y también HU08 y HU09) | A11Y-C7 | Al guardar con éxito y volver al detalle, TalkBack interrumpía el aviso: empezaba a leerlo, el Snackbar (`LENGTH_LONG`, 2,75 s) se iba antes de terminar y el foco saltaba a «Volver» | Con lector de pantalla activo (`isEnabled && isTouchExplorationEnabled`) el aviso dura 4 s más 80 ms por carácter (`getRecommendedTimeoutMillis` en API 29+; `LENGTH_INDEFINITE` con acción «Cerrar» antes) y el foco de TalkBack pasa al texto del aviso en `onShown`; sin lector queda igual | `AlbumDetailFragment.kt`, `strings_a11y_common.xml` | Eduard Villamil Avellaneda | #144 (pendiente de merge) |
+| A11Y-29 | Detalle del álbum: aviso de éxito (HU11, y también HU08 y HU09) | A11Y-C7 | Al guardar con éxito y volver al detalle, TalkBack no leía el aviso completo. La causa tiene dos partes. (1) Duración y foco del aviso (#144): empezaba a leerlo, el Snackbar (`LENGTH_LONG`, 2,75 s) se iba antes de terminar y el foco saltaba a «Volver». (2) Campos que se desactivaban al guardar (#149): HU11 y HU09 desactivaban sus campos mientras guardaban; TalkBack anunciaba cada uno como «inhabilitado» (`uiautomator events`: 4 `TextView` pasaban a `enabled=false`) y, como HU11 consulta la colección antes del POST y tarda más que HU08, esos anuncios tapaban el aviso | (1) Con lector de pantalla activo (`isEnabled && isTouchExplorationEnabled`) el aviso dura 4 s más 80 ms por carácter (`getRecommendedTimeoutMillis` en API 29+; `LENGTH_INDEFINITE` con acción «Cerrar» antes) y el foco de TalkBack pasa al texto del aviso en `onShown`; sin lector queda igual. (2) Mientras guarda, `render()` solo desactiva los botones de guardar y cancelar; los campos quedan activos (el ViewModel ignora `save()` mientras guarda y envía los valores del momento del toque). Verificado con TalkBack en HU11 y HU09: el aviso se lee completo | `AlbumDetailFragment.kt`, `strings_a11y_common.xml`, `AddToCollectionFragment.kt`, `AddCommentFragment.kt` | Eduard Villamil Avellaneda | Corregido en #144 y #149 |
 
 **Falso positivo de ATF.** En todas las pantallas secundarias ATF marca el botón de volver (`topBarIcon`, A11Y-02) con un ancho de 36 dp. La vista mide 48 × 48 dp; su `marginStart` de -12 dp la mete en el relleno de la barra y ATF toma como tamaño lo que el padre recorta al dibujar (`clipToPadding`), no el área táctil. El Accessibility Scanner no lo marca. En la prueba solo se suprime ese chequeo para ese id; cualquier otro hallazgo la hace fallar.
 
@@ -112,7 +112,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | Agregar un track | HU08 | | | | |
 | Comentar un álbum | HU09 | | | | |
 | Agregar un artista a favoritos | HU10 | | | | |
-| Agregar un álbum a una colección | HU11 | Emulador *Reciente-GPS* (Android 17, API 37) | Sí | La tarjeta del álbum se lee de una vez, las etiquetas se leen como «obligatorio», el campo de precio dice «Precio», se oye «Estado, obligatorio» antes de los botones y al guardar vacío se anuncia el aviso. Al guardar con éxito, TalkBack interrumpía el aviso de éxito y el foco saltaba a «Volver» (A11Y-29, #143): corregido en #144, pendiente de merge y de verificar con TalkBack (lo usan también HU08 y HU09) | Eduard Villamil Avellaneda |
+| Agregar un álbum a una colección | HU11 | Emulador *Reciente-GPS* (Android 17, API 37) | Sí, el aviso de éxito se lee completo | La tarjeta del álbum se lee de una vez, las etiquetas se leen como «obligatorio», el campo de precio dice «Precio», se oye «Estado, obligatorio» antes de los botones y al guardar vacío se anuncia el aviso. Al guardar con éxito, TalkBack no leía el aviso de éxito completo (A11Y-29, #143): corregido en #144 y #149 y verificado con TalkBack; el aviso se lee completo (lo usan también HU08 y HU09) | Eduard Villamil Avellaneda |
 
 ## 6. Buenas prácticas aplicadas por historia
 
@@ -124,9 +124,9 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | A11Y-C4 Contraste |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
 | A11Y-C5 Texto escalable |  |  |  |  |  | ✅ | ✅ |  |  |  |  | ✅ |
 | A11Y-C6 Encabezados y orden |  |  |  |  |  | ✅ | ✅ |  |  |  | ✅ | ✅ |
-| A11Y-C7 Estados anunciados |  |  |  |  |  | ✅ | ✅ |  |  |  |  | ⚠️ A11Y-29 en PR #144 |
+| A11Y-C7 Estados anunciados |  |  |  |  |  | ✅ | ✅ |  |  |  |  | ✅ |
 
-**HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 pasa a ✅ cuando se integre el PR #144 (A11Y-29): el aviso de éxito del detalle se leía incompleto.
+**HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 quedó en ✅ al integrarse #144 y #149 (A11Y-29) y verificarse con TalkBack: el aviso de éxito ahora se lee completo.
 
 **HU06 y HU10 (Javier Felipe Ramírez Páez).** Solo se marca lo verificado. En HU06, el contraste medido está entre 8.5:1 y 10.9:1. En HU10 el contraste medido es de 6.98:1 en el botón y de 7.24:1 en el aviso de error. En HU10 quedan pendientes A11Y-C5 (A11Y-27, botón de guardar con alto fijo) y A11Y-C7 (A11Y-28, indicador de envío sin anunciar), que se corrigen en una rama aparte.
 
@@ -145,7 +145,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | #133 | HU05 · estados vacío y de error sin anuncio ni encabezado | Media | Corregido, pendiente del merge del PR | #135 |
 | #134 | HU05 · con fuente grande se cortaban el nombre y el correo | Baja | Corregido, pendiente del merge del PR | #135 |
 | #136 | Barra superior (`activity_main.xml`, todas las vistas) · con fuente 2.0 el título se corta con «…» | Media | Pendiente de su responsable (`jframirezp`, rol y navegación); no se corrige en #135 ni en #142 | — |
-| #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum | Media | Corregido, pendiente del merge del PR | #144 |
+| #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum | Media | Corregido en #144 y #149 | #144, #149 |
 | ✏️ | HU06 · detalle de coleccionista: encabezados, correo y teléfono, fila de álbum, artista cortado con fuente grande, carga y error sin anunciar, comentario en dos partes (A11Y-21 a A11Y-26) | Media | Corregido en `feature/S3-T5-accesibilidad-HU06`, pendiente de PR | ✏️ |
 | ✏️ | HU10 · botón de guardar con alto fijo e indicador de envío sin anunciar (A11Y-27 y A11Y-28) | Baja | Pendiente, en rama aparte | – |
 
