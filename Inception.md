@@ -60,10 +60,10 @@
 | HU06 | Consultar la información detallada de un coleccionista | 3 | Sprint 2 |
 | HU07 | Crear un álbum | 8 | Sprint 3 |
 | HU08 | Asociar tracks a un álbum | 5 | Sprint 3 |
-| HU09 | Comentar un álbum | ✏️ | Sprint 3 |
+| HU09 | Comentar un álbum | 3 | Sprint 3 |
 | HU10 | Agregar artistas favoritos | 3 | Sprint 3 |
-| HU11 | Agregar álbum a coleccionista | ✏️ | Sprint 3 |
-| | **Total** | ✏️ | |
+| HU11 | Agregar álbum a coleccionista | 3 | Sprint 3 |
+| | **Total** | 42 | |
 
 HU09, HU10 y HU11 se agregaron en la planeación del Sprint 3 (semana 7). La revisión de la estimación del Sprint 3 está en [Sprint 3](Sprint-3#21-ajuste-de-la-estimación).
 
@@ -73,7 +73,7 @@ HU09, HU10 y HU11 se agregaron en la planeación del Sprint 3 (semana 7). La rev
 |---|---|---|---|---|
 | Sprint 1 | 1 de noviembre de 2026 | HU01, HU02 | 8 | 2 |
 | Sprint 2 | 15 de noviembre de 2026 | HU03, HU04, HU05, HU06 | 12 | 6 |
-| Sprint 3 | 29 de noviembre de 2026 | HU07, HU08, HU09, HU10, HU11 | ✏️ | 11 |
+| Sprint 3 | 29 de noviembre de 2026 | HU07, HU08, HU09, HU10, HU11 | 22 | 11 |
 
 El sprint 1 incluye la configuración base del proyecto. Las historias de consulta se desarrollan en los sprints 1 y 2, y el sprint 3 se dedica a las historias de creación y registro del coleccionista (HU07 a HU11), que dependen de las anteriores.
 
@@ -191,14 +191,14 @@ Todas las tareas pasan por todas las columnas:
 | HU08-T2 | Formulario para agregar un track desde el detalle del álbum, con validaciones y actualización del detalle | @fredy-alberto-varonguzman | 7 |
 | HU08-T3 | Pruebas de la HU08 | @EduardVillamilUA | 4 |
 
-#### HU09 – Comentar un álbum · ✏️ pts
+#### HU09 – Comentar un álbum · 3 pts
 *Como coleccionista quiero comentar un álbum para dar a conocer mi opinión.* (Depende de HU02.)
 
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
-| HU09-T1 | Capa de datos para comentar un álbum | ✏️ | ✏️ |
-| HU09-T2 | Formulario para comentar un álbum desde el detalle, con validaciones y actualización del detalle | ✏️ | ✏️ |
-| HU09-T3 | Pruebas de la HU09 | ✏️ | ✏️ |
+| HU09-T1 | Capa de datos para comentar un álbum | @fredy-alberto-varonguzman | 3 |
+| HU09-T2 | Formulario para comentar un álbum desde el detalle, con validaciones y actualización del detalle | @fredy-alberto-varonguzman | 6 |
+| HU09-T3 | Pruebas de la HU09 | @fredy-alberto-varonguzman | 4 |
 
 #### HU10 – Agregar artistas favoritos · 3 pts
 *Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales.* (Depende de HU04 y HU06.)
@@ -209,14 +209,14 @@ Todas las tareas pasan por todas las columnas:
 | HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista, con validaciones y confirmación | @jframirezp | 5 |
 | HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 |
 
-#### HU11 – Agregar álbum a coleccionista · ✏️ pts
+#### HU11 – Agregar álbum a coleccionista · 3 pts
 *Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.* (Depende de HU02 y HU06.)
 
 | ID | Tarea | Responsable | Horas |
 |---|---|---|---|
-| HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | ✏️ | ✏️ |
-| HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista, con precio, estado y validaciones | ✏️ | ✏️ |
-| HU11-T3 | Pruebas de la HU11 | ✏️ | ✏️ |
+| HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | @EduardVillamilUA | 3 |
+| HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista, con precio, estado y validaciones | @EduardVillamilUA | 6 |
+| HU11-T3 | Pruebas de la HU11 | @EduardVillamilUA | 4 |
 
 ---
 
