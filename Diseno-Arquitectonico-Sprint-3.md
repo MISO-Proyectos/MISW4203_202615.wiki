@@ -457,7 +457,7 @@ classDiagram
 
 ### 5.5 HU10 – Agregar artistas favoritos (responsable: @jframirezp · estado: Implementada (PR #123, #124 y #146))
 
-La HU10 está implementada en tres ramas con su pull request abierto: la capa de datos (`feature/HU10-T1-capa-datos-favoritos`), el formulario (`feature/HU10-T2-formulario-favoritos`) y las pruebas (`feature/HU10-T3-pruebas`). Usa la base común de los formularios que ya está en `develop` (PR #119, sección 1): `include_collector_field.xml`, `CollectorFieldBinder` y `UserRole.canAddFavorites`. La pantalla está en el paquete `ui/artists/favorite`: `AddFavoriteArtistFragment`, `AddFavoriteArtistViewModel`, `AddFavoriteArtistUiState` y `FavoriteFormValidator`.
+La HU10 está implementada en tres ramas con sus pull request integrados (#123, #124, #146 y #148): la capa de datos (`feature/HU10-T1-capa-datos-favoritos`), el formulario (`feature/HU10-T2-formulario-favoritos`) y las pruebas (`feature/HU10-T3-pruebas`). Usa la base común de los formularios que ya está en `develop` (PR #119, sección 1): `include_collector_field.xml`, `CollectorFieldBinder` y `UserRole.canAddFavorites`. La pantalla está en el paquete `ui/artists/favorite`: `AddFavoriteArtistFragment`, `AddFavoriteArtistViewModel`, `AddFavoriteArtistUiState` y `FavoriteFormValidator`.
 
 El modelo de la HU10 es la HU11 (sección 5.6), que ya está en `develop`: un fragment de formulario con el campo de coleccionista común, un resultado de dos valores en el repositorio y la confirmación que se muestra en la pantalla de origen. `AddFavoriteArtistFragment` es el equivalente de `AddToCollectionFragment`, y `FavoriteResult` (agregado o ya era favorito) es el equivalente de `CollectionResult`.
 
