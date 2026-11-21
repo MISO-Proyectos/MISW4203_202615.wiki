@@ -172,7 +172,7 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 
 | Historia | Revisa | Estado |
 |---|---|---|
-| HU01 a HU03 | Sebastián Guerrero Ríos | Verificada (Scanner, TalkBack y fuente 2.0) |
+| HU01 a HU03 | Sebastián Guerrero Ríos | Revisión y recorrido con TalkBack de HU01, HU02, HU03, HU07 y HU08; probar con TalkBack el aviso de HU07 y el de HU08 |
 | HU04 | Fredy Alberto Varón Guzmán | Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU06 | Javier Felipe Ramírez Páez | Hallazgos corregidos (#147); falta el recorrido con TalkBack |
