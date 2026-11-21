@@ -193,9 +193,9 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug* | Semana 8 (antes del 29 de noviembre) |
 | OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3 | Semana 8 (antes del 29 de noviembre) |
 | OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | Monkey: tres corridas de 5000 eventos con semillas distintas en D1, D2 y D3 (REC-01 a REC-03); ripper en API 37 y en API 22 (REC-04 y REC-05); cada cierre o ANR queda como issue `bug` | Se planea el lunes 23 de noviembre (18:00) y se ejecuta en la semana 8 |
-| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). Hoy quedan abiertos #127 y #136 | Sábado 21 y domingo 22 de noviembre |
+| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). Hoy quedan dos pendientes de integrar: A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
-| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 14 (12 cerrados y 2 abiertos, #127 y #136) | 29 de noviembre |
+| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 4: #140 y #143 cerrados, y #127 y #136 abiertos con su PR pendiente de integrar (#152 y #153) | 29 de noviembre |
 
 ### 2.2 Duración
 
@@ -214,7 +214,7 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | @fredy-alberto-varonguzman | HU09 (#83; tareas #84, #85 y #86) | Revisó e integró HU10 (PR #148) y los ajustes de accesibilidad de HU11 (#149 y #150) | Accesibilidad de HU04 (#99) y HU09 (#104); REC-02, Monkey en D2 (#111) | 4 (HU09-T3, #86). El resto ✏️ (Fredy) |
 | @jframirezp | HU10 (#87; tareas #88, #89 y #90) | Revisó e integró HU07 (PR #80), HU09 (#121) y HU11 (#119, #120, #135, #141 y #144) | Accesibilidad de HU06 (#101), HU10 (#105) y rol y navegación (#107, #136); REC-05, ripper en API 22 (#114) | 4 (HU10-T3) y 3 de accesibilidad (HU06 y HU10) |
 | @sguerrero3 | HU07 y HU08 (#7 y #8; tareas #30 a #37) | ✏️ (Sebastián: GitHub no muestra revisiones suyas desde el PR #116) | Accesibilidad de HU01 (#96), HU02 (#97, #127), HU03 (#98), HU07 (#102) y HU08 (#103); REC-03, Monkey en D3 (#112) | 9 (HU07-T5, 5 h, y HU08-T3, 4 h). El resto ✏️ (Sebastián) |
-| @EduardVillamilUA | HU11 (#91; tareas #92, #93 y #94) y la pantalla de HU09 (PR #121) | Revisó e integró HU08 (PR #116), HU10 (#123, #124 y #146) y HU06 (#147) | Accesibilidad de HU05 (#100) y HU11 (#106), reporte (#108); REC-01, Monkey en D1 (#110), REC-04, ripper en la versión reciente (#113) y REC-06 (#115); defectos #138, #140 y #143 | 4 estimadas y 3 reales (HU11-T3, #94). El resto ✏️ (Eduard) |
+| @EduardVillamilUA | HU11 (#91; tareas #92, #93 y #94) y la pantalla de HU09 (PR #121) | Revisó e integró HU08 (PR #116), HU10 (#123, #124 y #146) y HU06 (#147) | Accesibilidad de HU05 (#100) y HU11 (#106), reporte (#108); REC-01, Monkey en D1 (#110), REC-04, ripper en la versión reciente (#113) y REC-06 (#115); defectos #140 y #143, y la falla de su propia prueba CP-HU11-08 (#138, que no cuenta como defecto) | 4 estimadas y 3 reales (HU11-T3, #94). El resto ✏️ (Eduard) |
 
 #### Recursos computacionales
 
@@ -300,7 +300,7 @@ Los porcentajes se recalculan cuando el equipo escriba las horas que faltan.
 
 - **Quien implementa corre sus pruebas.** Antes de abrir el PR, cada integrante corre `testDebugUnitTest` y las E2E de su historia contra su backend recién creado.
 - **Otra persona revisa e integra.** El PR va contra `develop` y lo revisa, aprueba e integra con *squash and merge* alguien distinto (nadie integra su propio PR, según el [Acta semana 7](Acta-semana-7)).
-- **Accesibilidad al final de cada historia.** Se revisa con el Accessibility Scanner, ATF y TalkBack cuando la historia está terminada; los hallazgos quedan como issues `bug` con la etiqueta `accessibility`.
+- **Accesibilidad al final de cada historia.** Se revisa con el Accessibility Scanner, ATF y TalkBack cuando la historia está terminada; lo que cada integrante encuentra en su propia historia se corrige dentro de la tarea y queda como hallazgo (A11Y-xx en [Accesibilidad](Accesibilidad)); solo es issue `bug` con la etiqueta `accessibility` lo que cumple el criterio de la sección 9.
 - **Regresión completa antes del release.** Se corre toda la suite E2E (HU01 a HU11 y accesibilidad) con el backend limpio (sección 7) en API 22 y en API 37; los resultados van en la sección 13.
 - **Defectos como issues.** Todo defecto se registra como se explica en la sección 9 y el PR que lo corrige lo cita.
 
@@ -338,7 +338,7 @@ Los datos que el backend carga por defecto están en la [estrategia del Sprint 2
 
 ## 9. Registro de defectos
 
-Issue con etiqueta `bug`, milestone **Sprint 3**, etiqueta de la historia (`HU01`…`HU11`) y, según el origen, `regresion`, `desempeno`, `accessibility` o `pruebas` (reconocimiento).
+Issue con etiqueta `bug`, milestone **Sprint 3**, etiqueta de la historia (`HU01`…`HU11`) y, según el origen, `transversal` (afecta todas las vistas o código compartido), `regresion`, `desempeno`, `accessibility` o `pruebas` (reconocimiento).
 
 | Severidad | Qué significa |
 |---|---|
@@ -346,6 +346,14 @@ Issue con etiqueta `bug`, milestone **Sprint 3**, etiqueta de la historia (`HU01
 | Alta | No se cumple un criterio de aceptación, o hay una fuga de memoria confirmada |
 | Media | Funciona, pero con un problema visible, de accesibilidad o un consumo de recursos claramente alto |
 | Baja | Detalle de apariencia |
+
+### Qué se registra como defecto
+
+**Se registra como issue `bug`** lo que se encuentra en código **ya integrado en `develop`** cuando afecta una historia de **otro** integrante o **código compartido** por varias historias, o cuando sale de una **actividad de prueba del sprint** sobre la versión integrada (regresión, revisión cruzada, reconocimiento con Monkey o ripper, perfilamiento).
+
+**No se registra como `bug`** lo que quien implementa encuentra en **su propia historia**, ya sea mientras la desarrolla, al correr sus pruebas o en la revisión de accesibilidad de sus vistas, porque esa revisión es parte de terminar la historia (S3-T5). Eso se corrige dentro de la tarea y se documenta como **hallazgo**: A11Y-xx en [Accesibilidad](Accesibilidad) o en el PR de la tarea.
+
+Ejemplo de defecto: #140, el aviso del detalle del álbum que seguía visible al salir y tapaba la barra inferior (`showMessage()` es código compartido por HU08, HU09 y HU11). Ejemplo que no es defecto: A11Y-11, el botón de HU11 con alto fijo, que Eduard encontró al revisar su propia historia y corrigió en la misma tarea.
 
 Plantilla:
 
@@ -364,22 +372,14 @@ Evidencia: captura, video, log o captura del perfilador
 
 | Issue | Historia | Origen | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| #125 | HU11 | Accesibilidad (Scanner, *Text Scaling*) | Media | Cerrado | #135 |
-| #126 | HU11 | Accesibilidad (Scanner, *Text Scaling*) | Media | Cerrado | #135 |
-| #127 | HU02 | Accesibilidad (Scanner, *Text Scaling*) | Baja | Abierto (@sguerrero3) | – |
-| #128 | HU11 | Accesibilidad (revisión del código y del árbol de accesibilidad) | Media | Cerrado | #135 |
-| #129 | HU11 (campo común: también HU09 y HU10) | Accesibilidad (ATF y revisión del código) | Media | Cerrado | #135 y #142 |
-| #130 | HU11 | Accesibilidad (revisión del código) | Media | Cerrado | #135 y #142 |
-| #131 | HU11 | Accesibilidad (revisión del código) | Baja | Cerrado | #135 |
-| #132 | HU11 | Accesibilidad (fuente grande, `font_scale` 2.0) | Baja | Cerrado | #135 |
-| #133 | HU05 | Accesibilidad (revisión del código) | Media | Cerrado | #135 |
-| #134 | HU05 | Accesibilidad (fuente grande, `font_scale` 2.0) | Baja | Cerrado | #135 |
-| #136 | Barra superior, todas las vistas (el issue no trae etiqueta de historia) | Accesibilidad (fuente grande, `font_scale` 2.0) | Media | Abierto (@jframirezp) | – |
-| #138 | HU11 | E2E (CP-HU11-08) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 (y #139 para el README) |
-| #140 | HU11 (también HU08 y HU09: el aviso del detalle) | E2E (hallado por CP-HU11-08, #138) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 |
-| #143 | HU11 (también HU08 y HU09) | Accesibilidad (recorrido con TalkBack) | Media | Cerrado | #144 y #149 |
+| #127 | HU02 (vista ya entregada en `v1.0.0`) | Accesibilidad (Scanner, *Text Scaling*; A11Y-13) | Baja | Abierto (@EduardVillamilUA); PR abierto, pendiente de revisión | #152 |
+| #136 | Barra superior, todas las vistas (`transversal`) | Accesibilidad (fuente grande, `font_scale` 2.0; A11Y-30) | Media | Abierto (@EduardVillamilUA); PR abierto, pendiente de revisión | #153 |
+| #140 | HU11 (también HU08 y HU09: el aviso del detalle, código compartido) | E2E (hallado por CP-HU11-08) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 |
+| #143 | HU11 (también HU08 y HU09) | Accesibilidad (recorrido con TalkBack; A11Y-29) | Media | Cerrado | #144 y #149 |
 
-Son 14 issues `bug` del milestone Sprint 3: 12 cerrados y 2 abiertos. La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #138 y #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
+Los hallazgos que cada integrante encontró y corrigió en su propia historia (A11Y-11 a A11Y-20 y la falla de CP-HU11-08) no son defectos. Están en [Accesibilidad](Accesibilidad#4-hallazgos-y-correcciones) y en los PR de cada tarea.
+
+Son 4 issues `bug` del milestone Sprint 3: 2 cerrados y 2 abiertos con su PR. La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
 
 ## 10. Inventario de pruebas
 
