@@ -124,7 +124,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 
 | ID | Tarea | Responsable | Horas estimadas | Issue | Estado |
 |---|---|---|---|---|---|
-| S3-T1 | Retrospectiva del Sprint 2: estimación vs. real, *burn down* y reflexión | Eduard (construye y lidera la retrospectiva, [Acta 7](Acta-semana-7)) | ✏️ | – | |
+| S3-T1 | Retrospectiva del Sprint 2: estimación vs. real, *burn down* y reflexión | Eduard (construye y lidera la retrospectiva, [Acta 7](Acta-semana-7)) | ✏️ estimadas; 1 real | – | |
 | S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u | – | |
 | S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
 | S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
@@ -143,7 +143,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | @fredy-alberto-varonguzman | HU09 | 13 (HU09-T1 a T3: 3 + 6 + 4) | ✏️ (sus tareas de accesibilidad #99 y #104 y REC-02, #111, no tienen horas) | 13 + ✏️ | ✏️ |
 | @jframirezp | HU10 (y la accesibilidad de HU06 y HU10) | 12 | 3 (S3-T5) | 15 | 12 |
 | @sguerrero3 | HU07 y HU08 | 40 (HU07: 26 y HU08: 14) | ✏️ (sus tareas de accesibilidad #96 a #98, #102 y #103 y REC-03, #112, no tienen horas) | 40 + ✏️ | ✏️ |
-| @EduardVillamilUA | HU11 | 13 estimadas (3 + 6 + 4); 9 reales (2 + 4 + 3) | ✏️ (retrospectiva, accesibilidad #100, #106 y #108, reconocimiento #110, #113 y #115: sin horas escritas) | 13 + ✏️ | 24 |
+| @EduardVillamilUA | HU11 | 13 estimadas (3 + 6 + 4); 9 reales (2 + 4 + 3) | ✏️ (retrospectiva: 1 h real; accesibilidad #100, #106 y #108, reconocimiento #110, #113 y #115: sin horas escritas) | 13 + ✏️ | 24 |
 
 ## 5. Cronograma
 
@@ -151,7 +151,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 |---|---|---|
 | Primera (16–22 nov.) | Lunes 16 nov., 18:00 | Reunión de planeación del Sprint 3 ([Acta semana 7](Acta-semana-7)) |
 | Primera (16–22 nov.) | A más tardar el martes 17 nov. | Coevaluación de la iteración 2 |
-| Primera (16–22 nov.) | Miércoles 18 nov. | Retrospectiva del Sprint 2 |
+| Primera (16–22 nov.) | Martes 17 nov. | Retrospectiva del Sprint 2 (el Acta 7 la programó para el 18) |
 | Primera (16–22 nov.) | Viernes 20 nov. | Implementación de HU07 a HU11 terminada en `develop`, con su documentación y sus pruebas |
 | Primera (16–22 nov.) | Sábado 21 y domingo 22 nov. | Revisión de los detalles de accesibilidad |
 | Primera (16–22 nov.) | Domingo 22 nov., 11:59 p. m. | **Primera entrega:** gráfica de velocidad y reflexión del Sprint 2, estrategia de pruebas y diseño arquitectónico del Sprint 3, GitFlow con PR *squash and merge*, código de las iteraciones 1 y 2 más el avance de la semana 7, acta de la semana 7 |
