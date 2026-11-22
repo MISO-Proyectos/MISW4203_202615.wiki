@@ -143,7 +143,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | @fredy-alberto-varonguzman | HU09 | 13 (HU09-T1 a T3: 3 + 6 + 4) | ✏️ (sus tareas de accesibilidad #99 y #104 y REC-02, #111, no tienen horas) | 13 + ✏️ | ✏️ |
 | @jframirezp | HU10 (y la accesibilidad de HU06 y HU10) | 12 | 3 (S3-T5) | 15 | 12 |
 | @sguerrero3 | HU07 y HU08 | 40 (HU07: 26 y HU08: 14) | ✏️ (sus tareas de accesibilidad #96 a #98, #102 y #103 y REC-03, #112, no tienen horas) | 40 + ✏️ | ✏️ |
-| @EduardVillamilUA | HU11 | 13 estimadas (3 + 6 + 4); 9 reales (2 + 4 + 3) | ✏️ (retrospectiva: 1 h real; accesibilidad #100, #106 y #108, reconocimiento #110, #113 y #115: sin horas escritas) | 13 + ✏️ | 24 |
+| @EduardVillamilUA | HU11 | 13 estimadas (3 + 6 + 4); 9 reales (2 + 4 + 3) | ✏️ (S3-T1, retrospectiva: 1 h real y sin estimación; #100, #106, #108, #110, #113 y #115: sin estimación en el issue) | 13 + ✏️ | 24 |
 
 ## 5. Cronograma
 
@@ -186,10 +186,10 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | Lo que se espera al final de la semana 7 | Evidencia | Listo |
 |---|---|---|
 | El equipo Uniandes puede acceder al repositorio | [Repositorio público](https://github.com/MISO-Proyectos/MISW4203_202615) (visibilidad pública) | ✅ |
-| La wiki tiene la gráfica de velocidad del Sprint 2 y la reflexión | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | |
+| La wiki tiene la gráfica de velocidad del Sprint 2 y la reflexión | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | ✅ |
 | La wiki tiene el diseño arquitectónico de la iteración | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | ✅ |
 | La wiki tiene la estrategia de pruebas de la iteración | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) (faltan en la página lo que decide el equipo y las horas de Fredy, Sebastián y Eduard; la sección 13 se llena en la semana 8) | |
-| El repositorio muestra GitFlow; integración a `develop` con PR y *squash and merge* | Solo *squash and merge* está habilitado en el repositorio. El PR #80 (HU07, 17 de noviembre) entró con *merge commit*, antes de dejar habilitado solo *squash*; desde el #116 todo entra con *squash* (`git log --merges origin/develop` no muestra otro *merge commit* desde el 16 de noviembre). PR integrados a `develop` con *squash* después del #116: [#117](https://github.com/MISO-Proyectos/MISW4203_202615/pull/117), [#118](https://github.com/MISO-Proyectos/MISW4203_202615/pull/118), [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119), [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120), [#121](https://github.com/MISO-Proyectos/MISW4203_202615/pull/121), [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123), [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124), [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135), [#139](https://github.com/MISO-Proyectos/MISW4203_202615/pull/139), [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141), [#142](https://github.com/MISO-Proyectos/MISW4203_202615/pull/142), [#144](https://github.com/MISO-Proyectos/MISW4203_202615/pull/144), [#146](https://github.com/MISO-Proyectos/MISW4203_202615/pull/146), [#147](https://github.com/MISO-Proyectos/MISW4203_202615/pull/147), [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148), [#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149) y [#150](https://github.com/MISO-Proyectos/MISW4203_202615/pull/150) | ✅ |
+| El repositorio muestra GitFlow; integración a `develop` con PR y *squash and merge* | Solo *squash and merge* está habilitado en el repositorio. El PR #80 (HU07, 17 de noviembre) entró con *merge commit*, antes de dejar habilitado solo *squash*; desde el #117 todo entra con *squash* (`git log --merges origin/develop` no muestra otro *merge commit* desde el 16 de noviembre). PR integrados a `develop` con *squash* después del #80: [#117](https://github.com/MISO-Proyectos/MISW4203_202615/pull/117), [#118](https://github.com/MISO-Proyectos/MISW4203_202615/pull/118), [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119), [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120), [#121](https://github.com/MISO-Proyectos/MISW4203_202615/pull/121), [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123), [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124), [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135), [#139](https://github.com/MISO-Proyectos/MISW4203_202615/pull/139), [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141), [#142](https://github.com/MISO-Proyectos/MISW4203_202615/pull/142), [#144](https://github.com/MISO-Proyectos/MISW4203_202615/pull/144), [#146](https://github.com/MISO-Proyectos/MISW4203_202615/pull/146), [#147](https://github.com/MISO-Proyectos/MISW4203_202615/pull/147), [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148), [#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149) y [#150](https://github.com/MISO-Proyectos/MISW4203_202615/pull/150) | ✅ |
 | El repositorio tiene el código de las iteraciones 1 y 2 más el avance de la semana 7 | Último commit de `develop`: [`e2fee65`](https://github.com/MISO-Proyectos/MISW4203_202615/commit/e2fee65c4622526d2302360f760f896f9c6f5e79). El código de la iteración 2 está en `main` con el release `v2.0.0` (PR #77) | ✅ |
 | Acta de la semana 7 | [Acta semana 7](Acta-semana-7) | ✅ |
 
@@ -204,7 +204,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | La versión a entregar aparece etiquetada como release | 1 | [Releases](https://github.com/MISO-Proyectos/MISW4203_202615/releases), etiqueta `v3.0.0` (se crea al cerrar el sprint) | ✏️ | |
 | Todos los estudiantes contribuyen a GitFlow y el código del release está en `main` | 1 | [Pull requests integrados](https://github.com/MISO-Proyectos/MISW4203_202615/pulls?q=is%3Apr+is%3Amerged) y la rama `main` | ✏️ | |
 | Evidencia de las reuniones de las semanas 7 y 8 | 2 | [Acta semana 7](Acta-semana-7), [Acta semana 8](Acta-semana-8) | ✏️ | |
-| La retrospectiva del Sprint 2 cumple los criterios | 2 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | ✏️ | |
+| La retrospectiva del Sprint 2 cumple los criterios | 2 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Eduard | ✅ |
 
 **Documentación**
 
@@ -212,8 +212,8 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 |---|---|---|---|---|
 | Diseño arquitectónico del sistema | 1 | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | ✏️ | |
 | Estrategia de pruebas | 1 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | ✏️ | |
-| Reflexión de la estimación de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#4-cómo-nos-fue) | ✏️ | |
-| Gráfica de velocidad de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#3-gráfica-de-velocidad-burn-down) | ✏️ | |
+| Reflexión de la estimación de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#4-cómo-nos-fue) | Eduard | ✅ |
+| Gráfica de velocidad de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#3-gráfica-de-velocidad-burn-down) | Eduard | ✅ |
 | Detalle de las micro-optimizaciones realizadas | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | ✏️ | |
 | Buenas prácticas para memoria, ANR y accesibilidad | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3), [Accesibilidad](Accesibilidad) | ✏️ | |
 | Reporte del perfilamiento de la app | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | ✏️ | |
