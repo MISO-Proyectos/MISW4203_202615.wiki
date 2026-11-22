@@ -116,13 +116,13 @@ La gráfica tiene las 88 horas de las tareas con issue (58 de las historias y 30
 
 | N.º | Acción | ¿Se cumplió? | Evidencia | Qué hacemos ahora |
 |---|---|---|---|---|
-| 1 | Que todos participemos en la organización de las reuniones | Sí | Sebastián agendó cada reunión | ✏️ |
+| 1 | Que todos participemos en la organización de las reuniones | Parcialmente | Sebastián agendó cada reunión y Eduard escribió las actas 5 y 6 y la retrospectiva del Sprint 1 (historial de la wiki). La organización quedó en dos personas | Compromiso C1. En la estrella de mar salió «Preparación de todo el equipo para las reuniones de la semana» (sección 6) |
 | 2 | Programar y confirmar con tiempo las reuniones | Sí | Las reuniones 5 y 6 y la retrospectiva quedaron agendadas desde la reunión anterior | La mantenemos |
 | 3 | Revisar antes de cada reunión las actividades y los objetivos | Sí | Las actas 5 y 6 tienen objetivo y agenda | La mantenemos |
 | 4 | Dar prioridad a los entregables durante la semana | Parcialmente | La gráfica baja en cuatro días, pero el 89 % de las horas cayó en domingo | Acción A2 del Sprint 3 |
 | 5 | Compartir los avances durante toda la semana | Parcialmente | Hubo integraciones el 12 de noviembre (jueves), pero entre el 2 y el 7 no se integró nada | Ajuste R1 del Sprint 3 |
 | 6 | Que todos revisemos los entregables | Parcialmente | Ningún PR lo integró su autor, pero ningún PR tiene comentarios de revisión | Acciones A3 y A4, compromiso C3 y ajuste R2 del Sprint 3 |
-| 7 | Responder dentro de las 8 horas | Parcialmente | ✏️ | Compromiso C3 del Sprint 3 |
+| 7 | Responder dentro de las 8 horas | Parcialmente | En la estrella de mar salieron siete notas sobre comunicación y pull requests lentos: trabajo hecho dos veces por falta de comunicación, comunicación y coordinación (2 votos), mejor comunicación, poca participación o retroalimentación (1 voto), revisar los PR el mismo día, avisar para aprobarlos rápido y PR mejor documentados (sección 6) | Compromiso C3 del Sprint 3 |
 
 ## 6. Estrella de mar, valoración y coevaluación
 
