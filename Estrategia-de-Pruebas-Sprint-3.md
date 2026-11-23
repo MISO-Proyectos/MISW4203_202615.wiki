@@ -282,11 +282,11 @@ Se calcula con las horas estimadas de la planeación del sprint ([Sprint 3, secc
 |---|---|---|
 | E2E y aceptación de HU07 a HU11 (tareas #34, #37, #86, #90 y #94) | 21 | 22,6 % |
 | Accesibilidad (S3-T5) | 31 | 33,3 % |
-| Regresión (S3-T10, que incluye también README, APK y release) | 6 | 6,5 % |
+| Regresión (S3-T10, que incluye también README, APK y release) | 6 | 6,4 % |
 | Perfilamiento (S3-T7) | 18 | 19,4 % |
 | Reconocimiento (S3-T6) | 17 | 18,3 % |
 | Unitarias | Incluidas en las tareas de capa de datos y formulario de cada historia | – |
-| **Total** | **93** | **100 %** (los porcentajes se redondean a un decimal) |
+| **Total** | **93** | **100,0 %** |
 
 ### 4.1 Cronograma
 
@@ -477,7 +477,7 @@ El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que di
 
 Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con el mismo esquema de `AddToCollectionE2ETest`; el caso 11 se hace a mano con el backend, como en la HU06. Las pruebas unitarias son `FavoriteFormValidatorTest` y `AddFavoriteArtistViewModelTest` (nuevas) y `CollectorServiceAdapterTest` y `CollectorRepositoryTest` (ya existían y se ampliaron); `UserRoleTest` ya cubre `canAddFavorites`. Como el backend no valida el duplicado, los casos 05 a 08 usan un coleccionista creado para la prueba con `BackendFixtures.crearColeccionista`, para no ensuciar los favoritos de los datos por defecto.
 
-**Estado:** las 10 pruebas E2E pasaron en el emulador API 36 (10 de 10) y las pruebas unitarias (casos 12 a 16) pasaron dentro de la suite unitaria en verde. El caso manual (11) sigue pendiente de registrar.
+**Estado:** las 10 pruebas E2E pasaron en el emulador API 36 (10 de 10) y las pruebas unitarias (casos 12 a 16) pasaron dentro de la suite unitaria en verde. El caso manual (11) pasó en API 36.
 
 ### 10.5 HU11 – Agregar álbum a coleccionista (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
