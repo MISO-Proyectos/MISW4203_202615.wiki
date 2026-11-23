@@ -12,13 +12,13 @@ En esta página está la planeación del Sprint 3 y el índice de todo lo que se
 > | Página | Qué contiene | Responsable |
 > |---|---|---|
 > | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Estimación contra ejecución real, gráfica de velocidad (*burn down*), reflexión y coevaluación de la iteración 2 | Eduard (construye y lidera la retrospectiva, [Acta 7](Acta-semana-7)) |
-> | [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3) | Diagramas de paquetes, componentes y clases de HU01 a HU11 | ✏️ |
-> | [Estrategia de pruebas · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Estrategia, inventario, Espresso, regresión, defectos y resultados | ✏️ |
+> | [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3) | Diagramas de paquetes, componentes y clases de HU01 a HU11 | Eduard (consolidación); cada responsable, su historia |
+> | [Estrategia de pruebas · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Estrategia, inventario, Espresso, regresión, defectos y resultados | Eduard (consolidación); cada responsable, su historia |
 > | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Pruebas aleatorias (Monkey) y de exploración sistemática (ripper) | Eduard (resultados en la wiki, #115); las corridas: Eduard (#110 y #113), Fredy (#111), Sebastián (#112) y Felipe (#114) |
 > | [Accesibilidad](Accesibilidad) | Revisión de accesibilidad con Accessibility Scanner y TalkBack | Eduard (reporte en la wiki, #108) |
-> | [Micro-optimizaciones y buenas prácticas · Sprint 3](Micro-optimizaciones-Sprint-3) | Micro-optimizaciones y buenas prácticas de memoria, ANR y accesibilidad | ✏️ |
-> | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Análisis de desempeño de HU01 a HU11 en 3 dispositivos | ✏️ (el dueño de cada dispositivo) |
-> | [Acta semana 7](Acta-semana-7) y [Acta semana 8](Acta-semana-8) | Evidencia de las reuniones de equipo | Eduard (acta 7, [Acta 7](Acta-semana-7)); acta 8 ✏️ |
+> | [Micro-optimizaciones y buenas prácticas · Sprint 3](Micro-optimizaciones-Sprint-3) | Micro-optimizaciones y buenas prácticas de memoria, ANR y accesibilidad | Responsable de cada historia nueva |
+> | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Análisis de desempeño de HU01 a HU11 en 3 dispositivos | Dueño de cada dispositivo |
+> | [Acta semana 7](Acta-semana-7) y [Acta semana 8](Acta-semana-8) | Evidencia de las reuniones de equipo | Eduard |
 
 ---
 
@@ -51,7 +51,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 |---|---|---|---|
 | Sprint 1 | 8 | ≈46 | ≈5,8 |
 | Sprint 2 | 12 | 61 | ≈5,1 |
-| Sprint 3 | ✏️ (se llena al cierre del sprint) | ✏️ | ✏️ |
+| Sprint 3 | Se mide al cierre del sprint (29 nov.) | Se mide al cierre del sprint (29 nov.) | Se mide al cierre del sprint (29 nov.) |
 
 La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó de 8 puntos en el Sprint 1 a 12 en el Sprint 2 y las horas por punto bajaron de ≈5,8 a ≈5,1. Con esa velocidad el equipo se comprometió con más puntos que los 13 del Inception. Los puntos de cada historia salen del cuerpo de su issue (#83, #87 y #91); los issues #7 y #8 no traen puntos, así que HU07 y HU08 conservan los del Inception.
 
@@ -64,7 +64,7 @@ La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó 
 | HU11 – Agregar álbum a coleccionista | – | 3 (issue #91) | Historia nueva: formulario con precio y estado que además comprueba el duplicado antes de enviar |
 | **Total** | **13** | **22** | |
 
-**Reflexión de la capacidad.** 22 puntos × ≈5,1 h por punto ≈ 112 h. Las tareas de las cinco historias suman 78 h estimadas (HU07: 26, HU08: 14, HU09: 13, HU10: 12 y HU11: 13), y a eso se suman las tareas transversales de 4.2. Horas disponibles declaradas hasta hoy: @jframirezp 12 h (con 15 h estimadas en 4.3) y @EduardVillamilUA 24 h. Faltan las horas disponibles de @fredy-alberto-varonguzman y @sguerrero3 (✏️ las dicen ellos), así que todavía no se puede comparar la capacidad del equipo con las horas estimadas. Las tareas suman 78 h (≈3,5 h por punto), por debajo de las ≈112 h que predice la velocidad del Sprint 2: o las tareas quedaron subestimadas o los puntos de HU09 a HU11 están altos. Lo contrastamos al cierre con las horas reales.
+**Reflexión de la capacidad.** 22 puntos × ≈5,1 h por punto ≈ 112 h. Las tareas de las cinco historias suman 78 h estimadas (HU07: 26, HU08: 14, HU09: 13, HU10: 12 y HU11: 13), y a eso se suman las tareas transversales de 4.2. Las horas disponibles declaradas hasta hoy son las de @jframirezp (12 h) y @EduardVillamilUA (24 h); para @fredy-alberto-varonguzman y @sguerrero3 la tabla de 4.3 dice «Sin dato», así que la capacidad del equipo completo se compara con las horas estimadas al cierre. Las tareas de las historias suman 78 h (≈3,5 h por punto), por debajo de las ≈112 h que predice la velocidad del Sprint 2: o las tareas quedaron subestimadas o los puntos de HU09 a HU11 están altos. Lo contrastamos al cierre con las horas reales. Sumando las transversales, el sprint queda en 181 h estimadas (ver 4.3).
 
 ## 3. Historias y responsables
 
@@ -84,8 +84,8 @@ La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó 
 
 | Historia | Criterios de aceptación |
 |---|---|
-| HU07 | ✏️ Los issues #7 y #8 solo traen la frase de la historia («Como coleccionista quiero agragar un álbum al listado») y no tienen criterios de aceptación; los redacta @sguerrero3 |
-| HU08 | ✏️ Igual: el issue #8 solo trae la frase de la historia («Como coleccionista quiero agragar tracks a un álbum para actualizar el catálogo»); los redacta @sguerrero3 |
+| HU07 | Desde el catálogo de álbumes, solo con el rol de coleccionista, aparece «Agregar álbum»; el formulario pide el nombre, la portada (un enlace que empiece por http:// o https://), la fecha de lanzamiento (se elige en el calendario y no puede ser futura), el género, el sello discográfico y la descripción, todos obligatorios; si falta un dato o la portada no es un enlace válido se muestra el error en cada campo y no se envía, y al corregir un campo se quita su error; se puede salir con «Cancelar», con la «X» o con atrás sin crear nada; al guardar se vuelve al catálogo con el aviso «Álbum «nombre» creado» y el álbum aparece en la lista; si falla la red se muestra un error y se conservan los datos (según las pruebas E2E de la historia) |
+| HU08 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Agregar track»; el formulario muestra la tarjeta del álbum y pide el nombre y la duración en formato MM:SS (de más de cero segundos), los dos obligatorios; si falta un dato o la duración no tiene el formato se muestra un aviso de campos obligatorios y el error en cada campo y no se envía, y al corregir los campos desaparecen los errores y el aviso; se puede salir con «Cancelar», con la «X» o con atrás sin agregar nada; al guardar se vuelve al detalle con el aviso «Track «nombre» agregado» y el track aparece en la lista con su duración (por ejemplo 07:41); si falla la red se muestra un error y se conservan los datos (según las pruebas E2E de la historia) |
 | HU09 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Comentar»; el formulario pide el coleccionista, la calificación de 1 a 5 estrellas y el comentario, todos obligatorios; si falta un dato se muestran los errores en cada campo y no se envía; al guardar se vuelve al detalle con el comentario nuevo y un mensaje de confirmación; si falla la red se muestra un error y se conservan los datos |
 | HU10 | Desde el detalle de un artista, solo con el rol de coleccionista, aparece «Agregar a favoritos»; el formulario muestra el artista y pide el coleccionista (obligatorio); al guardar se confirma con un mensaje y el artista aparece en los favoritos del coleccionista (HU06); si el artista ya es favorito de ese coleccionista se avisa y no se repite; si falla la red se muestra un error |
 | HU11 | Desde el detalle de un álbum, solo con el rol de coleccionista, aparece «Agregar a colección»; el formulario pide el coleccionista, el precio (número mayor que cero) y el estado (Activo o Inactivo), todos obligatorios; si falta un dato o el precio no es válido se muestran los errores y no se envía; al guardar se confirma con un mensaje y el álbum aparece en la colección del coleccionista (HU06); si falla la red se muestra un error y se conservan los datos; si el álbum ya está en la colección de ese coleccionista se avisa y no se repite |
@@ -96,24 +96,24 @@ Todas son issues del tablero vinculados como *sub-issues* a su historia o inicia
 
 ### 4.1 Tareas por historia
 
-En «Estado», *Hecha* quiere decir que el trabajo de la tarea ya está en `develop`, aunque el issue siga abierto. Las horas estimadas salen del cuerpo de cada issue (`**Estimación:**`) y el responsable, de quien tiene asignado el issue. Las horas reales de HU11 las dio Eduard; las demás las llena cada responsable.
+En «Estado», *Hecha* quiere decir que el trabajo de la tarea ya está en `develop`, aunque el issue siga abierto. Las horas estimadas salen del cuerpo de cada issue (`**Estimación:**`) y el responsable, de quien tiene asignado el issue. Las horas reales son las que quedaron registradas (hoy, las de HU11); donde no hay registro dice «Sin registro».
 
 | ID | Tarea | Responsable | Horas estimadas | Horas reales | Issue | Estado |
 |---|---|---|---|---|---|---|
-| HU07-T1 | Selección de rol (visitante o coleccionista) para habilitar las acciones del coleccionista | @sguerrero3 | 4 | | #30 | Hecha (PR #80; la selección de rol ya venía de HU01-T2) |
-| HU07-T2 | Capa de datos para la creación de un álbum | @sguerrero3 | 4 | | #31 | Hecha (PR #80) |
-| HU07-T3 | Pantalla del formulario de creación de álbum | @sguerrero3 | 8 | | #32 | Hecha (PR #80) |
-| HU07-T4 | Validación de campos, mensajes de éxito o error y actualización del catálogo | @sguerrero3 | 5 | | #33 | Hecha (PR #80) |
-| HU07-T5 | Pruebas de la HU07 | @sguerrero3 | 5 | | #34 | Hecha (PR #80) |
-| HU08-T1 | Capa de datos para asociar un track a un álbum | @sguerrero3 | 3 | | #35 | Hecha (PR #116) |
-| HU08-T2 | Formulario para agregar un track desde el detalle del álbum | @sguerrero3 | 7 | | #36 | Hecha (PR #116) |
-| HU08-T3 | Pruebas de la HU08 | @sguerrero3 | 4 | | #37 | Hecha (PR #116) |
-| HU09-T1 | Capa de datos para comentar un álbum | @fredy-alberto-varonguzman | 3 | | #84 | Hecha (PR #117 y #121) |
-| HU09-T2 | Formulario para comentar un álbum desde el detalle | @fredy-alberto-varonguzman | 6 | | #85 | Hecha (PR #117 y #121) |
-| HU09-T3 | Pruebas de la HU09 | @fredy-alberto-varonguzman | 4 | | #86 | Hecha (PR #117 y #121) |
-| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 | ✏️ | #88 | Hecha (PR #123) |
-| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | @jframirezp | 5 | ✏️ | #89 | Hecha (PR #124) |
-| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 | ✏️ | #90 | Hecha (PR #146) |
+| HU07-T1 | Selección de rol (visitante o coleccionista) para habilitar las acciones del coleccionista | @sguerrero3 | 4 | Sin registro | #30 | Hecha (PR #80; la selección de rol ya venía de HU01-T2) |
+| HU07-T2 | Capa de datos para la creación de un álbum | @sguerrero3 | 4 | Sin registro | #31 | Hecha (PR #80) |
+| HU07-T3 | Pantalla del formulario de creación de álbum | @sguerrero3 | 8 | Sin registro | #32 | Hecha (PR #80) |
+| HU07-T4 | Validación de campos, mensajes de éxito o error y actualización del catálogo | @sguerrero3 | 5 | Sin registro | #33 | Hecha (PR #80) |
+| HU07-T5 | Pruebas de la HU07 | @sguerrero3 | 5 | Sin registro | #34 | Hecha (PR #80) |
+| HU08-T1 | Capa de datos para asociar un track a un álbum | @sguerrero3 | 3 | Sin registro | #35 | Hecha (PR #116) |
+| HU08-T2 | Formulario para agregar un track desde el detalle del álbum | @sguerrero3 | 7 | Sin registro | #36 | Hecha (PR #116) |
+| HU08-T3 | Pruebas de la HU08 | @sguerrero3 | 4 | Sin registro | #37 | Hecha (PR #116) |
+| HU09-T1 | Capa de datos para comentar un álbum | @fredy-alberto-varonguzman | 3 | Sin registro | #84 | Hecha (PR #117 y #121) |
+| HU09-T2 | Formulario para comentar un álbum desde el detalle | @fredy-alberto-varonguzman | 6 | Sin registro | #85 | Hecha (PR #117 y #121) |
+| HU09-T3 | Pruebas de la HU09 | @fredy-alberto-varonguzman | 4 | Sin registro | #86 | Hecha (PR #117 y #121) |
+| HU10-T1 | Capa de datos para agregar un artista favorito | @jframirezp | 3 | Sin registro | #88 | Hecha (PR #123) |
+| HU10-T2 | Formulario para agregar un artista a favoritos desde el detalle del artista | @jframirezp | 5 | Sin registro | #89 | Hecha (PR #124) |
+| HU10-T3 | Pruebas de la HU10 | @jframirezp | 4 | Sin registro | #90 | Hecha (PR #146) |
 | HU11-T1 | Capa de datos para agregar un álbum a un coleccionista | @EduardVillamilUA | 3 | 2 | #92 | Hecha (PR #119 y #120); issue cerrado |
 | HU11-T2 | Formulario para agregar un álbum a la colección de un coleccionista | @EduardVillamilUA | 6 | 4 | #93 | Hecha (PR #120, con ajustes en #141, #142 y #149); issue cerrado |
 | HU11-T3 | Pruebas de la HU11 | @EduardVillamilUA | 4 | 3 | #94 | Hecha (PR #120 y #141); issue cerrado |
@@ -124,26 +124,32 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 
 | ID | Tarea | Responsable | Horas estimadas | Issue | Estado |
 |---|---|---|---|---|---|
-| S3-T1 | Retrospectiva del Sprint 2: estimación vs. real, *burn down* y reflexión | Eduard (construye y lidera la retrospectiva, [Acta 7](Acta-semana-7)) | ✏️ estimadas; 1 real | – | |
-| S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u | – | |
-| S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
-| S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | ✏️ | ✏️ | – | |
-| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108) | ✏️ (@jframirezp: 3 h, HU06 y HU10) | #95 (sub-issues #96 a #108) | En curso: #100 y #106 cerrados |
-| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | ✏️ | #109 (sub-issues #110 a #115) | Pendiente (semana 8) |
-| S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo | ✏️ | ✏️ | |
-| S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | ✏️ | ✏️ | ✏️ | |
-| S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard (acta 7, [Acta 7](Acta-semana-7)); acta 8 ✏️ | ✏️ | – | |
-| S3-T10 | Regresión, Espresso de HU01 a HU11 en verde, README, APK y release `v3.0.0` sobre `main` | ✏️ | ✏️ | ✏️ | |
-| S3-T11 | Coevaluación de la iteración 3 (semana 8) | Todos | 1 c/u | – | |
+| S3-T1 | Retrospectiva del Sprint 2: estimación vs. real, *burn down* y reflexión | Eduard | 3 (1 real) | – | Hecha |
+| S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u (4) | – | |
+| S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | Eduard (consolidación); el diseño de cada historia va en su tarea | 5 | – | |
+| S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | Eduard (consolidación); el inventario de cada historia va en su tarea | 5 | – | |
+| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Responsable de cada historia: Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108, el reporte consolidado) | 31 | #95 (sub-issues #96 a #108) | En curso: #100 y #106 cerrados |
+| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Pendiente (semana 8) |
+| S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | |
+| S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | |
+| S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | |
+| S3-T10 | Regresión, Espresso de HU01 a HU11 en verde, README, APK y release `v3.0.0` sobre `main` | Eduard | 6 | – | |
+| S3-T11 | Coevaluación de la iteración 3 (semana 8) | Todos | 1 c/u (4) | – | |
+| | **Total transversales** | | **103** | | |
+
+**Cómo estimamos las tareas transversales.** Partimos de las horas reales del Sprint 2 ([Retrospectiva Sprint 2](Retrospectiva-Sprint-2), sección 2.2) y del tamaño del Sprint 3, que tiene 11 historias en lugar de 6. La retrospectiva (S3-T1) se estimó en 3 h por preparar el tablero, la gráfica y el análisis. Las coevaluaciones (S3-T2 y S3-T11) siguen en 1 h por persona, como en el Sprint 2. En el diseño y en la estrategia (S3-T3 y S3-T4) solo va la consolidación, 5 h cada una, porque según el [Acta 7](Acta-semana-7) la documentación de cada historia está dentro de las horas de la historia (paquetes, componentes, secuencia y coherencia). La accesibilidad (S3-T5) suma 31 h: 2 h por vista de consulta (HU01 a HU06) y 3 h por formulario (HU07 a HU11), con sus correcciones; 2 h para el rol y la navegación (#107) y 4 h para el reporte (#108); las 3 h que ya estaban estimadas para HU06 y HU10 se respetan. El reconocimiento (S3-T6) suma 17 h: Monkey, 2 h por dispositivo con el análisis y los issues (#110 a #112); ripper, 4 h por versión con la preparación de la herramienta (#113 y #114); y 3 h de consolidación (#115). El perfilamiento (S3-T7) son 6 h por dispositivo: en el Sprint 2 fueron 5 h reales por dispositivo para 6 historias y ahora son 11, con las herramientas ya aprendidas. En las micro-optimizaciones (S3-T8) son 2 h por historia nueva, porque esas historias ya siguen las prácticas y queda el Lint antes y después y la documentación. Las actas (S3-T9) son 1 h por semana. La regresión y el release (S3-T10) son 6 h: en el Sprint 2 fueron 4 h reales y ahora son 106 pruebas E2E en API 22 y en API 37, con el backend limpio.
 
 ### 4.3 Carga del sprint por integrante
 
-| Integrante | Historia(s) | Horas de historias | Horas transversales | Total estimado | Horas disponibles declaradas |
-|---|---|---|---|---|---|
-| @fredy-alberto-varonguzman | HU09 | 13 (HU09-T1 a T3: 3 + 6 + 4) | ✏️ (sus tareas de accesibilidad #99 y #104 y REC-02, #111, no tienen horas) | 13 + ✏️ | ✏️ |
-| @jframirezp | HU10 (y la accesibilidad de HU06 y HU10) | 12 | 3 (S3-T5) | 15 | 12 |
-| @sguerrero3 | HU07 y HU08 | 40 (HU07: 26 y HU08: 14) | ✏️ (sus tareas de accesibilidad #96 a #98, #102 y #103 y REC-03, #112, no tienen horas) | 40 + ✏️ | ✏️ |
-| @EduardVillamilUA | HU11 | 13 estimadas (3 + 6 + 4); 9 reales (2 + 4 + 3) | ✏️ (S3-T1, retrospectiva: 1 h real y sin estimación; #100, #106, #108, #110, #113 y #115: sin estimación en el issue) | 13 + ✏️ | 24 |
+| Integrante | Historia(s) | Horas de historias | Horas transversales | Total estimado | Horas disponibles declaradas | Detalle de las transversales |
+|---|---|---|---|---|---|---|
+| @EduardVillamilUA | HU11 | 13 (3 + 6 + 4; 9 reales) | 49 | 62 | 24 | S3-T1 3, S3-T2 1, S3-T3 5, S3-T4 5, accesibilidad 9 (#100 2, #106 3, #108 4), reconocimiento 9 (#110 2, #113 4, #115 3), perfilamiento D1 6, micro-optimizaciones 2, actas 2, S3-T10 6, S3-T11 1 |
+| @sguerrero3 | HU07 y HU08 | 40 (HU07: 26 y HU08: 14) | 24 | 64 | Sin dato | S3-T2 1, accesibilidad 12 (#96 a #98, 2 c/u; #102 y #103, 3 c/u), #112 2, perfilamiento D3 6, micro-optimizaciones 2, S3-T11 1 |
+| @fredy-alberto-varonguzman | HU09 | 13 (3 + 6 + 4) | 17 | 30 | Sin dato | S3-T2 1, accesibilidad 5 (#99 2 y #104 3), #111 2, perfilamiento D2 6, micro-optimizaciones 2, S3-T11 1 |
+| @jframirezp | HU10 | 12 (3 + 5 + 4) | 13 | 25 | 12 | S3-T2 1, accesibilidad 5 (#101 y #105: 3 h entre los dos; #107: 2), #114 4, micro-optimizaciones 2, S3-T11 1 |
+| **Total** | | **78** | **103** | **181** | | |
+
+**Reflexión de la carga.** Con las tareas transversales, el sprint suma 181 h estimadas: 78 de historias y 103 de calidad, documentación y release. En el Sprint 2 fueron 106 h reales con 12 puntos. La segunda semana concentra la carga de calidad: perfilamiento, reconocimiento, regresión y release. Las horas disponibles que se declararon quedan por debajo de la carga asignada, y ese es el principal riesgo de la semana 8. Lo revisamos en la retrospectiva del Sprint 3 con el ajuste R5.
 
 ## 5. Cronograma
 
@@ -156,7 +162,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | Primera (16–22 nov.) | Sábado 21 y domingo 22 nov. | Revisión de los detalles de accesibilidad |
 | Primera (16–22 nov.) | Domingo 22 nov., 11:59 p. m. | **Primera entrega:** gráfica de velocidad y reflexión del Sprint 2, estrategia de pruebas y diseño arquitectónico del Sprint 3, GitFlow con PR *squash and merge*, código de las iteraciones 1 y 2 más el avance de la semana 7, acta de la semana 7 |
 | Segunda (23–29 nov.) | Lunes 23 nov., 18:00 | Reunión de la semana 8 ([Acta semana 8](Acta-semana-8)): se planean y se reparten las pruebas de reconocimiento |
-| Segunda (23–29 nov.) | ✏️ (el equipo las fija el lunes 23) | Reconocimiento (Monkey y ripper), regresión con el backend limpio, perfilamiento y release `v3.0.0` |
+| Segunda (23–29 nov.) | Se fija en la reunión del lunes 23 de noviembre | Reconocimiento (Monkey y ripper), regresión con el backend limpio, perfilamiento y release `v3.0.0` |
 | Segunda (23–29 nov.) | Domingo 29 nov., 11:59 p. m. | **Entrega final:** 11 historias en `main`, accesibilidad, reconocimiento, perfilamiento, wiki completa, defectos como issues, release `v3.0.0` con el APK, acta de la semana 8 y coevaluación de la iteración 3 |
 
 ## 6. Dispositivos
@@ -188,9 +194,9 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | El equipo Uniandes puede acceder al repositorio | [Repositorio público](https://github.com/MISO-Proyectos/MISW4203_202615) (visibilidad pública) | ✅ |
 | La wiki tiene la gráfica de velocidad del Sprint 2 y la reflexión | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | ✅ |
 | La wiki tiene el diseño arquitectónico de la iteración | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | ✅ |
-| La wiki tiene la estrategia de pruebas de la iteración | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) (faltan en la página lo que decide el equipo y las horas de Fredy, Sebastián y Eduard; la sección 13 se llena en la semana 8) | |
+| La wiki tiene la estrategia de pruebas de la iteración | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) (la sección 13, resultados, se llena en la semana 8) | ✅ |
 | El repositorio muestra GitFlow; integración a `develop` con PR y *squash and merge* | Solo *squash and merge* está habilitado en el repositorio. El PR #80 (HU07, 17 de noviembre) entró con *merge commit*, antes de dejar habilitado solo *squash*; desde el #117 todo entra con *squash* (`git log --merges origin/develop` no muestra otro *merge commit* desde el 16 de noviembre). PR integrados a `develop` con *squash* después del #80: [#117](https://github.com/MISO-Proyectos/MISW4203_202615/pull/117), [#118](https://github.com/MISO-Proyectos/MISW4203_202615/pull/118), [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119), [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120), [#121](https://github.com/MISO-Proyectos/MISW4203_202615/pull/121), [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123), [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124), [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135), [#139](https://github.com/MISO-Proyectos/MISW4203_202615/pull/139), [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141), [#142](https://github.com/MISO-Proyectos/MISW4203_202615/pull/142), [#144](https://github.com/MISO-Proyectos/MISW4203_202615/pull/144), [#146](https://github.com/MISO-Proyectos/MISW4203_202615/pull/146), [#147](https://github.com/MISO-Proyectos/MISW4203_202615/pull/147), [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148), [#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149) y [#150](https://github.com/MISO-Proyectos/MISW4203_202615/pull/150) | ✅ |
-| El repositorio tiene el código de las iteraciones 1 y 2 más el avance de la semana 7 | Último commit de `develop`: [`e2fee65`](https://github.com/MISO-Proyectos/MISW4203_202615/commit/e2fee65c4622526d2302360f760f896f9c6f5e79). El código de la iteración 2 está en `main` con el release `v2.0.0` (PR #77) | ✅ |
+| El repositorio tiene el código de las iteraciones 1 y 2 más el avance de la semana 7 | Último commit de `develop`: [`4403969`](https://github.com/MISO-Proyectos/MISW4203_202615/commit/44039696a3dcff8f8b824353f2c5f531fc00493d). El código de la iteración 2 está en `main` con el release `v2.0.0` (PR #77) | ✅ |
 | Acta de la semana 7 | [Acta semana 7](Acta-semana-7) | ✅ |
 
 ### Entrega final (domingo 29 de noviembre)
@@ -199,55 +205,55 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 
 | Criterio de la rúbrica | Puntos | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|---|
-| Se puede acceder al repositorio | 1 | [Repositorio público](https://github.com/MISO-Proyectos/MISW4203_202615) | ✏️ | |
-| El APK está disponible en el repositorio | 1 | `releases/vinilos-v3.0.0.apk` | ✏️ | |
-| La versión a entregar aparece etiquetada como release | 1 | [Releases](https://github.com/MISO-Proyectos/MISW4203_202615/releases), etiqueta `v3.0.0` (se crea al cerrar el sprint) | ✏️ | |
-| Todos los estudiantes contribuyen a GitFlow y el código del release está en `main` | 1 | [Pull requests integrados](https://github.com/MISO-Proyectos/MISW4203_202615/pulls?q=is%3Apr+is%3Amerged) y la rama `main` | ✏️ | |
-| Evidencia de las reuniones de las semanas 7 y 8 | 2 | [Acta semana 7](Acta-semana-7), [Acta semana 8](Acta-semana-8) | ✏️ | |
+| Se puede acceder al repositorio | 1 | [Repositorio público](https://github.com/MISO-Proyectos/MISW4203_202615) | Eduard (S3-T10) | |
+| El APK está disponible en el repositorio | 1 | `releases/vinilos-v3.0.0.apk` | Eduard (S3-T10) | |
+| La versión a entregar aparece etiquetada como release | 1 | [Releases](https://github.com/MISO-Proyectos/MISW4203_202615/releases), etiqueta `v3.0.0` (se crea al cerrar el sprint) | Eduard (S3-T10) | |
+| Todos los estudiantes contribuyen a GitFlow y el código del release está en `main` | 1 | [Pull requests integrados](https://github.com/MISO-Proyectos/MISW4203_202615/pulls?q=is%3Apr+is%3Amerged) y la rama `main` | Todos; el release, Eduard (S3-T10) | |
+| Evidencia de las reuniones de las semanas 7 y 8 | 2 | [Acta semana 7](Acta-semana-7), [Acta semana 8](Acta-semana-8) | Eduard (S3-T9) | |
 | La retrospectiva del Sprint 2 cumple los criterios | 2 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Eduard | ✅ |
 
 **Documentación**
 
 | Criterio de la rúbrica | Puntos | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|---|
-| Diseño arquitectónico del sistema | 1 | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | ✏️ | |
-| Estrategia de pruebas | 1 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | ✏️ | |
+| Diseño arquitectónico del sistema | 1 | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T3) | |
+| Estrategia de pruebas | 1 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
 | Reflexión de la estimación de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#4-cómo-nos-fue) | Eduard | ✅ |
 | Gráfica de velocidad de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#3-gráfica-de-velocidad-burn-down) | Eduard | ✅ |
-| Detalle de las micro-optimizaciones realizadas | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | ✏️ | |
-| Buenas prácticas para memoria, ANR y accesibilidad | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3), [Accesibilidad](Accesibilidad) | ✏️ | |
-| Reporte del perfilamiento de la app | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | ✏️ | |
-| Reporte del análisis de accesibilidad de la app | 2 | [Accesibilidad](Accesibilidad) | ✏️ | |
+| Detalle de las micro-optimizaciones realizadas | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | Responsable de cada historia nueva (S3-T8) | |
+| Buenas prácticas para memoria, ANR y accesibilidad | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3), [Accesibilidad](Accesibilidad) | Responsable de cada historia nueva (S3-T8) | |
+| Reporte del perfilamiento de la app | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Dueño de cada dispositivo (S3-T7) | |
+| Reporte del análisis de accesibilidad de la app | 2 | [Accesibilidad](Accesibilidad) | Eduard (reporte, #108; S3-T5) | |
 
 **Diseño y construcción**
 
 | Criterio de la rúbrica | Puntos | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|---|
-| Diagramas de clases, paquetes y componentes para todas las historias | 3 | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | ✏️ | |
-| El código es coherente con el diseño | 5 | [Diseño · Sprint 3, sección 11](Diseno-Arquitectonico-Sprint-3#11-coherencia-entre-el-diseño-y-el-código) | ✏️ | |
-| MVVM, Repository y Service Adapter | 5 | Paquetes `ui`, `data.repository`, `data.adapter`; comprobado con `grep` en [Diseño · Sprint 3, sección 11](Diseno-Arquitectonico-Sprint-3#11-coherencia-entre-el-diseño-y-el-código) | ✏️ | |
-| Uso de micro-optimizaciones | 5 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | ✏️ | |
-| Buenas prácticas de consumo de memoria | 6 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) y [Diseño · Sprint 3, sección 9.2](Diseno-Arquitectonico-Sprint-3#92-memoria) | ✏️ | |
-| Buenas prácticas para evitar ANR | 6 | [Diseño · Sprint 3, sección 9.1](Diseno-Arquitectonico-Sprint-3#91-hilos-y-corrutinas-evitar-anr) | ✏️ | |
-| Buenas prácticas de accesibilidad | 8 | [Diseño · Sprint 3, sección 9.3](Diseno-Arquitectonico-Sprint-3#93-accesibilidad) y [Accesibilidad](Accesibilidad) | ✏️ | |
-| Consume la API REST en las historias | 5 | [Diseño · Sprint 3, rutas de la API](Diseno-Arquitectonico-Sprint-3#rutas-de-la-api-por-historia) | ✏️ | |
-| README suficiente para construir la app localmente | 5 | `README.md` | ✏️ | |
+| Diagramas de clases, paquetes y componentes para todas las historias | 3 | [Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T3) | |
+| El código es coherente con el diseño | 5 | [Diseño · Sprint 3, sección 11](Diseno-Arquitectonico-Sprint-3#11-coherencia-entre-el-diseño-y-el-código) | Eduard (consolidación); cada responsable, su historia (S3-T3) | |
+| MVVM, Repository y Service Adapter | 5 | Paquetes `ui`, `data.repository`, `data.adapter`; comprobado con `grep` en [Diseño · Sprint 3, sección 11](Diseno-Arquitectonico-Sprint-3#11-coherencia-entre-el-diseño-y-el-código) | Eduard (consolidación); cada responsable, su historia (S3-T3) | |
+| Uso de micro-optimizaciones | 5 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | Responsable de cada historia nueva (S3-T8) | |
+| Buenas prácticas de consumo de memoria | 6 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) y [Diseño · Sprint 3, sección 9.2](Diseno-Arquitectonico-Sprint-3#92-memoria) | Responsable de cada historia nueva (S3-T8) | |
+| Buenas prácticas para evitar ANR | 6 | [Diseño · Sprint 3, sección 9.1](Diseno-Arquitectonico-Sprint-3#91-hilos-y-corrutinas-evitar-anr) | Responsable de cada historia nueva (S3-T8) | |
+| Buenas prácticas de accesibilidad | 8 | [Diseño · Sprint 3, sección 9.3](Diseno-Arquitectonico-Sprint-3#93-accesibilidad) y [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | |
+| Consume la API REST en las historias | 5 | [Diseño · Sprint 3, rutas de la API](Diseno-Arquitectonico-Sprint-3#rutas-de-la-api-por-historia) | Eduard (consolidación); cada responsable, su historia (S3-T3) | |
+| README suficiente para construir la app localmente | 5 | `README.md` | Eduard (S3-T10) | |
 
 **Calidad**
 
 | Criterio de la rúbrica | Puntos | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|---|
-| La estrategia de pruebas es clara | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | ✏️ | |
-| La estrategia tiene los componentes esperados | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | ✏️ | |
-| E2E para todas las historias | 2 | [Estrategia · Sprint 3, sección 10](Estrategia-de-Pruebas-Sprint-3#10-inventario-de-pruebas) | ✏️ | |
-| Análisis de desempeño de todas las historias | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | ✏️ | |
-| Pruebas de reconocimiento (aleatorias y de exploración sistemática) | 2 | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | ✏️ | |
-| Revisión de accesibilidad | 3 | [Accesibilidad](Accesibilidad) | ✏️ | |
-| La app implementa las historias del MVP | 8 | [Diseño · Sprint 3, sección 7](Diseno-Arquitectonico-Sprint-3#7-qué-clases-hacen-cada-historia) (clases y pantalla de cada historia) | ✏️ | |
-| Sin errores en Android desde la versión L (API 21) | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) (regresión en API 22) | ✏️ | |
-| Espresso de las iteraciones 1 a 3 implementado y en verde | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) | ✏️ | |
-| Resultados con Accessibility Scanner en el repositorio | 2 | [Accesibilidad](Accesibilidad) | ✏️ | |
-| Resultados E2E, reconocimiento y perfilamiento; errores como issues | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados), [Pruebas de reconocimiento](Pruebas-de-Reconocimiento), [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) y los [issues `bug`](https://github.com/MISO-Proyectos/MISW4203_202615/issues?q=is%3Aissue+label%3Abug) | ✏️ | |
+| La estrategia de pruebas es clara | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
+| La estrategia tiene los componentes esperados | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
+| E2E para todas las historias | 2 | [Estrategia · Sprint 3, sección 10](Estrategia-de-Pruebas-Sprint-3#10-inventario-de-pruebas) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
+| Análisis de desempeño de todas las historias | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Dueño de cada dispositivo (S3-T7) | |
+| Pruebas de reconocimiento (aleatorias y de exploración sistemática) | 2 | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Ver issues #110 a #115 (S3-T6) | |
+| Revisión de accesibilidad | 3 | [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | |
+| La app implementa las historias del MVP | 8 | [Diseño · Sprint 3, sección 7](Diseno-Arquitectonico-Sprint-3#7-qué-clases-hacen-cada-historia) (clases y pantalla de cada historia) | Responsable de cada historia (tareas de 4.1) | |
+| Sin errores en Android desde la versión L (API 21) | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) (regresión en API 22) | Eduard (S3-T10) | |
+| Espresso de las iteraciones 1 a 3 implementado y en verde | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) | Eduard (S3-T10) | |
+| Resultados con Accessibility Scanner en el repositorio | 2 | [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | |
+| Resultados E2E, reconocimiento y perfilamiento; errores como issues | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados), [Pruebas de reconocimiento](Pruebas-de-Reconocimiento), [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) y los [issues `bug`](https://github.com/MISO-Proyectos/MISW4203_202615/issues?q=is%3Aissue+label%3Abug) | Eduard (S3-T10 y consolidación #115) | |
 
 ## 9. Evidencia de reuniones
 
@@ -267,10 +273,10 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 
 **Acta completa:** [Acta de la semana 8](Acta-semana-8)
 
-**Fecha y medio:** ✏️
+**Fecha y medio:** Pendiente: lunes 23 de noviembre, 6:00 p. m.
 
-**Asistentes:** ✏️
+**Asistentes:** Pendiente
 
-**Objetivo:** ✏️
+**Objetivo:** Pendiente
 
-**Decisiones:** ✏️
+**Decisiones:** Pendiente
