@@ -31,3 +31,4 @@
 * [Accesibilidad](Accesibilidad)
 * [Micro-optimizaciones y buenas prácticas](Micro-optimizaciones-Sprint-3)
 * [Perfilamiento](Perfilamiento-Sprint-3)
+* [Guía de perfilamiento](Guia-de-Perfilamiento)
