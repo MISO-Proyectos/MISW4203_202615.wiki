@@ -411,7 +411,7 @@ Son 4 issues `bug` del milestone Sprint 3, los 4 cerrados (21/11). La severidad 
 | CP-HU07-12 | `CreateAlbumViewModel` (10 pruebas) | U | Empieza vacío; guardar vacío da errores sin llamar al backend; portada inválida y fecha futura dan su error; corregir un campo borra solo su error; un formulario válido crea el álbum y avisa `Created`; si el backend falla avisa `Failed` y deja editar; guardar dos veces crea un solo álbum; los valores sobreviven al cierre del proceso | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU07-13 | `CreateAlbumFormatter` (4 pruebas) | U | Muestra la fecha como DD/MM/AAAA, convierte los milisegundos del calendario sin correr el día y da la medianoche UTC; la ida y vuelta devuelve la misma fecha | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU07-14 | Adaptador y repositorio, `createAlbum` (`AlbumCreateTest`, 10 pruebas) | U | La fecha va en ISO 8601 a medianoche UTC, el cuerpo usa los valores del backend, devuelve el álbum con su id, el catálogo se pide de nuevo a la red tras crear, la caché se conserva si falla, y sin conexión o error del servidor devuelve `NoConnection` o `Server` | Pasó (suite unitaria en verde, 20 nov.) |
-| CP-HU07-15 | Error de red al guardar (backend apagado, con el formulario lleno) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Guardar álbum» se habilita otra vez (junto con «Cancelar» y los campos, que se bloquean mientras se guarda) | Pendiente (regresión de la semana 8) |
+| CP-HU07-15 | Error de red al guardar (backend apagado, con el formulario lleno) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Guardar álbum» se habilita otra vez (junto con «Cancelar» y los campos, que se bloquean mientras se guarda) | Pasó (API 22 y API 37, 25 nov., manual) |
 
 Los casos 01 a 10 son `CreateAlbumE2ETest`; los 11 a 14 son pruebas unitarias. El error de red al guardar no tiene caso E2E; lo cubre el caso manual 15, que diseña @sguerrero3 como responsable de la historia.
 
@@ -431,7 +431,7 @@ Los casos 01 a 10 son `CreateAlbumE2ETest`; los 11 a 14 son pruebas unitarias. E
 | CP-HU08-10 | Validador (`TrackFormValidatorTest`, 6 pruebas) | U | Nombre obligatorio (solo espacios cuenta como vacío); rechaza las duraciones que no son `MM:SS`; normaliza «5:03» a «05:03»; cero segundos no es válido | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU08-11 | `AddTrackViewModel` (11 pruebas) | U | Carga la tarjeta del álbum (si no carga, el formulario sigue sin tarjeta); guardar vacío da errores y aviso sin llamar al backend; una duración inválida marca solo la duración; un formulario válido guarda y avisa `Added`; si el backend falla avisa `Failed` y deja editar; guardar dos veces agrega una sola canción; lo escrito sobrevive al cierre del proceso; sin el argumento `albumId` no se puede crear | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU08-12 | Adaptador y repositorio, `addTrack` (`AlbumAddTrackTest`, 7 pruebas) | U | El cuerpo lleva nombre y duración sin espacios; devuelve la canción con su id; el detalle ya trae la canción al pedirlo de nuevo; álbum inexistente da `NotFound`; sin conexión da `NoConnection`; error del servidor da `Server` | Pasó (suite unitaria en verde, 20 nov.) |
-| CP-HU08-13 | Error de red al guardar (backend apagado, con nombre y duración válidos) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Guardar track» se habilita otra vez (junto con «Cancelar» y los campos, que se bloquean mientras se guarda) | Pendiente (regresión de la semana 8) |
+| CP-HU08-13 | Error de red al guardar (backend apagado, con nombre y duración válidos) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Guardar track» se habilita otra vez (junto con «Cancelar» y los campos, que se bloquean mientras se guarda) | Pasó (API 22 y API 37, 25 nov., manual) |
 
 Los casos 01 a 09 son `AddTrackE2ETest`; los 10 a 12 son pruebas unitarias. El error de red al guardar no tiene caso E2E; lo cubre el caso manual 13, que diseña @sguerrero3 como responsable de la historia.
 
@@ -450,7 +450,7 @@ Los casos 01 a 09 son `AddTrackE2ETest`; los 10 a 12 son pruebas unitarias. El e
 | CP-HU09-09 | Validar el formulario (`CommentFormValidator`): cada error, el caso válido y el límite de 500 caracteres | U | Los errores `REQUIRED` y `TOO_LONG` salen en el campo correcto; 500 caracteres es válido y 501 no | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 | CP-HU09-10 | ViewModel (`AddCommentViewModel`): errores sin envío, envío válido, fallo con datos conservados, sin doble envío y restauración desde `SavedStateHandle` | U | Emite `Published` o `Failed` según el caso, `isSaving` bloquea el segundo envío y los datos sobreviven a un ViewModel nuevo | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 | CP-HU09-11 | Repositorio y adapter (`addComment`): éxito, sin conexión, 404 y error del servidor | U | Devuelve el comentario con su id, `NoConnection`, `NotFound` o `Server` con el código | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
-| CP-HU09-12 | Error de red al guardar (backend apagado, con coleccionista, calificación y comentario) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Publicar comentario» se habilita otra vez (los campos no se bloquean, solo los botones) | Pendiente (regresión de la semana 8) |
+| CP-HU09-12 | Error de red al guardar (backend apagado, con coleccionista, calificación y comentario) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Publicar comentario» se habilita otra vez (los campos no se bloquean, solo los botones) | Pasó (API 22 y API 37, 25 nov., manual) |
 
 El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que diseña @fredy-alberto-varonguzman como responsable de la historia.
 
@@ -458,26 +458,26 @@ El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que di
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU10-01 | Entrar como visitante y abrir el detalle de un artista | A | No aparece el botón «Agregar a favoritos» | Pasó (API 36) |
-| CP-HU10-02 | Entrar como coleccionista, abrir el detalle de un artista y tocar «Agregar a favoritos» | A | Se abre el formulario con la tarjeta del artista (nombre, tipo y cantidad de álbumes), el campo Coleccionista, los botones Agregar y Cancelar y la «X» en la barra superior | Pasó (API 36) |
-| CP-HU10-03 | Guardar sin elegir coleccionista | A | Se ven el aviso «Completa los campos obligatorios para guardar.» y el error «Selecciona un coleccionista»; no se envía nada y el formulario sigue abierto | Pasó (API 36) |
-| CP-HU10-04 | Corregir los campos: elegir el coleccionista después del error | A | Desaparecen el error del campo y el aviso | Pasó (API 36) |
-| CP-HU10-05 | Registrar un músico con un coleccionista de prueba | A | Se vuelve al detalle del artista, que muestra el `Snackbar` «<artista> ahora es favorito de <coleccionista>» | Pasó (API 36) |
-| CP-HU10-06 | Verificar el músico en el detalle del coleccionista de prueba (HU06) | A | En los favoritos del coleccionista aparece el músico | Pasó (API 36) |
-| CP-HU10-07 | Registrar una banda (ruta `/bands`) con un coleccionista de prueba | A | Se vuelve al detalle de la banda con el `Snackbar` de éxito y la banda aparece en los favoritos del coleccionista | Pasó (API 36) |
-| CP-HU10-08 | Repetir el registro con el mismo coleccionista | A | El campo Coleccionista muestra «Este artista ya es favorito de <coleccionista>», no se envía el POST y no se vuelve al detalle | Pasó (API 36) |
-| CP-HU10-09 | Cancelar y cerrar con la «X» de la barra superior | A | En los dos casos se vuelve al detalle del artista y no se registra nada | Pasó (API 36) |
-| CP-HU10-10 | Rotar la pantalla con un coleccionista elegido | A | Se conservan el coleccionista elegido y la tarjeta del artista | Pasó (API 36) |
+| CP-HU10-01 | Entrar como visitante y abrir el detalle de un artista | A | No aparece el botón «Agregar a favoritos» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-02 | Entrar como coleccionista, abrir el detalle de un artista y tocar «Agregar a favoritos» | A | Se abre el formulario con la tarjeta del artista (nombre, tipo y cantidad de álbumes), el campo Coleccionista, los botones Agregar y Cancelar y la «X» en la barra superior | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-03 | Guardar sin elegir coleccionista | A | Se ven el aviso «Completa los campos obligatorios para guardar.» y el error «Selecciona un coleccionista»; no se envía nada y el formulario sigue abierto | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-04 | Corregir los campos: elegir el coleccionista después del error | A | Desaparecen el error del campo y el aviso | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-05 | Registrar un músico con un coleccionista de prueba | A | Se vuelve al detalle del artista, que muestra el `Snackbar` «<artista> ahora es favorito de <coleccionista>» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-06 | Verificar el músico en el detalle del coleccionista de prueba (HU06) | A | En los favoritos del coleccionista aparece el músico | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-07 | Registrar una banda (ruta `/bands`) con un coleccionista de prueba | A | Se vuelve al detalle de la banda con el `Snackbar` de éxito y la banda aparece en los favoritos del coleccionista | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-08 | Repetir el registro con el mismo coleccionista | A | El campo Coleccionista muestra «Este artista ya es favorito de <coleccionista>», no se envía el POST y no se vuelve al detalle | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-09 | Cancelar y cerrar con la «X» de la barra superior | A | En los dos casos se vuelve al detalle del artista y no se registra nada | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU10-10 | Rotar la pantalla con un coleccionista elegido | A | Se conservan el coleccionista elegido y la tarjeta del artista | Pasó (API 22 y API 37, 25 nov.) |
 | CP-HU10-11 | Error de red al guardar (backend apagado) | M | Se muestra un mensaje de error, se conserva el coleccionista elegido y «Agregar a favoritos» se habilita otra vez | Pasó (API 36, manual) |
 | CP-HU10-12 | `FavoriteFormValidator` | U | Sin coleccionista el campo es `REQUIRED`; con coleccionista el formulario es válido; el id 0 también cuenta como elegido (`FavoriteFormValidatorTest`) | Pasó (3 de 3, suite unitaria en verde) |
 | CP-HU10-13 | `AddFavoriteArtistViewModel` y sus estados | U | La tarjeta sale de los argumentos y se cargan los coleccionistas; un tipo desconocido se toma como músico; sin coleccionista da error sin llamar al backend; elegir uno quita el error; un duplicado llena `duplicateCollectorName` sin enviar y cambiar de coleccionista lo quita; con éxito emite `Added` (músico por su ruta y banda por la suya); un fallo emite `Failed` y conserva la selección; un segundo `save()` mientras se envía se ignora; si no cargan los coleccionistas se puede reintentar; la selección se restaura desde el `SavedStateHandle` (`AddFavoriteArtistViewModelTest`) | Pasó (12 de 12, suite unitaria en verde) |
-| CP-HU10-14 | `CollectorServiceAdapter.getFavoriteArtistIds` y `addFavoriteArtist` | U | `getFavoriteArtistIds` devuelve los id de `GET /collectors/<built-in function id>/performers`, un conjunto vacío si no tiene favoritos y propaga el 404; `addFavoriteArtist` usa `POST /collectors/<built-in function id>/musicians/<built-in function id>` para un músico y `POST /collectors/<built-in function id>/bands/<built-in function id>` para una banda (`CollectorServiceAdapterTest`) | Pasó (5 de 5, suite unitaria en verde) |
-| CP-HU10-15 | `CollectorRepository.addFavoriteArtist` | U | Consulta `GET /collectors/<built-in function id>/performers` antes de enviar: si el id del artista ya está devuelve `FavoriteResult.ALREADY_FAVORITE` sin llamar al POST (y solo para el coleccionista que lo tiene); si no, lo registra y devuelve `FavoriteResult.ADDED`. Un 404 (coleccionista inexistente en el GET o artista inexistente en el POST) da `NotFound`, sin conexión da `NoConnection`, un 500 da `Server` y un JSON inválido da `Unexpected` (`CollectorRepositoryTest`) | Pasó (11 de 11, suite unitaria en verde) |
+| CP-HU10-14 | `CollectorServiceAdapter.getFavoriteArtistIds` y `addFavoriteArtist` | U | `getFavoriteArtistIds` devuelve los id de `GET /collectors/{id}/performers`, un conjunto vacío si no tiene favoritos y propaga el 404; `addFavoriteArtist` usa `POST /collectors/{id}/musicians/{id}` para un músico y `POST /collectors/{id}/bands/{id}` para una banda (`CollectorServiceAdapterTest`) | Pasó (5 de 5, suite unitaria en verde) |
+| CP-HU10-15 | `CollectorRepository.addFavoriteArtist` | U | Consulta `GET /collectors/{id}/performers` antes de enviar: si el id del artista ya está devuelve `FavoriteResult.ALREADY_FAVORITE` sin llamar al POST (y solo para el coleccionista que lo tiene); si no, lo registra y devuelve `FavoriteResult.ADDED`. Un 404 (coleccionista inexistente en el GET o artista inexistente en el POST) da `NotFound`, sin conexión da `NoConnection`, un 500 da `Server` y un JSON inválido da `Unexpected` (`CollectorRepositoryTest`) | Pasó (11 de 11, suite unitaria en verde) |
 | CP-HU10-16 | `UserRole.canAddFavorites` | U | Es `false` para el visitante y `true` para el coleccionista (ya existe en `UserRoleTest`) | Pasó (suite unitaria en verde) |
 
 Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con el mismo esquema de `AddToCollectionE2ETest`; el caso 11 se hace a mano con el backend, como en la HU06. Las pruebas unitarias son `FavoriteFormValidatorTest` y `AddFavoriteArtistViewModelTest` (nuevas) y `CollectorServiceAdapterTest` y `CollectorRepositoryTest` (ya existían y se ampliaron); `UserRoleTest` ya cubre `canAddFavorites`. Como el backend no valida el duplicado, los casos 05 a 08 usan un coleccionista creado para la prueba con `BackendFixtures.crearColeccionista`, para no ensuciar los favoritos de los datos por defecto.
 
-**Estado:** las 10 pruebas E2E pasaron en el emulador API 36 (10 de 10) y las pruebas unitarias (casos 12 a 16) pasaron dentro de la suite unitaria en verde. El caso manual (11) pasó en API 36.
+**Estado:** las 10 pruebas E2E pasaron en la regresión del 25 de noviembre, en API 22 y en API 37 (10 de 10 en cada una; ver [13.2](#132-resultado-de-cada-prueba-de-espresso)), y las pruebas unitarias (casos 12 a 16) pasaron dentro de la suite unitaria en verde. El caso manual (11) pasó en API 36 y no se repitió en la regresión.
 
 ### 10.5 HU11 – Agregar álbum a coleccionista (diseña: @EduardVillamilUA · prueba: @EduardVillamilUA)
 
@@ -494,7 +494,7 @@ Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con
 | CP-HU11-09 | Cancelar y la X de la barra superior | A | Vuelven al detalle del álbum | Pendiente |
 | CP-HU11-10 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, precio y estado | Pendiente |
 | CP-HU11-11 | Agregar con datos válidos y volver de inmediato al catálogo | A | El aviso se ve en el detalle y se cierra al salir: no queda sobre la barra inferior del catálogo (issue #140) | Pendiente |
-| CP-HU11-12 | Error de red al guardar (backend apagado, con coleccionista, precio y estado) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Agregar a la colección» se habilita otra vez (los campos no se bloquean, solo los botones; la comprobación del duplicado también falla con el mismo aviso) | Pendiente (regresión de la semana 8) |
+| CP-HU11-12 | Error de red al guardar (backend apagado, con coleccionista, precio y estado) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Agregar a la colección» se habilita otra vez (los campos no se bloquean, solo los botones; la comprobación del duplicado también falla con el mismo aviso) | Pasó (API 22 y API 37, 25 nov., manual) |
 
 El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que diseña @EduardVillamilUA como responsable de la historia.
 
@@ -502,7 +502,7 @@ El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que di
 
 | Momento | Rama / commit | Suite | API 22 | Versión reciente | Responsable |
 |---|---|---|---|---|---|
-| Regresión de la semana 8 | Pendiente (semana 8, backend limpio, API 22 y API 37) | Pendiente | Pendiente | Pendiente | Eduard (S3-T10) |
+| Regresión de la semana 8 | `develop` (`1621ffc`), backend recreado, 25 nov. | 286 unitarias (286 pasan) y 119 de `connectedDebugAndroidTest` | 94 de 119 pasan y 25 fallan por el NPE de ATF; con la corrección pasan 28 de las 29 de accesibilidad y la que falla es intermitente (ver 13.1 y 13.3) | API 37: 118 de 119 en la 1.ª corrida; la que falló pasó al repetirla (7 de 7 en su clase); 0 fallos confirmados | Felipe |
 | Cierre (`release/v3.0.0`) | | | | | |
 
 ### 10.7 Desempeño
@@ -555,71 +555,171 @@ Salen del código de `app/src/androidTest` y se aplican en todas las E2E:
 | Poco tiempo para la regresión en API 22: el emulador es lento y la suite tarda | Correr la suite completa en la semana 8 con el backend limpio y empezar con las clases de las historias nuevas |
 | Un PR integrado en la rama equivocada (el #137 entró a `main` en vez de `develop`, se corrigió con el revert #145 y el #146) | Los PR de tarea van siempre contra `develop`; `main` solo recibe `release/*` (ver [Sprint 3, reglas de integración](Sprint-3#7-reglas-de-integración-gitflow)); quien aprueba revisa la rama base antes de integrar |
 | Diferencias entre el backend y la app: `rating` de 0 a 5 en el backend y de 1 a 5 en la app; el backend no impide duplicados (álbum en una colección, artista en favoritos) | La app valida antes de enviar (calificación de 1 a 5) y comprueba el duplicado con un `GET` antes del `POST`; hay casos E2E de duplicado (CP-HU10-08 y CP-HU11-07) |
-| Falla de red al guardar: HU07, HU08, HU09 y HU11 no tienen caso E2E | Cada historia tiene un caso manual M con el backend apagado (CP-HU07-15, CP-HU08-13, CP-HU09-12, CP-HU10-11 y CP-HU11-12); los de HU07, HU08, HU09 y HU11 se ejecutan en la regresión de la semana 8 |
+| Falla de red al guardar: HU07, HU08, HU09 y HU11 no tienen caso E2E | Cada historia tiene un caso manual M con el backend apagado (CP-HU07-15, CP-HU08-13, CP-HU09-12, CP-HU10-11 y CP-HU11-12); los de HU07, HU08, HU09 y HU11 ya se ejecutaron en la regresión de la semana 8 y pasaron en API 22 y API 37 (ver [13.3](#133-hallazgos), e) |
+| ATF en API 22: el matcher que suprime un falso positivo falla con `NullPointerException` ante una vista del framework (`ViewStub` `action_mode_bar_stub`, cuyo `getResources()` es nulo en API 22) y hace fallar 25 pruebas de accesibilidad que en API 37 pasan | Los matchers de `AccessibilityTestUtils` leen el nombre del id con `vista.context.resources` (ayudante `nombreDeId`) y tratan como «sin nombre» lo que no se resuelve; correr la regresión también en API 22 antes de dar por buena una prueba de ATF (ver 13.3, a) |
 | Datos de prueba que se acumulan en el catálogo (CP-HU07-10 deja un álbum nuevo en cada corrida) | Contarlos como ruido esperado; las pruebas de HU01 usan `hasMinimumChildCount` y no dependen del total; recrear el backend al cerrar el ciclo |
 
 ## 13. Resultados
 
-> **Pendiente.** Esta sección se llena después de la regresión de la semana 8, con el backend limpio, en API 22 y en la versión reciente. Hoy no hay resultados de ciclo que registrar.
+Regresión de la semana 8 sobre `develop` (`1621ffc`), con el backend recreado antes de cada corrida (`preparar-backend.sh`), en API 22 y en la versión reciente (API 37). Las unitarias y Lint no dependen del dispositivo.
 
 ### 13.1 Resumen por ciclo
 
-**Pruebas unitarias:** ✏️
+**Pruebas unitarias:** 286 de 286 pasan (`testDebugUnitTest`, 0 fallos).
 
-**Análisis estático (`lintDebug`):** ✏️
+**Análisis estático (`lintDebug`, 24 nov.):** 0 errores y 0 advertencias de *Accessibility* en las dos versiones. `v2.0.0` (`26b3e56`) da 35 advertencias y `develop` (`1621ffc`) da 36; la de más es `UnusedResources` (*Performance*): `R.string.cancel` no se usa. [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) registra 34 y 35 porque se corrió en otra máquina; la diferencia es una advertencia de `AndroidGradlePluginVersion`, que depende de la fecha y del entorno.
 
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
-| ✏️ | | | | | |
+| 25 nov., 08:26 | API 22, antes de la corrección: AVD `Lollipop-22` (Android SDK built for arm64), Android 5.1.1, imagen `google_apis;arm64-v8a`. Emulador: `pixel_2`, 4 núcleos, 4096 MB de RAM, GPU `host`, partición de datos de 1G y animaciones en 0 | 119 (`connectedDebugAndroidTest`, 6 min 47 s) | 94 | 25 (confirmados en dos corridas) | NPE de ATF: #176 |
+| 25 nov. | API 22, después de la corrección: mismo dispositivo y configuración | 29 (las tres clases de accesibilidad con ATF) | 28 | 1 (`a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`, intermitente) | `a11y_hu11_02`: #177; Snackbar bajo la barra de navegación: #178 |
+| 25 nov., 07:17 | API 37: AVD `vinilos_api37` (sdk_gphone64_arm64), Android 17, imagen `google_apis;arm64-v8a`. Emulador: la misma configuración que API 22 | 119 (`connectedDebugAndroidTest`, 27 min 15 s) | 118 (la que falló pasó al repetir su clase) | 0 confirmados (1 en la 1.ª corrida, de entorno) | Ninguno |
+
+En API 37, después de la corrección, las tres clases de accesibilidad más `CollectorDetailAccessibilityTest` pasan 34 de 34. Las otras 94 pruebas de API 22 pasaron en la primera corrida y no se repitieron. Para que corriera API 37 hubo que subir la RAM a 4 GB y usar la GPU del equipo: con 2 GB y GPU desactivada no terminaba de arrancar y esa corrida no ejecutó ninguna prueba.
 
 ### 13.2 Resultado de cada prueba de Espresso
 
-| Clase | Prueba | Caso | API 22 | Versión reciente |
+**Pasó** = pasó en la corrida. En API 22, las pruebas que fallaban por el NPE de ATF se repitieron con la corrección (ver 13.3, a) y pasan. «(sin comentario)» = la prueba no tiene comentario `// CP-` ni `// A11Y-` encima de `@Test`.
+
+| Clase | Prueba | Caso | API 22 | Versión reciente (API 37) |
 |---|---|---|---|---|
-| RoleSelectionE2ETest | ✏️ | | | |
-| AlbumCatalogE2ETest | ✏️ | | | |
-| AlbumDetailE2ETest | ✏️ | | | |
-| ArtistListE2ETest | ✏️ | | | |
-| ArtistDetailE2ETest | ✏️ | | | |
-| CollectorListE2ETest | ✏️ | | | |
-| CollectorDetailE2ETest | ✏️ | | | |
-| CreateAlbumE2ETest | ✏️ | | | |
-| AddTrackE2ETest | ✏️ | | | |
-| AlbumDetailE2ETest | `el_boton_comentar_aparece_para_el_coleccionista` | CP-HU09-01 | | |
-| AddCommentE2ETest | `visitante_no_ve_el_boton_comentar` | CP-HU09-02 | | |
-| AddCommentE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU09-03 | | |
-| AddCommentE2ETest | `publicar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU09-04 | | |
-| AddCommentE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU09-05 | | |
-| AddCommentE2ETest | `publicar_con_datos_validos_vuelve_al_detalle_con_el_comentario_y_el_aviso` | CP-HU09-06 | | |
-| AddCommentE2ETest | `cancelar_y_la_x_vuelven_al_detalle_sin_publicar` | CP-HU09-07 | | |
-| AddCommentE2ETest | `al_rotar_se_conservan_coleccionista_calificacion_y_comentario` | CP-HU09-08 | | |
-| AddFavoriteArtistE2ETest | `visitante_no_ve_el_boton_agregar_a_favoritos` | CP-HU10-01 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `coleccionista_ve_el_boton_y_abre_el_formulario_con_la_tarjeta_del_artista` | CP-HU10-02 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `guardar_sin_coleccionista_muestra_el_aviso_y_el_error_del_campo` | CP-HU10-03 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `elegir_el_coleccionista_quita_el_error_y_el_aviso` | CP-HU10-04 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `registrar_un_musico_vuelve_al_detalle_con_el_mensaje_de_exito` | CP-HU10-05 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `el_musico_registrado_aparece_en_los_favoritos_del_coleccionista` | CP-HU10-06 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `registrar_una_banda_la_deja_en_los_favoritos_del_coleccionista` | CP-HU10-07 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_es_favorito` | CP-HU10-08 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `cancelar_y_la_x_vuelven_al_detalle_del_artista` | CP-HU10-09 | | Pasó (API 36, 19 nov.) |
-| AddFavoriteArtistE2ETest | `al_rotar_se_conserva_el_coleccionista_elegido` | CP-HU10-10 | | Pasó (API 36, 19 nov.) |
-| AddToCollectionE2ETest | `visitante_no_ve_el_boton_agregar_a_coleccion` | CP-HU11-01 | | |
-| AddToCollectionE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU11-02 | | |
-| AddToCollectionE2ETest | `guardar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU11-03 | | |
-| AddToCollectionE2ETest | `un_precio_cero_muestra_ingresa_un_precio_valido` | CP-HU11-04 | | |
-| AddToCollectionE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU11-05 | | |
-| AddToCollectionE2ETest | `agregar_con_datos_validos_vuelve_al_detalle_con_el_aviso` | CP-HU11-06 | | |
-| AddToCollectionE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_esta_en_la_coleccion` | CP-HU11-07 | | |
-| AddToCollectionE2ETest | `el_detalle_del_coleccionista_muestra_el_album_con_su_precio_y_estado` | CP-HU11-08 | | |
-| AddToCollectionE2ETest | `cancelar_y_la_x_vuelven_al_detalle` | CP-HU11-09 | | |
-| AddToCollectionE2ETest | `al_rotar_se_conservan_coleccionista_precio_y_estado` | CP-HU11-10 | | |
+| RoleSelectionE2ETest | `la_app_abre_en_la_pantalla_de_rol_con_las_dos_opciones` | CP-HU01-12 | Pasó | Pasó |
+| RoleSelectionE2ETest | `elegir_visitante_lleva_al_catalogo_y_muestra_el_rol` | CP-HU01-13 | Pasó | Pasó |
+| RoleSelectionE2ETest | `se_puede_cambiar_de_rol_desde_la_barra_superior` | CP-HU01-14 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `catalogo_muestra_la_lista_de_albumes` | CP-HU01-01 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `catalogo_muestra_los_datos_del_primer_album` | CP-HU01-02 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `catalogo_permite_llegar_al_ultimo_album` | CP-HU01-03 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `barra_inferior_muestra_las_tres_secciones` | CP-HU01-04 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `se_puede_navegar_a_otra_seccion_y_volver_al_catalogo` | CP-HU01-05 | Pasó | Pasó |
+| AlbumCatalogE2ETest | `catalogo_muestra_el_titulo_de_la_pantalla` | CP-HU01-11 (título de la pantalla) | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_detalle_se_abre_desde_el_catalogo` | CP-HU02-01 | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_detalle_muestra_los_datos_del_album` | CP-HU02-02 | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_boton_atras_regresa_al_catalogo` | CP-HU02-03 (con el botón Atrás del sistema) | Pasó | Pasó |
+| AlbumDetailE2ETest | `la_flecha_de_la_barra_regresa_al_catalogo` | CP-HU02-03 (con la flecha de la barra superior) | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_detalle_muestra_los_tracks_del_album` | CP-HU02-06 | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_detalle_muestra_los_comentarios_del_album` | CP-HU02-07 | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_detalle_de_un_album_sin_tracks_muestra_un_mensaje` | CP-HU02-04 (automático) | Pasó | Pasó |
+| ArtistListE2ETest | `listado_muestra_al_menos_un_artista` | CP-HU03-01 | Pasó | Pasó |
+| ArtistListE2ETest | `listado_muestra_musicos_y_bandas_con_su_tipo` | CP-HU03-02 | Pasó | Pasó |
+| ArtistListE2ETest | `tocar_un_artista_abre_su_detalle` | CP-HU03-03 (desde la HU04 tocar un artista abre su detalle) | Pasó | Pasó |
+| ArtistListE2ETest | `listado_muestra_el_titulo_de_la_pantalla` | CP-HU03-04 | Pasó | Pasó |
+| ArtistListE2ETest | `listado_muestra_el_contador_de_artistas` | CP-HU03-05 | Pasó | Pasó |
+| ArtistListE2ETest | `deslizar_hacia_abajo_recarga_y_sigue_mostrando_la_lista` | CP-HU03-06 | Pasó | Pasó |
+| ArtistDetailE2ETest | `el_detalle_de_un_musico_muestra_sus_datos` | CP-HU04-01: Abrir detalle de un músico | Pasó | Pasó |
+| ArtistDetailE2ETest | `el_detalle_de_una_banda_muestra_sus_datos` | CP-HU04-02: Abrir detalle de una banda | Pasó | Pasó |
+| ArtistDetailE2ETest | `la_flecha_de_volver_regresa_al_listado_de_artistas` | CP-HU04-03: Botón volver regresa al listado | Pasó | Pasó |
+| ArtistDetailE2ETest | `tocar_un_album_del_artista_abre_el_detalle_del_album` | CP-HU04-04: Navegar de un álbum asociado al detalle del álbum | Pasó | Pasó |
+| CollectorListE2ETest | `listado_muestra_al_menos_un_coleccionista` | CP-HU05-01 | Pasó | Pasó |
+| CollectorListE2ETest | `listado_muestra_los_nombres_y_los_datos_de_cada_tarjeta` | CP-HU05-02 | Pasó | Pasó |
+| CollectorListE2ETest | `tocar_un_coleccionista_abre_su_detalle` | CP-HU05-03 (con la HU06, tocar un coleccionista abre su detalle) | Pasó | Pasó |
+| CollectorListE2ETest | `listado_muestra_el_titulo_de_la_pantalla` | CP-HU05-04 | Pasó | Pasó |
+| CollectorListE2ETest | `listado_muestra_el_contador_de_coleccionistas` | CP-HU05-09 | Pasó | Pasó |
+| CollectorDetailE2ETest | `el_detalle_muestra_nombre_telefono_y_correo` | CP-HU06-01 | Pasó | Pasó |
+| CollectorDetailE2ETest | `el_detalle_muestra_el_album_de_la_coleccion` | CP-HU06-02 | Pasó | Pasó |
+| CollectorDetailE2ETest | `el_detalle_muestra_el_artista_favorito` | CP-HU06-03 | Pasó | Pasó |
+| CollectorDetailE2ETest | `el_detalle_muestra_el_comentario` | CP-HU06-04 | Pasó | Pasó |
+| CollectorDetailE2ETest | `la_flecha_de_volver_regresa_al_listado_de_coleccionistas` | CP-HU06-05 | Pasó | Pasó |
+| CollectorDetailE2ETest | `tocar_un_album_de_la_coleccion_abre_el_detalle_del_album` | Extra: tocar un álbum de la colección abre el detalle del álbum (HU02) | Pasó | Pasó |
+| CollectorDetailAccessibilityTest | `el_nombre_y_los_titulos_de_seccion_son_encabezados` | A11Y-21 | Pasó | Pasó |
+| CollectorDetailAccessibilityTest | `el_correo_y_el_telefono_se_leen_junto_con_su_etiqueta` | A11Y-22 | Pasó | Pasó |
+| CollectorDetailAccessibilityTest | `la_fila_de_album_tiene_descripcion_completa_y_accion` | A11Y-23 | Pasó | Pasó |
+| CollectorDetailAccessibilityTest | `el_comentario_se_lee_como_un_solo_elemento` | A11Y-26 | Pasó | Pasó |
+| CollectorDetailAccessibilityTest | `la_carga_y_el_error_se_anuncian_como_regiones_vivas` | A11Y-25 | Pasó | Pasó |
+| CreateAlbumE2ETest | `visitante_no_ve_el_boton_agregar_album` | CP-HU07-01 | Pasó | Pasó |
+| CreateAlbumE2ETest | `coleccionista_abre_el_formulario_con_todos_los_campos` | CP-HU07-02 | Pasó | Pasó |
+| CreateAlbumE2ETest | `guardar_sin_datos_marca_todos_los_campos_obligatorios` | CP-HU07-03 | Pasó | Pasó |
+| CreateAlbumE2ETest | `una_portada_que_no_es_enlace_muestra_error` | CP-HU07-04 | Pasó | Pasó |
+| CreateAlbumE2ETest | `corregir_un_campo_quita_su_error` | CP-HU07-05 | Pasó | Pasó |
+| CreateAlbumE2ETest | `la_fecha_se_elige_en_el_calendario` | CP-HU07-06 | Pasó | Pasó |
+| CreateAlbumE2ETest | `cancelar_vuelve_al_catalogo` | CP-HU07-07 | Pasó | Pasó |
+| CreateAlbumE2ETest | `la_x_de_la_barra_superior_cierra_el_formulario` | CP-HU07-08 | Pasó | Pasó |
+| CreateAlbumE2ETest | `atras_del_sistema_cierra_el_formulario` | CP-HU07-09 | Pasó | Pasó |
+| CreateAlbumE2ETest | `crear_un_album_valido_lo_muestra_en_el_catalogo` | CP-HU07-10 | Pasó | Pasó |
+| AddTrackE2ETest | `visitante_no_ve_el_boton_agregar_track` | CP-HU08-01 | Pasó | Pasó |
+| AddTrackE2ETest | `coleccionista_abre_el_formulario_con_el_album_y_los_campos` | CP-HU08-02 | Pasó | Pasó |
+| AddTrackE2ETest | `guardar_sin_datos_muestra_el_aviso_y_los_errores` | CP-HU08-03 | Pasó | Pasó |
+| AddTrackE2ETest | `una_duracion_sin_formato_MM_SS_muestra_error` | CP-HU08-04 | Pasó | Pasó |
+| AddTrackE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU08-05 | Pasó | Pasó |
+| AddTrackE2ETest | `cancelar_vuelve_al_detalle_del_album` | CP-HU08-06 | Pasó | Pasó |
+| AddTrackE2ETest | `la_x_de_la_barra_superior_cierra_el_formulario` | CP-HU08-07 | Pasó | Pasó |
+| AddTrackE2ETest | `atras_del_sistema_cierra_el_formulario` | CP-HU08-08 | Pasó | Pasó |
+| AddTrackE2ETest | `agregar_un_track_valido_lo_muestra_en_el_detalle` | CP-HU08-09 | Pasó | Pasó |
+| AlbumDetailE2ETest | `el_boton_comentar_aparece_para_el_coleccionista` | CP-HU09-01 (automático) | Pasó | Pasó |
+| AddCommentE2ETest | `visitante_no_ve_el_boton_comentar` | CP-HU09-02 | Pasó | Pasó |
+| AddCommentE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU09-03 | Pasó | Pasó |
+| AddCommentE2ETest | `publicar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU09-04 | Pasó | Pasó |
+| AddCommentE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU09-05 | Pasó | Pasó |
+| AddCommentE2ETest | `publicar_con_datos_validos_vuelve_al_detalle_con_el_comentario_y_el_aviso` | CP-HU09-06 | Pasó | Pasó |
+| AddCommentE2ETest | `cancelar_y_la_x_vuelven_al_detalle_sin_publicar` | CP-HU09-07 | Pasó | Pasó |
+| AddCommentE2ETest | `al_rotar_se_conservan_coleccionista_calificacion_y_comentario` | CP-HU09-08 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `visitante_no_ve_el_boton_agregar_a_favoritos` | CP-HU10-01 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `coleccionista_ve_el_boton_y_abre_el_formulario_con_la_tarjeta_del_artista` | CP-HU10-02 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `guardar_sin_coleccionista_muestra_el_aviso_y_el_error_del_campo` | CP-HU10-03 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `elegir_el_coleccionista_quita_el_error_y_el_aviso` | CP-HU10-04 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `registrar_un_musico_vuelve_al_detalle_con_el_mensaje_de_exito` | CP-HU10-05 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `el_musico_registrado_aparece_en_los_favoritos_del_coleccionista` | CP-HU10-06 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `registrar_una_banda_la_deja_en_los_favoritos_del_coleccionista` | CP-HU10-07 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_es_favorito` | CP-HU10-08 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `cancelar_y_la_x_vuelven_al_detalle_del_artista` | CP-HU10-09 | Pasó | Pasó |
+| AddFavoriteArtistE2ETest | `al_rotar_se_conserva_el_coleccionista_elegido` | CP-HU10-10 | Pasó | Pasó |
+| AddToCollectionE2ETest | `visitante_no_ve_el_boton_agregar_a_coleccion` | CP-HU11-01 | Pasó | Pasó |
+| AddToCollectionE2ETest | `coleccionista_abre_el_formulario_con_la_tarjeta_y_los_tres_campos` | CP-HU11-02 | Pasó | Pasó |
+| AddToCollectionE2ETest | `guardar_vacio_muestra_el_aviso_y_los_tres_errores` | CP-HU11-03 | Pasó | Pasó |
+| AddToCollectionE2ETest | `un_precio_cero_muestra_ingresa_un_precio_valido` | CP-HU11-04 | Pasó | Pasó |
+| AddToCollectionE2ETest | `corregir_los_campos_quita_los_errores_y_el_aviso` | CP-HU11-05 | Pasó | Pasó |
+| AddToCollectionE2ETest | `agregar_con_datos_validos_vuelve_al_detalle_con_el_aviso` | CP-HU11-06 | Pasó | Pasó |
+| AddToCollectionE2ETest | `repetir_con_el_mismo_coleccionista_avisa_que_ya_esta_en_la_coleccion` | CP-HU11-07 | Pasó | Pasó |
+| AddToCollectionE2ETest | `el_detalle_del_coleccionista_muestra_el_album_con_su_precio_y_estado` | CP-HU11-08 | Pasó | Pasó |
+| AddToCollectionE2ETest | `cancelar_y_la_x_vuelven_al_detalle` | CP-HU11-09 | Pasó | Pasó |
+| AddToCollectionE2ETest | `al_rotar_se_conservan_coleccionista_precio_y_estado` | CP-HU11-10 | Pasó | Pasó |
+| AddToCollectionE2ETest | `el_aviso_del_detalle_se_cierra_al_volver_al_catalogo` | CP-HU11-11 | Pasó | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu01_01_catalogo_de_albumes_como_visitante` | A11Y-HU01-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu01_02_catalogo_de_albumes_como_coleccionista` | A11Y-HU01-02 (con el botón «Agregar álbum» del coleccionista) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu02_01_detalle_de_buscando_america_como_visitante` | A11Y-HU02-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu02_02_detalle_de_buscando_america_como_coleccionista` | A11Y-HU02-02 (con los botones de agregar track, comentar y agregar a colección) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu03_01_listado_de_artistas` | A11Y-HU03-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu04_01_detalle_de_ruben_blades_como_visitante` | A11Y-HU04-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu04_02_detalle_de_ruben_blades_como_coleccionista` | A11Y-HU04-02 (con el botón «Agregar a favoritos» del coleccionista) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu07_01_formulario_de_album_vacio` | A11Y-HU07-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu07_02_formulario_de_album_con_errores` | A11Y-HU07-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu08_01_formulario_de_track_vacio` | A11Y-HU08-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu08_02_formulario_de_track_con_errores` | A11Y-HU08-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu09_01_formulario_de_comentario_vacio` | A11Y-HU09-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu09_02_formulario_de_comentario_con_errores` | A11Y-HU09-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_01_listado_de_coleccionistas_cargado` | A11Y-HU05-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_02_estado_vacio` | (sin comentario) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_03_estado_de_error_con_reintentar` | (sin comentario) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_01_detalle_del_album_con_el_boton_agregar_a_coleccion` | A11Y-HU11-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_formulario_vacio` | A11Y-HU11-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` | (sin comentario) | **Falla** (intermitente: pasó en la corrida original y falló 16 de 20 corridas después, también sin la corrección); issue #177 | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_03_formulario_con_errores_de_validacion` | A11Y-HU11-03 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_04_formulario_con_el_error_de_duplicado` | A11Y-HU11-04 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_05_formulario_con_datos_validos_y_estado_elegido` | A11Y-HU11-05 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_01_detalle_del_artista_con_el_boton_agregar_a_favoritos` | A11Y-HU10-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_02_formulario_vacio` | A11Y-HU10-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_03_formulario_con_el_error_de_validacion` | A11Y-HU10-03 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_04_formulario_con_coleccionista_elegido` | A11Y-HU10-04 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_27_el_boton_guardar_no_tiene_alto_fijo` | A11Y-27 (C5): el botón crece con la fuente, no tiene alto fijo | Pasó | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_28_el_indicador_de_envio_es_una_live_region` | A11Y-28 (C7): el indicador de envío se anuncia al aparecer | Pasó | Pasó (falló una vez en la 1.ª corrida con `NoRouteToHostException`; pasó 7 de 7 al repetir la clase; de entorno, sin issue) |
+| AccesibilidadFavoritosE2ETest | `a11y_31_el_aviso_de_error_es_un_solo_elemento_para_el_lector` | A11Y-31 (C7): el aviso de error se lee como un solo elemento | Pasó | Pasó |
 
 ### 13.3 Hallazgos
 
 | Hallazgo | Issue | Qué pasaba | Qué hicimos |
 |---|---|---|---|
-| ✏️ | | | |
+| a. NPE de ATF en API 22 | #176 | 25 de las 29 pruebas de `AccesibilidadCatalogoE2ETest`, `AccesibilidadColeccionistasE2ETest` y `AccesibilidadFavoritosE2ETest` fallaban en API 22 (las mismas en dos corridas) con `NullPointerException` en el matcher `falsoPositivoDeLaBarraSuperior`. La causa no era una pantalla de la app: ATF entrega al matcher el `ViewStub` del framework `android:id/action_mode_bar_stub`, que tiene id pero cuyo `getResources()` es `null` en API 22. En API 37 pasan | Ayudante `nombreDeId(vista)` en `AccessibilityTestUtils`, que lee `vista.context.resources`, usado por los tres matchers de supresión de ATF; solo cambia código de pruebas. En API 22 pasan 28 de 29 y en API 37 34 de 34. PR #175 (abierto, en revisión; va contra `develop`) |
+| b. `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` en API 22 | #177 | `rootInActiveWindow` de `UiAutomation` devuelve `null` (`AccesibilidadColeccionistasE2ETest.kt`, línea 175). Falló 16 de 20 corridas, también sin la corrección (control con `git stash`); no se arregló cerrando el tooltip del launcher ni reiniciando el emulador. En API 37 pasa | Issue abierto, sin tocar la prueba (criterio acordado) |
+| c. El Snackbar queda en parte bajo la barra de navegación en API 22 | #178 | En los cuatro casos manuales de error de red se lee «de nuevo.» detrás de los botones del sistema. El texto sigue legible, pero no es lo que se ve en API 37. Severidad baja | Issue abierto; no se investigó la causa |
+| d. `a11y_28_el_indicador_de_envio_es_una_live_region` en API 37 | Sin issue | Falló una vez con `NoRouteToHostException` (el emulador no alcanzó el backend en `10.0.2.2`), no por el contenido de la prueba | Se repitió la clase completa con el backend recreado: pasó 7 de 7. Es de entorno y no se confirmó |
+| e. Casos manuales de error de red CP-HU07-15, CP-HU08-13, CP-HU09-12 y CP-HU11-12 | Sin issue | Con el backend apagado y el formulario lleno, al guardar sale «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario conserva los datos y el botón de guardar sigue habilitado | Pasaron los cuatro en API 22 y en API 37 (capturas en 13.4) |
 
 ### 13.4 Capturas
 
-✏️
+Backend apagado con `docker compose stop web`, formulario lleno y toque en guardar. El aviso es un Snackbar que dura pocos segundos: las capturas salen de una ráfaga (una por segundo) tomada mientras se guardaba. En la captura de HU07 en API 37 el Snackbar tapa el botón «Cancelar»; «Guardar álbum» se ve habilitado. En las de API 22 se ve el hallazgo c. Haz clic en una captura para verla en tamaño completo.
+
+| Caso | API 22 | API 37 |
+|---|---|---|
+| CP-HU07-15 · Agregar álbum | <a href="imagenes/cp-hu07-15-error-red-api22.png"><img src="imagenes/cp-hu07-15-error-red-api22.png" alt="CP-HU07-15 · Agregar álbum, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu07-15-error-red-api37.png"><img src="imagenes/cp-hu07-15-error-red-api37.png" alt="CP-HU07-15 · Agregar álbum, error de red en API 37" width="140"></a> |
+| CP-HU08-13 · Agregar track | <a href="imagenes/cp-hu08-13-error-red-api22.png"><img src="imagenes/cp-hu08-13-error-red-api22.png" alt="CP-HU08-13 · Agregar track, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu08-13-error-red-api37.png"><img src="imagenes/cp-hu08-13-error-red-api37.png" alt="CP-HU08-13 · Agregar track, error de red en API 37" width="140"></a> |
+| CP-HU09-12 · Comentar álbum | <a href="imagenes/cp-hu09-12-error-red-api22.png"><img src="imagenes/cp-hu09-12-error-red-api22.png" alt="CP-HU09-12 · Comentar álbum, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu09-12-error-red-api37.png"><img src="imagenes/cp-hu09-12-error-red-api37.png" alt="CP-HU09-12 · Comentar álbum, error de red en API 37" width="140"></a> |
+| CP-HU11-12 · Agregar a la colección | <a href="imagenes/cp-hu11-12-error-red-api22.png"><img src="imagenes/cp-hu11-12-error-red-api22.png" alt="CP-HU11-12 · Agregar a la colección, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu11-12-error-red-api37.png"><img src="imagenes/cp-hu11-12-error-red-api37.png" alt="CP-HU11-12 · Agregar a la colección, error de red en API 37" width="140"></a> |
