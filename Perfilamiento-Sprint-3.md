@@ -31,6 +31,8 @@ Los datos salen de **Ajustes → Acerca del teléfono** o de `adb shell getprop 
 | `am dumpheap`, Shark CLI y Perfetto (`adb`) | Para D1, donde el Profiler en vivo no funcionó en el Sprint 2: *heap dumps* analizados con Shark para contar Activities y fragmentos, y *System Trace* con `perfetto` para la CPU |
 | Logcat (filtro `ANR`, `StrictMode`) | ANR y violaciones de StrictMode en el hilo principal |
 
+Los comandos, las 3 repeticiones con promedio y una plantilla de tabla están en la [Guía de perfilamiento](Guia-de-Perfilamiento).
+
 ## 3. Condiciones de medición
 
 Son las mismas del Sprint 2, para que los números sean comparables entre celulares y entre versiones.
