@@ -72,7 +72,12 @@ HU11 sale del historial de Git de `ui/albums/collection` y de los PR [#119](http
 | MO-S3-02 | HU11 (también HU09) | **Accesibilidad.** Al guardar se desactivaban cinco controles; TalkBack anunciaba cada campo como «inhabilitado» y esos avisos tapaban el de éxito | `ui/albums/collection/AddToCollectionFragment.kt` (`render`) | `collectorLayout`, `priceLayout`, `statusGroup`, `statusActiveButton` y `statusInactiveButton` pasaban a `isEnabled = enabled`, además de los dos botones | Solo `saveButton` y `cancelButton` usan `isEnabled`; `save()` del ViewModel ignora toques mientras `isSaving` y envía los valores del momento del toque. Se hacen menos cambios de estado en la vista en cada actualización | Eduard | [#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149) |
 | MO-S3-03 | HU11 | **Accesibilidad.** El aviso de errores con foco de teclado (`requestFocus`) no movía el foco de TalkBack | `fragment_add_to_collection.xml` y `AddToCollectionFragment.kt` | `focusable` y `focusableInTouchMode` en el aviso, y `errorBanner.requestFocus()` | `accessibilityLiveRegion="polite"` en el aviso y `ViewCompat.performAccessibilityAction(it, ACTION_ACCESSIBILITY_FOCUS, null)`. Las etiquetas Coleccionista y Precio conservan `labelFor` | Eduard | [#142](https://github.com/MISO-Proyectos/MISW4203_202615/pull/142) |
 | MO-S3-04 | HU11 | **Accesibilidad.** Con fuente grande el botón y los botones Activo e Inactivo no crecían y se cortaba el texto (A11Y-11, A11Y-12, A11Y-18) | `fragment_add_to_collection.xml` | `saveButton` con `layout_height="56dp"`; Activo e Inactivo con `48dp`; `albumInfo` con `maxLines="1"` | `wrap_content` con `minHeight` de 56 dp y 48 dp (se mantiene el tamaño mínimo de toque); `albumInfo` admite `maxLines="2"` | Eduard | [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135) |
-| MO-S3-05 | HU07 a HU10 | ✏️ | | | | ✏️ | |
+| MO-S3-06 | HU10 | **Micro-optimización.** El formulario necesita nombre, tipo y cantidad de álbumes del artista para pintar la tarjeta; pedirlos otra vez al backend sería una segunda carga que puede fallar | `ui/artists/ArtistDetailFragment.kt` (`openAddFavorite`), `ui/artists/favorite/AddFavoriteArtistViewModel.kt` | (alternativa, no estaba en el repo) pasar solo `artistId` y volver a pedir el artista en `init`, como hace HU11 con el álbum | `openAddFavorite()` pasa id, tipo, nombre y cantidad de álbumes como argumentos de navegación y el ViewModel los lee del `SavedStateHandle`; solo se pide la lista de coleccionistas. Efecto medido: ✏️ (PERF-10) | Felipe | [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124) |
+| MO-S3-07 | HU10 | **Micro-optimización.** El backend no impide repetir un favorito; el duplicado se detecta antes del `POST` con una consulta que solo trae ids | `data/repository/CollectorRepository.kt` (`addFavoriteArtist`), `data/adapter/CollectorServiceAdapter.kt` (`getFavoriteArtistIds`) | Sin comprobación previa: el `POST` se enviaba aunque el artista ya fuera favorito | `getFavoriteArtistIds` devuelve un `Set<Int>` solo con ids (mapeado en el `dispatcher` de datos) y el repositorio hace el `POST` solo si `artistId` no está en el conjunto; si está, devuelve `ALREADY_FAVORITE` sin `POST`. Cuesta un `GET` adicional en cada guardado válido. Efecto medido: ✏️ (PERF-10) | Felipe | [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123) |
+| MO-S3-08 | HU10 | **Micro-optimización.** El duplicado es un resultado normal y no una excepción | `data/repository/FavoriteResult.kt`, `CollectorRepository.kt`, `AddFavoriteArtistViewModel.kt` | (alternativa, no estaba en el repo) lanzar y capturar una excepción para el caso «ya era favorito» | `FavoriteResult { ADDED, ALREADY_FAVORITE }` dentro de `Result<FavoriteResult>`; el `fold` del ViewModel lo trata en un `when` exhaustivo, sin crear ni capturar una excepción. Es un cambio de claridad más que de velocidad | Felipe | [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123) |
+| MO-S3-09 | HU10 | **Accesibilidad.** Al guardar se desactivaba el campo Coleccionista; TalkBack lo anunciaba como «inhabilitado» y ese aviso tapaba el de éxito (mismo patrón que MO-S3-02) | `ui/artists/favorite/AddFavoriteArtistFragment.kt` (`render`) | `collectorField.collectorLayout.isEnabled = enabled`, además de `saveButton` | Solo `saveButton` y `cancelButton` usan `isEnabled`; `save()` del ViewModel ignora toques mientras `isSaving` y envía el coleccionista del momento del toque | Felipe | [#154](https://github.com/MISO-Proyectos/MISW4203_202615/pull/154) |
+| MO-S3-10 | HU10 | **Accesibilidad.** El indicador de guardado no se anunciaba (A11Y-28) | `fragment_add_favorite_artist.xml` | `LinearProgressIndicator` con `contentDescription` y sin región viva | Se agrega `android:accessibilityLiveRegion="polite"`: el lector de pantalla anuncia el guardado cuando el indicador aparece | Felipe | [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148) |
+| MO-S3-05 | HU07 a HU09 | ✏️ | | | | ✏️ | |
 
 ## 4. Buenas prácticas para evitar ANR
 
@@ -109,6 +114,8 @@ Cada práctica está en el código de `develop` (`1621ffc`). Las pruebas unitari
 | AC-S3-05 | HU07 a HU11 | Tamaños mínimos de toque de 48 dp y 56 dp con `minHeight` y alto `wrap_content`, para que crezcan con la fuente grande | `fragment_add_to_collection.xml` (líneas 174, 183 y 213), `fragment_add_favorite_artist.xml` (línea 130), `fragment_add_comment.xml` (línea 141) | ATF (`AccesibilidadColeccionistasE2ETest`, `AccesibilidadFavoritosE2ETest`) y prueba con `font_scale` | Transversal | [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135) |
 | AC-S3-06 | Todas | Títulos largos con `maxLines="2"` y `ellipsize`, y marcados como encabezado (`accessibilityHeading`), para fuente grande y lectura por encabezados | `activity_main.xml` (líneas 54 a 56); `CollectorDetailFragment.kt` (línea 80, `setAccessibilityHeading`) | ATF y TalkBack; prueba con `font_scale` 2.0 (A11Y-30) | Transversal | [#153](https://github.com/MISO-Proyectos/MISW4203_202615/pull/153) |
 | AC-S3-07 | HU07 a HU11 | Íconos decorativos con `importantForAccessibility="no"` y el indicador de guardado con `contentDescription` | `fragment_add_comment.xml` (líneas 43, 74 y 210), `fragment_add_to_collection.xml` (líneas 42 y 73 y 224) | ATF | Transversal | – |
+| AC-S3-08 | HU10 | La tarjeta del artista se lee como un solo elemento (el contenedor es `focusable` y el ícono es decorativo) y el nombre admite 2 líneas con `ellipsize` | `fragment_add_favorite_artist.xml` (`artistSummary`) | ATF (`AccesibilidadFavoritosE2ETest`) y TalkBack: ✏️ | Felipe | [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124) |
+| AC-S3-09 | HU10 | El botón «Agregar a favoritos» del detalle del artista está oculto (`gone`) hasta conocer el rol y solo se muestra si `role.canAddFavorites`; el visitante no enfoca un botón que no puede usar | `fragment_artist_detail.xml`, `ArtistDetailFragment.kt` (`renderRole`) | Prueba E2E CP-HU10-01 (el visitante no ve el botón) y ATF | Felipe | [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124) |
 
 Las pruebas de ATF son las clases `AccesibilidadCatalogoE2ETest`, `AccesibilidadColeccionistasE2ETest` y `AccesibilidadFavoritosE2ETest` (paquete `…vinilos.accesibilidad`) y `CollectorDetailAccessibilityTest` (paquete `…vinilos.collectors`).
 
@@ -125,7 +132,7 @@ Las pruebas de ATF son las clases `AccesibilidadCatalogoE2ETest`, `Accesibilidad
 | HU07 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU08 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU09 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU10 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
+| HU10 | MO-S3-06 a MO-S3-10 | AN-S3-01, AN-S3-02, AN-S3-04 | ME-S3-01, ME-S3-03, ME-S3-07 | AC-S3-01, AC-S3-02, AC-S3-05, AC-S3-07 a AC-S3-09 | ✏️ (PERF-10 sin medir) | Felipe |
 | HU11 | MO-S3-01 a MO-S3-04 | AN-S3-02, AN-S3-03 | ME-S3-02, ME-S3-07 | AC-S3-02 a AC-S3-05 | ✏️ (PERF-11 sin medir) | Eduard |
 
 ## 8. Ejemplos de código de referencia
@@ -239,4 +246,84 @@ Después:
 
 Efecto: con fuente grande el texto no se corta y el área de toque no baja de 56 dp (48 dp en Activo e Inactivo).
 
-HU07 a HU10: ✏️
+### HU10 · El formulario no vuelve a pedir el artista ([#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124))
+
+Problema: la tarjeta del formulario necesita nombre, tipo y cantidad de álbumes; pedirlos otra vez al backend agrega una segunda carga que puede fallar.
+
+Antes (alternativa, no estaba en el repo): pasar solo `artistId` y llamar de nuevo al repositorio de artistas en `init`, como hace HU11 con el álbum.
+
+Después (`ArtistDetailFragment.kt`):
+
+```kotlin
+findNavController().navigate(
+    R.id.action_artistDetail_to_addFavorite,
+    bundleOf(
+        AddFavoriteArtistViewModel.ARG_ARTIST_ID to artist.id,
+        AddFavoriteArtistViewModel.ARG_ARTIST_TYPE to artist.type.name,
+        AddFavoriteArtistViewModel.ARG_ARTIST_NAME to artist.name,
+        AddFavoriteArtistViewModel.ARG_ALBUM_COUNT to artist.albums.size
+    )
+)
+```
+
+Efecto: una petición HTTP menos al abrir el formulario y ningún estado de carga ni de error para la tarjeta; los datos viajan en el `Bundle` y sobreviven a la rotación. ✏️ efecto medido (PERF-10).
+
+### HU10 · El duplicado se detecta con una consulta de ids antes del POST ([#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123))
+
+Problema: el backend no impide repetir un favorito.
+
+Antes: el `POST` se enviaba sin comprobar si el artista ya era favorito.
+
+Después (`CollectorRepository.kt` y `CollectorServiceAdapter.kt`):
+
+```kotlin
+if (artistId in serviceAdapter.getFavoriteArtistIds(collectorId)) {
+    FavoriteResult.ALREADY_FAVORITE
+} else {
+    serviceAdapter.addFavoriteArtist(collectorId, artistId, type)
+    FavoriteResult.ADDED
+}
+
+suspend fun getFavoriteArtistIds(collectorId: Int): Set<Int> {
+    val dtos = api.getCollectorPerformers(collectorId)
+    return withContext(dispatcher) { dtos.mapNotNull { it.id }.toSet() }
+}
+```
+
+Efecto: no se crea un favorito duplicado y `ALREADY_FAVORITE` se resuelve sin `POST`. El costo es un `GET` adicional en cada guardado válido. ✏️ efecto medido (PERF-10).
+
+### HU10 · El campo Coleccionista no se desactiva al guardar ([#154](https://github.com/MISO-Proyectos/MISW4203_202615/pull/154))
+
+Problema: con el campo desactivado, TalkBack lo anunciaba como «inhabilitado» y ese aviso tapaba el de éxito.
+
+Antes (`AddFavoriteArtistFragment.kt`):
+
+```kotlin
+val enabled = !state.isSaving
+binding.collectorField.collectorLayout.isEnabled = enabled
+binding.saveButton.isEnabled = enabled
+```
+
+Después:
+
+```kotlin
+val enabled = !state.isSaving
+binding.saveButton.isEnabled = enabled
+binding.cancelButton.isEnabled = enabled
+```
+
+Efecto: TalkBack deja de anunciar el campo como inhabilitado. El ViewModel ya ignora `save()` mientras guarda y envía el coleccionista del momento del toque.
+
+### HU10 · El indicador de guardado se anuncia ([#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148))
+
+Antes (`fragment_add_favorite_artist.xml`): `LinearProgressIndicator` con `contentDescription` y sin región viva.
+
+Después:
+
+```xml
+android:accessibilityLiveRegion="polite"
+```
+
+Efecto: el lector de pantalla anuncia el guardado cuando el indicador aparece.
+
+HU07 a HU09: ✏️
