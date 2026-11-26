@@ -1,6 +1,6 @@
 # Micro-optimizaciones y buenas prácticas · Sprint 3
 
-**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 24 de noviembre de 2026
+**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 26 de noviembre de 2026
 
 En esta página documentamos las micro-optimizaciones de la iteración 3 y las buenas prácticas que usa la app para mejorar el consumo de memoria, evitar ANR y mejorar la accesibilidad. Continúa la página de [micro-optimizaciones del Sprint 2](Micro-optimizaciones), donde están las de HU01 a HU06. El efecto se mide en [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) y la accesibilidad se reporta en [Accesibilidad](Accesibilidad).
 
@@ -8,7 +8,24 @@ En esta página documentamos las micro-optimizaciones de la iteración 3 y las b
 
 | PR | Qué incluye | Estado |
 |---|---|---|
-| ✏️ | | |
+| [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119) | S3: base común de los formularios del coleccionista | Integrado en `develop` |
+| [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120) | HU11: agregar álbum a coleccionista | Integrado en `develop` |
+| [#123](https://github.com/MISO-Proyectos/MISW4203_202615/pull/123) | HU10-T1: capa de datos para agregar un artista favorito | Integrado en `develop` |
+| [#124](https://github.com/MISO-Proyectos/MISW4203_202615/pull/124) | HU10-T2: formulario para agregar un artista a favoritos | Integrado en `develop` |
+| [#135](https://github.com/MISO-Proyectos/MISW4203_202615/pull/135) | Accesibilidad: verificación de HU05 y revisión de HU11 | Integrado en `develop` |
+| [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141) | El aviso del detalle del álbum se cierra al salir de la pantalla | Integrado en `develop` |
+| [#142](https://github.com/MISO-Proyectos/MISW4203_202615/pull/142) | Accesibilidad HU11: aviso de errores con live region y etiquetas con labelFor | Integrado en `develop` |
+| [#144](https://github.com/MISO-Proyectos/MISW4203_202615/pull/144) | Accesibilidad: el aviso de éxito del detalle se lee completo con TalkBack | Integrado en `develop` |
+| [#147](https://github.com/MISO-Proyectos/MISW4203_202615/pull/147) | Accesibilidad HU06: detalle del coleccionista | Integrado en `develop` |
+| [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148) | S3-T5: accesibilidad de agregar a favoritos (HU10) | Integrado en `develop` |
+| [#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149) | Accesibilidad HU11: al guardar no se desactivan los campos y el aviso de éxito se lee completo | Integrado en `develop` |
+| [#152](https://github.com/MISO-Proyectos/MISW4203_202615/pull/152) | Accesibilidad HU02: el número del track ya no tiene ancho fijo (A11Y-13) | Integrado en `develop` |
+| [#153](https://github.com/MISO-Proyectos/MISW4203_202615/pull/153) | Accesibilidad: el título de la barra superior usa hasta dos líneas con fuente grande (A11Y-30) | Integrado en `develop` |
+| [#154](https://github.com/MISO-Proyectos/MISW4203_202615/pull/154) | Accesibilidad HU10: el campo Coleccionista queda activo al guardar | Integrado en `develop` |
+| [#155](https://github.com/MISO-Proyectos/MISW4203_202615/pull/155) | Release v2.1.0: avance de la Iteración 3 (HU07 a HU11 y accesibilidad) | Integrado en `main` |
+| [#174](https://github.com/MISO-Proyectos/MISW4203_202615/pull/174) | Lint: se elimina la cadena cancel sin usar | Integrado en `develop` |
+| [#180](https://github.com/MISO-Proyectos/MISW4203_202615/pull/180) | Selección de rol: un segundo toque seguido ya no cierra la app | Integrado en `develop` |
+| [#182](https://github.com/MISO-Proyectos/MISW4203_202615/pull/182) | Navegación: un segundo toque seguido ya no cierra la app en listados y detalles | Integrado en `develop` |
 
 ---
 
@@ -33,6 +50,7 @@ Se corrió `.\gradlew.bat lintDebug` el 24 de noviembre de 2026 sobre la etiquet
 |---|---|---|---|---|---|---|
 | 24 nov. 2026 | `v2.0.0` (`26b3e56`) | 0 | 34 | 0 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
 | 24 nov. 2026 | `develop` (`1621ffc`, comparación) | 0 | 35 | 1 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
+| 26 nov. 2026 | `develop` (`597cddb`) | 0 | 34 | 0 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
 | ✏️ | `v3.0.0` | | | | | |
 
 **Desglose por categoría**
@@ -60,7 +78,7 @@ Se corrió `.\gradlew.bat lintDebug` el 24 de noviembre de 2026 sobre la etiquet
 | `InsecureBaseConfiguration` (`network_security_config.xml`) | Security | 1 | 1 |
 | `UnusedResources` (`R.string.cancel`, `strings.xml` línea 56) | Performance | 0 | 1 |
 
-Lo que cambia entre las dos versiones es una advertencia: el texto `R.string.cancel` quedó sin usar en `develop`. No hay errores en ninguna de las dos y ninguna advertencia es de *Accessibility*. El valor de `develop` (35 advertencias y 0 de *Accessibility*) coincide con el que registró la verificación del [PR #155](https://github.com/MISO-Proyectos/MISW4203_202615/pull/155). El resto de las advertencias son de versiones de dependencias y del catálogo de versiones, no de desempeño de la app.
+Entre `v2.0.0` y `develop` en `1621ffc` cambiaba una advertencia: el texto `R.string.cancel` estaba sin usar. Se corrigió en el PR [#174](https://github.com/MISO-Proyectos/MISW4203_202615/pull/174), y en `597cddb` `lintDebug` da 34 advertencias y 0 de *Performance*. No hay errores en ninguna de las dos y ninguna advertencia es de *Accessibility*. El valor de `develop` en `1621ffc` (35 advertencias y 0 de *Accessibility*) coincide con el que registró la verificación del [PR #155](https://github.com/MISO-Proyectos/MISW4203_202615/pull/155). El resto de las advertencias son de versiones de dependencias y del catálogo de versiones, no de desempeño de la app.
 
 ## 3. Micro-optimizaciones realizadas
 
@@ -78,6 +96,7 @@ HU11 sale del historial de Git de `ui/albums/collection` y de los PR [#119](http
 | MO-S3-09 | HU10 | **Accesibilidad.** Al guardar se desactivaba el campo Coleccionista; TalkBack lo anunciaba como «inhabilitado» y ese aviso tapaba el de éxito (mismo patrón que MO-S3-02) | `ui/artists/favorite/AddFavoriteArtistFragment.kt` (`render`) | `collectorField.collectorLayout.isEnabled = enabled`, además de `saveButton` | Solo `saveButton` y `cancelButton` usan `isEnabled`; `save()` del ViewModel ignora toques mientras `isSaving` y envía el coleccionista del momento del toque | Felipe | [#154](https://github.com/MISO-Proyectos/MISW4203_202615/pull/154) |
 | MO-S3-10 | HU10 | **Accesibilidad.** El indicador de guardado no se anunciaba (A11Y-28) | `fragment_add_favorite_artist.xml` | `LinearProgressIndicator` con `contentDescription` y sin región viva | Se agrega `android:accessibilityLiveRegion="polite"`: el lector de pantalla anuncia el guardado cuando el indicador aparece | Felipe | [#148](https://github.com/MISO-Proyectos/MISW4203_202615/pull/148) |
 | MO-S3-05 | HU07 a HU09 | ✏️ | | | | ✏️ | |
+| MO-S3-11 | HU09 | **Micro-optimización.** Regla de Lint `UnusedResources`: la cadena `cancel` no se usaba en ninguna parte | `app/src/main/res/values/strings.xml` | `<string name="cancel">Cancelar</string>` sin ningún uso, con un comentario suelto encima | Se borran la cadena y el comentario. Lint pasa de 35 a 34 advertencias | Eduard | [#174](https://github.com/MISO-Proyectos/MISW4203_202615/pull/174) |
 
 ## 4. Buenas prácticas para evitar ANR
 
