@@ -502,7 +502,7 @@ El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que di
 
 | Momento | Rama / commit | Suite | API 22 | Versión reciente | Responsable |
 |---|---|---|---|---|---|
-| Regresión de la semana 8 | `develop` (`1621ffc`), backend recreado, 25 nov. | 286 unitarias (286 pasan) y 119 de `connectedDebugAndroidTest` | 94 de 119 pasan y 25 fallan por el NPE de ATF; con la corrección pasan 28 de las 29 de accesibilidad y la que falla es intermitente (ver 13.1 y 13.3) | API 37: 118 de 119 en la 1.ª corrida; la que falló pasó al repetirla (7 de 7 en su clase); 0 fallos confirmados | Felipe |
+| Regresión de la semana 8 | `develop` (`1621ffc`, 1.ª corrida) y `develop` (`1b38e04`, con #175 integrado, corrida de cierre en API 22); backend recreado, 25 nov. | 286 unitarias (286 pasan) y 119 de `connectedDebugAndroidTest` | 94 de 119 pasan y 25 fallan por el NPE de ATF; en la corrida de cierre (`1b38e04`) pasan 118 de 119 y la que falla es intermitente (#177; ver 13.1 y 13.3) | API 37: 118 de 119 en la 1.ª corrida; la que falló pasó al repetirla (7 de 7 en su clase); 0 fallos confirmados | Felipe |
 | Cierre (`release/v3.0.0`) | | | | | |
 
 ### 10.7 Desempeño
@@ -573,13 +573,14 @@ Regresión de la semana 8 sobre `develop` (`1621ffc`), con el backend recreado a
 |---|---|---|---|---|---|
 | 25 nov., 08:26 | API 22, antes de la corrección: AVD `Lollipop-22` (Android SDK built for arm64), Android 5.1.1, imagen `google_apis;arm64-v8a`. Emulador: `pixel_2`, 4 núcleos, 4096 MB de RAM, GPU `host`, partición de datos de 1G y animaciones en 0 | 119 (`connectedDebugAndroidTest`, 6 min 47 s) | 94 | 25 (confirmados en dos corridas) | NPE de ATF: #176 |
 | 25 nov. | API 22, después de la corrección: mismo dispositivo y configuración | 29 (las tres clases de accesibilidad con ATF) | 28 | 1 (`a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`, intermitente) | `a11y_hu11_02`: #177; Snackbar bajo la barra de navegación: #178 |
+| 25 nov., 21:00 | API 22, corrida de cierre sobre `develop` (`1b38e04`, con #175 integrado): mismo dispositivo y configuración, backend recreado | 119 (`connectedDebugAndroidTest`, 4 min 58 s) | 118 | 1 (`a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`, intermitente) | #177 |
 | 25 nov., 07:17 | API 37: AVD `vinilos_api37` (sdk_gphone64_arm64), Android 17, imagen `google_apis;arm64-v8a`. Emulador: la misma configuración que API 22 | 119 (`connectedDebugAndroidTest`, 27 min 15 s) | 118 (la que falló pasó al repetir su clase) | 0 confirmados (1 en la 1.ª corrida, de entorno) | Ninguno |
 
-En API 37, después de la corrección, las tres clases de accesibilidad más `CollectorDetailAccessibilityTest` pasan 34 de 34. Las otras 94 pruebas de API 22 pasaron en la primera corrida y no se repitieron. Para que corriera API 37 hubo que subir la RAM a 4 GB y usar la GPU del equipo: con 2 GB y GPU desactivada no terminaba de arrancar y esa corrida no ejecutó ninguna prueba.
+En API 37, después de la corrección, las tres clases de accesibilidad más `CollectorDetailAccessibilityTest` pasan 34 de 34. En la primera corrida de API 22 las otras 94 pruebas pasaron; en la corrida de cierre pasan 118 de 119 y la única que falla es la del hallazgo b. Para que corriera API 37 hubo que subir la RAM a 4 GB y usar la GPU del equipo: con 2 GB y GPU desactivada no terminaba de arrancar y esa corrida no ejecutó ninguna prueba.
 
 ### 13.2 Resultado de cada prueba de Espresso
 
-**Pasó** = pasó en la corrida. En API 22, las pruebas que fallaban por el NPE de ATF se repitieron con la corrección (ver 13.3, a) y pasan. «(sin comentario)» = la prueba no tiene comentario `// CP-` ni `// A11Y-` encima de `@Test`.
+**Pasó** = pasó en la corrida. La columna API 22 es la de la corrida completa de cierre (25 nov., 21:00, `develop` en `1b38e04`, con #175 integrado): 118 de 119 pasan. En las 25 pruebas que fallaban en la primera corrida (NPE de ATF, ver 13.3, a) se indica cómo les fue antes. «(sin comentario)» = la prueba no tiene comentario `// CP-` ni `// A11Y-` encima de `@Test`.
 
 | Clase | Prueba | Caso | API 22 | Versión reciente (API 37) |
 |---|---|---|---|---|
@@ -673,32 +674,32 @@ En API 37, después de la corrección, las tres clases de accesibilidad más `Co
 | AddToCollectionE2ETest | `cancelar_y_la_x_vuelven_al_detalle` | CP-HU11-09 | Pasó | Pasó |
 | AddToCollectionE2ETest | `al_rotar_se_conservan_coleccionista_precio_y_estado` | CP-HU11-10 | Pasó | Pasó |
 | AddToCollectionE2ETest | `el_aviso_del_detalle_se_cierra_al_volver_al_catalogo` | CP-HU11-11 | Pasó | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu01_01_catalogo_de_albumes_como_visitante` | A11Y-HU01-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu01_02_catalogo_de_albumes_como_coleccionista` | A11Y-HU01-02 (con el botón «Agregar álbum» del coleccionista) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu02_01_detalle_de_buscando_america_como_visitante` | A11Y-HU02-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu02_02_detalle_de_buscando_america_como_coleccionista` | A11Y-HU02-02 (con los botones de agregar track, comentar y agregar a colección) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu03_01_listado_de_artistas` | A11Y-HU03-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu04_01_detalle_de_ruben_blades_como_visitante` | A11Y-HU04-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu04_02_detalle_de_ruben_blades_como_coleccionista` | A11Y-HU04-02 (con el botón «Agregar a favoritos» del coleccionista) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu07_01_formulario_de_album_vacio` | A11Y-HU07-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu07_02_formulario_de_album_con_errores` | A11Y-HU07-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu08_01_formulario_de_track_vacio` | A11Y-HU08-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu08_02_formulario_de_track_con_errores` | A11Y-HU08-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu09_01_formulario_de_comentario_vacio` | A11Y-HU09-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadCatalogoE2ETest | `a11y_hu09_02_formulario_de_comentario_con_errores` | A11Y-HU09-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu05_01_listado_de_coleccionistas_cargado` | A11Y-HU05-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu05_02_estado_vacio` | (sin comentario) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu05_03_estado_de_error_con_reintentar` | (sin comentario) | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_01_detalle_del_album_con_el_boton_agregar_a_coleccion` | A11Y-HU11-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_formulario_vacio` | A11Y-HU11-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` | (sin comentario) | **Falla** (intermitente: pasó en la corrida original y falló 16 de 20 corridas después, también sin la corrección); issue #177 | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_03_formulario_con_errores_de_validacion` | A11Y-HU11-03 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_04_formulario_con_el_error_de_duplicado` | A11Y-HU11-04 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadColeccionistasE2ETest | `a11y_hu11_05_formulario_con_datos_validos_y_estado_elegido` | A11Y-HU11-05 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadFavoritosE2ETest | `a11y_hu10_01_detalle_del_artista_con_el_boton_agregar_a_favoritos` | A11Y-HU10-01 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadFavoritosE2ETest | `a11y_hu10_02_formulario_vacio` | A11Y-HU10-02 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadFavoritosE2ETest | `a11y_hu10_03_formulario_con_el_error_de_validacion` | A11Y-HU10-03 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
-| AccesibilidadFavoritosE2ETest | `a11y_hu10_04_formulario_con_coleccionista_elegido` | A11Y-HU10-04 | Pasó después de la corrección, PR #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu01_01_catalogo_de_albumes_como_visitante` | A11Y-HU01-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu01_02_catalogo_de_albumes_como_coleccionista` | A11Y-HU01-02 (con el botón «Agregar álbum» del coleccionista) | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu02_01_detalle_de_buscando_america_como_visitante` | A11Y-HU02-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu02_02_detalle_de_buscando_america_como_coleccionista` | A11Y-HU02-02 (con los botones de agregar track, comentar y agregar a colección) | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu03_01_listado_de_artistas` | A11Y-HU03-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu04_01_detalle_de_ruben_blades_como_visitante` | A11Y-HU04-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu04_02_detalle_de_ruben_blades_como_coleccionista` | A11Y-HU04-02 (con el botón «Agregar a favoritos» del coleccionista) | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu07_01_formulario_de_album_vacio` | A11Y-HU07-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu07_02_formulario_de_album_con_errores` | A11Y-HU07-02 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu08_01_formulario_de_track_vacio` | A11Y-HU08-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu08_02_formulario_de_track_con_errores` | A11Y-HU08-02 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu09_01_formulario_de_comentario_vacio` | A11Y-HU09-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadCatalogoE2ETest | `a11y_hu09_02_formulario_de_comentario_con_errores` | A11Y-HU09-02 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_01_listado_de_coleccionistas_cargado` | A11Y-HU05-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_02_estado_vacio` | (sin comentario) | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu05_03_estado_de_error_con_reintentar` | (sin comentario) | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_01_detalle_del_album_con_el_boton_agregar_a_coleccion` | A11Y-HU11-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_formulario_vacio` | A11Y-HU11-02 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` | (sin comentario) | **Falla** en la corrida de cierre (intermitente: pasó en la primera corrida y falló 16 de 20 corridas después, también sin la corrección); issue #177 | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_03_formulario_con_errores_de_validacion` | A11Y-HU11-03 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_04_formulario_con_el_error_de_duplicado` | A11Y-HU11-04 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadColeccionistasE2ETest | `a11y_hu11_05_formulario_con_datos_validos_y_estado_elegido` | A11Y-HU11-05 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_01_detalle_del_artista_con_el_boton_agregar_a_favoritos` | A11Y-HU10-01 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_02_formulario_vacio` | A11Y-HU10-02 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_03_formulario_con_el_error_de_validacion` | A11Y-HU10-03 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
+| AccesibilidadFavoritosE2ETest | `a11y_hu10_04_formulario_con_coleccionista_elegido` | A11Y-HU10-04 | Pasó en la corrida de cierre, con #175 (antes: FALLÓ por el NPE de ATF) | Pasó |
 | AccesibilidadFavoritosE2ETest | `a11y_27_el_boton_guardar_no_tiene_alto_fijo` | A11Y-27 (C5): el botón crece con la fuente, no tiene alto fijo | Pasó | Pasó |
 | AccesibilidadFavoritosE2ETest | `a11y_28_el_indicador_de_envio_es_una_live_region` | A11Y-28 (C7): el indicador de envío se anuncia al aparecer | Pasó | Pasó (falló una vez en la 1.ª corrida con `NoRouteToHostException`; pasó 7 de 7 al repetir la clase; de entorno, sin issue) |
 | AccesibilidadFavoritosE2ETest | `a11y_31_el_aviso_de_error_es_un_solo_elemento_para_el_lector` | A11Y-31 (C7): el aviso de error se lee como un solo elemento | Pasó | Pasó |
@@ -707,11 +708,12 @@ En API 37, después de la corrección, las tres clases de accesibilidad más `Co
 
 | Hallazgo | Issue | Qué pasaba | Qué hicimos |
 |---|---|---|---|
-| a. NPE de ATF en API 22 | #176 | 25 de las 29 pruebas de `AccesibilidadCatalogoE2ETest`, `AccesibilidadColeccionistasE2ETest` y `AccesibilidadFavoritosE2ETest` fallaban en API 22 (las mismas en dos corridas) con `NullPointerException` en el matcher `falsoPositivoDeLaBarraSuperior`. La causa no era una pantalla de la app: ATF entrega al matcher el `ViewStub` del framework `android:id/action_mode_bar_stub`, que tiene id pero cuyo `getResources()` es `null` en API 22. En API 37 pasan | Ayudante `nombreDeId(vista)` en `AccessibilityTestUtils`, que lee `vista.context.resources`, usado por los tres matchers de supresión de ATF; solo cambia código de pruebas. En API 22 pasan 28 de 29 y en API 37 34 de 34. PR #175 (abierto, en revisión; va contra `develop`) |
+| a. NPE de ATF en API 22 | #176 | 25 de las 29 pruebas de `AccesibilidadCatalogoE2ETest`, `AccesibilidadColeccionistasE2ETest` y `AccesibilidadFavoritosE2ETest` fallaban en API 22 (las mismas en dos corridas) con `NullPointerException` en el matcher `falsoPositivoDeLaBarraSuperior`. La causa no era una pantalla de la app: ATF entrega al matcher el `ViewStub` del framework `android:id/action_mode_bar_stub`, que tiene id pero cuyo `getResources()` es `null` en API 22. En API 37 pasan | Ayudante `nombreDeId(vista)` en `AccessibilityTestUtils`, que lee `vista.context.resources`, usado por los tres matchers de supresión de ATF; solo cambia código de pruebas. En API 22 pasan 28 de 29 y en API 37 34 de 34. PR #175 (integrado en `develop`, commit `1b38e04`) |
 | b. `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` en API 22 | #177 | `rootInActiveWindow` de `UiAutomation` devuelve `null` (`AccesibilidadColeccionistasE2ETest.kt`, línea 175). Falló 16 de 20 corridas, también sin la corrección (control con `git stash`); no se arregló cerrando el tooltip del launcher ni reiniciando el emulador. En API 37 pasa | Issue abierto, sin tocar la prueba (criterio acordado) |
 | c. El Snackbar queda en parte bajo la barra de navegación en API 22 | #178 | En los cuatro casos manuales de error de red se lee «de nuevo.» detrás de los botones del sistema. El texto sigue legible, pero no es lo que se ve en API 37. Severidad baja | Issue abierto; no se investigó la causa |
 | d. `a11y_28_el_indicador_de_envio_es_una_live_region` en API 37 | Sin issue | Falló una vez con `NoRouteToHostException` (el emulador no alcanzó el backend en `10.0.2.2`), no por el contenido de la prueba | Se repitió la clase completa con el backend recreado: pasó 7 de 7. Es de entorno y no se confirmó |
 | e. Casos manuales de error de red CP-HU07-15, CP-HU08-13, CP-HU09-12 y CP-HU11-12 | Sin issue | Con el backend apagado y el formulario lleno, al guardar sale «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario conserva los datos y el botón de guardar sigue habilitado | Pasaron los cuatro en API 22 y en API 37 (capturas en 13.4) |
+| f. La app se cierra al tocar dos veces seguido una tarjeta de la selección de rol | #179 | Lo encontró el recorrido con TalkBack, pero se reproduce sin TalkBack (1 de 3 intentos con dos toques seguidos en «Coleccionista»). Excepción `IllegalArgumentException: Navigation action/destination … action_roleSelection_to_albumList cannot be found from the current destination` en `RoleSelectionFragment.chooseRole` (`RoleSelectionFragment.kt`, línea 38): el primer toque navega al catálogo y el segundo intenta navegar desde un destino que ya no existe | Se reporta en el issue #179 |
 
 ### 13.4 Capturas
 
