@@ -21,7 +21,7 @@ Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU1
 | Herramienta | Versión | Dispositivo | Para qué |
 |---|---|---|---|
 | Accessibility Scanner | 2.5.1 | Emuladores *Medium Phone API 37* (Sebastián, primera revisión) y *Reciente-GPS*, API 37 (Eduard, HU05 y HU11) | Revisar cada vista con *Snapshot*: en las vistas largas se revisó arriba y abajo, y en Crear álbum el formulario vacío y con errores de validación |
-| TalkBack | 17.0.0.889642762 | Emulador *Reciente-GPS* (Android 17, API 37) | Recorrido manual de cada flujo solo con TalkBack (un toque lee el elemento, doble toque lo activa) |
+| TalkBack | 17.0.0.889642762 | Emulador *Reciente-GPS* (Android 17, API 37)<br>Rol y navegación, HU06 y HU10: emulador `vinilos_api37` (Android 17, API 37), TalkBack 17.0.0.889642762 | Recorrido manual de cada flujo solo con TalkBack (un toque lee el elemento, doble toque lo activa)<br>Rol y navegación, HU06 y HU10 (25/11): con TalkBack activo se reprodujeron los deslizamientos (siguiente y anterior) como eventos de entrada, los anuncios se leyeron del registro detallado de TalkBack y los elementos se activaron con un clic en el centro del foco en lugar del doble toque |
 | Android Lint (categoría *Accessibility*) | lint 9.3.3 (AGP 9.3.3) | – | Revisión estática del código y los layouts con `./gradlew lintDebug`, sobre `develop` (antes) y `feature/accesibilidad` (después). Incluye los chequeos de la categoría *Accessibility*, como `ContentDescription`, `LabelFor`, `ClickableViewAccessibility`, `KeyboardInaccessibleWidget` y `GetContentDescriptionOverride` |
 | Accessibility Test Framework (espresso-accessibility 3.7.0) | 3.7.0 (ATF 3.1.2) | Emulador *Reciente-GPS* (API 37) | Revisión automática en `AccesibilidadColeccionistasE2ETest`, con el mismo motor del Accessibility Scanner, sobre HU05 (lista, vacío y error) y HU11 (detalle, formulario vacío, con errores, con duplicado y con datos válidos). Es una dependencia solo de pruebas y no usa `AccessibilityChecks.enable()` |
 
@@ -111,31 +111,33 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 
 | Flujo | Historia | Dispositivo | ¿Se completa solo con TalkBack? | Observaciones | Responsable |
 |---|---|---|---|---|---|
-| Elegir rol y ver el catálogo | HU01 |  |  |  |  |
+| Elegir rol y ver el catálogo | HU01 | Rol y navegación: emulador `vinilos_api37` (Android 17, API 37) | Rol y navegación: Sí | Rol y navegación: cada tarjeta de rol se lee como un solo elemento (título y descripción), el título es encabezado, el chip dice «Cambiar rol (rol actual: Coleccionista)», la barra inferior dice la pestaña activa y el orden de lectura es circular, sin elementos atrapados | Rol y navegación: Javier Felipe Ramírez Páez |
 | Abrir el detalle de un álbum | HU02 |  |  |  |  |
 | Ver artistas y abrir uno | HU03, HU04 | Emulador API 37 | Sí | El tipo de artista se anuncia correctamente y las tarjetas abren el detalle | Fredy Alberto Varón Guzmán |
-| Ver coleccionistas y abrir uno | HU05, HU06 | HU05: Emulador *Reciente-GPS* (Android 17, API 37)<br>HU06: ✏️ | HU05: Sí<br>HU06: ✏️ | HU05: el contador y cada tarjeta se leen como una unidad<br>HU06: ✏️ | HU05: Eduard Villamil Avellaneda<br>HU06: su responsable |
+| Ver coleccionistas y abrir uno | HU05, HU06 | HU05: Emulador *Reciente-GPS* (Android 17, API 37)<br>HU06: emulador `vinilos_api37` (Android 17, API 37) | HU05: Sí<br>HU06: Sí | HU05: el contador y cada tarjeta se leen como una unidad<br>HU06: el nombre y los títulos de sección se anuncian como encabezado (A11Y-21), el correo y el teléfono se leen con su etiqueta en un solo elemento (A11Y-22), los contadores dicen el plural completo (A11Y-10), la fila de álbum dice precio y estado y ofrece «ver el detalle del álbum» (A11Y-23), el comentario se lee con sus estrellas (A11Y-26) y la carga y el error con «Reintentar» se anuncian (A11Y-25) | HU05: Eduard Villamil Avellaneda<br>HU06: Javier Felipe Ramírez Páez |
 | Crear un álbum | HU07 |  |  |  |  |
 | Agregar un track | HU08 |  |  |  |  |
 | Comentar un álbum | HU09 | Emulador API 37 | Sí | Las estrellas se anuncian por nivel y el aviso de éxito se lee completo (A11Y-29) | Fredy Alberto Varón Guzmán |
-| Agregar un artista a favoritos | HU10 |  |  |  |  |
+| Agregar un artista a favoritos | HU10 | Emulador `vinilos_api37` (Android 17, API 37) | Sí | La tarjeta del artista se lee de una vez y las etiquetas dicen «obligatorio», sin «asterisco» (A11Y-15); al guardar sin coleccionista el aviso se lee como un solo elemento y recibe el foco (A11Y-31); el indicador de envío se anuncia (A11Y-28); el aviso de éxito se lee completo (A11Y-29) y el duplicado se anuncia («Este artista ya es favorito de…») | Javier Felipe Ramírez Páez |
 | Agregar un álbum a una colección | HU11 | Emulador *Reciente-GPS* (Android 17, API 37) | Sí, el aviso de éxito se lee completo | La tarjeta del álbum se lee de una vez, las etiquetas se leen como «obligatorio», el campo de precio dice «Precio», se oye «Estado, obligatorio» antes de los botones y al guardar vacío se anuncia el aviso. Al guardar con éxito, TalkBack no leía el aviso de éxito completo (A11Y-29, #143): corregido en #144 y #149 y verificado con TalkBack; el aviso se lee completo (lo usan también HU08 y HU09) | Eduard Villamil Avellaneda |
+
+**Capturas del recorrido de Javier Felipe Ramírez Páez (25/11).** Cada captura trae el recuadro verde del foco de TalkBack y, abajo, el texto que dijo. Rol y navegación: <a href="imagenes/a11y-talkback-rol-coleccionista.png"><img src="imagenes/a11y-talkback-rol-coleccionista.png" alt="Tarjeta Coleccionista con el foco de TalkBack" width="140"></a> <a href="imagenes/a11y-talkback-rol-chip.png"><img src="imagenes/a11y-talkback-rol-chip.png" alt="Chip del rol con el foco de TalkBack" width="140"></a> <a href="imagenes/a11y-talkback-rol-barra-inferior.png"><img src="imagenes/a11y-talkback-rol-barra-inferior.png" alt="Barra inferior con el foco de TalkBack" width="140"></a>. HU06 (A11Y-21, A11Y-23 y A11Y-26): <a href="imagenes/a11y-talkback-hu06-nombre-encabezado.png"><img src="imagenes/a11y-talkback-hu06-nombre-encabezado.png" alt="Nombre del coleccionista como encabezado" width="140"></a> <a href="imagenes/a11y-talkback-hu06-fila-album.png"><img src="imagenes/a11y-talkback-hu06-fila-album.png" alt="Fila de álbum del coleccionista" width="140"></a> <a href="imagenes/a11y-talkback-hu06-comentario.png"><img src="imagenes/a11y-talkback-hu06-comentario.png" alt="Comentario del coleccionista" width="140"></a>. HU10 (A11Y-31, A11Y-28 y A11Y-29): <a href="imagenes/a11y-talkback-hu10-aviso-error-con-foco.png"><img src="imagenes/a11y-talkback-hu10-aviso-error-con-foco.png" alt="Aviso de error de HU10 con el foco" width="140"></a> <a href="imagenes/a11y-talkback-hu10-indicador-envio.png"><img src="imagenes/a11y-talkback-hu10-indicador-envio.png" alt="Indicador de envío de HU10" width="140"></a> <a href="imagenes/a11y-talkback-hu10-aviso-exito.png"><img src="imagenes/a11y-talkback-hu10-aviso-exito.png" alt="Aviso de éxito de HU10" width="140"></a>
 
 ## 6. Buenas prácticas aplicadas por historia
 
 | Criterio | Rol | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A11Y-C1 Descripciones |  |  |  |  | ✅ | ✅ | ✅ |  | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C1 Descripciones | ✅ |  |  |  | ✅ | ✅ | ✅ |  | ✅ | ✅ | ✅ | ✅ |
 | A11Y-C2 Etiquetas de campos | – | – | – | – | – | – | – |  |  |  | ✅ | ✅ |
 | A11Y-C3 Áreas táctiles |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
 | A11Y-C4 Contraste |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
 | A11Y-C5 Texto escalable |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
-| A11Y-C6 Encabezados y orden |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C6 Encabezados y orden | ✅ |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
 | A11Y-C7 Estados anunciados |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
 
 **HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 quedó en ✅ al integrarse #144 y #149 (A11Y-29) y verificarse con TalkBack: el aviso de éxito ahora se lee completo.
 
-**HU06 y HU10 (Javier Felipe Ramírez Páez).** Solo se marca lo verificado. En HU06, el contraste medido está entre 8.5:1 y 10.9:1. En HU10 el contraste medido es de 6.98:1 en el botón y de 7.24:1 en el aviso de error. En HU10, A11Y-C5 (A11Y-27) y A11Y-C7 (A11Y-28 y A11Y-31) se corrigieron e integraron en #148; el campo Coleccionista ya no se desactiva al guardar (patrón de A11Y-29). Quedan pendientes el recorrido con TalkBack de HU06 y HU10.
+**HU06 y HU10 (Javier Felipe Ramírez Páez).** Solo se marca lo verificado. En HU06, el contraste medido está entre 8.5:1 y 10.9:1. En HU10 el contraste medido es de 6.98:1 en el botón y de 7.24:1 en el aviso de error. En HU10, A11Y-C5 (A11Y-27) y A11Y-C7 (A11Y-28 y A11Y-31) se corrigieron e integraron en #148; el campo Coleccionista ya no se desactiva al guardar (patrón de A11Y-29). El recorrido con TalkBack del 25/11 ya no deja pendientes: verificó A11Y-C1 y A11Y-C6 en rol y navegación (columna Rol), y en HU06 y HU10 confirmó A11Y-C1, A11Y-C6 y A11Y-C7 (en HU10 también A11Y-C2); las demás ✅ de HU06 y HU10 ya estaban.
 
 ## 7. Defectos de accesibilidad (issues `bug`)
 
@@ -175,10 +177,10 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 | HU01 a HU03 | Sebastián Guerrero Ríos | Revisión y recorrido con TalkBack de HU01, HU02, HU03, HU07 y HU08; probar con TalkBack el aviso de HU07 y el de HU08 |
 | HU04 | Fredy Alberto Varón Guzmán | Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
-| HU06 | Javier Felipe Ramírez Páez | Hallazgos corregidos (#147); falta el recorrido con TalkBack |
+| HU06 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #147). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
 | HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, TalkBack y fuente 2.0) |
 | HU09 | Fredy Alberto Varón Guzmán | Verificada (Scanner, TalkBack y fuente 2.0) (#104, #144, #149) |
-| HU10 | Javier Felipe Ramírez Páez | Hallazgos corregidos (#148); falta el recorrido con TalkBack |
+| HU10 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #148). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
 | HU11 | Eduard Villamil Avellaneda | **Verificada** |
 
 ### 8.4 Defectos
@@ -191,7 +193,7 @@ Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los t
 |---|---|
 | Sebastián Guerrero Ríos | Sin pendientes |
 | Fredy Alberto Varón Guzmán | **Sin pendientes** (HU04 y HU09 verificadas con TalkBack y 100% integradas) |
-| Javier Felipe Ramírez Páez | Recorrido con TalkBack de HU06 y HU10; probar con TalkBack el aviso de HU10 |
+| Javier Felipe Ramírez Páez | **Sin pendientes** (HU06, HU10 y rol y navegación verificadas con TalkBack el 25/11) |
 | Eduard Villamil Avellaneda | Sin pendientes de A11Y-13 ni de A11Y-30 |
 
 ### 8.6 Conclusiones de cada responsable
@@ -211,3 +213,5 @@ Ningún hallazgo es de imágenes sin descripción: las carátulas y las fotos de
 **HU04 y HU09 (Fredy Alberto Varón Guzmán, 21/11/2026).** HU04 y HU09 fueron verificadas a fondo con TalkBack, Scanner y fuente grande al 200 %. En HU04 el nombre se anuncia como encabezado, la fecha se adapta según sea Músico o Banda y la discografía se lee de forma fluida. En HU09 (Comentar álbum), el formulario de pantalla completa cuenta con `RatingBar` accesible con lectura por nivel de estrellas, validación de campo requerido con mensaje individual de error y aviso de éxito `A11Y-29` con foco automático de TalkBack.
 
 **HU05 y HU11 (verificación de Eduard Villamil Avellaneda, 19/11/2026).** HU05 ya estaba corregida por Sebastián y el Scanner no marca nada en la vista. HU11 tenía 6 sugerencias del Scanner de *Text Scaling* en el formulario (A11Y-11 y A11Y-12) y otros 5 hallazgos de ATF, código y fuente grande (A11Y-14 a A11Y-18). El campo común de coleccionista se corrigió una sola vez y la mejora llega también a HU09 y HU10. El recorrido con TalkBack se completa en HU05 y HU11 con el aviso de éxito (A11Y-29, #143) corregido en #144 y #149.
+
+**HU06, HU10 y rol (Javier Felipe Ramírez Páez, 25/11/2026).** Recorrido con TalkBack 17.0.0.889642762 en el emulador `vinilos_api37` (Android 17, API 37) de la selección de rol y la navegación, el detalle del coleccionista (HU06, también con el backend apagado) y agregar un artista a favoritos (HU10). Los tres flujos se completan solo con TalkBack: todo lo necesario fue alcanzable con «siguiente» y «anterior», se anunció con nombre y rol, y los avisos que cambian solos (carga, error, aviso de error con foco, indicador de envío, éxito y duplicado) se anunciaron sin tocar nada. Coinciden con lo esperado A11Y-10, A11Y-15, A11Y-21 a A11Y-23, A11Y-25, A11Y-26, A11Y-28, A11Y-29 y A11Y-31; A11Y-24 es visual (fuente grande) y TalkBack solo confirmó que el nombre del artista favorito se lee completo. No hay incumplimientos. Salvedades de método: el doble toque se sustituyó por un clic en el centro del foco, un script condujo el recorrido y no se probó con voz ni con una persona usuaria. Observaciones menores de foco, sin confirmar como defecto: (1) en la selección de rol el foco inicial cae en «¿Cómo quieres ingresar?» y se salta el encabezado «Vinilos», que solo se alcanza dando la vuelta o con «anterior»; (2) al volver de un detalle a la lista, el foco queda en el título de la lista y no en la fila que se abrió (puede ser el comportamiento estándar de TalkBack); (3) en el formulario de HU10 el primer anuncio es el texto de ayuda y el primer «siguiente» va a «Cancelar», así que quien entra empieza por el final del formulario. La mezcla de idiomas en los anuncios («Double-tap to ver el detalle del álbum») viene del emulador, que está en inglés: TalkBack dice los roles en inglés y el texto de la app sale en español; no es un defecto de la app.
