@@ -100,7 +100,7 @@ HU11 sale del historial de Git de `ui/albums/collection` y de los PR [#119](http
 
 ## 4. Buenas prácticas para evitar ANR
 
-Cada práctica está en el código de `develop` (`1621ffc`). Las pruebas unitarias que se citan están en `app/src/test`; en la verificación del [PR #155](https://github.com/MISO-Proyectos/MISW4203_202615/pull/155) pasaron 286 de 286 sobre el commit base `4403969`. No se volvieron a correr para esta tabla.
+Las prácticas AN-S3-01 a AN-S3-05 están en el código de `develop` (`1621ffc`); AN-S3-06 llegó después y está en `597cddb`. Las pruebas unitarias que se citan están en `app/src/test`; pasaron 286 de 286 en la verificación de los PR [#174](https://github.com/MISO-Proyectos/MISW4203_202615/pull/174), [#180](https://github.com/MISO-Proyectos/MISW4203_202615/pull/180) y [#182](https://github.com/MISO-Proyectos/MISW4203_202615/pull/182), hechos sobre `develop`.
 
 | N.º | Historia | Práctica | Dónde | Cómo se verificó | Responsable | PR |
 |---|---|---|---|---|---|---|
@@ -108,19 +108,20 @@ Cada práctica está en el código de `develop` (`1621ffc`). Las pruebas unitari
 | AN-S3-02 | HU07 a HU11 | El guardado se lanza en `viewModelScope.launch` y el ViewModel ignora los toques mientras `isSaving` | `ui/albums/collection/AddToCollectionViewModel.kt` (`save`, líneas 121 a 123) y los demás `…ViewModel` de los formularios | Prueba unitaria `AddToCollectionViewModelTest`: «tocar guardar dos veces seguidas envia una sola vez» | Transversal | [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120) |
 | AN-S3-03 | HU11 | La tarjeta del álbum y la lista de coleccionistas se piden en dos `launch` independientes desde `init`, así una no espera a la otra | `ui/albums/collection/AddToCollectionViewModel.kt` (`init`, `loadAlbum`, `loadCollectors`) | Revisión del código y prueba unitaria «carga el album y los coleccionistas» | Eduard | [#120](https://github.com/MISO-Proyectos/MISW4203_202615/pull/120) |
 | AN-S3-04 | HU07 a HU11 | La conversión de DTO a modelo corre en `Dispatchers.Default` con `withContext` | `data/adapter/AlbumServiceAdapter.kt` (líneas 33 a 52) | `InjectedDispatcherTest` («el adapter convierte los DTO en su dispatcher») | Transversal | [#68](https://github.com/MISO-Proyectos/MISW4203_202615/pull/68) (Sprint 2) |
-| AN-S3-05 | Todas | StrictMode en *debug* avisa en Logcat (etiqueta `StrictMode`) de trabajo en el hilo principal | `VinilosApplication.kt` (`enableStrictMode`, línea 17) | Se revisa en Logcat durante el perfilamiento: ✏️ | Transversal | [#68](https://github.com/MISO-Proyectos/MISW4203_202615/pull/68) (Sprint 2) |
+| AN-S3-05 | Todas | StrictMode en *debug* avisa en Logcat (etiqueta `StrictMode`) de trabajo en el hilo principal | `VinilosApplication.kt` (`enableStrictMode`, línea 17) | En el perfilamiento de D1, StrictMode registró lecturas de disco en el hilo principal durante el arranque (13 en cada arranque); no se analizó su origen. Ver [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Transversal | [#68](https://github.com/MISO-Proyectos/MISW4203_202615/pull/68) (Sprint 2) |
+| AN-S3-06 | Todas | Los toques repetidos no navegan dos veces: `chooseRole` comprueba que el destino sigue siendo la selección de rol y las navegaciones hacia detalles y formularios usan `navigateOnce`, que navega solo si el destino actual aún tiene la acción. Un segundo toque seguido ya no cierra la app (issues [#179](https://github.com/MISO-Proyectos/MISW4203_202615/issues/179) y [#181](https://github.com/MISO-Proyectos/MISW4203_202615/issues/181)) | `ui/role/RoleSelectionFragment.kt` (`chooseRole`); `ui/common/NavControllerExtensions.kt` (`navigateOnce`) | Pruebas E2E CP-HU01-15, CP-HU01-16, CP-HU01-17, CP-HU03-12 y CP-HU05-14 (fallan sin la corrección) y la suite completa en API 37 (122 pruebas, 0 fallas, en la rama del PR #182) | Eduard | [#180](https://github.com/MISO-Proyectos/MISW4203_202615/pull/180), [#182](https://github.com/MISO-Proyectos/MISW4203_202615/pull/182) |
 
 ## 5. Buenas prácticas de consumo de memoria
 
 | N.º | Historia | Práctica | Dónde | Efecto medido | Responsable | PR |
 |---|---|---|---|---|---|---|
-| ME-S3-01 | HU07 a HU11 | Cada fragmento suelta su `binding` en `onDestroyView` (`_binding = null`) para no retener las vistas | `CreateAlbumFragment.kt` (línea 209), `AddTrackFragment.kt` (146), `AddCommentFragment.kt` (170), `AddFavoriteArtistFragment.kt` (152), `AddToCollectionFragment.kt` (218) | ✏️ (PERF-12 y PERF-14 al terminar el perfilamiento) | Transversal | – |
-| ME-S3-02 | HU08, HU09, HU11 | El aviso del detalle se guarda y se cierra en `onDestroyView` | `AlbumDetailFragment.kt` (campo `snackbar`, línea 57; `onDestroyView`, líneas 319 a 324) | ✏️ | Eduard | [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141) |
-| ME-S3-03 | HU07 a HU11 | El `StateFlow` del estado se recoge con `repeatOnLifecycle(STARTED)` del ciclo de vida de la vista; deja de recogerse cuando la pantalla no está visible | `AddToCollectionFragment.kt` (líneas 78 a 83) y los demás fragmentos de formulario | ✏️ | Transversal | – |
-| ME-S3-04 | HU01, HU03 | Glide cancela la descarga de la carátula cuando la tarjeta se recicla (`onViewRecycled` con `Glide.with(applicationContext).clear(…)`) | `ui/albums/AlbumAdapter.kt` (línea 30), `ui/artists/ArtistAdapter.kt` (línea 31) | ✏️ | Transversal | – |
-| ME-S3-05 | HU07 | Guardar un álbum borra la caché del catálogo para que la próxima consulta traiga la lista nueva, sin mantener una copia vieja | `AlbumRepository.createAlbum` (línea 58) y `clearCache` (línea 28) | ✏️ (PERF-13) | Transversal | – |
-| ME-S3-06 | Todas | Caché de listados con `clearCache()`; con `onTrimMemory` (nivel de segundo plano) y `onLowMemory` se liberan Glide y las cachés de los repositorios | `VinilosApplication.kt` (`onTrimMemory`, línea 40; `onLowMemory`, 48; `clearRepositoryCaches`, 55) | ✏️ | Transversal | [#73](https://github.com/MISO-Proyectos/MISW4203_202615/pull/73) (Sprint 2) |
-| ME-S3-07 | HU09, HU10, HU11 | Los ViewModel piden la lista con `getCollectors()`, que usa la caché; el campo Coleccionista solo vuelve a poner el adaptador, el texto o el error cuando el valor cambió | `ui/common/CollectorFieldBinder.kt` (`render`, líneas 50 a 61) | ✏️ | Eduard | [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119) |
+| ME-S3-01 | HU07 a HU11 | Cada fragmento suelta su `binding` en `onDestroyView` (`_binding = null`) para no retener las vistas | Medición general de D1, que no aísla esta práctica ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)): al rotar los listados (PERF-12) la memoria pasa de 111.3 a 115.3 MB y baja a 113.3 MB tras el GC; al final de HU01 a HU11 hay 1 `Activity` y 1 `ViewRootImpl`; en el recorrido (PERF-14) Shark no muestra fugas | ✏️ (PERF-12 y PERF-14 al terminar el perfilamiento) | Transversal | – |
+| ME-S3-02 | HU08, HU09, HU11 | El aviso del detalle se guarda y se cierra en `onDestroyView` | No medido de forma aislada. La prueba E2E CP-HU11-11 verifica que el aviso se cierra al salir del detalle; en general, Shark no muestra fugas en el recorrido (PERF-14, [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)) | ✏️ | Eduard | [#141](https://github.com/MISO-Proyectos/MISW4203_202615/pull/141) |
+| ME-S3-03 | HU07 a HU11 | El `StateFlow` del estado se recoge con `repeatOnLifecycle(STARTED)` del ciclo de vida de la vista; deja de recogerse cuando la pantalla no está visible | Medición general de D1, que no aísla esta práctica ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)): al rotar los listados (PERF-12) la memoria pasa de 111.3 a 115.3 MB y baja a 113.3 MB tras el GC; al final de HU01 a HU11 hay 1 `Activity` y 1 `ViewRootImpl`; en el recorrido (PERF-14) Shark no muestra fugas | ✏️ | Transversal | – |
+| ME-S3-04 | HU01, HU03 | Glide cancela la descarga de la carátula cuando la tarjeta se recicla (`onViewRecycled` con `Glide.with(applicationContext).clear(…)`) | No medido de forma aislada. Medición general en D1: memoria total de 108.9 MB en HU01 (PERF-01) y 111.2 MB en HU03 (PERF-03), en [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | ✏️ | Transversal | – |
+| ME-S3-05 | HU07 | Guardar un álbum borra la caché del catálogo para que la próxima consulta traiga la lista nueva, sin mantener una copia vieja | En D1 el catálogo se vuelve a pedir después de guardar un álbum en las 3 repeticiones (PERF-07) y los listados no repiten llamadas al volver, por la caché (PERF-13). Ver [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | ✏️ (PERF-13) | Transversal | – |
+| ME-S3-06 | Todas | Caché de listados con `clearCache()`; con `onTrimMemory` (nivel de segundo plano) y `onLowMemory` se liberan Glide y las cachés de los repositorios | No medido de forma aislada (`onTrimMemory` y `onLowMemory`). La caché sí se ve en PERF-13: 4 llamadas la primera vez y 0 al volver ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)). `RepositoryCacheTest` verifica `clearCache()` | ✏️ | Transversal | [#73](https://github.com/MISO-Proyectos/MISW4203_202615/pull/73) (Sprint 2) |
+| ME-S3-07 | HU09, HU10, HU11 | Los ViewModel piden la lista con `getCollectors()`, que usa la caché; el campo Coleccionista solo vuelve a poner el adaptador, el texto o el error cuando el valor cambió | No medido de forma aislada. `RepositoryCacheTest` verifica que la segunda consulta de coleccionistas no va a la red; medición general de HU11 en D1: PERF-11 ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)) | ✏️ | Eduard | [#119](https://github.com/MISO-Proyectos/MISW4203_202615/pull/119) |
 
 ## 6. Buenas prácticas de accesibilidad
 
@@ -142,17 +143,17 @@ Las pruebas de ATF son las clases `AccesibilidadCatalogoE2ETest`, `Accesibilidad
 
 | Historia | Micro-optimizaciones | ANR | Memoria | Accesibilidad | Perfilada en 3 dispositivos | Responsable |
 |---|---|---|---|---|---|---|
-| HU01 | | | | | | |
-| HU02 | | | | | | |
-| HU03 | | | | | | |
-| HU04 | | | | | | |
-| HU05 | | | | | | |
-| HU06 | | | | | | |
+| HU01 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Sebastián |
+| HU02 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Sebastián |
+| HU03 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Sebastián |
+| HU04 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Fredy |
+| HU05 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Eduard |
+| HU06 | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Micro-optimizaciones del Sprint 2](Micro-optimizaciones) | Ver [Accesibilidad](Accesibilidad) | [Perfilamiento del Sprint 2](Perfilamiento) | Felipe |
 | HU07 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU08 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
 | HU09 | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ | ✏️ |
-| HU10 | MO-S3-06 a MO-S3-10 | AN-S3-01, AN-S3-02, AN-S3-04 | ME-S3-01, ME-S3-03, ME-S3-07 | AC-S3-01, AC-S3-02, AC-S3-05, AC-S3-07 a AC-S3-09 | ✏️ (PERF-10 sin medir) | Felipe |
-| HU11 | MO-S3-01 a MO-S3-04 | AN-S3-02, AN-S3-03 | ME-S3-02, ME-S3-07 | AC-S3-02 a AC-S3-05 | ✏️ (PERF-11 sin medir) | Eduard |
+| HU10 | MO-S3-06 a MO-S3-10 | AN-S3-01, AN-S3-02, AN-S3-04 | ME-S3-01, ME-S3-03, ME-S3-07 | AC-S3-01, AC-S3-02, AC-S3-05, AC-S3-07 a AC-S3-09 | D1 medido (PERF-10); D2 y D3 se registran en las tablas de [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Felipe |
+| HU11 | MO-S3-01 a MO-S3-04 | AN-S3-02, AN-S3-03 | ME-S3-02, ME-S3-07 | AC-S3-02 a AC-S3-05 | D1 medido (PERF-11); D2 y D3 se registran en las tablas de [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Eduard |
 
 ## 8. Ejemplos de código de referencia
 
@@ -184,7 +185,7 @@ override fun onDestroyView() {
 }
 ```
 
-Efecto: el aviso ya no sobrevive a la vista que lo creó. Medido con la prueba E2E CP-HU11-08, que fue la que mostró la falla; ✏️ efecto en memoria.
+Efecto: el aviso ya no sobrevive a la vista que lo creó. Medido con la prueba E2E CP-HU11-08, que fue la que mostró la falla; El efecto en memoria no se midió de forma aislada (ver ME-S3-02).
 
 ### HU11 · Al guardar solo se desactivan los botones ([#149](https://github.com/MISO-Proyectos/MISW4203_202615/pull/149))
 
