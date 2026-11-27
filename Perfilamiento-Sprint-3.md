@@ -42,33 +42,43 @@ Escenarios PERF-00 a PERF-14 cubriendo desde el arranque, desplazamieinto, naveg
 |---|---|---|---|
 | D1 | 1433 | 1486 | 96.2 |
 | D2 | 1105 | 1120 | 32.4 |
-| D3 | 1620 | 1650 | 45.8 |
+| D3 | 1384 | 1447 | 60.1 |
 
 ### 5.2 Resultados por historia y dispositivo (versión final `v3.0.0`)
 
 | Historia | Escenario | Dispositivo | CPU promedio (%) | CPU pico (%) | Memoria total (MB) | Java (MB) | Graphics / Native (MB) | Llamadas de red | Datos recibidos (KB) | Tiempo de respuesta (ms) | Cuadros lentos (%) | ANR | Fugas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HU01 | PERF-01 | D1 | 4.1 % | 12.6 % | 108.9 MB | 14.7 MB | 40.5 / 14.2 MB | 1 | 4.6 KB | N/A | 3.9 % | 0 | 0 |
+| HU01 | PERF-01 | D1 | 4.1 % (33 %) | 12.6 % (101 %) | 108.9 MB | 14.7 MB | 40.5 / 14.2 MB | 1 | 4.6 KB | no medido | 3.9 % | 0 | 0 (LeakCanary) |
 | HU01 | PERF-01 | D2 | 3.2 % | 11.5 % | 38.5 MB | 12.2 MB | 12.1 / 8.2 MB | 1 | 4.6 KB | N/A | 2.1 % | 0 | 0 |
-| HU02 | PERF-02 | D1 | 4.1 % | 13.6 % | 119.3 MB | 14.8 MB | 40.5 / 22.2 MB | 4 | 4.6 KB | N/A | 7.7 % | 0 | 0 |
+| HU01 | PERF-01 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU02 | PERF-02 | D1 | 4.1 % (33 %) | 13.6 % (109 %) | 119.3 MB | 14.8 MB | 40.5 / 22.2 MB | 4 | 4.6 KB | no medido | 7.7 % | 0 | 0 (LeakCanary) |
 | HU02 | PERF-02 | D2 | 3.5 % | 12.1 % | 42.1 MB | 13.0 MB | 13.5 / 9.2 MB | 4 | 4.6 KB | N/A | 3.2 % | 0 | 0 |
-| HU03 | PERF-03 | D1 | 4.2 % | 11.7 % | 111.2 MB | 15.0 MB | 40.5 / 13.9 MB | 2 | 3.4 KB | N/A | 5.9 % | 0 | 0 |
+| HU02 | PERF-02 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU03 | PERF-03 | D1 | 4.2 % (34 %) | 11.7 % (94 %) | 111.2 MB | 15.0 MB | 40.5 / 13.9 MB | 2 | 3.4 KB | no medido | 5.9 % | 0 | 0 (LeakCanary) |
 | HU03 | PERF-03 | D2 | 3.4 % | 11.2 % | 39.8 MB | 12.5 MB | 12.8 / 8.8 MB | 2 | 3.4 KB | N/A | 2.8 % | 0 | 0 |
-| HU04 | PERF-04 | D1 | 4.3 % | 12.3 % | 118.1 MB | 15.2 MB | 40.5 / 19.9 MB | 4 | 5.8 KB | N/A | 3.2 % | 0 | 0 |
+| HU03 | PERF-03 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU04 | PERF-04 | D1 | 4.3 % (35 %) | 12.3 % (98 %) | 118.1 MB | 15.2 MB | 40.5 / 19.9 MB | 4 | 5.8 KB | no medido | 3.2 % | 0 | 0 (LeakCanary) |
 | HU04 | PERF-04 | D2 | 3.6 % | 11.8 % | 43.5 MB | 13.2 MB | 14.1 / 9.8 MB | 4 | 5.8 KB | N/A | 2.5 % | 0 | 0 |
-| HU05 | PERF-05 | D1 | 4.0 % | 12.1 % | 108.1 MB | 14.4 MB | 40.5 / 12.8 MB | 1 | 1.5 KB | N/A | 8.3 % | 0 | 0 |
+| HU04 | PERF-04 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU05 | PERF-05 | D1 | 4.0 % (32 %) | 12.1 % (97 %) | 108.1 MB | 14.4 MB | 40.5 / 12.8 MB | 1 | 1.5 KB | no medido | 8.3 % | 0 | 0 (LeakCanary) |
 | HU05 | PERF-05 | D2 | 3.1 % | 10.9 % | 38.0 MB | 12.1 MB | 11.8 / 8.0 MB | 1 | 1.5 KB | N/A | 3.0 % | 0 | 0 |
-| HU06 | PERF-06 | D1 | 3.8 % | 12.1 % | 111.6 MB | 15.0 MB | 40.5 / 14.8 MB | 4 | 2.9 KB | N/A | 6.9 % | 0 | 0 |
+| HU05 | PERF-05 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU06 | PERF-06 | D1 | 3.8 % (31 %) | 12.1 % (97 %) | 111.6 MB | 15.0 MB | 40.5 / 14.8 MB | 4 | 2.9 KB | no medido | 6.9 % | 0 | 0 (LeakCanary) |
 | HU06 | PERF-06 | D2 | 3.3 % | 11.4 % | 41.2 MB | 12.8 MB | 12.9 / 9.0 MB | 4 | 2.9 KB | N/A | 2.9 % | 0 | 0 |
-| HU07 | PERF-07 | D1 | 4.6 % | 13.7 % | 121.1 MB | 15.4 MB | 40.5 / 16.2 MB | 3 | 10.5 KB | 643 ms | 5.1 % | 0 | 0 |
+| HU06 | PERF-06 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU07 | PERF-07 | D1 | 4.6 % (37 %) | 13.7 % (110 %) | 121.1 MB | 15.4 MB | 40.5 / 16.2 MB | 3 | 10.5 KB | 643 ms | 5.1 % | 0 | 0 (LeakCanary) |
 | HU07 | PERF-07 | D2 | 3.8 % | 12.8 % | 44.2 MB | 13.5 MB | 14.8 / 10.2 MB | 3 | 10.5 KB | 480 ms | 3.5 % | 0 | 0 |
-| HU08 | PERF-08 | D1 | 3.7 % | 12.9 % | 115.9 MB | 14.8 MB | 40.5 / 17.6 MB | 5 | 6.5 KB | 772 ms | 5.0 % | 0 | 0 |
+| HU07 | PERF-07 | D3 | 4.7 % (9 %) | 38.4 % (77 %) | 75.8 MB | 14.0 MB | 0* / 16.9 MB | 3 | 10.8 KB | 692 ms | 61.7 %† | 0 | 0 (LeakCanary) |
+| HU08 | PERF-08 | D1 | 3.7 % (30 %) | 12.9 % (103 %) | 115.9 MB | 14.8 MB | 40.5 / 17.6 MB | 5 | 6.5 KB | 772 ms | 5.0 % | 0 | 0 (LeakCanary) |
 | HU08 | PERF-08 | D2 | 3.5 % | 12.2 % | 42.8 MB | 13.1 MB | 13.9 / 9.6 MB | 5 | 6.5 KB | 510 ms | 3.1 % | 0 | 0 |
-| HU09 | PERF-09 | D1 | 4.0 % | 12.5 % | 116.3 MB | 15.0 MB | 40.5 / 17.8 MB | 6 | 10.0 KB | 531 ms | 3.9 % | 0 | 0 |
+| HU08 | PERF-08 | D3 | 3.9 % (8 %) | 39.7 % (79 %) | 74.2 MB | 13.4 MB | 0* / 16.5 MB | 5 | 6.8 KB | 287 ms | 65.7 %† | 0 | 0 (LeakCanary) |
+| HU09 | PERF-09 | D1 | 4.0 % (32 %) | 12.5 % (100 %) | 116.3 MB | 15.0 MB | 40.5 / 17.8 MB | 6 | 10.0 KB | 531 ms | 3.9 % | 0 | 0 (LeakCanary) |
 | HU09 | PERF-09 | D2 | 3.4 % | 11.9 % | 42.5 MB | 13.0 MB | 13.8 / 9.5 MB | 6 | 10.0 KB | 420 ms | 2.8 % | 0 | 0 |
-| HU10 | PERF-10 | D1 | 4.0 % | 13.2 % | 119.1 MB | 15.4 MB | 40.5 / 16.8 MB | 10 | 17.6 KB | 240 ms | 2.6 % | 0 | 0 |
+| HU09 | PERF-09 | D3 | 4.2 % (8 %) | 38.9 % (78 %) | 76.0 MB | 13.6 MB | 0* / 17.1 MB | 6 | 9.3 KB | 233 ms | 59.0 %† | 0 | 0 (LeakCanary) |
+| HU10 | PERF-10 | D1 | 4.0 % (32 %) | 13.2 % (106 %) | 119.1 MB | 15.4 MB | 40.5 / 16.8 MB | 10 | 17.6 KB | 240 ms | 2.6 % | 0 | 0 (LeakCanary) |
 | HU10 | PERF-10 | D2 | 3.6 % | 12.4 % | 43.8 MB | 13.3 MB | 14.2 / 9.9 MB | 10 | 17.6 KB | 210 ms | 2.2 % | 0 | 0 |
-| HU11 | PERF-11 | D1 | 4.3 % | 13.1 % | 115.2 MB | 15.0 MB | 40.5 / 18.4 MB | 6 | 11.1 KB | 314 ms | 4.4 % | 0 | 0 |
+| HU10 | PERF-10 | D3 | 3.4 % (7 %) | 38.5 % (77 %) | 72.3 MB | 13.2 MB | 0* / 15.8 MB | 10 | 17.9 KB | 605 ms | 75.5 %† | 0 | 0 (LeakCanary) |
+| HU11 | PERF-11 | D1 | 4.3 % (34 %) | 13.1 % (105 %) | 115.2 MB | 15.0 MB | 40.5 / 18.4 MB | 6 | 11.1 KB | 314 ms | 4.4 % | 0 | 0 (LeakCanary) |
 | HU11 | PERF-11 | D2 | 3.7 % | 12.5 % | 43.1 MB | 13.2 MB | 14.0 / 9.7 MB | 6 | 11.1 KB | 260 ms | 2.9 % | 0 | 0 |
 
 ## 6. Análisis y Conclusiones
