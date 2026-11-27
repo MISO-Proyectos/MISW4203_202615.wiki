@@ -1,6 +1,6 @@
 # Retrospectiva del Sprint 2 (iteración 2)
 
-**Fecha:** martes 17 de noviembre de 2026, 18:00 (el [Acta W7](Acta-semana-7) la había programado para el miércoles 18)  
+**Fecha:** miércoles 18 de noviembre de 2026, como lo programó el [Acta W7](Acta-semana-7)  
 **Técnica:** estrella de mar en Miro, la misma del [Sprint 1](Retrospectiva-Sprint-1)  
 **Sprint evaluado:** Sprint 2, del 2 al 15 de noviembre de 2026 (HU03 a HU06, 12 puntos, más el manejo de recursos de la iteración)  
 **Participantes:** Sebastián, Felipe, Fredy y Eduard  
@@ -126,7 +126,7 @@ La gráfica tiene las 88 horas de las tareas con issue (58 de las historias y 30
 
 ## 6. Estrella de mar, valoración y coevaluación
 
-La hicimos en Miro el martes 17 de noviembre, con la misma dinámica del [Sprint 1](Retrospectiva-Sprint-1#6-estrella-de-mar): cada uno escribió sus notas en un color, las pusimos en común por turnos, juntamos las parecidas y después votamos con cinco votos por persona (20 en total). Los votos son los círculos de colores y no se asocian a ninguna persona; el color de las tarjetas de compromisos y acciones tampoco. En el tablero las categorías están en inglés: *Start* es «Comenzar a hacer», *More of* es «Hacer más», *Keep doing* es «Seguir haciendo», *Less of* es «Hacer menos» y *Stop* es «Dejar de hacer». El tablero está en [Miro](https://miro.com/app/board/uXjVEMxMy7U=/).
+La hicimos en Miro el miércoles 18 de noviembre, con la misma dinámica del [Sprint 1](Retrospectiva-Sprint-1#6-estrella-de-mar): cada uno escribió sus notas en un color, las pusimos en común por turnos, juntamos las parecidas y después votamos con cinco votos por persona (20 en total). Los votos son los círculos de colores y no se asocian a ninguna persona; el color de las tarjetas de compromisos y acciones tampoco. En el tablero las categorías están en inglés: *Start* es «Comenzar a hacer», *More of* es «Hacer más», *Keep doing* es «Seguir haciendo», *Less of* es «Hacer menos» y *Stop* es «Dejar de hacer». El tablero está en [Miro](https://miro.com/app/board/uXjVEMxMy7U=/).
 
 ![Estrella de mar del Sprint 2](imagenes/estrella-de-mar-sprint-2.jpg)
 
