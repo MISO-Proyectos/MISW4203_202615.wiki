@@ -290,10 +290,10 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 
 **Acta completa:** [Acta de la semana 8](Acta-semana-8)
 
-**Fecha y medio:** Pendiente: lunes 23 de noviembre, 6:00 p. m.
+**Fecha y medio:** lunes 23 de noviembre de 2026, desde las 18:00, por Zoom.
 
-**Asistentes:** Pendiente
+**Asistentes:** los cuatro integrantes.
 
-**Objetivo:** Pendiente
+**Objetivo:** coordinar las actividades pendientes de la iteración 3, principalmente las relacionadas con las pruebas de reconocimiento, y revisar el cierre de las actividades de la semana 7.
 
-**Decisiones:** Pendiente
+**Decisiones:** se confirmó el cierre de las actividades de la semana 7 y se repartieron las pendientes de la iteración 3. Cada integrante cierra las suyas antes del sábado, con el viernes 27 de noviembre como objetivo; la entrega está programada para el sábado 28 de noviembre a las 23:59. Todos hacen una revisión integral del entregable, la coevaluación se diligencia a más tardar el viernes 27 y Eduard carga la información del acta.
