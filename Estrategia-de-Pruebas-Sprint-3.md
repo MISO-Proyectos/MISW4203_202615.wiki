@@ -202,7 +202,7 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | Dato | Valor |
 |---|---|
 | Inicio | 16 de noviembre de 2026 |
-| Fin | 29 de noviembre de 2026 |
+| Fin | 28 de noviembre de 2026 |
 | Corte de la semana 7 | 22 de noviembre de 2026, 11:59 p. m. (estrategia y diseño en la wiki) |
 
 ### 2.3 Presupuesto de pruebas
@@ -725,3 +725,10 @@ Backend apagado con `docker compose stop web`, formulario lleno y toque en guard
 | CP-HU08-13 · Agregar track | <a href="imagenes/cp-hu08-13-error-red-api22.png"><img src="imagenes/cp-hu08-13-error-red-api22.png" alt="CP-HU08-13 · Agregar track, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu08-13-error-red-api37.png"><img src="imagenes/cp-hu08-13-error-red-api37.png" alt="CP-HU08-13 · Agregar track, error de red en API 37" width="140"></a> |
 | CP-HU09-12 · Comentar álbum | <a href="imagenes/cp-hu09-12-error-red-api22.png"><img src="imagenes/cp-hu09-12-error-red-api22.png" alt="CP-HU09-12 · Comentar álbum, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu09-12-error-red-api37.png"><img src="imagenes/cp-hu09-12-error-red-api37.png" alt="CP-HU09-12 · Comentar álbum, error de red en API 37" width="140"></a> |
 | CP-HU11-12 · Agregar a la colección | <a href="imagenes/cp-hu11-12-error-red-api22.png"><img src="imagenes/cp-hu11-12-error-red-api22.png" alt="CP-HU11-12 · Agregar a la colección, error de red en API 22" width="140"></a> | <a href="imagenes/cp-hu11-12-error-red-api37.png"><img src="imagenes/cp-hu11-12-error-red-api37.png" alt="CP-HU11-12 · Agregar a la colección, error de red en API 37" width="140"></a> |
+
+### 13.5 Limitaciones conocidas en API 22
+
+En la corrida de cierre en API 22 (25 nov., 21:00, `develop` en `1b38e04`) quedan verdes 118 de 119 casos; solo falla `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`. En API 37 la corrida completa dejó verdes 118 de 119, y la prueba que falló pasó al repetir su clase (13.1). Estas dos limitaciones quedan abiertas:
+
+- [#177](https://github.com/MISO-Proyectos/MISW4203_202615/issues/177) · severidad sin asignar: `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` es intermitente en API 22 (`rootInActiveWindow` llega nulo; falló 16 de 20 corridas). En API 37 pasa.
+- [#178](https://github.com/MISO-Proyectos/MISW4203_202615/issues/178) · severidad baja: en API 22 el aviso (Snackbar) de error de red queda en parte tapado por la barra de navegación en HU07, HU08, HU09 y HU11. El texto sigue legible (capturas en 13.4).
