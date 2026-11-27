@@ -1,6 +1,6 @@
 # Accesibilidad · Análisis de la app
 
-**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 21 de noviembre de 2026
+**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 26 de noviembre de 2026
 
 Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU11, selección de rol y navegación). Cada vista la revisó quien implementó la historia. Issue de la actividad: #95
 
@@ -21,9 +21,9 @@ Reporte del análisis de accesibilidad de todas las vistas de la app (HU01 a HU1
 | Herramienta | Versión | Dispositivo | Para qué |
 |---|---|---|---|
 | Accessibility Scanner | 2.5.1 | Emuladores *Medium Phone API 37* (Sebastián, primera revisión) y *Reciente-GPS*, API 37 (Eduard, HU05 y HU11) | Revisar cada vista con *Snapshot*: en las vistas largas se revisó arriba y abajo, y en Crear álbum el formulario vacío y con errores de validación |
-| TalkBack | 17.0.0.889642762 | Emulador *Reciente-GPS* (Android 17, API 37)<br>Rol y navegación, HU06 y HU10: emulador `vinilos_api37` (Android 17, API 37), TalkBack 17.0.0.889642762 | Recorrido manual de cada flujo solo con TalkBack (un toque lee el elemento, doble toque lo activa)<br>Rol y navegación, HU06 y HU10 (25/11): con TalkBack activo se reprodujeron los deslizamientos (siguiente y anterior) como eventos de entrada, los anuncios se leyeron del registro detallado de TalkBack y los elementos se activaron con un clic en el centro del foco en lugar del doble toque |
+| TalkBack | 17.0.0.889642762 | Emulador *Reciente-GPS* (Android 17, API 37)<br>Rol y navegación, HU06 y HU10: emulador `vinilos_api37` (Android 17, API 37), TalkBack 17.0.0.889642762 | Recorrido manual de cada flujo solo con TalkBack (un toque lee el elemento, doble toque lo activa)<br>Rol y navegación, HU06 y HU10 (25/11): con TalkBack activo se reprodujeron los deslizamientos (siguiente y anterior) como eventos de entrada, los anuncios se leyeron del registro detallado de TalkBack y los elementos se activaron con un clic en el centro del foco en lugar del doble toque<br>HU01 (catálogo), HU02, HU07 y HU08 (26/11): emulador Pixel 10 (Android 17, API 37), TalkBack 17.0.0.889642762 |
 | Android Lint (categoría *Accessibility*) | lint 9.3.3 (AGP 9.3.3) | – | Revisión estática del código y los layouts con `./gradlew lintDebug`, sobre `develop` (antes) y `feature/accesibilidad` (después). Incluye los chequeos de la categoría *Accessibility*, como `ContentDescription`, `LabelFor`, `ClickableViewAccessibility`, `KeyboardInaccessibleWidget` y `GetContentDescriptionOverride` |
-| Accessibility Test Framework (espresso-accessibility 3.7.0) | 3.7.0 (ATF 3.1.2) | Emulador *Reciente-GPS* (API 37) | Revisión automática en `AccesibilidadColeccionistasE2ETest`, con el mismo motor del Accessibility Scanner, sobre HU05 (lista, vacío y error) y HU11 (detalle, formulario vacío, con errores, con duplicado y con datos válidos). Es una dependencia solo de pruebas y no usa `AccessibilityChecks.enable()` |
+| Accessibility Test Framework (espresso-accessibility 3.7.0) | 3.7.0 (ATF 3.1.2) | Emulador *Reciente-GPS* (API 37) | Revisión automática en `AccesibilidadColeccionistasE2ETest`, con el mismo motor del Accessibility Scanner, sobre HU05 (lista, vacío y error) y HU11 (detalle, formulario vacío, con errores, con duplicado y con datos válidos). Es una dependencia solo de pruebas y no usa `AccessibilityChecks.enable()`<br>`AccesibilidadCatalogoE2ETest` (#157): HU01 a HU04 y los formularios de HU07, HU08 y HU09 |
 
 ## 3. Resultados del Accessibility Scanner por vista
 
@@ -42,7 +42,7 @@ Las vistas se revisaron con el rol **Coleccionista**, porque el visitante ve las
 | Agregar track | HU08 | Sebastián Guerrero Ríos | 0 | – | 0 | – | – | |
 | Comentar álbum | HU09 | Fredy Alberto Varón Guzmán | 0 | – | 0 | <a href="imagenes/a11y-scanner-02-detalle-album.png"><img src="imagenes/a11y-scanner-02-detalle-album.png" alt="Comentar álbum, antes" width="140"></a> | <a href="imagenes/a11y-scanner-despues-02-detalle-album.png"><img src="imagenes/a11y-scanner-despues-02-detalle-album.png" alt="Comentar álbum, después" width="140"></a><br><sub>0 sugerencias</sub> | #104, #144, #149 |
 | Agregar a favoritos | HU10 | Javier Felipe Ramírez Páez | 0 | – | – | – | – | |
-| Agregar a colección | HU11 | Eduard Villamil Avellaneda | 7 (6 en esta vista: 2 en el formulario vacío y 4 con errores de validación; 1 más en el detalle del álbum, que es de HU02) | 6 (A11Y-11 y A11Y-12)<br><sub>Más 5 hallazgos de ATF, código y fuente grande: A11Y-14 a A11Y-18</sub> | 1 (A11Y-13, es de la fila de tracks de HU02: corregido en #152, integrado y verificado el 21/11)<br><sub>Segunda pasada (19/11): 0 en el formulario vacío y con errores; 1 en el detalle (A11Y-13, de HU02). La primera instantánea del formulario vacío marcó 3 *Unexposed Text* («Record», «Snapshot», «Collapse»), pero eran textos del menú flotante del Scanner; con el menú en otra posición salió 0 (falso positivo)</sub> | <a href="imagenes/a11y-scanner-11-detalle-boton.png"><img src="imagenes/a11y-scanner-11-detalle-boton.png" alt="Detalle con botón, antes" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), antes" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), antes" width="140"></a><br><sub>Con errores</sub> | <a href="imagenes/a11y-scanner-despues-11-detalle-boton.png"><img src="imagenes/a11y-scanner-despues-11-detalle-boton.png" alt="Detalle con botón, después" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), después" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), después" width="140"></a><br><sub>Con errores</sub><br><sub>capturas de pantalla de la app corregida; falta la segunda pasada del Scanner</sub> | #125, #126, #128, #129, #130, #131, #132 (y #127 de HU02, cerrado con el PR #152) |
+| Agregar a colección | HU11 | Eduard Villamil Avellaneda | 7 (6 en esta vista: 2 en el formulario vacío y 4 con errores de validación; 1 más en el detalle del álbum, que es de HU02) | 6 (A11Y-11 y A11Y-12)<br><sub>Más 5 hallazgos de ATF, código y fuente grande: A11Y-14 a A11Y-18</sub> | 1 (A11Y-13, es de la fila de tracks de HU02: corregido en #152, integrado y verificado el 21/11)<br><sub>Segunda pasada (19/11): 0 en el formulario vacío y con errores; 1 en el detalle (A11Y-13, de HU02). La primera instantánea del formulario vacío marcó 3 *Unexposed Text* («Record», «Snapshot», «Collapse»), pero eran textos del menú flotante del Scanner; con el menú en otra posición salió 0 (falso positivo)</sub> | <a href="imagenes/a11y-scanner-11-detalle-boton.png"><img src="imagenes/a11y-scanner-11-detalle-boton.png" alt="Detalle con botón, antes" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), antes" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), antes" width="140"></a><br><sub>Con errores</sub> | <a href="imagenes/a11y-scanner-despues-11-detalle-boton.png"><img src="imagenes/a11y-scanner-despues-11-detalle-boton.png" alt="Detalle con botón, después" width="140"></a><br><sub>Detalle con botón</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-vacio.png" alt="Agregar a colección (vacío), después" width="140"></a><br><sub>Vacío</sub><br><a href="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png"><img src="imagenes/a11y-scanner-despues-11-agregar-coleccion-errores.png" alt="Agregar a colección (con errores), después" width="140"></a><br><sub>Con errores</sub><br><sub>capturas de pantalla de la app corregida</sub> | #125, #126, #128, #129, #130, #131, #132 (y #127 de HU02, cerrado con el PR #152) |
 | **Total** | | | **29** (13 hallazgos distintos del Scanner, ver sección 4) | **27** | **2** (1 falso positivo de contraste, A11Y-04, y 1 de HU02, A11Y-13, corregido en #152, integrado y verificado el 21/11) | | Segunda pasada (19/11) en HU05 y HU11: 0 en el listado y en el formulario (vacío y con errores) y 1 en el detalle (A11Y-13, de HU02, ya contada arriba) | |
 
 En HU11 el Scanner reportó 7 sugerencias, todas de *Text Scaling*: 6 son del formulario (A11Y-11 y A11Y-12) y 1 es del detalle del álbum, pero de la fila de tracks de HU02 (`trackNumber`, A11Y-13), así que se reporta aparte. Además de las sugerencias del Scanner, la revisión de HU05 y HU11 encontró 7 hallazgos con ATF, el código y la fuente grande (A11Y-14 a A11Y-20). Los hallazgos de HU05 los encontró la verificación de Eduard sobre el trabajo de Sebastián: el Scanner no marcó nada en la vista.
@@ -52,6 +52,8 @@ A11Y-30 (título de la barra superior, #136) no entra en la tabla ni en los tota
 En Crear álbum con el formulario vacío el scanner reportó 7 sugerencias, pero 2 son falsos positivos: el scanner leyó como *Unexposed Text* el texto de su propio menú flotante ("Record", "Turn off") encima de los campos *Nombre* y *URL de la portada*. No se cuentan.
 
 **Segunda pasada (después de las correcciones).** Se volvió a revisar cada vista con la app de la rama `feature/accesibilidad`. Las únicas sugerencias que quedan son del mismo tipo de falso positivo: el OCR del scanner lee como *Unexposed Text* las palabras de su propio menú flotante ("Record", "Snapshot", "Turn off", "Collapse") que quedan encima de la vista al tomar el *Snapshot*. Pasa en Crear álbum y en el primer coleccionista del listado, que quedan debajo del menú. Además, en Crear álbum con el formulario vacío el scanner vuelve a marcar el contraste de *Guardar álbum* (A11Y-04), pero solo cuando el botón está cortado en el borde inferior de la pantalla; con el botón completo a la vista (formulario con errores, desplazado hasta abajo) no aparece.
+
+**Revisión con ATF de HU01 a HU04 y HU07 a HU09 (#157).** `AccesibilidadCatalogoE2ETest` (13 pruebas, API 37) no encontró nada en el catálogo, el detalle del álbum, el listado de artistas ni el detalle del artista. En los formularios de HU07, HU08 y HU09 (vacíos y con errores) solo salió `DuplicateSpeakableTextCheck`: la etiqueta y su campo tienen el mismo texto. Están unidos con `labelFor`, igual que en HU11 (A11Y-15), así que la prueba suprime ese chequeo solo para esos campos. La app no cambió.
 
 ### Resultados de Android Lint
 
@@ -111,12 +113,12 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 
 | Flujo | Historia | Dispositivo | ¿Se completa solo con TalkBack? | Observaciones | Responsable |
 |---|---|---|---|---|---|
-| Elegir rol y ver el catálogo | HU01 | Rol y navegación: emulador `vinilos_api37` (Android 17, API 37) | Rol y navegación: Sí | Rol y navegación: cada tarjeta de rol se lee como un solo elemento (título y descripción), el título es encabezado, el chip dice «Cambiar rol (rol actual: Coleccionista)», la barra inferior dice la pestaña activa y el orden de lectura es circular, sin elementos atrapados | Rol y navegación: Javier Felipe Ramírez Páez |
-| Abrir el detalle de un álbum | HU02 |  |  |  |  |
+| Elegir rol y ver el catálogo | HU01 | Rol y navegación: emulador `vinilos_api37` (Android 17, API 37)<br>Catálogo: emulador Pixel 10 (Android 17, API 37), TalkBack 17.0.0.889642762 | Rol y navegación: Sí<br>Catálogo: Sí | Rol y navegación: cada tarjeta de rol se lee como un solo elemento (título y descripción), el título es encabezado, el chip dice «Cambiar rol (rol actual: Coleccionista)», la barra inferior dice la pestaña activa y el orden de lectura es circular, sin elementos atrapados<br>Catálogo (26/11): se anuncian títulos y roles, se puede elegir Visitante o Coleccionista y cambiar de rol desde la barra, el doble toque rápido en un rol no cierra la app (#179), cada tarjeta de álbum se lee como un solo elemento y los estados de carga y de error se anuncian | Rol y navegación: Javier Felipe Ramírez Páez<br>Catálogo: Eduard Villamil Avellaneda (recorrido de verificación) |
+| Abrir el detalle de un álbum | HU02 | Emulador Pixel 10 (Android 17, API 37), TalkBack 17.0.0.889642762 | Sí | El detalle se abre desde la lista, el título se anuncia y al volver con el botón atrás el foco queda bien ubicado (26/11) | Eduard Villamil Avellaneda (recorrido de verificación) |
 | Ver artistas y abrir uno | HU03, HU04 | Emulador API 37 | Sí | El tipo de artista se anuncia correctamente y las tarjetas abren el detalle | Fredy Alberto Varón Guzmán |
 | Ver coleccionistas y abrir uno | HU05, HU06 | HU05: Emulador *Reciente-GPS* (Android 17, API 37)<br>HU06: emulador `vinilos_api37` (Android 17, API 37) | HU05: Sí<br>HU06: Sí | HU05: el contador y cada tarjeta se leen como una unidad<br>HU06: el nombre y los títulos de sección se anuncian como encabezado (A11Y-21), el correo y el teléfono se leen con su etiqueta en un solo elemento (A11Y-22), los contadores dicen el plural completo (A11Y-10), la fila de álbum dice precio y estado y ofrece «ver el detalle del álbum» (A11Y-23), el comentario se lee con sus estrellas (A11Y-26) y la carga y el error con «Reintentar» se anuncian (A11Y-25) | HU05: Eduard Villamil Avellaneda<br>HU06: Javier Felipe Ramírez Páez |
-| Crear un álbum | HU07 |  |  |  |  |
-| Agregar un track | HU08 |  |  |  |  |
+| Crear un álbum | HU07 | Emulador Pixel 10 (Android 17, API 37), TalkBack 17.0.0.889642762 | Sí | El botón de crear solo está con el rol Coleccionista, los campos se leen con su etiqueta y los selectores con su valor, el aviso de errores se anuncia y recibe el foco, y el aviso de éxito se anuncia con el álbum ya en la lista (26/11) | Eduard Villamil Avellaneda (recorrido de verificación) |
+| Agregar un track | HU08 | Emulador Pixel 10 (Android 17, API 37), TalkBack 17.0.0.889642762 | Sí | El botón tiene un nombre claro, *Nombre* y *Duración* se leen con su etiqueta y el formato se anuncia, el error de duración inválida se anuncia y el aviso de éxito se oye sin «inhabilitado», con el track en la lista (26/11) | Eduard Villamil Avellaneda (recorrido de verificación) |
 | Comentar un álbum | HU09 | Emulador API 37 | Sí | Las estrellas se anuncian por nivel y el aviso de éxito se lee completo (A11Y-29) | Fredy Alberto Varón Guzmán |
 | Agregar un artista a favoritos | HU10 | Emulador `vinilos_api37` (Android 17, API 37) | Sí | La tarjeta del artista se lee de una vez y las etiquetas dicen «obligatorio», sin «asterisco» (A11Y-15); al guardar sin coleccionista el aviso se lee como un solo elemento y recibe el foco (A11Y-31); el indicador de envío se anuncia (A11Y-28); el aviso de éxito se lee completo (A11Y-29) y el duplicado se anuncia («Este artista ya es favorito de…») | Javier Felipe Ramírez Páez |
 | Agregar un álbum a una colección | HU11 | Emulador *Reciente-GPS* (Android 17, API 37) | Sí, el aviso de éxito se lee completo | La tarjeta del álbum se lee de una vez, las etiquetas se leen como «obligatorio», el campo de precio dice «Precio», se oye «Estado, obligatorio» antes de los botones y al guardar vacío se anuncia el aviso. Al guardar con éxito, TalkBack no leía el aviso de éxito completo (A11Y-29, #143): corregido en #144 y #149 y verificado con TalkBack; el aviso se lee completo (lo usan también HU08 y HU09) | Eduard Villamil Avellaneda |
@@ -148,11 +150,10 @@ Un hallazgo es un defecto (issue `bug`) cuando está en código ya integrado en 
 | #127 | HU02 · `trackNumber` con ancho fijo (A11Y-13; vista de otra historia, ya entregada en `v1.0.0`) | Baja | Cerrado; corregido en #152, integrado y verificado (21/11) | #152 |
 | #136 | Barra superior (`activity_main.xml`, todas las vistas) · con fuente 2.0 el título se cortaba con «…»; ahora usa hasta dos líneas y el chip del rol baja a otra fila si no cabe (A11Y-30) | Media | Cerrado; corregido en #153, integrado y verificado (21/11) | #153 |
 | #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum (A11Y-29) | Media | Cerrado | #144, #149 |
-| #154 | HU10 · botón de guardar con alto fijo, indicador de envío sin anunciar y aviso de error sin foco (A11Y-27, A11Y-28 y A11Y-31) | Baja | Corregido | #148 |
 
-## 8. Reporte consolidado (avance de #108)
+## 8. Reporte consolidado (#108)
 
-Avance del reporte de la actividad de accesibilidad (#108). Todavía faltan las revisiones de los demás integrantes (ver 8.5), así que el reporte no está cerrado.
+Resumen de la actividad de accesibilidad (#108). Todas las vistas tienen su recorrido con TalkBack registrado en la sección 5.
 
 ### 8.1 Resumen general en cifras
 
@@ -168,17 +169,18 @@ Avance del reporte de la actividad de accesibilidad (#108). Todavía faltan las 
 
 ### 8.2 Método
 
-Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`AccesibilidadColeccionistasE2ETest`) con el mismo motor del Scanner, recorrido manual con TalkBack y prueba con fuente grande (`font_scale` 2.0). Detalle en las secciones 2, 3 y 5.
+Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`AccesibilidadColeccionistasE2ETest`, `AccesibilidadFavoritosE2ETest` y `AccesibilidadCatalogoE2ETest`) con el mismo motor del Scanner, recorrido manual con TalkBack y prueba con fuente grande (`font_scale` 2.0). Detalle en las secciones 2, 3 y 5.
 
 ### 8.3 Estado por historia
 
 | Historia | Revisa | Estado |
 |---|---|---|
-| HU01 a HU03 | Sebastián Guerrero Ríos | Revisión y recorrido con TalkBack de HU01, HU02, HU03, HU07 y HU08; probar con TalkBack el aviso de HU07 y el de HU08 |
+| HU01 y HU02 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF y TalkBack). Recorrido de verificación con TalkBack del 26/11 |
+| HU03 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF y TalkBack) |
 | HU04 | Fredy Alberto Varón Guzmán | Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU06 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #147). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
-| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, TalkBack y fuente 2.0) |
+| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF, TalkBack y fuente 2.0). Recorrido de verificación con TalkBack del 26/11 |
 | HU09 | Fredy Alberto Varón Guzmán | Verificada (Scanner, TalkBack y fuente 2.0) (#104, #144, #149) |
 | HU10 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #148). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
 | HU11 | Eduard Villamil Avellaneda | **Verificada** |
@@ -187,6 +189,8 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 
 Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los tres cerrados. El #140, el aviso que tapaba la barra inferior, es un defecto de código compartido que no es de accesibilidad.
 
+Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (toques repetidos); no son hallazgos de accesibilidad.
+
 ### 8.5 Pendientes por persona
 
 | Persona | Pendiente |
@@ -194,7 +198,7 @@ Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los t
 | Sebastián Guerrero Ríos | Sin pendientes |
 | Fredy Alberto Varón Guzmán | **Sin pendientes** (HU04 y HU09 verificadas con TalkBack y 100% integradas) |
 | Javier Felipe Ramírez Páez | **Sin pendientes** (HU06, HU10 y rol y navegación verificadas con TalkBack el 25/11) |
-| Eduard Villamil Avellaneda | Sin pendientes de A11Y-13 ni de A11Y-30 |
+| Eduard Villamil Avellaneda | Sin pendientes (A11Y-13, A11Y-30 y el recorrido de verificación de HU01, HU02, HU07 y HU08) |
 
 ### 8.6 Conclusiones de cada responsable
 
