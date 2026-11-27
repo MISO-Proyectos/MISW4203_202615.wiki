@@ -210,7 +210,7 @@ Salen de las dos columnas de la derecha del tablero. Los compromisos no necesita
 | N.º | Aspecto (votos) | Acción | Responsable | Plazo | Cómo sabremos que funcionó |
 |---|---|---|---|---|---|
 | A1 | Documentar a medida que se trabaja (3) | La documentación no se deja para el final: se construye durante la implementación, como parte del cierre de cada issue | Quien implementa cada historia | Sprint 3 | Cada historia del Sprint 3 tiene su diseño y su inventario de pruebas en la wiki cuando se integra su PR |
-| A2 | Entregar el fin de semana (3) | La planeación permite terminar las actividades del entregable a más tardar el sábado; el domingo queda para revisar y publicar | Todos, en la reunión semanal | Cortes del 22 y del 29 de noviembre | Los PR de cada entrega quedan integrados a más tardar el sábado |
+| A2 | Entregar el fin de semana (3) | La planeación permite terminar las actividades del entregable a más tardar el sábado; el domingo queda para revisar y publicar | Todos, en la reunión semanal | Cortes del 22 y del 28 de noviembre | Los PR de cada entrega quedan integrados a más tardar el sábado |
 | A3 | Revisión y calidad de los entregables (2 + 2) | Cada integrante revisa los entregables completos antes de la entrega | Todos | Antes de cada corte | El acta de la semana registra la revisión de cada integrante antes de la entrega |
 | A4 | Revisión y calidad de los entregables (2 + 2) | Todos ejecutan pruebas integrales sobre el entregable final | Todos | Antes del release `v3.0.0` | La regresión completa (API 22 y API 37) y la prueba del APK por cada integrante quedan registradas en la [estrategia de pruebas, sección 13](Estrategia-de-Pruebas-Sprint-3) |
 
