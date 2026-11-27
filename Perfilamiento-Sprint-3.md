@@ -50,22 +50,22 @@ Escenarios PERF-00 a PERF-14 cubriendo desde el arranque, desplazamieinto, naveg
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | HU01 | PERF-01 | D1 | 4.1 % (33 %) | 12.6 % (101 %) | 108.9 MB | 14.7 MB | 40.5 / 14.2 MB | 1 | 4.6 KB | no medido | 3.9 % | 0 | 0 (LeakCanary) |
 | HU01 | PERF-01 | D2 | 3.2 % | 11.5 % | 38.5 MB | 12.2 MB | 12.1 / 8.2 MB | 1 | 4.6 KB | N/A | 2.1 % | 0 | 0 |
-| HU01 | PERF-01 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU01 | PERF-01 | D3 | 14.5 % (29 %) | 49.8 % (100 %) | 64.5 MB | 12.4 MB | 0* / 13.5 MB | 1 | 4.8 KB | 819 ms | 7.3 % | 0 | 0 (LeakCanary) |
 | HU02 | PERF-02 | D1 | 4.1 % (33 %) | 13.6 % (109 %) | 119.3 MB | 14.8 MB | 40.5 / 22.2 MB | 4 | 4.6 KB | no medido | 7.7 % | 0 | 0 (LeakCanary) |
 | HU02 | PERF-02 | D2 | 3.5 % | 12.1 % | 42.1 MB | 13.0 MB | 13.5 / 9.2 MB | 4 | 4.6 KB | N/A | 3.2 % | 0 | 0 |
-| HU02 | PERF-02 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU02 | PERF-02 | D3 | 2.9 % (6 %) | 20.2 % (40 %) | 68.9 MB | 12.4 MB | 0* / 17.2 MB | 4 | 4.8 KB | 614 ms (primer detalle) | 10.0 % | 0 | 0 (LeakCanary) |
 | HU03 | PERF-03 | D1 | 4.2 % (34 %) | 11.7 % (94 %) | 111.2 MB | 15.0 MB | 40.5 / 13.9 MB | 2 | 3.4 KB | no medido | 5.9 % | 0 | 0 (LeakCanary) |
 | HU03 | PERF-03 | D2 | 3.4 % | 11.2 % | 39.8 MB | 12.5 MB | 12.8 / 8.8 MB | 2 | 3.4 KB | N/A | 2.8 % | 0 | 0 |
-| HU03 | PERF-03 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU03 | PERF-03 | D3 | 8.2 % (16 %) | 31.2 % (62 %) | 64.7 MB | 12.3 MB | 0* / 13.1 MB | 2 | 3.5 KB | 743 ms | 8.5 % | 0 | 0 (LeakCanary) |
 | HU04 | PERF-04 | D1 | 4.3 % (35 %) | 12.3 % (98 %) | 118.1 MB | 15.2 MB | 40.5 / 19.9 MB | 4 | 5.8 KB | no medido | 3.2 % | 0 | 0 (LeakCanary) |
 | HU04 | PERF-04 | D2 | 3.6 % | 11.8 % | 43.5 MB | 13.2 MB | 14.1 / 9.8 MB | 4 | 5.8 KB | N/A | 2.5 % | 0 | 0 |
-| HU04 | PERF-04 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU04 | PERF-04 | D3 | 3.7 % (7 %) | 30.9 % (62 %) | 68.4 MB | 12.7 MB | 0* / 15.8 MB | 3 | 4.9 KB | 103 ms (primer detalle) | 12.6 % | 0 | 0 (LeakCanary) |
 | HU05 | PERF-05 | D1 | 4.0 % (32 %) | 12.1 % (97 %) | 108.1 MB | 14.4 MB | 40.5 / 12.8 MB | 1 | 1.5 KB | no medido | 8.3 % | 0 | 0 (LeakCanary) |
 | HU05 | PERF-05 | D2 | 3.1 % | 10.9 % | 38.0 MB | 12.1 MB | 11.8 / 8.0 MB | 1 | 1.5 KB | N/A | 3.0 % | 0 | 0 |
-| HU05 | PERF-05 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU05 | PERF-05 | D3 | 4.8 % (10 %) | 28.2 % (56 %) | 65.7 MB | 13.1 MB | 0* / 13.7 MB | 1 | 1.6 KB | 719 ms | 10.3 % | 0 | 0 (LeakCanary) |
 | HU06 | PERF-06 | D1 | 3.8 % (31 %) | 12.1 % (97 %) | 111.6 MB | 15.0 MB | 40.5 / 14.8 MB | 4 | 2.9 KB | no medido | 6.9 % | 0 | 0 (LeakCanary) |
 | HU06 | PERF-06 | D2 | 3.3 % | 11.4 % | 41.2 MB | 12.8 MB | 12.9 / 9.0 MB | 4 | 2.9 KB | N/A | 2.9 % | 0 | 0 |
-| HU06 | PERF-06 | D3 | fuera del alcance (#162) | | | | | | | | | | |
+| HU06 | PERF-06 | D3 | 3.2 % (6 %) | 27.3 % (55 %) | 65.9 MB | 12.7 MB | 0* / 13.7 MB | 4 | 3.0 KB | 112 ms (primer detalle) | 14.5 % | 0 | 0 (LeakCanary) |
 | HU07 | PERF-07 | D1 | 4.6 % (37 %) | 13.7 % (110 %) | 121.1 MB | 15.4 MB | 40.5 / 16.2 MB | 3 | 10.5 KB | 643 ms | 5.1 % | 0 | 0 (LeakCanary) |
 | HU07 | PERF-07 | D2 | 3.8 % | 12.8 % | 44.2 MB | 13.5 MB | 14.8 / 10.2 MB | 3 | 10.5 KB | 480 ms | 3.5 % | 0 | 0 |
 | HU07 | PERF-07 | D3 | 4.7 % (9 %) | 38.4 % (77 %) | 75.8 MB | 14.0 MB | 0* / 16.9 MB | 3 | 10.8 KB | 692 ms | 61.7 %† | 0 | 0 (LeakCanary) |
@@ -80,6 +80,9 @@ Escenarios PERF-00 a PERF-14 cubriendo desde el arranque, desplazamieinto, naveg
 | HU10 | PERF-10 | D3 | 3.4 % (7 %) | 38.5 % (77 %) | 72.3 MB | 13.2 MB | 0* / 15.8 MB | 10 | 17.9 KB | 605 ms | 75.5 %† | 0 | 0 (LeakCanary) |
 | HU11 | PERF-11 | D1 | 4.3 % (34 %) | 13.1 % (105 %) | 115.2 MB | 15.0 MB | 40.5 / 18.4 MB | 6 | 11.1 KB | 314 ms | 4.4 % | 0 | 0 (LeakCanary) |
 | HU11 | PERF-11 | D2 | 3.7 % | 12.5 % | 43.1 MB | 13.2 MB | 14.0 / 9.7 MB | 6 | 11.1 KB | 260 ms | 2.9 % | 0 | 0 |
+| HU11 | PERF-11 | D3 | 3.8 % (8 %) | 39.8 % (80 %) | 75.2 MB | 13.4 MB | 0* / 16.8 MB | 6 | 12.3 KB | 212 ms | 71.7 %† | 0 | 0 (LeakCanary) |
+
+
 
 ## 6. Análisis y Conclusiones
 
