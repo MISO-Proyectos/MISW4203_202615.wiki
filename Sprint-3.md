@@ -1,6 +1,6 @@
 # Sprint 3 · Iteración 3: MVP completo, calidad y accesibilidad
 
-**Fecha de inicio:** 16 de noviembre de 2026 · **Fecha de cierre:** 29 de noviembre de 2026 (11:59 p. m., hora Colombia)
+**Fecha de inicio:** 16 de noviembre de 2026 · **Fecha de cierre:** 28 de noviembre de 2026 (11:59 p. m., hora Colombia)
 **Historias de usuario del sprint:** HU07 y HU08 (planeadas en el Inception) y HU09, HU10 y HU11 (agregadas en esta planeación)
 **Historias acumuladas al cierre:** 11 (HU01 a HU11). El MVP pedido son 8.
 **Release a entregar:** `v3.0.0` sobre `main`, con el APK en `releases/` y en la sección Releases.
@@ -51,7 +51,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 |---|---|---|---|
 | Sprint 1 | 8 | ≈46 | ≈5,8 |
 | Sprint 2 | 12 | 61 | ≈5,1 |
-| Sprint 3 | Se mide al cierre del sprint (29 nov.) | Se mide al cierre del sprint (29 nov.) | Se mide al cierre del sprint (29 nov.) |
+| Sprint 3 | Se mide al cierre del sprint (28 nov.) | Se mide al cierre del sprint (28 nov.) | Se mide al cierre del sprint (28 nov.) |
 
 La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó de 8 puntos en el Sprint 1 a 12 en el Sprint 2 y las horas por punto bajaron de ≈5,8 a ≈5,1. Con esa velocidad el equipo se comprometió con más puntos que los 13 del Inception. Los puntos de cada historia salen del cuerpo de su issue (#83, #87 y #91); los issues #7 y #8 no traen puntos, así que HU07 y HU08 conservan los del Inception.
 
@@ -173,13 +173,13 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 |---|---|---|
 | Primera (16–22 nov.) | Lunes 16 nov., 18:00 | Reunión de planeación del Sprint 3 ([Acta semana 7](Acta-semana-7)) |
 | Primera (16–22 nov.) | A más tardar el martes 17 nov. | Coevaluación de la iteración 2 |
-| Primera (16–22 nov.) | Martes 17 nov. | Retrospectiva del Sprint 2 (el Acta 7 la programó para el 18) |
+| Primera (16–22 nov.) | Miércoles 18 nov. | Retrospectiva del Sprint 2 |
 | Primera (16–22 nov.) | Viernes 20 nov. | Implementación de HU07 a HU11 terminada en `develop`, con su documentación y sus pruebas |
 | Primera (16–22 nov.) | Sábado 21 y domingo 22 nov. | Revisión de los detalles de accesibilidad |
 | Primera (16–22 nov.) | Domingo 22 nov., 11:59 p. m. | **Primera entrega:** gráfica de velocidad y reflexión del Sprint 2, estrategia de pruebas y diseño arquitectónico del Sprint 3, GitFlow con PR *squash and merge*, código de las iteraciones 1 y 2 más el avance de la semana 7, acta de la semana 7 |
 | Segunda (23–29 nov.) | Lunes 23 nov., 18:00 | Reunión de la semana 8 ([Acta semana 8](Acta-semana-8)): se planean y se reparten las pruebas de reconocimiento |
 | Segunda (23–29 nov.) | Se fija en la reunión del lunes 23 de noviembre | Reconocimiento (Monkey y ripper), regresión con el backend limpio, perfilamiento y release `v3.0.0` |
-| Segunda (23–29 nov.) | Domingo 29 nov., 11:59 p. m. | **Entrega final:** 11 historias en `main`, accesibilidad, reconocimiento, perfilamiento, wiki completa, defectos como issues, release `v3.0.0` con el APK, acta de la semana 8 y coevaluación de la iteración 3 |
+| Segunda (23–29 nov.) | Sábado 28 nov., 11:59 p. m. | **Entrega final:** 11 historias en `main`, accesibilidad, reconocimiento, perfilamiento, wiki completa, defectos como issues, release `v3.0.0` con el APK, acta de la semana 8 y coevaluación de la iteración 3 |
 
 ## 6. Dispositivos
 
@@ -216,7 +216,7 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 | Release de avance `v2.1.0` en `main` | [Release v2.1.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v2.1.0), con los PR [#155](https://github.com/MISO-Proyectos/MISW4203_202615/pull/155) (a `main`) y [#156](https://github.com/MISO-Proyectos/MISW4203_202615/pull/156) (de vuelta a `develop`) | ✅ |
 | Acta de la semana 7 | [Acta semana 7](Acta-semana-7) | ✅ |
 
-### Entrega final (domingo 29 de noviembre)
+### Entrega final (sábado 28 de noviembre)
 
 **Prácticas ágiles**
 
