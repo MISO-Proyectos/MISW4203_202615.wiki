@@ -195,7 +195,7 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | Monkey: tres corridas de 5000 eventos con semillas distintas en D1, D2 y D3 (REC-01 a REC-03); ripper en API 37 y en API 22 (REC-04 y REC-05); cada cierre o ANR queda como issue `bug` | Se planea el lunes 23 de noviembre (18:00) y se ejecuta en la semana 8 |
 | OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
-| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 4 y 0 abiertos: #127 (PR #152), #136 (PR #153), #140 (PR #141) y #143 (PR #144 y #149), todos cerrados | 28 de noviembre |
+| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 10 y 3 abiertos, los tres de severidad Baja: #177 y #178 (API 22, sin PR) y #183 (A11Y-33, PR #184 en revisión). Ninguno de los abiertos es Crítico ni Alto. Los 7 cerrados: #127 (PR #152), #136 (PR #153), #140 (PR #141), #143 (PR #144 y #149), #176 (PR #175), #179 (PR #180) y #181 (PR #182) | 28 de noviembre |
 
 ### 2.2 Duración
 
@@ -384,10 +384,16 @@ Evidencia: captura, video, log o captura del perfilador
 | #136 | Barra superior, todas las vistas (`transversal`) | Accesibilidad (fuente grande, `font_scale` 2.0; A11Y-30) | Media | Cerrado | #153 |
 | #140 | HU11 (también HU08 y HU09: el aviso del detalle, código compartido) | E2E (hallado por CP-HU11-08) | Media (clasificada aquí; el issue no trae severidad) | Cerrado | #141 |
 | #143 | HU11 (también HU08 y HU09) | Accesibilidad (recorrido con TalkBack; A11Y-29) | Media | Cerrado | #144 y #149 |
+| #176 | Código de pruebas (las tres clases de accesibilidad con ATF) | Regresión de la semana 8 (API 22) | Sin dato (el issue no la trae) | Cerrado | #175 |
+| #177 | HU11 (prueba `a11y_hu11_02`) | Regresión de la semana 8 (API 22) | Baja | Abierto | – |
+| #178 | HU07, HU08, HU09 y HU11 | Regresión de la semana 8 (API 22, casos manuales de error de red) | Baja | Abierto | – |
+| #179 | Selección de rol | Accesibilidad (recorrido de la semana 8) | Media | Cerrado | #180 |
+| #181 | Listados, detalles y botones de agregar | Revisión de código al corregir #179 | Sin dato (el issue no la trae) | Cerrado | #182 |
+| #183 | HU08 y HU09 | Accesibilidad (fuente grande; A11Y-33) | Baja | Abierto; corrección en revisión | #184 |
 
 Los hallazgos que cada integrante encontró y corrigió en su propia historia (A11Y-11 a A11Y-20 y la falla de CP-HU11-08) no son defectos. Están en [Accesibilidad](Accesibilidad#4-hallazgos-y-correcciones) y en los PR de cada tarea.
 
-Son 4 issues `bug` del milestone Sprint 3, los 4 cerrados (21/11). La severidad de los de accesibilidad es la de la tabla de defectos de [Accesibilidad](Accesibilidad); la de #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»). Ninguno es de severidad Crítica o Alta.
+Son 10 issues `bug` del Sprint 3: 7 cerrados y 3 abiertos (#177, #178 y #183), los tres de severidad Baja. Ninguno de los abiertos es de severidad Crítica o Alta. #176, #177 y #178 salieron de la regresión de la semana 8 y en GitHub no tienen el milestone Sprint 3. #176 y #181 no traen severidad en el issue. La severidad de los de accesibilidad (#127, #136, #143 y #183) es la de la tabla de defectos de [Accesibilidad](Accesibilidad), cuya [sección 8.4](Accesibilidad#84-defectos) cuenta esos cuatro y menciona aparte #140; la de #140 se asignó con la tabla de arriba («funciona, pero con un problema visible»).
 
 ## 10. Inventario de pruebas
 
@@ -529,7 +535,7 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | F11 – HU11 | CP-HU11-01 a 12 (11 E2E en `AddToCollectionE2ETest` y 1 manual) y las unitarias de `CollectionFormValidatorTest`, `AddToCollectionViewModelTest`, `CollectorRepositoryTest` y `CollectorServiceAdapterTest` | OBJ-01, OBJ-07 |
 | Desempeño | PERF-xx | OBJ-03 |
 | Reconocimiento | REC-01 a REC-05 | OBJ-05 |
-| Accesibilidad | A11Y-01 a A11Y-32 (ver [Accesibilidad](Accesibilidad)); revisión automática con ATF (`revisarAccesibilidad()`) en `AccesibilidadColeccionistasE2ETest` (HU05 y HU11) y `AccesibilidadFavoritosE2ETest` (HU10; 7 casos: 4 con ATF —detalle del artista, formulario vacío, con error y con coleccionista elegido— y 3 directos —A11Y-27, A11Y-28 y A11Y-31—; suprime un solo chequeo de ATF para el botón de guardar, A11Y-32), más `CollectorDetailAccessibilityTest` (A11Y-21 a A11Y-26, HU06) | OBJ-06 |
+| Accesibilidad | A11Y-01 a A11Y-33 (ver [Accesibilidad](Accesibilidad)); revisión automática con ATF (`revisarAccesibilidad()`) en `AccesibilidadColeccionistasE2ETest` (HU05 y HU11) y `AccesibilidadFavoritosE2ETest` (HU10; 7 casos: 4 con ATF —detalle del artista, formulario vacío, con error y con coleccionista elegido— y 3 directos —A11Y-27, A11Y-28 y A11Y-31—; suprime un solo chequeo de ATF para el botón de guardar, A11Y-32), más `CollectorDetailAccessibilityTest` (A11Y-21 a A11Y-26, HU06) | OBJ-06 |
 
 ## 11. Convenciones de Espresso
 
