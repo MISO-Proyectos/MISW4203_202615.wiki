@@ -567,7 +567,7 @@ Regresión de la semana 8 sobre `develop` (`1621ffc`), con el backend recreado a
 
 **Pruebas unitarias:** 286 de 286 pasan (`testDebugUnitTest`, 0 fallos).
 
-**Análisis estático (`lintDebug`, 24 nov.):** 0 errores y 0 advertencias de *Accessibility* en las dos versiones. `v2.0.0` (`26b3e56`) da 35 advertencias y `develop` (`1621ffc`) da 36; la de más es `UnusedResources` (*Performance*): `R.string.cancel` no se usa. [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) registra 34 y 35 porque se corrió en otra máquina; la diferencia es una advertencia de `AndroidGradlePluginVersion`, que depende de la fecha y del entorno.
+**Análisis estático (`lintDebug`, 26 nov.):** 0 errores y 0 advertencias de *Accessibility* en las dos versiones. `v2.0.0` (`26b3e56`) y `develop` (`597cddb`) dan 34 advertencias cada una, medidas en un clon limpio. `R.string.cancel`, que no se usaba, se quitó en el PR [#174](https://github.com/MISO-Proyectos/MISW4203_202615/pull/174). El detalle está en [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3).
 
 | Fecha | Dispositivo | Casos ejecutados | Pasaron | Fallaron | Defectos (issues) |
 |---|---|---|---|---|---|
