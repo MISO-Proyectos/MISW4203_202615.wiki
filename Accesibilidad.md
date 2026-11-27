@@ -129,13 +129,15 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 
 | Criterio | Rol | HU01 | HU02 | HU03 | HU04 | HU05 | HU06 | HU07 | HU08 | HU09 | HU10 | HU11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A11Y-C1 Descripciones | ✅ |  |  |  | ✅ | ✅ | ✅ |  | ✅ | ✅ | ✅ | ✅ |
-| A11Y-C2 Etiquetas de campos | – | – | – | – | – | – | – |  |  |  | ✅ | ✅ |
-| A11Y-C3 Áreas táctiles |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
-| A11Y-C4 Contraste |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
-| A11Y-C5 Texto escalable |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
-| A11Y-C6 Encabezados y orden | ✅ |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
-| A11Y-C7 Estados anunciados |  |  |  |  | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ |
+| A11Y-C1 Descripciones | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C2 Etiquetas de campos | – | – | – | – | – | – | – | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C3 Áreas táctiles | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C4 Contraste | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C5 Texto escalable | Sin dato | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Sin dato | ✅ | ✅ | ✅ |
+| A11Y-C6 Encabezados y orden | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A11Y-C7 Estados anunciados | – | ✅ | Sin dato | Sin dato | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+**Rol, HU01, HU02, HU03, HU07 y HU08.** Se marcan con la evidencia de las secciones 3, 4 y 5 y con ATF (#157). C1, C3 y C4: segunda pasada del Accessibility Scanner sin sugerencias reales (en HU07 solo quedan falsos positivos, como A11Y-04) y, en HU01, HU02, HU03, HU07 y HU08, `AccesibilidadCatalogoE2ETest` sin hallazgos de descripciones, áreas táctiles ni contraste (salvo las supresiones descritas en las secciones 3 y 4). C2 (HU07, HU08 y también HU09): campos unidos a su etiqueta con `labelFor`; ATF solo marca el texto repetido entre etiqueta y campo, que la prueba suprime. C5: fuente 2.0 en HU01 y HU03 (capturas de A11Y-30) y en HU02 (A11Y-13); en HU07, corrección A11Y-05 y segunda pasada del Scanner. C6 y C7: recorrido con TalkBack (sección 5); en HU03, C6 se apoya además en el título marcado como encabezado (A11Y-03). Sin marcar: C5 de Rol, porque no hay prueba con fuente 2.0 registrada de la selección de rol; C5 de HU08, porque no hay prueba con fuente 2.0 registrada y el botón *Guardar* del formulario (`saveTrackButton`) tiene alto fijo de `56dp`; C7 de HU02 y HU03, porque el recorrido con TalkBack no registra sus estados de carga o error. C7 de Rol no aplica: la vista no tiene estados de carga, error ni éxito.
 
 **HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 quedó en ✅ al integrarse #144 y #149 (A11Y-29) y verificarse con TalkBack: el aviso de éxito ahora se lee completo.
 
@@ -202,7 +204,7 @@ Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (to
 
 ### 8.6 Conclusiones de cada responsable
 
-El Accessibility Scanner encontró 22 sugerencias en las 8 vistas que hoy existen en la app, que corresponden a 10 hallazgos distintos. La selección de rol no tiene sugerencias. La mayoría de las sugerencias se repiten en varias vistas porque vienen de la barra superior compartida (`activity_main.xml`): el alto fijo de la fila (A11Y-01) aparece en las 7 vistas con barra, el botón de volver de 40 dp (A11Y-02) en las 4 pantallas secundarias y el título repetido con la navegación inferior (A11Y-03) en los 3 listados. Corregir esos tres puntos en un solo archivo elimina 14 de las 22 sugerencias.
+El Accessibility Scanner encontró 22 sugerencias en las 8 vistas que hoy existen en la app, que corresponden a 10 hallazgos distintos. La selección de rol no tiene sugerencias. La mayoría de las sugerencias se repiten en varias vistas porque vienen de la barra superior compartida (`activity_main.xml`): el alto fijo de la fila (A11Y-01) aparece en las 7 vistas con barra, el botón de volver de 40 dp (A11Y-02) en las 4 pantallas secundarias y el título repetido con la navegación inferior (A11Y-03) en los 3 listados. Corregir esos tres puntos en un solo archivo elimina 14 de las 22 sugerencias. [Cifra de la primera revisión; el resumen de la sección 8.1 recoge las 29 sugerencias de las revisiones posteriores.]
 
 La vista con más hallazgos es Crear álbum (HU07), que es la única con formulario: contraste y alto fijo del botón *Guardar álbum*, íconos de desplegable con la misma descripción y mensajes de error que no dicen a qué campo pertenecen. Las demás vistas solo tienen hallazgos de texto escalable en los avatares de coleccionistas y de contadores sin contexto.
 
