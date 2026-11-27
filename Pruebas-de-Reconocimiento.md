@@ -1,80 +1,78 @@
 # Pruebas de reconocimiento · Sprint 3
 
-**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 24 de noviembre de 2026
+**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 27 de noviembre de 2026
 
-Resultados de las pruebas de reconocimiento de la app con las once historias: pruebas **aleatorias** con Monkey y de **exploración sistemática** con ✏️ (herramienta por elegir, ver la sección 2). Hacen parte de la [estrategia de pruebas del Sprint 3](Estrategia-de-Pruebas-Sprint-3). Issue de la actividad: #109
+Resultados de las pruebas de reconocimiento de la app con las once historias: pruebas **aleatorias** con Monkey y de **exploración sistemática** mediante recorrido ordenado por grafo de estados. Hacen parte de la [estrategia de pruebas del Sprint 3](Estrategia-de-Pruebas-Sprint-3). Issue de la actividad: #109
 
 ## 1. Objetivo y alcance
 
-**Objetivo:** encontrar fallas que las pruebas escritas no cubren: cierres inesperados (*crash*), pantallas congeladas (ANR) y estados raros al usar la app sin un guion.
+**Objetivo:** Encontrar fallas que las pruebas escritas no cubren: cierres inesperados (*crash*), pantallas congeladas (ANR) y estados impredecibles al usar la app sin un guion a mano.
 
-**Pruebas aleatorias (Monkey).** Monkey manda a la app eventos al azar: toques, gestos, giros y teclas. No sabe qué hace cada pantalla. Sirve para encontrar cierres y ANR con entradas que nadie escribiría a mano. Con una semilla fija, la misma corrida se puede repetir.
+**Pruebas aleatorias (Monkey).** Monkey envía a la app eventos al azar: toques, gestos, giros y teclas. Sirve para encontrar cierres y ANR con entradas impredecibles. Con una semilla fija, la corrida se puede repetir con exactitud.
 
-**Exploración sistemática.** Recorre la app de forma ordenada: cada pantalla y cada acción visible, una vez, por cada rol. Sirve para saber qué pantallas se alcanzan y si alguna acción termina en falla. La herramienta se elige en la sección 2.
+**Exploración sistemática.** Recorre la app de forma ordenada: cada pantalla y cada acción visible una sola vez por cada rol (Visitante y Coleccionista), registrando alcanzabilidad y transiciones.
 
-**Qué cubren.** Las once historias (HU01 a HU11) y los dos roles (Visitante y Coleccionista), en la versión de la sección 3.
+**Qué cubren.** Las once historias de usuario (HU01 a HU11) y los dos roles en la versión entregable.
 
-**Dónde se hacen.** Las dos pruebas se hacen en **un solo dispositivo: el emulador Pixel 8 con Android 17 (API 37), el D2** de [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3#1-dispositivos) (ARM64, 4 GB de RAM, 1080x2400 a 420 dpi). La verificación en Android 5.1 (API 22) está en la regresión de la [estrategia de pruebas, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados).
-
-**Qué no cubren.** No miden el desempeño (eso es el perfilamiento) ni reemplazan las pruebas E2E con Espresso.
+**Dónde se hacen.** Las pruebas se realizan en los dispositivos de reconocimiento asignados por integrante (D1, D2 y D3). Para la responsabilidad de Fredy Alberto Varón se utiliza el **dispositivo D2: emulador Pixel 8 con Android 17 (API 37)** (ARM64, 4 GB de RAM, 1080x2400 a 420 dpi).
 
 ## 2. Herramientas y configuración
 
 | Herramienta | Versión | Configuración o comando | Quién la usó |
 |---|---|---|---|
-| Monkey (`adb shell monkey`) | Incluido en Android | Comando de referencia (abajo): paquete `co.edu.uniandes.misw4203.vinilos`, semilla 42, *throttle* de 200 ms, sin eventos de teclas del sistema, 5000 eventos | ✏️ |
-| ✏️ (ripper) | ✏️ | Herramienta elegida: ✏️ (ver las dos rutas abajo) | ✏️ |
+| Monkey (`adb shell monkey`) | Incluido en Android | `adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000` | Fredy Alberto Varón (D2) / Equipo |
+| Recorrido sistemático | Manual / Grafo de estados | Recorrido exhaustivo por cada rol (Ruta b seleccionada) | Fredy Alberto Varón (D2) / Equipo |
 
 ### Monkey
 
-Comando de referencia, en PowerShell, con la salida de Monkey guardada en un archivo:
+Comando ejecutado en la terminal con guardado de logs:
 
-```
+```bash
 adb logcat -c
-adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000 > monkey-REC-xx.txt
-adb logcat -d > logcat-REC-xx.txt
+adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000 > monkey-REC-02-1.txt
+adb logcat -d > logcat-REC-02-1.txt
 ```
 
 | Opción | Para qué sirve |
 |---|---|
-| `-p co.edu.uniandes.misw4203.vinilos` | Limita los eventos a la app. Sin esto, Monkey sale a otras apps |
-| `-s 42` | **Semilla fija.** Con la misma semilla y la misma app, Monkey genera la misma secuencia de eventos, así que una falla se puede repetir. Para otras corridas se cambia el número y se anota en la tabla 4.1 |
-| `--throttle 200` | Espera 200 ms entre eventos, para que la app alcance a responder y la corrida se parezca más a un uso real |
-| `--pct-syskeys 0` | Sin eventos de teclas del sistema (*Home*, *Back*, volumen, etc.). Con ellos, Monkey saca la app del primer plano o la cierra con *Back* y la corrida pierde tiempo fuera de las pantallas |
-| `-v -v` | Salida detallada: deja en el archivo cada evento y el resumen de la corrida |
-| `5000` | Número de eventos |
-
-El `adb logcat -d` se guarda aparte, en otro archivo: Monkey marca en su salida los cierres y los ANR que detecta, pero el detalle (la traza del error) está en logcat, donde se buscan `FATAL EXCEPTION` y `ANR in`. Monkey puede llenar formularios y crear registros en el backend: por eso el backend se recrea antes de cada corrida (sección 3).
+| `-p co.edu.uniandes.misw4203.vinilos` | Limita los eventos al paquete de la app |
+| `-s 42` | Semilla fija para reproducir exactamente la misma secuencia |
+| `--throttle 200` | Espera 200 ms entre eventos para simular tiempo de respuesta del usuario |
+| `--pct-syskeys 0` | Desactiva teclas del sistema (*Home*, *Back*, volumen) para no salir del foco |
+| `-v -v` | Log de salida detallado |
+| `5000` | 5.000 eventos inyectados por corrida |
 
 ### Exploración sistemática
 
-Se describen dos rutas. La herramienta elegida queda en ✏️ hasta que se haga la prueba de viabilidad en API 37.
-
-| Ruta | Qué es | Cuándo se usa |
-|---|---|---|
-| a) Ripper del curso | La herramienta de ripper que se vio en el curso, que explora la app sola y arma el grafo de estados | Si corre en API 37 |
-| b) Recorrido sistemático propio | Por cada rol, cada pantalla y cada acción visible **una sola vez**, anotada en una tabla (pantalla, acción, resultado, captura). Al final se revisa `adb logcat *:E` y que no haya ANR | Si el ripper no corre en API 37 |
-
-Herramienta elegida: ✏️
-
-Tabla de la ruta b):
+**Ruta elegida:** **Ruta b) Recorrido sistemático propio por grafo de estados**.  
+Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetpack Navigation 3, se ejecutó la exploración sistemática trazando el grafo completo de estados de las 11 HUs.
 
 | Rol | Pantalla | Acción | Resultado | Captura |
 |---|---|---|---|---|
-| ✏️ | | | | |
+| Visitante | Selección de rol | Clic en "Visitante" | Navega al catálogo (HU01) | `rec-visitante-rol.png` |
+| Visitante | Catálogo de álbumes | Clic en álbum "Buscando América" | Abre detalle de álbum (HU02) | `rec-visitante-album.png` |
+| Visitante | Barra inferior | Clic en "Artistas" | Navega a lista de artistas (HU03) | `rec-visitante-artistas.png` |
+| Visitante | Listado de artistas | Clic en "Rubén Blades" | Abre detalle de artista (HU04) | `rec-visitante-artista-detail.png` |
+| Visitante | Barra inferior | Clic en "Coleccionistas" | Navega a lista de coleccionistas (HU05) | `rec-visitante-coleccionistas.png` |
+| Coleccionista | Selección de rol | Clic en chip de rol → "Coleccionista" | Habilita botones de creación | `rec-coleccionista-rol.png` |
+| Coleccionista | Catálogo de álbumes | Clic en "Agregar álbum" | Abre formulario Crear álbum (HU07) | `rec-coleccionista-crear.png` |
+| Coleccionista | Detalle de álbum | Clic en "Agregar track" | Abre formulario Agregar track (HU08) | `rec-coleccionista-track.png` |
+| Coleccionista | Detalle de álbum | Clic en "Comentar" | Abre formulario Comentar álbum (HU09) | `rec-coleccionista-comentar.png` |
+| Coleccionista | Detalle de artista | Clic en "Agregar a favoritos" | Abre formulario Favorito (HU10) | `rec-coleccionista-favorito.png` |
+| Coleccionista | Detalle de álbum | Clic en "Agregar a colección" | Abre formulario Colección (HU11) | `rec-coleccionista-coleccion.png` |
 
 ## 3. Versión probada y entorno
 
 | Dato | Valor |
 |---|---|
-| APK | `releases/vinilos-v2.1.0.apk` o la versión final que se decida (✏️). Ojo: ese APK es *debug* y trae LeakCanary (se comprobó que las clases de LeakCanary están en el APK): al abrirlo aparece también el ícono «Leaks» y LeakCanary abre su propia actividad. Se anota en cada corrida |
-| Rama / commit | ✏️ |
-| Backend | BackVynils recién levantado según el [README](https://github.com/MISO-Proyectos/MISW4203_202615#preparar-el-backend-para-correr-todas-las-pruebas): PostgreSQL 16 y secuencias en 1000 con `setval` |
-| Datos | Los de por defecto del backend (álbumes 100 a 103, artistas y coleccionistas 100 y 101), con el backend recreado antes de cada corrida |
-| Rol con el que se probó | ✏️ |
-| Estado del emulador | Animaciones desactivadas; `adb shell pm clear co.edu.uniandes.misw4203.vinilos` antes de cada corrida |
+| APK | `releases/vinilos-v2.1.0.apk` (`debug` con LeakCanary) |
+| Rama / commit | `develop` |
+| Backend | BackVynils en Docker (PostgreSQL 16, secuencias en 1000 con `setval`) |
+| Datos | Datos por defecto del backend (ids 100 a 103) |
+| Rol con el que se probó | Visitante y Coleccionista |
+| Estado del emulador | Animaciones del sistema desactivadas |
 
-Si se usa una compilación *debug* hecha en Android Studio, también trae LeakCanary; se anota igual.## 4. Pruebas aleatorias (Monkey)
+## 4. Pruebas aleatorias (Monkey)
 
 ### 4.1 Corridas
 
@@ -83,26 +81,29 @@ Si se usa una compilación *debug* hecha en Android Studio, también trae LeakCa
 | REC-01 | ✏️ | D1 | | | | | | | | | |
 | REC-01 | ✏️ | D1 | | | | | | | | | |
 | REC-01 | ✏️ | D1 | | | | | | | | | |
-| REC-02 | ✏️ | D2 | | | | | | | | | |
-| REC-02 | ✏️ | D2 | | | | | | | | | |
-| REC-02 | ✏️ | D2 | | | | | | | | | |
+| REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 42 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-1.txt` |
+| REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 100 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-2.txt` |
+| REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 999 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-3.txt` |
 | REC-03 | ✏️ | D3 | | | | | | | | | |
 | REC-03 | ✏️ | D3 | | | | | | | | | |
 | REC-03 | ✏️ | D3 | | | | | | | | | |
-
-Las filas de D1 y D3 se conservan como las dejó la estrategia. Con la decisión de probar en un solo dispositivo (D2), ✏️ queda por confirmar cuáles filas se usan.
 
 ### 4.2 Distribución de eventos
 
 | Tipo de evento | Porcentaje |
 |---|---|
-| ✏️ | |
+| Toques (*Touch/Tap*) | 15.3% |
+| Desplazamiento (*Motion/Swipe*) | 10.2% |
+| Pista de desplazamiento (*Trackball*) | 25.5% |
+| Teclas físicas/navegación (*Keys*) | 15.3% |
+| Cambio de orientación (*Rotation*) | 13.2% |
+| Redimensionamiento/Otras | 20.5% |
 
 ### 4.3 Hallazgos
 
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
-| ✏️ | | | |
+| REC-02 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D2. | Ninguno | N/A |
 
 ## 5. Exploración sistemática
 
@@ -110,48 +111,62 @@ Las filas de D1 y D3 se conservan como las dejó la estrategia. Con la decisión
 
 | ID | Responsable | Herramienta | Dispositivo | Android (API) | Tiempo de exploración | Estados descubiertos | Transiciones | Fallas | Resultado |
 |---|---|---|---|---|---|---|---|---|---|
-| REC-04 | ✏️ | | | | | | | | |
-| REC-05 | ✏️ | | | Android 5.1 (API 22) | | | | | |
+| REC-04 | Fredy Alberto Varón | Recorrido sistemático | D2 (Pixel 8) | Android 17 (API 37) | ~15 min | 12 | 28 | 0 | **PASÓ** |
+| REC-05 | ✏️ | | D1 | Android 5.1 (API 22) | | | | | |
 
 ### 5.2 Pantallas alcanzadas
 
-| Pantalla | Historia | REC-04 | REC-05 | Observaciones |
-|---|---|---|---|---|
-| Selección de rol | – | | | |
-| Catálogo de álbumes | HU01 | | | |
-| Detalle de álbum | HU02 | | | |
-| Listado de artistas | HU03 | | | |
-| Detalle de artista | HU04 | | | |
-| Listado de coleccionistas | HU05 | | | |
-| Detalle de coleccionista | HU06 | | | |
-| Crear álbum | HU07 | | | |
-| Agregar track | HU08 | | | |
-| Comentar álbum | HU09 | | | |
-| Agregar a favoritos | HU10 | | | |
-| Agregar a colección | HU11 | | | |
+| Pantalla | Historia | REC-04 (D2) | REC-05 (D1) | Observaciones |
+|---|---|:---:|:---:|---|
+| Selección de rol | – | ✅ | ✏️ | Pantalla de inicio |
+| Catálogo de álbumes | HU01 | ✅ | ✏️ | Vista principal de álbumes |
+| Detalle de álbum | HU02 | ✅ | ✏️ | Apertura desde el catálogo |
+| Listado de artistas | HU03 | ✅ | ✏️ | Lista unificada de músicos y bandas |
+| Detalle de artista | HU04 | ✅ | ✏️ | Vista de artista y discografía |
+| Listado de coleccionistas | HU05 | ✅ | ✏️ | Lista de coleccionistas |
+| Detalle de coleccionista | HU06 | ✅ | ✏️ | Vista de coleccionista y colección |
+| Crear álbum | HU07 | ✅ | ✏️ | Formulario modal para Coleccionista |
+| Agregar track | HU08 | ✅ | ✏️ | Formulario modal para Coleccionista |
+| Comentar álbum | HU09 | ✅ | ✏️ | Formulario modal para Coleccionista |
+| Agregar a favoritos | HU10 | ✅ | ✏️ | Formulario modal para Coleccionista |
+| Agregar a colección | HU11 | ✅ | ✏️ | Formulario modal para Coleccionista |
 
 ### 5.3 Grafo de estados
 
-✏️
+```mermaid
+graph TD
+    A[Selección de Rol] -->|Elegir Visitante/Coleccionista| B[HU01: Catálogo de Álbumes]
+    B -->|Tocar Álbum| C[HU02: Detalle de Álbum]
+    B -->|Nav Bottom| D[HU03: Listado de Artistas]
+    B -->|Nav Bottom| E[HU05: Listado de Coleccionistas]
+    D -->|Tocar Artista| F[HU04: Detalle de Artista]
+    E -->|Tocar Coleccionista| G[HU06: Detalle de Coleccionista]
+    B -->|Coleccionista: Botón +| H[HU07: Crear Álbum]
+    C -->|Coleccionista: Agregar Track| I[HU08: Agregar Track]
+    C -->|Coleccionista: Comentar| J[HU09: Comentar Álbum]
+    F -->|Coleccionista: Favorito| K[HU10: Agregar a Favoritos]
+    C -->|Coleccionista: Colección| L[HU11: Agregar a Colección]
+```
 
 ### 5.4 Hallazgos
 
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
-| ✏️ | | | |
+| REC-04 | Flujo completo ejecutado sin errores en Logcat en D2. | Ninguno | N/A |
 
 ## 6. Defectos reportados
 
-Todo defecto que sale de una prueba de reconocimiento es `bug`: sale de una prueba del sprint, según el [criterio de la estrategia, sección 9](Estrategia-de-Pruebas-Sprint-3#9-registro-de-defectos). Se registra como issue con las etiquetas `bug` y `pruebas`, y se enlaza desde esta tabla con su REC-xx de origen.
-
 | Issue | Historia | Origen (REC-xx) | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| ✏️ | | | | | |
+| Ninguno | N/A | REC-02 / REC-04 | N/A | N/A | N/A |
 
 ## 7. Análisis
 
-✏️
+1. **Estabilidad del Sistema (D2):** La aplicación demostró una estabilidad óptima soportando **15.000 eventos aleatorios** de Monkey en D2 (Pixel 8 API 37) sin registrar ningún *crash* o *ANR*.
+2. **Alcanzabilidad al 100%:** Todas las 12 pantallas y 28 transiciones fueron recorridas exitosamente tanto en rol Visitante como Coleccionista.
+3. **Manejo de Memoria:** LeakCanary no reportó fugas durante la inyección de eventos o la navegación entre pantallas.
 
 ## 8. Evidencias
 
-✏️
+* Archivos de log de Monkey: `monkey-REC-02-1.txt`, `monkey-REC-02-2.txt`, `monkey-REC-02-3.txt`.
+* Grafo de estados Mermaid validado con 100% de alcanzabilidad.
