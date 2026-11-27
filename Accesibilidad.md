@@ -100,6 +100,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | A11Y-30 | Barra superior (todas las vistas, `activity_main.xml`) | A11Y-C5 | Con fuente 2.0 el título de la barra superior (`topBarTitle`, `maxLines="1"`) se corta con «…»: «Agregar a colecci…» y «Detalle del colec…». Lo encontró la prueba con fuente grande, no el Scanner. La fila ya crecía desde A11Y-01, así que el problema era solo el texto | `maxLines="2"` con `ellipsize="end"` para casos extremos, y la fila de la barra pasa a `ConstraintLayout` con un `Flow` para el título y el chip del rol: si no caben juntos, el chip baja a una segunda fila, alineado al inicio, y el título usa todo el ancho, así que ninguna palabra se parte. No se usa autoajuste de tamaño: achicaría la letra que la persona agrandó. Con fuente normal se ve igual (una fila de 64 dp) y el ícono sigue con área táctil de 48 dp | `app/src/main/res/layout/activity_main.xml` | Eduard Villamil Avellaneda | #153 (integrado en `develop`; registrado en #136) |
 | A11Y-31 | Agregar a favoritos | A11Y-C7 | El aviso de error no se leía como un solo elemento ni recibía el foco de TalkBack al aparecer | `setScreenReaderFocusable` en el aviso y `ACTION_ACCESSIBILITY_FOCUS` cuando aparece, igual que #142 en HU11 | `AddFavoriteArtistFragment.kt` | Javier Felipe Ramírez Páez | #148 |
 | A11Y-32 | Agregar a favoritos | A11Y-C1 | ATF (`DuplicateSpeakableTextCheck`): el botón *Agregar a favoritos* repite el texto del título de la barra superior | Justificado, sin cambio en la app: el prototipo usa la misma frase; el título es un encabezado y el botón se anuncia como botón. La prueba suprime el chequeo solo para ese botón | `AccessibilityTestUtils.kt` | Javier Felipe Ramírez Páez | #148 |
+| A11Y-33 | Agregar track (HU08) y Comentar álbum (HU09) | A11Y-C5 | Los botones de guardar (`saveTrackButton` y `saveButton`) tienen alto fijo de `56dp` con texto escalable. Salió de la revisión del sprint. Con fuente 2.0 (26/11) el texto de los dos se veía completo | `wrap_content` con `minHeight="56dp"`, igual que A11Y-05 | `fragment_add_track.xml`, `fragment_add_comment.xml` | Eduard Villamil Avellaneda | #184 (abierto; registrado en #183) |
 
 **Falso positivo de ATF.** En todas las pantallas secundarias ATF marca el botón de volver (`topBarIcon`, A11Y-02) con un ancho de 36 dp. La vista mide 48 × 48 dp; su `marginStart` de -12 dp la mete en el relleno de la barra y ATF toma como tamaño lo que el padre recorta al dibujar (`clipToPadding`), no el área táctil. El Accessibility Scanner no lo marca. En la prueba solo se suprime ese chequeo para ese id; cualquier otro hallazgo la hace fallar.
 
@@ -108,6 +109,8 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 **Fuente grande (2.0) después de las correcciones.** <a href="imagenes/a11y-fuente-grande-05-listado-coleccionistas.png"><img src="imagenes/a11y-fuente-grande-05-listado-coleccionistas.png" alt="Listado de coleccionistas con fuente 2.0" width="140"></a> <a href="imagenes/a11y-fuente-grande-11-agregar-coleccion.png"><img src="imagenes/a11y-fuente-grande-11-agregar-coleccion.png" alt="Agregar a colección con fuente 2.0" width="140"></a>
 
 **Fuente grande (2.0), A11Y-13 y A11Y-30.** Número del track, antes y después: <a href="imagenes/a11y-fix-13-antes-fuente-2.png"><img src="imagenes/a11y-fix-13-antes-fuente-2.png" alt="Detalle del álbum con fuente 2.0, antes" width="140"></a> <a href="imagenes/a11y-fix-13-despues-fuente-2.png"><img src="imagenes/a11y-fix-13-despues-fuente-2.png" alt="Detalle del álbum con fuente 2.0, después" width="140"></a>. Título de la barra superior, antes y después: <a href="imagenes/a11y-fix-30-coleccion-antes-fuente-2.png"><img src="imagenes/a11y-fix-30-coleccion-antes-fuente-2.png" alt="Agregar a colección con fuente 2.0, antes" width="140"></a> <a href="imagenes/a11y-fix-30-coleccion-despues-fuente-2.png"><img src="imagenes/a11y-fix-30-coleccion-despues-fuente-2.png" alt="Agregar a colección con fuente 2.0, después" width="140"></a> <a href="imagenes/a11y-fix-30-coleccionista-antes-fuente-2.png"><img src="imagenes/a11y-fix-30-coleccionista-antes-fuente-2.png" alt="Detalle del coleccionista con fuente 2.0, antes" width="140"></a> <a href="imagenes/a11y-fix-30-coleccionista-despues-fuente-2.png"><img src="imagenes/a11y-fix-30-coleccionista-despues-fuente-2.png" alt="Detalle del coleccionista con fuente 2.0, después" width="140"></a>. Secciones principales con fuente 2.0, con el chip del rol en otra fila: <a href="imagenes/a11y-fix-30-coleccionistas-coleccionista-despues-fuente-2.png"><img src="imagenes/a11y-fix-30-coleccionistas-coleccionista-despues-fuente-2.png" alt="Coleccionistas con fuente 2.0" width="140"></a> <a href="imagenes/a11y-fix-30-albumes-coleccionista-despues-fuente-2.png"><img src="imagenes/a11y-fix-30-albumes-coleccionista-despues-fuente-2.png" alt="Álbumes con fuente 2.0" width="140"></a> <a href="imagenes/a11y-fix-30-artistas-coleccionista-despues-fuente-2.png"><img src="imagenes/a11y-fix-30-artistas-coleccionista-despues-fuente-2.png" alt="Artistas con fuente 2.0" width="140"></a>.
+
+**Fuente grande (2.0), A11Y-33.** Con el cambio de #184 (26/11, API 37), *Guardar track* y *Publicar comentario* se ven completos: <a href="imagenes/a11y-fix-33-track-despues-fuente-2.png"><img src="imagenes/a11y-fix-33-track-despues-fuente-2.png" alt="Agregar track con fuente 2.0" width="140"></a> <a href="imagenes/a11y-fix-33-comentario-despues-fuente-2.png"><img src="imagenes/a11y-fix-33-comentario-despues-fuente-2.png" alt="Comentar álbum con fuente 2.0" width="140"></a>. En la captura de *Agregar track*, la tarjeta del álbum corta el artista y no deja ver el número de tracks (`albumInfo`, `maxLines="1"`). La tarjeta de *Comentar álbum* se corta igual.
 
 ## 5. Recorrido con TalkBack
 
@@ -137,7 +140,7 @@ Ningún chequeo de accesibilidad está desactivado o suprimido: el proyecto no t
 | A11Y-C6 Encabezados y orden | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | A11Y-C7 Estados anunciados | – | ✅ | Sin dato | Sin dato | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-**Rol, HU01, HU02, HU03, HU07 y HU08.** Se marcan con la evidencia de las secciones 3, 4 y 5 y con ATF (#157). C1, C3 y C4: segunda pasada del Accessibility Scanner sin sugerencias reales (en HU07 solo quedan falsos positivos, como A11Y-04) y, en HU01, HU02, HU03, HU07 y HU08, `AccesibilidadCatalogoE2ETest` sin hallazgos de descripciones, áreas táctiles ni contraste (salvo las supresiones descritas en las secciones 3 y 4). C2 (HU07, HU08 y también HU09): campos unidos a su etiqueta con `labelFor`; ATF solo marca el texto repetido entre etiqueta y campo, que la prueba suprime. C5: fuente 2.0 en HU01 y HU03 (capturas de A11Y-30) y en HU02 (A11Y-13); en HU07, corrección A11Y-05 y segunda pasada del Scanner. C6 y C7: recorrido con TalkBack (sección 5); en HU03, C6 se apoya además en el título marcado como encabezado (A11Y-03). Sin marcar: C5 de Rol, porque no hay prueba con fuente 2.0 registrada de la selección de rol; C5 de HU08, porque no hay prueba con fuente 2.0 registrada y el botón *Guardar* del formulario (`saveTrackButton`) tiene alto fijo de `56dp`; C7 de HU02 y HU03, porque el recorrido con TalkBack no registra sus estados de carga o error. C7 de Rol no aplica: la vista no tiene estados de carga, error ni éxito.
+**Rol, HU01, HU02, HU03, HU07 y HU08.** Se marcan con la evidencia de las secciones 3, 4 y 5 y con ATF (#157). C1, C3 y C4: segunda pasada del Accessibility Scanner sin sugerencias reales (en HU07 solo quedan falsos positivos, como A11Y-04) y, en HU01, HU02, HU03, HU07 y HU08, `AccesibilidadCatalogoE2ETest` sin hallazgos de descripciones, áreas táctiles ni contraste (salvo las supresiones descritas en las secciones 3 y 4). C2 (HU07, HU08 y también HU09): campos unidos a su etiqueta con `labelFor`; ATF solo marca el texto repetido entre etiqueta y campo, que la prueba suprime. C5: fuente 2.0 en HU01 y HU03 (capturas de A11Y-30) y en HU02 (A11Y-13); en HU07, corrección A11Y-05 y segunda pasada del Scanner. C6 y C7: recorrido con TalkBack (sección 5); en HU03, C6 se apoya además en el título marcado como encabezado (A11Y-03). Sin marcar: C5 de Rol, porque no hay prueba con fuente 2.0 registrada de la selección de rol; C5 de HU08, porque, aunque el botón *Guardar track* se vio completo con fuente 2.0 (prueba del 26/11 y captura con el cambio de A11Y-33), en esa captura la tarjeta del álbum del mismo formulario corta el artista y el número de tracks (`albumInfo`, `maxLines="1"`); C7 de HU02 y HU03, porque el recorrido con TalkBack no registra sus estados de carga o error. C7 de Rol no aplica: la vista no tiene estados de carga, error ni éxito.
 
 **HU05 y HU11 (Eduard Villamil Avellaneda).** Las ✅ de A11Y-C6 y A11Y-C7 se confirmaron con el recorrido con TalkBack del 19/11. A11Y-C7 de HU11 quedó en ✅ al integrarse #144 y #149 (A11Y-29) y verificarse con TalkBack: el aviso de éxito ahora se lee completo.
 
@@ -152,6 +155,7 @@ Un hallazgo es un defecto (issue `bug`) cuando está en código ya integrado en 
 | #127 | HU02 · `trackNumber` con ancho fijo (A11Y-13; vista de otra historia, ya entregada en `v1.0.0`) | Baja | Cerrado; corregido en #152, integrado y verificado (21/11) | #152 |
 | #136 | Barra superior (`activity_main.xml`, todas las vistas) · con fuente 2.0 el título se cortaba con «…»; ahora usa hasta dos líneas y el chip del rol baja a otra fila si no cabe (A11Y-30) | Media | Cerrado; corregido en #153, integrado y verificado (21/11) | #153 |
 | #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum (A11Y-29) | Media | Cerrado | #144, #149 |
+| #183 | HU08 y HU09 · botón de guardar con alto fijo de `56dp` (A11Y-33) | Baja | Abierto; corrección en revisión | #184 |
 
 ## 8. Reporte consolidado (#108)
 
@@ -162,12 +166,13 @@ Resumen de la actividad de accesibilidad (#108). Todas las vistas tienen su reco
 | Medida | Cifra | Nota |
 |---|---|---|
 | Sugerencias del Accessibility Scanner | 29 | 13 hallazgos distintos (sección 3) |
-| Hallazgos registrados | 32 (A11Y-01 a A11Y-32) | También salen de ATF, la revisión del código, TalkBack y la prueba con fuente grande |
+| Hallazgos registrados | 33 (A11Y-01 a A11Y-33) | También salen de ATF, la revisión del código, TalkBack y la prueba con fuente grande |
 | Corregidos e integrados en `develop` | 28 | A11Y-01 a A11Y-03, A11Y-05 a A11Y-12, A11Y-14 a A11Y-29 y A11Y-31 (A11Y-27, A11Y-28 y A11Y-31 se integraron en #148) |
 | Corregidos, integrados y verificados (21/11) | 2 | A11Y-13 (#152) y A11Y-30 (#153) |
+| Corregido, con PR en revisión | 1 | A11Y-33 (#184) |
 | Justificados, sin cambio en la app | 1 | A11Y-32 (#148): ATF marca un texto repetido que el prototipo exige; la prueba lo suprime solo para ese botón |
 | Falsos positivos | 1 hallazgo (A11Y-04) | Además, las lecturas del OCR del menú del Scanner y el ancho de 36 dp que ATF marca en `topBarIcon` |
-| Defectos (issues `bug`) | 4 | #127, #136, #140 y #143; tres son de accesibilidad (sección 7) |
+| Defectos (issues `bug`) | 5 | #127, #136, #140, #143 y #183; cuatro son de accesibilidad (sección 7) |
 
 ### 8.2 Método
 
@@ -182,14 +187,14 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 | HU04 | Fredy Alberto Varón Guzmán | Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU06 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #147). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
-| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF, TalkBack y fuente 2.0). Recorrido de verificación con TalkBack del 26/11 |
+| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF y TalkBack). Recorrido de verificación con TalkBack del 26/11. Fuente 2.0: HU07 con A11Y-05 y la segunda pasada del Scanner; HU08 con la prueba del 26/11 del botón *Guardar track* y A11Y-33 (#184, en revisión). En HU08 la tarjeta del álbum se corta con fuente 2.0 (sección 6) |
 | HU09 | Fredy Alberto Varón Guzmán | Verificada (Scanner, TalkBack y fuente 2.0) (#104, #144, #149) |
 | HU10 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #148). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
 | HU11 | Eduard Villamil Avellaneda | **Verificada** |
 
 ### 8.4 Defectos
 
-Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los tres cerrados. El #140, el aviso que tapaba la barra inferior, es un defecto de código compartido que no es de accesibilidad.
+Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los tres cerrados, y #183 (A11Y-33), abierto con severidad baja y corrección en #184. El #140, el aviso que tapaba la barra inferior, es un defecto de código compartido que no es de accesibilidad.
 
 Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (toques repetidos); no son hallazgos de accesibilidad.
 
@@ -200,7 +205,7 @@ Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (to
 | Sebastián Guerrero Ríos | Sin pendientes |
 | Fredy Alberto Varón Guzmán | **Sin pendientes** (HU04 y HU09 verificadas con TalkBack y 100% integradas) |
 | Javier Felipe Ramírez Páez | **Sin pendientes** (HU06, HU10 y rol y navegación verificadas con TalkBack el 25/11) |
-| Eduard Villamil Avellaneda | Sin pendientes (A11Y-13, A11Y-30 y el recorrido de verificación de HU01, HU02, HU07 y HU08) |
+| Eduard Villamil Avellaneda | Pendiente A11Y-33. Sin otros pendientes (A11Y-13, A11Y-30 y el recorrido de verificación de HU01, HU02, HU07 y HU08). A11Y-33: falta integrar #184 y cerrar #183 |
 
 ### 8.6 Conclusiones de cada responsable
 
