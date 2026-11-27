@@ -172,7 +172,7 @@ Resumen de la actividad de accesibilidad (#108). Todas las vistas tienen su reco
 | Corregido, con PR en revisión | 1 | A11Y-33 (#184) |
 | Justificados, sin cambio en la app | 1 | A11Y-32 (#148): ATF marca un texto repetido que el prototipo exige; la prueba lo suprime solo para ese botón |
 | Falsos positivos | 1 hallazgo (A11Y-04) | Además, las lecturas del OCR del menú del Scanner y el ancho de 36 dp que ATF marca en `topBarIcon` |
-| Defectos (issues `bug`) | 5 | #127, #136, #140, #143 y #183; cuatro son de accesibilidad (sección 7) |
+| Defectos de accesibilidad (issues `bug`) | 4 | #127, #136, #143 y #183 (sección 7). El total de defectos del sprint está en [Estrategia, sección 9](Estrategia-de-Pruebas-Sprint-3#9-registro-de-defectos) |
 
 ### 8.2 Método
 
