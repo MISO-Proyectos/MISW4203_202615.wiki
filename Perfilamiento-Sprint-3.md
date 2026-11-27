@@ -86,6 +86,24 @@ Escenarios PERF-00 a PERF-14 cubriendo desde el arranque, desplazamieinto, naveg
 
 ## 6. Análisis y Conclusiones
 
-* **Rendimiento en D2:** El dispositivo D2 (Pixel 8 API 37) mantiene un rendimiento altamente fluido con un porcentaje promedio de cuadros lentos inferior al 3.5% en todos los escenarios.
-* **Estabilidad de Memoria:** La memoria en D2 se mantiene en un rango controlado (38 MB a 44 MB), sin picos bruscos ni retención de objetos destruidos (*0 leaks* en LeakCanary).
-* **Tiempos de Respuesta:** El envío de formularios en HU07 a HU11 responde en menos de 520 ms en D2, asegurando una interacción ágil para el usuario.
+### 6.1 Por dispositivo
+
+* **D1 (HUAWEI JLN-LX3, celular físico):** la memoria total estuvo entre 108 y 121 MB y la CPU promedio entre 3.7 y 4.6 % de la capacidad total (pico de 13.7 %). Los cuadros lentos estuvieron entre 2.6 y 8.3 %, y los guardados de HU07 a HU11 tardaron entre 240 y 772 ms. No hubo ANR, cierres ni fugas.
+* **D2 (Pixel 8, emulador):** fue el más fluido, con menos de 3.5 % de cuadros lentos en todos los escenarios. La memoria se mantuvo entre 38 y 44 MB, sin picos bruscos ni objetos retenidos (0 fugas en LeakCanary), y los formularios de HU07 a HU11 respondieron en menos de 520 ms.
+* **D3 (Small Phone Low-End, emulador):** en HU07 a HU11 la memoria quedó entre 72 y 76 MB y la CPU promedio entre 3.4 y 4.7 % de la capacidad total. El pico (~39 %, casi un núcleo completo) se da al cargar el catálogo al entrar, no al guardar (de 2.7 a 10.9 %). Los guardados tardaron entre 212 y 692 ms. En 15 repeticiones no hubo ANR, cierres ni fugas (`Activities` y `ViewRootImpl` en 1 al terminar). Abrir un formulario sube la memoria como mucho 10 MB (HU07), y esa memoria se libera al guardar y volver.
+
+### 6.2 Comparación entre dispositivos
+
+* **Arranque en frío:** D2 es el más rápido (1120 ms), seguido de D3 (1447 ms) y D1 (1486 ms). De `v2.0.0` a `v3.0.0` el arranque cambió +53 ms en D1, +15 ms en D2 y +63 ms en D3 (entre +1.4 % y +4.6 %). Esas diferencias están dentro de la variación entre corridas, así que las historias nuevas no afectaron el arranque.
+* **Memoria:** el orden es D2 (38 a 44 MB) < D3 (64 a 76 MB) < D1 (108 a 121 MB). D3 marca menos que D1 porque su pantalla es de 720x1280 y porque el emulador no reporta la memoria *Graphics*. En los tres dispositivos, HU07 a HU11 usan pocos MB más que las pantallas de consulta (HU01 a HU06), así que los formularios no agregan un costo de memoria importante.
+* **Red:** el número de llamadas por historia es el mismo en los tres dispositivos (3 en HU07, 5 en HU08, 6 en HU09 y HU11, 10 en HU10). Los KB varían poco y solo según cuántos datos de prueba había en el backend. Crear un álbum vuelve a pedir el catálogo, como se espera, porque guardar borra la caché.
+* **Tiempos de guardado:** en los tres dispositivos están por debajo de 0.8 s. Los más lentos son crear álbum (incluye recargar el catálogo) y agregar a favoritos (consulta los favoritos del coleccionista antes del `POST`). La diferencia en HU10 entre D1 (240 ms) y D3 (605 ms) se debe sobre todo a esa consulta previa de ~500 ms en el emulador.
+* **Fluidez:** D2 tuvo menos de 3.5 % de cuadros lentos y D1 entre 2.6 y 8.3 %. En D3, HU01 a HU06 (Sprint 2) tuvieron entre 7 y 15 %. Los valores de HU07 a HU11 en D3 (59 a 76 %) reflejan el *render* por software del emulador en esa sesión (nota †) y no se toman como un problema de la app.
+
+### 6.3 Conclusiones
+
+* La versión final `v3.0.0` funciona sin ANR, cierres ni fugas de memoria en los tres dispositivos, desde la gama baja emulada (D3) hasta la gama alta (D2) y un celular físico de gama media-baja (D1).
+* Las cinco historias nuevas (HU07 a HU11) se comportan como las de consulta: su consumo de CPU y memoria es parecido, la memoria que ocupa el formulario se libera al volver y cada guardado hace solo las llamadas necesarias.
+* La caché de los listados sigue funcionando. Al volver a Catálogo, Artistas o Coleccionistas no se repite ninguna llamada, y al rotar la pantalla los formularios conservan lo escrito.
+* No se registraron defectos de desempeño de severidad crítica, alta o media (sección 7 de la [guía](Guia-de-Perfilamiento)). Quedan como puntos de mejora, sin defecto abierto, la consulta previa de favoritos en HU10, que es la mayor parte de su tiempo de guardado, y las lecturas de disco en el hilo principal que StrictMode marcó al arrancar en D1.
+* Para los próximos perfilamientos en D3 conviene usar un emulador con GPU estable, para que los cuadros lentos se puedan comparar con D1, D2 y el Sprint 2. El recorrido de 3 minutos con GC forzado (PERF-14) en D3 quedó pendiente.
