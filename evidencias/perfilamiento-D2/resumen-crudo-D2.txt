@@ -1,0 +1,1130 @@
+==========================================================================================
+PERF-00 arranque repetición 1 intento 1 · válida: si · 07:45:23 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13908                          38384
+         Native Heap:    10424                          14364
+                Code:    19488                         124892
+               Stack:      724                            732
+            Graphics:        0                              0
+       Private Other:     3816
+              System:    11773
+             Unknown:                                   12300
+           TOTAL PSS:    60133            TOTAL RSS:   190672      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11600                          36180
+         Native Heap:    10512                          14412
+                Code:    18608                         125352
+               Stack:      700                            708
+            Graphics:        0                              0
+       Private Other:     4084
+              System:    12736
+             Unknown:                                   13536
+           TOTAL PSS:    58240            TOTAL RSS:   190188      TOTAL SWAP (KB):        0
+1795869907.397  8111  8126 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+
+==========================================================================================
+PERF-00 arranque repetición 2 intento 1 · válida: si · 07:45:49 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13908                          38384
+         Native Heap:    10444                          14380
+                Code:    19656                         124832
+               Stack:      716                            724
+            Graphics:        0                              0
+       Private Other:     3692
+              System:    11590
+             Unknown:                                   11976
+           TOTAL PSS:    60006            TOTAL RSS:   190296      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11604                          36184
+         Native Heap:    10520                          14400
+                Code:    18576                         125300
+               Stack:      692                            700
+            Graphics:        0                              0
+       Private Other:     4116
+              System:    12701
+             Unknown:                                   13576
+           TOTAL PSS:    58209            TOTAL RSS:   190160      TOTAL SWAP (KB):        0
+1795869932.473  8300  8315 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+
+==========================================================================================
+PERF-00 arranque repetición 3 intento 1 · válida: si · 07:46:15 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13904                          38380
+         Native Heap:    10536                          14456
+                Code:    20364                         124908
+               Stack:      672                            680
+            Graphics:        0                              0
+       Private Other:     3700
+              System:    11454
+             Unknown:                                   12444
+           TOTAL PSS:    60630            TOTAL RSS:   190868      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11604                          36184
+         Native Heap:    10572                          14452
+                Code:    19768                         125364
+               Stack:      648                            656
+            Graphics:        0                              0
+       Private Other:     4124
+              System:    12141
+             Unknown:                                   13572
+           TOTAL PSS:    58857            TOTAL RSS:   190228      TOTAL SWAP (KB):        0
+1795869958.265  8520  8535 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+
+==========================================================================================
+PERF-01 catalogo repetición 1 intento 1 · válida: si · 07:47:36 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38392
+         Native Heap:    10568                          14484
+                Code:    19076                         124736
+               Stack:      684                            692
+            Graphics:        0                              0
+       Private Other:     3680
+              System:    12154
+             Unknown:                                   12704
+           TOTAL PSS:    60074            TOTAL RSS:   191008      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12888                          37308
+         Native Heap:    14340                          18208
+                Code:    18892                         132876
+               Stack:     1016                           1024
+            Graphics:        0                              0
+       Private Other:     4556
+              System:    15330
+             Unknown:                                   15484
+           TOTAL PSS:    67022            TOTAL RSS:   204900      TOTAL SWAP (KB):        0
+1795870015.638  8977  8991 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870026.692  8977  9068 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (551ms, 4712-byte body)
+
+==========================================================================================
+PERF-01 catalogo repetición 2 intento 1 · válida: si · 07:48:55 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13916                          38392
+         Native Heap:    10488                          14424
+                Code:    20464                         124960
+               Stack:      772                            780
+            Graphics:        0                              0
+       Private Other:     3700
+              System:    11356
+             Unknown:                                   12348
+           TOTAL PSS:    60696            TOTAL RSS:   190904      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12892                          37308
+         Native Heap:    14252                          18124
+                Code:    19920                         133092
+               Stack:     1112                           1120
+            Graphics:        0                              0
+       Private Other:     4564
+              System:    14896
+             Unknown:                                   15492
+           TOTAL PSS:    67636            TOTAL RSS:   205136      TOTAL SWAP (KB):        0
+1795870094.443  9715  9728 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870104.832  9715  9805 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (565ms, 4712-byte body)
+
+==========================================================================================
+PERF-01 catalogo repetición 3 intento 1 · válida: si · 07:50:21 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38392
+         Native Heap:    10488                          14420
+                Code:    18964                         124832
+               Stack:      692                            700
+            Graphics:        0                              0
+       Private Other:     3688
+              System:    12327
+             Unknown:                                   12732
+           TOTAL PSS:    60071            TOTAL RSS:   191076      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12868                          37288
+         Native Heap:    14244                          18116
+                Code:    18788                         132976
+               Stack:     1028                           1036
+            Graphics:        0                              0
+       Private Other:     4552
+              System:    15493
+             Unknown:                                   15480
+           TOTAL PSS:    66973            TOTAL RSS:   204896      TOTAL SWAP (KB):        0
+1795870176.132 10453 10467 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870188.247 10453 10538 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (618ms, 4712-byte body)
+
+==========================================================================================
+PERF-02 detalle-albumes repetición 1 intento 1 · válida: si · 07:52:57 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11448                          35944
+         Native Heap:    10664                          14544
+                Code:    18704                         125032
+               Stack:      724                            732
+            Graphics:        0                              0
+       Private Other:     3896
+              System:    12596
+             Unknown:                                   13288
+           TOTAL PSS:    58032            TOTAL RSS:   189540      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12820                          37208
+         Native Heap:    20392                          24252
+                Code:    18868                         133740
+               Stack:     1156                           1164
+            Graphics:        0                              0
+       Private Other:     4552
+              System:    15852
+             Unknown:                                   15848
+           TOTAL PSS:    73640            TOTAL RSS:   212212      TOTAL SWAP (KB):        0
+1795870331.725 11454 11469 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870344.702 11454 11542 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (629ms, 4712-byte body)
+1795870347.013 11454 11542 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (70ms, 1162-byte body)
+1795870352.861 11454 11542 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/101 (537ms, 1090-byte body)
+1795870358.254 11454 11542 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (544ms, 1328-byte body)
+1795870363.601 11454 11542 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/103 (534ms, 1127-byte body)
+
+==========================================================================================
+PERF-02 detalle-albumes repetición 2 intento 1 · válida: si · 07:55:21 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13916                          38396
+         Native Heap:    10560                          14476
+                Code:    18928                         124860
+               Stack:      696                            704
+            Graphics:        0                              0
+       Private Other:     3692
+              System:    12381
+             Unknown:                                   12784
+           TOTAL PSS:    60173            TOTAL RSS:   191220      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12832                          37220
+         Native Heap:    20420                          24284
+                Code:    18816                         133788
+               Stack:     1112                           1120
+            Graphics:        0                              0
+       Private Other:     4556
+              System:    15908
+             Unknown:                                   15848
+           TOTAL PSS:    73644            TOTAL RSS:   212260      TOTAL SWAP (KB):        0
+1795870470.148 12371 12386 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870483.669 12371 12456 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (609ms, 4712-byte body)
+1795870486.071 12371 12456 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (164ms, 1162-byte body)
+1795870492.315 12371 12456 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/101 (560ms, 1090-byte body)
+1795870498.149 12371 12456 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (565ms, 1328-byte body)
+1795870503.737 12371 12456 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/103 (567ms, 1127-byte body)
+
+==========================================================================================
+PERF-02 detalle-albumes repetición 3 intento 1 · válida: si · 07:57:47 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13920                          38396
+         Native Heap:    10592                          14504
+                Code:    20020                         124788
+               Stack:      740                            748
+            Graphics:        0                              0
+       Private Other:     3656
+              System:    11774
+             Unknown:                                   12704
+           TOTAL PSS:    60702            TOTAL RSS:   191140      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12836                          37220
+         Native Heap:    20384                          24240
+                Code:    19872                         133728
+               Stack:     1164                           1172
+            Graphics:        0                              0
+       Private Other:     4552
+              System:    15349
+             Unknown:                                   15848
+           TOTAL PSS:    74157            TOTAL RSS:   212208      TOTAL SWAP (KB):        0
+1795870620.015 13293 13308 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870632.052 13293 13378 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (587ms, 4712-byte body)
+1795870634.879 13293 13378 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (149ms, 1162-byte body)
+1795870640.505 13293 13378 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/101 (534ms, 1090-byte body)
+1795870646.129 13293 13378 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (563ms, 1328-byte body)
+1795870651.627 13293 13378 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/103 (545ms, 1127-byte body)
+
+==========================================================================================
+PERF-03 artistas repetición 1 intento 1 · válida: si · 07:59:00 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38392
+         Native Heap:    10532                          14452
+                Code:    19176                         124848
+               Stack:      724                            732
+            Graphics:        0                              0
+       Private Other:     3672
+              System:    12168
+             Unknown:                                   12592
+           TOTAL PSS:    60184            TOTAL RSS:   191016      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12872                          37208
+         Native Heap:    14448                          18300
+                Code:    18920                         136032
+               Stack:     1564                           1572
+            Graphics:        0                              0
+       Private Other:     4640
+              System:    17018
+             Unknown:                                   16552
+           TOTAL PSS:    69462            TOTAL RSS:   209664      TOTAL SWAP (KB):        0
+1795870706.187 13902 13916 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870719.354 13902 13986 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (585ms, 4712-byte body)
+1795870721.669 13902 13986 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (75ms, 1668-byte body)
+1795870721.744 13902 14021 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (149ms, 1816-byte body)
+
+==========================================================================================
+PERF-03 artistas repetición 2 intento 1 · válida: si · 08:00:31 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11456                          35948
+         Native Heap:    10612                          14492
+                Code:    18840                         124928
+               Stack:      648                            656
+            Graphics:        0                              0
+       Private Other:     4068
+              System:    12509
+             Unknown:                                   13428
+           TOTAL PSS:    58133            TOTAL RSS:   189452      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13640                          37972
+         Native Heap:    14376                          18224
+                Code:    19324                         135900
+               Stack:     1432                           1440
+            Graphics:        0                              0
+       Private Other:     4608
+              System:    16609
+             Unknown:                                   16168
+           TOTAL PSS:    69989            TOTAL RSS:   209704      TOTAL SWAP (KB):        0
+1795870786.526 14419 14433 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870803.483 14419 14511 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (882ms, 4712-byte body)
+1795870807.311 14419 14511 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (606ms, 1668-byte body)
+1795870807.482 14419 14546 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (762ms, 1816-byte body)
+
+==========================================================================================
+PERF-03 artistas repetición 3 intento 1 · válida: si · 08:02:13 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11544                          36036
+         Native Heap:    10464                          14360
+                Code:    18784                         125156
+               Stack:      656                            664
+            Graphics:        0                              0
+       Private Other:     3784
+              System:    12513
+             Unknown:                                   13132
+           TOTAL PSS:    57745            TOTAL RSS:   189348      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13024                          37356
+         Native Heap:    14728                          18588
+                Code:    18980                         136064
+               Stack:     1472                           1480
+            Graphics:        0                              0
+       Private Other:     4572
+              System:    16914
+             Unknown:                                   16488
+           TOTAL PSS:    69690            TOTAL RSS:   209976      TOTAL SWAP (KB):        0
+1795870900.277 14983 15002 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795870915.466 14983 15073 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (587ms, 4712-byte body)
+1795870917.786 14983 15073 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (30ms, 1668-byte body)
+1795870917.811 14983 15107 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (57ms, 1816-byte body)
+
+==========================================================================================
+PERF-04 detalle-artistas repetición 1 intento 1 · válida: si · 08:04:18 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38388
+         Native Heap:    10588                          14504
+                Code:    19320                         124884
+               Stack:      700                            708
+            Graphics:        0                              0
+       Private Other:     3680
+              System:    11910
+             Unknown:                                   12396
+           TOTAL PSS:    60110            TOTAL RSS:   190880      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     9352                          33660
+         Native Heap:    18440                          22288
+                Code:    18900                         136868
+               Stack:     1788                           1796
+            Graphics:        0                              0
+       Private Other:     4688
+              System:    17356
+             Unknown:                                   16940
+           TOTAL PSS:    70524            TOTAL RSS:   211552      TOTAL SWAP (KB):        0
+1795871013.579 15922 15936 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871023.382 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (569ms, 4712-byte body)
+1795871026.073 15922 16040 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (31ms, 1816-byte body)
+1795871026.118 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (72ms, 1668-byte body)
+1795871029.091 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians/100 (21ms, 1666-byte body)
+1795871032.291 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (20ms, 1162-byte body)
+1795871040.211 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands/101 (526ms, 1814-byte body)
+1795871042.866 15922 16006 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (21ms, 1328-byte body)
+
+==========================================================================================
+PERF-04 detalle-artistas repetición 2 intento 1 · válida: si · 08:06:26 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38388
+         Native Heap:    10628                          14540
+                Code:    19156                         124840
+               Stack:      744                            752
+            Graphics:        0                              0
+       Private Other:     3692
+              System:    12066
+             Unknown:                                   12548
+           TOTAL PSS:    60198            TOTAL RSS:   191068      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13112                          37420
+         Native Heap:    18376                          22216
+                Code:    18900                         136796
+               Stack:     1804                           1812
+            Graphics:        0                              0
+       Private Other:     4692
+              System:    17343
+             Unknown:                                   16940
+           TOTAL PSS:    74227            TOTAL RSS:   215184      TOTAL SWAP (KB):        0
+1795871140.724 17007 17022 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871150.933 17007 17092 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (575ms, 4712-byte body)
+1795871153.501 17007 17092 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (42ms, 1668-byte body)
+1795871153.566 17007 17126 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (104ms, 1816-byte body)
+1795871156.586 17007 17126 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians/100 (22ms, 1666-byte body)
+1795871159.758 17007 17126 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (18ms, 1162-byte body)
+1795871167.693 17007 17126 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands/101 (522ms, 1814-byte body)
+1795871170.446 17007 17126 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (37ms, 1328-byte body)
+
+==========================================================================================
+PERF-04 detalle-artistas repetición 3 intento 1 · válida: si · 08:08:45 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13908                          38388
+         Native Heap:    10508                          14432
+                Code:    19128                         124720
+               Stack:      680                            688
+            Graphics:        0                              0
+       Private Other:     3672
+              System:    12119
+             Unknown:                                   12632
+           TOTAL PSS:    60015            TOTAL RSS:   190860      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13096                          37408
+         Native Heap:    18440                          22284
+                Code:    18900                         136692
+               Stack:     1784                           1792
+            Graphics:        0                              0
+       Private Other:     4692
+              System:    17336
+             Unknown:                                   16936
+           TOTAL PSS:    74248            TOTAL RSS:   215112      TOTAL SWAP (KB):        0
+1795871275.122 18093 18108 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871286.976 18093 18181 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (598ms, 4712-byte body)
+1795871289.434 18093 18181 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (70ms, 1816-byte body)
+1795871289.511 18093 18216 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (140ms, 1668-byte body)
+1795871292.870 18093 18216 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians/100 (140ms, 1666-byte body)
+1795871295.927 18093 18216 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/100 (50ms, 1162-byte body)
+1795871303.921 18093 18216 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands/101 (533ms, 1814-byte body)
+1795871306.687 18093 18216 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/102 (104ms, 1328-byte body)
+
+==========================================================================================
+PERF-05 coleccionistas repetición 1 intento 1 · válida: si · 08:09:45 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13916                          38392
+         Native Heap:    10572                          14492
+                Code:    18756                         124924
+               Stack:      684                            692
+            Graphics:        0                              0
+       Private Other:     3652
+              System:    12491
+             Unknown:                                   12884
+           TOTAL PSS:    60071            TOTAL RSS:   191384      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12752                          37168
+         Native Heap:    13892                          17760
+                Code:    18800                         133060
+               Stack:     1056                           1064
+            Graphics:        0                              0
+       Private Other:     4624
+              System:    15458
+             Unknown:                                   15568
+           TOTAL PSS:    66582            TOTAL RSS:   204620      TOTAL SWAP (KB):        0
+1795871356.553 18721 18736 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871368.800 18721 18804 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (607ms, 4712-byte body)
+1795871371.487 18721 18804 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (177ms, 1530-byte body)
+
+==========================================================================================
+PERF-05 coleccionistas repetición 2 intento 1 · válida: si · 08:11:18 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11476                          35968
+         Native Heap:    10508                          14380
+                Code:    18880                         124988
+               Stack:      648                            656
+            Graphics:        0                              0
+       Private Other:    10244
+              System:    12421
+             Unknown:                                   19584
+           TOTAL PSS:    64177            TOTAL RSS:   195576      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12628                          37044
+         Native Heap:    13204                          17064
+                Code:    18960                         132928
+               Stack:     1044                           1052
+            Graphics:        0                              0
+       Private Other:     4508
+              System:    15345
+             Unknown:                                   15456
+           TOTAL PSS:    65689            TOTAL RSS:   203544      TOTAL SWAP (KB):        0
+1795871437.526 19093 19107 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871459.604 19093 19180 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (3084ms, 4712-byte body)
+1795871462.297 19093 19180 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (331ms, 1530-byte body)
+
+==========================================================================================
+PERF-05 coleccionistas repetición 3 intento 1 · válida: si · 08:13:03 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11460                          35952
+         Native Heap:    10540                          14428
+                Code:    19844                         125148
+               Stack:      684                            692
+            Graphics:        0                              0
+       Private Other:     3916
+              System:    12013
+             Unknown:                                   13320
+           TOTAL PSS:    58457            TOTAL RSS:   189540      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12756                          37172
+         Native Heap:    13576                          17444
+                Code:    19996                         133128
+               Stack:     1048                           1056
+            Graphics:        0                              0
+       Private Other:     4600
+              System:    14890
+             Unknown:                                   15548
+           TOTAL PSS:    66866            TOTAL RSS:   204348      TOTAL SWAP (KB):        0
+1795871540.311 19469 19482 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871561.705 19469 19554 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1902ms, 4712-byte body)
+1795871564.297 19469 19554 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (231ms, 1530-byte body)
+
+==========================================================================================
+PERF-06 detalle-coleccionistas repetición 1 intento 1 · válida: si · 08:14:42 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38388
+         Native Heap:    10512                          14424
+                Code:    20196                         124824
+               Stack:      700                            708
+            Graphics:        0                              0
+       Private Other:     3656
+              System:    11602
+             Unknown:                                   12564
+           TOTAL PSS:    60578            TOTAL RSS:   190908      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12764                          37152
+         Native Heap:    13796                          17652
+                Code:    19912                         133460
+               Stack:     1308                           1316
+            Graphics:        0                              0
+       Private Other:     4568
+              System:    15293
+             Unknown:                                   15896
+           TOTAL PSS:    67641            TOTAL RSS:   205476      TOTAL SWAP (KB):        0
+1795871648.602 20060 20074 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871658.394 20060 20144 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (564ms, 4712-byte body)
+1795871661.073 20060 20144 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (33ms, 1530-byte body)
+1795871664.194 20060 20144 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100 (24ms, 678-byte body)
+1795871664.210 20060 20205 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100/albums (33ms, 684-byte body)
+1795871669.969 20060 20144 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101/albums (526ms, 790-byte body)
+1795871669.972 20060 20205 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101 (532ms, 849-byte body)
+
+==========================================================================================
+PERF-06 detalle-coleccionistas repetición 2 intento 1 · válida: si · 08:16:08 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38388
+         Native Heap:    10584                          14500
+                Code:    19400                         124884
+               Stack:      724                            732
+            Graphics:        0                              0
+       Private Other:     3696
+              System:    11867
+             Unknown:                                   12360
+           TOTAL PSS:    60183            TOTAL RSS:   190864      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12752                          37140
+         Native Heap:    13924                          17784
+                Code:    18880                         133484
+               Stack:     1304                           1312
+            Graphics:        0                              0
+       Private Other:     4564
+              System:    15778
+             Unknown:                                   15888
+           TOTAL PSS:    67202            TOTAL RSS:   205608      TOTAL SWAP (KB):        0
+1795871735.116 20749 20764 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871744.963 20749 20834 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (577ms, 4712-byte body)
+1795871747.673 20749 20834 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (44ms, 1530-byte body)
+1795871750.753 20749 20834 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100 (39ms, 678-byte body)
+1795871750.806 20749 20894 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100/albums (84ms, 684-byte body)
+1795871756.095 20749 20834 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101/albums (37ms, 790-byte body)
+1795871756.115 20749 20894 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101 (61ms, 849-byte body)
+
+==========================================================================================
+PERF-06 detalle-coleccionistas repetición 3 intento 1 · válida: si · 08:17:38 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13908                          38384
+         Native Heap:    10444                          14380
+                Code:    19224                         124988
+               Stack:      668                            676
+            Graphics:        0                              0
+       Private Other:     3684
+              System:    12059
+             Unknown:                                   12492
+           TOTAL PSS:    59987            TOTAL RSS:   190920      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12756                          37144
+         Native Heap:    13804                          17664
+                Code:    18836                         133636
+               Stack:     1304                           1312
+            Graphics:        0                              0
+       Private Other:     4564
+              System:    15858
+             Unknown:                                   15892
+           TOTAL PSS:    67122            TOTAL RSS:   205648      TOTAL SWAP (KB):        0
+1795871823.078 21437 21451 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871833.379 21437 21520 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (561ms, 4712-byte body)
+1795871836.074 21437 21520 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (35ms, 1530-byte body)
+1795871839.253 21437 21520 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100 (40ms, 678-byte body)
+1795871839.761 21437 21581 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/100/albums (538ms, 684-byte body)
+1795871844.490 21437 21581 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101/albums (50ms, 790-byte body)
+1795871844.537 21437 21520 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/101 (95ms, 849-byte body)
+
+==========================================================================================
+PERF-07 crear-album repetición 1 intento 1 · válida: si · 08:21:29 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13912                          38392
+         Native Heap:    10596                          14512
+                Code:    18560                         124844
+               Stack:      688                            696
+            Graphics:        0                              0
+       Private Other:     3704
+              System:    12154
+             Unknown:                                   12736
+           TOTAL PSS:    59614            TOTAL RSS:   191180      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14164                          38396
+         Native Heap:    17564                          21408
+                Code:    18508                         139252
+               Stack:     1256                           1264
+            Graphics:        0                              0
+       Private Other:     4748
+              System:    18881
+             Unknown:                                   18380
+           TOTAL PSS:    75121            TOTAL RSS:   218700      TOTAL SWAP (KB):        0
+1795871984.924 22666 22680 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795871998.626 22666 22750 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (617ms, 4712-byte body)
+1795872043.224 22666 22750 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1033ms, 239-byte body)
+1795872043.752 22666 22750 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (142ms, 4994-byte body)
+
+==========================================================================================
+PERF-08 agregar-track repetición 1 intento 1 · válida: si · 08:25:58 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11444                          35936
+         Native Heap:    10436                          14332
+                Code:    18268                         125192
+               Stack:      672                            680
+            Graphics:        0                              0
+       Private Other:     4100
+              System:    12484
+             Unknown:                                   13472
+           TOTAL PSS:    57404            TOTAL RSS:   189612      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13348                          37648
+         Native Heap:    17392                          21256
+                Code:    18560                         137016
+               Stack:     1232                           1240
+            Graphics:        0                              0
+       Private Other:     4696
+              System:    17668
+             Unknown:                                   17424
+           TOTAL PSS:    72896            TOTAL RSS:   214584      TOTAL SWAP (KB):        0
+1795872253.929 24055 24068 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795872273.828 24055 24140 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1337ms, 4994-byte body)
+1795872287.566 24055 24140 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (639ms, 281-byte body)
+1795872298.436 24055 24140 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (574ms, 281-byte body)
+1795872324.097 24055 24140 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001/tracks (683ms, 307-byte body)
+1795872324.398 24055 24140 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (90ms, 340-byte body)
+
+==========================================================================================
+PERF-09 comentar repetición 1 intento 1 · válida: si · 08:28:30 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13908                          38384
+         Native Heap:    10496                          14416
+                Code:    19040                         124952
+               Stack:      688                            696
+            Graphics:        0                              0
+       Private Other:     3712
+              System:    11675
+             Unknown:                                   12288
+           TOTAL PSS:    59519            TOTAL RSS:   190736      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13472                          37752
+         Native Heap:    18060                          21924
+                Code:    18464                         138752
+               Stack:     1356                           1364
+            Graphics:        0                              0
+       Private Other:     4684
+              System:    18395
+             Unknown:                                   17732
+           TOTAL PSS:    74431            TOTAL RSS:   217524      TOTAL SWAP (KB):        0
+1795872457.737 25378 25392 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795872467.544 25378 25460 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (552ms, 5053-byte body)
+1795872475.646 25378 25460 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (526ms, 340-byte body)
+1795872484.365 25378 25460 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (526ms, 340-byte body)
+1795872484.366 25378 25657 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (522ms, 1684-byte body)
+1795872497.261 25378 25657 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001/comments (519ms, 418-byte body)
+1795872497.352 25378 25657 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (28ms, 403-byte body)
+
+==========================================================================================
+PERF-10 favorito repetición 1 intento 1 · válida: si · 08:31:05 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13916                          38392
+         Native Heap:    10512                          14432
+                Code:    18608                         124968
+               Stack:      680                            688
+            Graphics:        0                              0
+       Private Other:     3708
+              System:    12113
+             Unknown:                                   12680
+           TOTAL PSS:    59537            TOTAL RSS:   191160      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13472                          37728
+         Native Heap:    17144                          20988
+                Code:    18508                         138992
+               Stack:     1768                           1776
+            Graphics:        0                              0
+       Private Other:     4776
+              System:    18192
+             Unknown:                                   17492
+           TOTAL PSS:    73860            TOTAL RSS:   216976      TOTAL SWAP (KB):        0
+1795872605.049 26710 26724 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795872616.689 26710 26796 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (562ms, 5116-byte body)
+1795872619.139 26710 26796 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (31ms, 1668-byte body)
+1795872619.188 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (78ms, 1816-byte body)
+1795872622.288 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians/100 (29ms, 1666-byte body)
+1795872626.454 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (31ms, 1901-byte body)
+1795872633.318 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1002/performers (527ms, 2-byte body)
+1795872633.420 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1002/musicians/100 (88ms, 614-byte body)
+1795872641.721 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands/101 (538ms, 1814-byte body)
+1795872650.740 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1002/performers (516ms, 414-byte body)
+1795872650.788 26710 26831 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1002/bands/101 (41ms, 798-byte body)
+
+==========================================================================================
+PERF-11 coleccion repetición 1 intento 1 · válida: no · 08:33:51 Verificación: El coleccionista quedó con 0 álbumes y se esperaba 1
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12792                          37164
+         Native Heap:    18892                          22756
+                Code:    18460                         134464
+               Stack:     1088                           1096
+            Graphics:        0                              0
+       Private Other:     4532
+              System:    16054
+             Unknown:                                   16112
+           TOTAL PSS:    71818            TOTAL RSS:   211592      TOTAL SWAP (KB):        0
+1795872762.756 27912 27927 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+
+==========================================================================================
+PERF-11 coleccion repetición 1 intento 2 · válida: si · 08:37:05 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11572                          36060
+         Native Heap:    10532                          14432
+                Code:    20156                         125256
+               Stack:      680                            688
+            Graphics:        0                              0
+       Private Other:     3464
+              System:    10821
+             Unknown:                                   11084
+           TOTAL PSS:    57225            TOTAL RSS:   187520      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13340                          37612
+         Native Heap:    17816                          21680
+                Code:    18676                         138104
+               Stack:     1372                           1380
+            Graphics:        0                              0
+       Private Other:     4672
+              System:    18164
+             Unknown:                                   17500
+           TOTAL PSS:    74040            TOTAL RSS:   216276      TOTAL SWAP (KB):        0
+1795872946.971 28931 28944 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795872973.500 28931 29045 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (857ms, 5116-byte body)
+1795872980.078 28931 29045 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (569ms, 403-byte body)
+1795872987.515 28931 29168 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (571ms, 3218-byte body)
+1795872987.522 28931 29045 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1001 (599ms, 403-byte body)
+1795873006.693 28931 29168 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1004/albums (701ms, 2-byte body)
+1795873006.874 28931 29168 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1004/albums/1001 (68ms, 398-byte body)
+
+==========================================================================================
+PERF-07 crear-album repetición 2 intento 1 · válida: si · 08:44:22 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11848                          36336
+         Native Heap:    10364                          14256
+                Code:    19736                         125132
+               Stack:      716                            724
+            Graphics:        0                              0
+       Private Other:     3492
+              System:    10991
+             Unknown:                                   11412
+           TOTAL PSS:    57147            TOTAL RSS:   187860      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14440                          38588
+         Native Heap:    18060                          21904
+                Code:    18876                         142216
+               Stack:     1452                           1460
+            Graphics:        0                              0
+       Private Other:     5820
+              System:    20050
+             Unknown:                                   20136
+           TOTAL PSS:    78698            TOTAL RSS:   224304      TOTAL SWAP (KB):        0
+1795873223.843 30324 30337 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795873255.508 30324 30428 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (910ms, 5116-byte body)
+1795873378.770 30324 31002 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (738ms, 191-byte body)
+1795873379.414 30324 31002 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (219ms, 5350-byte body)
+
+==========================================================================================
+PERF-08 agregar-track repetición 2 intento 1 · válida: no · 08:51:38 La app perdió el foco durante la medición
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12068                          36556
+         Native Heap:    10452                          14328
+                Code:    19824                         125204
+               Stack:      716                            724
+            Graphics:        0                              0
+       Private Other:     3488
+              System:    10904
+             Unknown:                                   11300
+           TOTAL PSS:    57452            TOTAL RSS:   188112      TOTAL SWAP (KB):        0
+1795873786.038 31914 31928 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795873829.006 31914 32027 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (2311ms, 5350-byte body)
+1795873847.536 31914 32027 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (3951ms, 233-byte body)
+1795873867.803 31914 32027 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (1140ms, 233-byte body)
+
+==========================================================================================
+PERF-08 agregar-track repetición 2 intento 2 · válida: si · 08:55:14 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11732                          36220
+         Native Heap:    10536                          14416
+                Code:    20156                         125168
+               Stack:      676                            684
+            Graphics:        0                              0
+       Private Other:     3452
+              System:    10777
+             Unknown:                                   11084
+           TOTAL PSS:    57329            TOTAL RSS:   187572      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13668                          37884
+         Native Heap:    18136                          21988
+                Code:    18672                         140216
+               Stack:     1792                           1800
+            Graphics:        0                              0
+       Private Other:     4736
+              System:    19390
+             Unknown:                                   18460
+           TOTAL PSS:    76394            TOTAL RSS:   220348      TOTAL SWAP (KB):        0
+1795874025.793   899   913 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795874049.662   899  1009 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1036ms, 5350-byte body)
+1795874057.256   899  1009 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (555ms, 233-byte body)
+1795874064.534   899  1009 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (631ms, 233-byte body)
+1795874089.039   899  1009 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002/tracks (488ms, 259-byte body)
+1795874089.514   899  1009 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (112ms, 292-byte body)
+
+==========================================================================================
+PERF-09 comentar repetición 2 intento 1 · válida: no · 08:59:27 Verificación: Pantalla final inesperada: 'Comentar álbum' (se esperaba 'Detalle del álbum')
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11844                          36332
+         Native Heap:    10516                          14388
+                Code:    20108                         125184
+               Stack:      708                            716
+            Graphics:        0                              0
+       Private Other:     3480
+              System:    10809
+             Unknown:                                   11136
+           TOTAL PSS:    57465            TOTAL RSS:   187756      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13804                          38008
+         Native Heap:    15260                          19116
+                Code:    18704                         141564
+               Stack:     1956                           1964
+            Graphics:        0                              0
+       Private Other:     4712
+              System:    19819
+             Unknown:                                   18648
+           TOTAL PSS:    74255            TOTAL RSS:   219300      TOTAL SWAP (KB):        0
+1795874275.991  3286  3303 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795874302.973  3286  3466 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1273ms, 5409-byte body)
+1795874311.727  3286  3466 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (566ms, 292-byte body)
+1795874327.187  3286  3896 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (588ms, 3415-byte body)
+1795874327.310  3286  3466 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (601ms, 292-byte body)
+
+==========================================================================================
+PERF-09 comentar repetición 2 intento 2 · válida: no · 09:05:00 Verificación: Pantalla final inesperada: 'Comentar álbum' (se esperaba 'Detalle del álbum')
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12060                          36548
+         Native Heap:    10508                          14376
+                Code:    20132                         125152
+               Stack:      712                            720
+            Graphics:        0                              0
+       Private Other:     3448
+              System:    10775
+             Unknown:                                   11084
+           TOTAL PSS:    57635            TOTAL RSS:   187880      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13748                          37976
+         Native Heap:    15296                          19148
+                Code:    18696                         140408
+               Stack:     1920                           1928
+            Graphics:        0                              0
+       Private Other:     4988
+              System:    19319
+             Unknown:                                   18688
+           TOTAL PSS:    73967            TOTAL RSS:   218148      TOTAL SWAP (KB):        0
+1795874581.645  5504  5570 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795874611.853  5504  5672 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (811ms, 5409-byte body)
+1795874621.912  5504  5672 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (595ms, 292-byte body)
+1795874642.259  5504  5909 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (987ms, 3569-byte body)
+1795874642.332  5504  5672 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (1108ms, 292-byte body)
+
+==========================================================================================
+PERF-09 comentar repetición 2 intento 3 · válida: si · 09:12:28 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12076                          36564
+         Native Heap:    10396                          14276
+                Code:    19564                         123692
+               Stack:      756                            764
+            Graphics:        0                              0
+       Private Other:    10228
+              System:    10024
+             Unknown:                                   17556
+           TOTAL PSS:    63044            TOTAL RSS:   192852      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13860                          38060
+         Native Heap:    18728                          22580
+                Code:    18672                         141744
+               Stack:     1944                           1952
+            Graphics:        0                              0
+       Private Other:     4700
+              System:    19998
+             Unknown:                                   18764
+           TOTAL PSS:    77902            TOTAL RSS:   223100      TOTAL SWAP (KB):        0
+1795875047.310  7026  7040 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795875084.787  7026  7146 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1081ms, 5409-byte body)
+1795875094.082  7026  7146 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (612ms, 292-byte body)
+1795875108.830  7026  7375 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (483ms, 3723-byte body)
+1795875108.981  7026  7146 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (675ms, 292-byte body)
+1795875132.295  7026  7146 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002/comments (463ms, 370-byte body)
+1795875132.530  7026  7146 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums/1002 (71ms, 355-byte body)
+
+==========================================================================================
+PERF-10 favorito repetición 2 intento 1 · válida: si · 09:16:14 
+-- meminfo (inicio)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11572                          36060
+         Native Heap:    10636                          14512
+                Code:    19820                         125232
+               Stack:      688                            696
+            Graphics:        0                              0
+       Private Other:     3448
+              System:    11069
+             Unknown:                                   11352
+           TOTAL PSS:    57233            TOTAL RSS:   187852      TOTAL SWAP (KB):        0
+-- meminfo (final)
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13436                          37688
+         Native Heap:    16572                          20416
+                Code:    18592                         139132
+               Stack:     1852                           1860
+            Graphics:        0                              0
+       Private Other:     4736
+              System:    18305
+             Unknown:                                   17464
+           TOTAL PSS:    73493            TOTAL RSS:   216560      TOTAL SWAP (KB):        0
+1795875299.686  8595  8610 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+1795875322.317  8595  8715 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands (630ms, 1816-byte body)
+1795875322.318  8595  8713 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians (655ms, 1668-byte body)
+1795875322.318  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/albums (1683ms, 5472-byte body)
+1795875325.163  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/musicians/100 (69ms, 1666-byte body)
+1795875330.751  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors (569ms, 3940-byte body)
+1795875338.094  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1008/performers (543ms, 2-byte body)
+1795875338.181  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1008/musicians/100 (70ms, 709-byte body)
+1795875346.727  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/bands/101 (641ms, 1814-byte body)
+1795875356.485  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1008/performers (628ms, 414-byte body)
+1795875356.532  8595  8707 I okhttp.OkHttpClient: <-- 200 OK http://10.0.2.2:3000/collectors/1008/bands/101 (29ms, 893-byte body)
