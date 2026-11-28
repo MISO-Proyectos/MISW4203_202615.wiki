@@ -192,7 +192,7 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado: las 37 de `v2.0.0` (pasaron 37 de 37) y las 5 de toques seguidos que entraron con #180 y #182 (CP-HU01-15 a 17, CP-HU03-12 y CP-HU05-14), 42 en total. **Resultado:** cumplido; sobre `d0a9436` la suite completa pasa en API 22 y API 37 ([sección 13.6](#136-regresión-final-sobre-d0a9436)) | Regresión de la semana 8 (antes del 28 de noviembre) |
 | OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug*. **Resultado:** parcial. 0 ANR, 0 cierres y 0 fugas en lo medido en los tres dispositivos. CPU y tiempos: D1 completo, D3 en HU07 a HU11 y D2 sin dato. `StrictMode` marcó 13 lecturas de disco en el hilo principal al arrancar en D1, sin analizar su origen ([Perfilamiento, secciones 6 y 7](Perfilamiento-Sprint-3#6-análisis-y-conclusiones)) | Semana 8 (antes del 28 de noviembre) |
 | OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3. **Resultado de la suite:** 124 de 124 en API 22 y 124 de 124 en API 37 sobre `d0a9436` ([sección 13.6](#136-regresión-final-sobre-d0a9436)); el recorrido por dispositivo está en [Perfilamiento](Perfilamiento-Sprint-3) | Semana 8 (antes del 28 de noviembre) |
-| OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | En un solo dispositivo, un emulador con API 37, por acuerdo del equipo («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)): Monkey con las semillas 42, 43 y 44 (REC-02) y exploración sistemática con Droidbot y un recorrido propio (REC-04); API 22 queda cubierta por la regresión. Cada cierre o ANR de la app queda como issue `bug`. **Resultado:** 0 cierres de la app y 1 ANR, en la pantalla de LeakCanary (librería de depuración), sin fugas en los volcados; no se abrieron defectos ([resultados](Pruebas-de-Reconocimiento)) | Semana 8 |
+| OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | En los cinco dispositivos (D1, D2, D3, emulador reciente y API 22): Monkey con las semillas 42, 43 y 44 (REC-01, REC-02, REC-03 y REC-07) y exploración sistemática con un recorrido propio, más Droidbot en el emulador reciente (REC-04, REC-05 y REC-08). Cada cierre o ANR de la app queda como issue `bug`. **Resultado:** 74.183 eventos de Monkey en las corridas principales, 0 cierres de la app y 1 ANR, en la pantalla de LeakCanary (librería de depuración) en el emulador reciente, sin fugas en los volcados; el recorrido llegó a las 12 pantallas en D1, D2, API 22 y el emulador reciente, y a 11 en D3 (la otra se probó con los formularios), sin cierres ni ANR; no se abrieron defectos ([resultados](Pruebas-de-Reconocimiento)) | Semana 8 |
 | OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11). **Resultado:** cumplido; 33 hallazgos (A11Y-01 a A11Y-33) corregidos, justificados o falsos positivos, ninguno abierto, y recorrido con TalkBack de cada flujo ([Accesibilidad, sección 8](Accesibilidad#8-reporte-consolidado-108)) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
 | OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 10 y 2 abiertos, los dos de severidad Baja: #177 y #178 (API 22, sin PR porque quedaron documentados como limitación conocida, [sección 13.5](#135-limitaciones-conocidas-en-api-22)). Ninguno de los abiertos es Crítico ni Alto. Los 8 cerrados: #127 (PR #152), #136 (PR #153), #140 (PR #141), #143 (PR #144 y #149), #176 (PR #175), #179 (PR #180) y #181 (PR #182), y #183 (A11Y-33, PR #184). **Estado:** cumplido en lo crítico y alto; dos defectos de severidad Baja abiertos | 28 de noviembre |
@@ -231,7 +231,7 @@ El total de cada integrante incluye también la coevaluación, la retrospectiva,
 | `adb` (script de medición) y Android Studio Profiler | Perfilamiento (D1 y D2 con `adb`; detalle en [Perfilamiento](Perfilamiento-Sprint-3)) |
 | Android Lint | Micro-optimizaciones y avisos de accesibilidad |
 | Monkey (`adb shell monkey`) | Pruebas aleatorias |
-| Droidbot (ripper) y recorrido propio | Exploración sistemática (REC-04) en API 37 (#113) |
+| Droidbot (ripper) y recorrido propio | Exploración sistemática: REC-04 en API 37 (#113), REC-05 en API 22 (#114) y REC-08 en D1 |
 | Accessibility Scanner | Revisión de accesibilidad |
 | Accessibility Test Framework (`espresso-accessibility` 3.7.0) | `revisarAccesibilidad()` dentro de las E2E de accesibilidad: mismo motor del Scanner, sin abrir el celular |
 | TalkBack | Recorrido con lector de pantalla |
@@ -296,7 +296,8 @@ Se calcula con las horas estimadas de la planeación del sprint ([Sprint 3, secc
 | 7 (16–22 nov.) | Revisión de accesibilidad (Scanner, ATF y TalkBack) | Sábado 21 y domingo 22 de noviembre | Responsable de cada historia | Accesibilidad |
 | 7 (16–22 nov.) | Estrategia de pruebas y diseño en la wiki | Corte del domingo 22, 11:59 p. m. | Eduard (consolidación); cada responsable, el inventario de su historia | – |
 | 8 (23–29 nov.) | Reunión de la semana 8: se planean y se reparten las pruebas de reconocimiento | Lunes 23, 18:00 | Todos | Reconocimiento |
-| 8 (23–29 nov.) | Reconocimiento en un solo dispositivo (emulador API 37): Monkey con las semillas 42, 43 y 44, y Droidbot más un recorrido propio («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)) | Semana 8 | Eduard (#111, #113 y #115) | Reconocimiento |
+| 8 (23–29 nov.) | Reconocimiento en el emulador reciente: Monkey con las semillas 42, 43 y 44, y Droidbot más un recorrido propio («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)) | 27 y 28 de noviembre | Eduard (#111, #113 y #115) | Reconocimiento |
+| 8 (23–29 nov.) | Reconocimiento en D1, D2, D3 y API 22: Monkey con las mismas semillas y recorrido propio con formularios | 28 de noviembre | Eduard (#110, #112 y #114) | Reconocimiento |
 | 8 (23–29 nov.) | Regresión completa con el backend limpio en API 22 y API 37 (sección 10.6) | 25 de noviembre y regresión final el 28 | Felipe (#167 y #168) y Eduard (regresión final, sección 13.6) | Regresión, compatibilidad |
 | 8 (23–29 nov.) | Perfilamiento en D1, D2 y D3 (alcance en [Sprint 3, 4.4](Sprint-3#44-ajustes-del-plan-en-la-semana-8)) | 26 a 28 de noviembre | Dueño de cada dispositivo: D1: Eduard; D2: Eduard (medición del 28/11); D3: Sebastián | Desempeño |
 | 8 (23–29 nov.) | Release `v3.0.0` y resultados (sección 13) | 28 de noviembre | Eduard (S3-T10) | – |
@@ -314,11 +315,11 @@ Se calcula con las horas estimadas de la planeación del sprint ([Sprint 3, secc
 
 | Dispositivo | Versión de Android (API) | Para qué |
 |---|---|---|
-| Emulador «Lollipop» (`Lollipop-22`, Pixel 2, 2 GB de RAM) | 5.1 (API 22) | Versión mínima y regresión |
+| Emulador «Lollipop» (`Lollipop-22`, Pixel 2, 2 GB de RAM) | 5.1 (API 22) | Versión mínima, regresión y reconocimiento (REC-07 y REC-05) |
 | Emulador reciente («Reciente-GPS», Pixel 10, 3 GB de RAM, de Eduard) | Android 17 (API 37) | Día a día, accesibilidad con TalkBack, regresión y reconocimiento (REC-02 y REC-04) |
-| D1 HUAWEI JLN-LX3 (físico, Eduard, 5.5 GB de RAM, gama media-baja) | Android 12 (API 31) | Perfilamiento y compatibilidad |
-| D2 Pixel 8 (emulador, 4 GB de RAM, gama alta). D2: Eduard (medición del 28/11) | Android 17 (API 37) | Perfilamiento y compatibilidad |
-| D3 Small Phone Low-End (emulador, Sebastián, 4 GB de RAM, gama baja emulada) | Android 17 (API 37) | Perfilamiento y compatibilidad |
+| D1 HUAWEI JLN-LX3 (físico, Eduard, 5.5 GB de RAM, gama media-baja) | Android 12 (API 31) | Perfilamiento, compatibilidad y reconocimiento (REC-01 y REC-08) |
+| D2 Pixel 8 (emulador, 4 GB de RAM, gama alta). D2: Eduard (medición del 28/11) | Android 17 (API 37) | Perfilamiento, compatibilidad y reconocimiento (REC-02 · D2 y REC-04 · D2) |
+| D3 Small Phone Low-End (emulador, Sebastián, 4 GB de RAM, gama baja emulada) | Android 17 (API 37) | Perfilamiento, compatibilidad y reconocimiento (REC-03 y REC-04 · D3) |
 
 ## 7. Datos de prueba
 
@@ -517,7 +518,7 @@ Los casos de perfilamiento (PERF-xx) y sus resultados están en [Perfilamiento �
 
 ### 10.8 Reconocimiento
 
-Las corridas (REC-xx) y sus resultados están en [Pruebas de reconocimiento](Pruebas-de-Reconocimiento). Se hicieron en un solo dispositivo, un emulador con API 37, por acuerdo del equipo («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)); API 22 queda cubierta por la regresión.
+Las corridas (REC-xx) y sus resultados están en [Pruebas de reconocimiento](Pruebas-de-Reconocimiento). Se hicieron en los cinco dispositivos de la sección 6: D1, D2, D3, el emulador reciente y API 22. El acuerdo del 25/11 fijaba un solo dispositivo («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)); al cierre se completó en todos.
 
 ### 10.9 Accesibilidad
 
@@ -534,7 +535,7 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 | F10 – HU10 | CP-HU10-01 a 16 | OBJ-01, OBJ-07 |
 | F11 – HU11 | CP-HU11-01 a 12 (11 E2E en `AddToCollectionE2ETest` y 1 manual) y las unitarias de `CollectionFormValidatorTest`, `AddToCollectionViewModelTest`, `CollectorRepositoryTest` y `CollectorServiceAdapterTest` | OBJ-01, OBJ-07 |
 | Desempeño | PERF-xx | OBJ-03 |
-| Reconocimiento | REC-02 y REC-04 | OBJ-05 |
+| Reconocimiento | REC-01 a REC-05, REC-07 y REC-08 | OBJ-05 |
 | Accesibilidad | A11Y-01 a A11Y-33 (ver [Accesibilidad](Accesibilidad)); revisión automática con ATF (`revisarAccesibilidad()`) en `AccesibilidadColeccionistasE2ETest` (HU05 y HU11) y `AccesibilidadFavoritosE2ETest` (HU10; 7 casos: 4 con ATF —detalle del artista, formulario vacío, con error y con coleccionista elegido— y 3 directos —A11Y-27, A11Y-28 y A11Y-31—; suprime un solo chequeo de ATF para el botón de guardar, A11Y-32), más `CollectorDetailAccessibilityTest` (A11Y-21 a A11Y-26, HU06) | OBJ-06 |
 
 ## 11. Convenciones de Espresso
