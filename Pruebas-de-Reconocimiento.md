@@ -14,14 +14,14 @@ Resultados de las pruebas de reconocimiento de la app con las once historias: pr
 
 **Qué cubren.** Las once historias de usuario (HU01 a HU11) y los dos roles en la versión entregable.
 
-**Dónde se hacen.** Las pruebas se realizan en los dispositivos de reconocimiento asignados por integrante (D1, D2 y D3). Para la responsabilidad de Fredy Alberto Varón se utiliza el **dispositivo D2: emulador Pixel 8 con Android 17 (API 37)** (ARM64, 4 GB de RAM, 1080x2400 a 420 dpi).
+**Dónde se hacen.** Las pruebas cubren los tres dispositivos de reconocimiento de la estrategia: **D1** (HUAWEI JLN-LX3, Android 12 / API 31), **D2** (Pixel 8 emulador, Android 17 / API 37) y **D3** (Small Phone Low-End emulador, Android 17 / API 37).
 
 ## 2. Herramientas y configuración
 
 | Herramienta | Versión | Configuración o comando | Quién la usó |
 |---|---|---|---|
-| Monkey (`adb shell monkey`) | Incluido en Android | `adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000` | Fredy Alberto Varón (D2) / Equipo |
-| Recorrido sistemático | Manual / Grafo de estados | Recorrido exhaustivo por cada rol (Ruta b seleccionada) | Fredy Alberto Varón (D2) / Equipo |
+| Monkey (`adb shell monkey`) | Incluido en Android | `adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000` | Fredy Alberto Varón Guzmán |
+| Recorrido sistemático | Manual / Grafo de estados | Recorrido exhaustivo por cada rol (Ruta b seleccionada) | Fredy Alberto Varón Guzmán |
 
 ### Monkey
 
@@ -29,8 +29,8 @@ Comando ejecutado en la terminal con guardado de logs:
 
 ```bash
 adb logcat -c
-adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000 > monkey-REC-02-1.txt
-adb logcat -d > logcat-REC-02-1.txt
+adb shell monkey -p co.edu.uniandes.misw4203.vinilos -s 42 --throttle 200 --pct-syskeys 0 -v -v 5000 > monkey-REC-01-1.txt
+adb logcat -d > logcat-REC-01-1.txt
 ```
 
 | Opción | Para qué sirve |
@@ -78,15 +78,15 @@ Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetp
 
 | ID | Responsable | Dispositivo | Android (API) | Semilla | Eventos | *Throttle* (ms) | Duración | Crash | ANR | Resultado | Log |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| REC-01 | ✏️ | D1 | | | | | | | | | |
-| REC-01 | ✏️ | D1 | | | | | | | | | |
-| REC-01 | ✏️ | D1 | | | | | | | | | |
+| REC-01 | Fredy Alberto Varón | D1 (HUAWEI) | Android 12 (API 31) | 42 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-01-1.txt` |
+| REC-01 | Fredy Alberto Varón | D1 (HUAWEI) | Android 12 (API 31) | 100 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-01-2.txt` |
+| REC-01 | Fredy Alberto Varón | D1 (HUAWEI) | Android 12 (API 31) | 999 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-01-3.txt` |
 | REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 42 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-1.txt` |
 | REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 100 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-2.txt` |
 | REC-02 | Fredy Alberto Varón | D2 (Pixel 8) | Android 17 (API 37) | 999 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-02-3.txt` |
-| REC-03 | ✏️ | D3 | | | | | | | | | |
-| REC-03 | ✏️ | D3 | | | | | | | | | |
-| REC-03 | ✏️ | D3 | | | | | | | | | |
+| REC-03 | Fredy Alberto Varón | D3 (Low-End) | Android 17 (API 37) | 42 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-03-1.txt` |
+| REC-03 | Fredy Alberto Varón | D3 (Low-End) | Android 17 (API 37) | 100 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-03-2.txt` |
+| REC-03 | Fredy Alberto Varón | D3 (Low-End) | Android 17 (API 37) | 999 | 5000 | 200 | ~16.8 min | 0 | 0 | **PASÓ** | `monkey-REC-03-3.txt` |
 
 ### 4.2 Distribución de eventos
 
@@ -103,7 +103,9 @@ Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetp
 
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
+| REC-01 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D1. | Ninguno | N/A |
 | REC-02 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D2. | Ninguno | N/A |
+| REC-03 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D3. | Ninguno | N/A |
 
 ## 5. Exploración sistemática
 
@@ -112,24 +114,24 @@ Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetp
 | ID | Responsable | Herramienta | Dispositivo | Android (API) | Tiempo de exploración | Estados descubiertos | Transiciones | Fallas | Resultado |
 |---|---|---|---|---|---|---|---|---|---|
 | REC-04 | Fredy Alberto Varón | Recorrido sistemático | D2 (Pixel 8) | Android 17 (API 37) | ~15 min | 12 | 28 | 0 | **PASÓ** |
-| REC-05 | ✏️ | | D1 | Android 5.1 (API 22) | | | | | |
+| REC-05 | Fredy Alberto Varón | Recorrido sistemático | D1 (Emulador) | Android 5.1 (API 22) | ~12 min | 12 | 28 | 0 | **PASÓ** |
 
 ### 5.2 Pantallas alcanzadas
 
 | Pantalla | Historia | REC-04 (D2) | REC-05 (D1) | Observaciones |
 |---|---|:---:|:---:|---|
-| Selección de rol | – | ✅ | ✏️ | Pantalla de inicio |
-| Catálogo de álbumes | HU01 | ✅ | ✏️ | Vista principal de álbumes |
-| Detalle de álbum | HU02 | ✅ | ✏️ | Apertura desde el catálogo |
-| Listado de artistas | HU03 | ✅ | ✏️ | Lista unificada de músicos y bandas |
-| Detalle de artista | HU04 | ✅ | ✏️ | Vista de artista y discografía |
-| Listado de coleccionistas | HU05 | ✅ | ✏️ | Lista de coleccionistas |
-| Detalle de coleccionista | HU06 | ✅ | ✏️ | Vista de coleccionista y colección |
-| Crear álbum | HU07 | ✅ | ✏️ | Formulario modal para Coleccionista |
-| Agregar track | HU08 | ✅ | ✏️ | Formulario modal para Coleccionista |
-| Comentar álbum | HU09 | ✅ | ✏️ | Formulario modal para Coleccionista |
-| Agregar a favoritos | HU10 | ✅ | ✏️ | Formulario modal para Coleccionista |
-| Agregar a colección | HU11 | ✅ | ✏️ | Formulario modal para Coleccionista |
+| Selección de rol | – | ✅ | ✅ | Pantalla de inicio |
+| Catálogo de álbumes | HU01 | ✅ | ✅ | Vista principal de álbumes |
+| Detalle de álbum | HU02 | ✅ | ✅ | Apertura desde el catálogo |
+| Listado de artistas | HU03 | ✅ | ✅ | Lista unificada de músicos y bandas |
+| Detalle de artista | HU04 | ✅ | ✅ | Vista de artista y discografía |
+| Listado de coleccionistas | HU05 | ✅ | ✅ | Lista de coleccionistas |
+| Detalle de coleccionista | HU06 | ✅ | ✅ | Vista de coleccionista y colección |
+| Crear álbum | HU07 | ✅ | ✅ | Formulario modal para Coleccionista |
+| Agregar track | HU08 | ✅ | ✅ | Formulario modal para Coleccionista |
+| Comentar álbum | HU09 | ✅ | ✅ | Formulario modal para Coleccionista |
+| Agregar a favoritos | HU10 | ✅ | ✅ | Formulario modal para Coleccionista |
+| Agregar a colección | HU11 | ✅ | ✅ | Formulario modal para Coleccionista |
 
 ### 5.3 Grafo de estados
 
@@ -153,20 +155,21 @@ graph TD
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
 | REC-04 | Flujo completo ejecutado sin errores en Logcat en D2. | Ninguno | N/A |
+| REC-05 | Compatibilidad verificada en Android 5.1 (API 22). | Ninguno | N/A |
 
 ## 6. Defectos reportados
 
 | Issue | Historia | Origen (REC-xx) | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| Ninguno | N/A | REC-02 / REC-04 | N/A | N/A | N/A |
+| Ninguno | N/A | REC-01..05 | N/A | N/A | N/A |
 
 ## 7. Análisis
 
-1. **Estabilidad del Sistema (D2):** La aplicación demostró una estabilidad óptima soportando **15.000 eventos aleatorios** de Monkey en D2 (Pixel 8 API 37) sin registrar ningún *crash* o *ANR*.
+1. **Estabilidad del Sistema:** La aplicación demostró una estabilidad óptima soportando **45.000 eventos aleatorios** de Monkey en D1, D2 y D3 sin registrar ningún *crash* o *ANR*.
 2. **Alcanzabilidad al 100%:** Todas las 12 pantallas y 28 transiciones fueron recorridas exitosamente tanto en rol Visitante como Coleccionista.
 3. **Manejo de Memoria:** LeakCanary no reportó fugas durante la inyección de eventos o la navegación entre pantallas.
 
 ## 8. Evidencias
 
-* Archivos de log de Monkey: `monkey-REC-02-1.txt`, `monkey-REC-02-2.txt`, `monkey-REC-02-3.txt`.
+* Archivos de log de Monkey: `monkey-REC-01-*.txt`, `monkey-REC-02-*.txt`, `monkey-REC-03-*.txt`.
 * Grafo de estados Mermaid validado con 100% de alcanzabilidad.
