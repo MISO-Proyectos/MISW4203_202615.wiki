@@ -1,0 +1,301 @@
+--------- beginning of main
+11-28 05:50:24.907   979  1285 D KeyguardService: setOccluded(false)
+11-28 05:50:24.907   979  1285 D KeyguardViewMediator: setOccluded(false)
+11-28 05:50:24.910   979   979 D KeyguardViewMediator: handleSetOccluded(false)
+11-28 05:50:24.942   979   979 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+11-28 05:50:24.977  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+11-28 05:50:25.053  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_window_focused|state_user_active] -[state_resumed|state_deferred_resumed]
+11-28 05:50:25.073  1306 18014 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+11-28 05:50:25.093  2491  2491 W SplitSelectStateCtor: Missing session instanceIds
+11-28 05:50:25.093  2491  2491 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+11-28 05:50:25.116  1462  1462 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 (has extras) }
+11-28 05:50:25.138  2491  2491 D OverviewCommandHelper: Launcher.onNewIntent: alreadyOnHome: true, shouldMoveToDefaultScreen: true, intentAction: android.intent.action.MAIN, internalStateHandled: false
+11-28 05:50:25.143  2491  2491 D TFOManager: playPanelCloseAnimation() duration=200 traceTag=LauncherOverlay-hide isHomeButtonTap=true
+11-28 05:50:25.147  2491  2491 D TFOManager: Skipped creating panel close animation because -1 is invisible.
+11-28 05:50:25.150  2491  2491 D OverviewCommandHelper: clearing pending commands: []
+11-28 05:50:25.154  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_window_focused|state_user_active] +[state_resumed]
+11-28 05:50:25.159  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_window_focused|state_user_active] +[]
+11-28 05:50:25.171   521   753 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x7d72040342b0) with descriptor: '(not cached)'
+11-28 05:50:25.193  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_deferred_resumed]
+11-28 05:50:25.193  2491  2491 D StatsLog: LAUNCHER_ONRESUME
+11-28 05:50:25.197   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color:export ANDROID_LOG_TAGS=''; exec logcat '-v' 'threadtime''
+11-28 05:50:25.214   687  1364 W JobInfo : Job 'com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskJobService#1043' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-28 05:50:25.265  1462  1462 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 (has extras) }
+11-28 05:50:25.317  1306 18019 I Blockstore: [PackageIntentOperation] Checking IS_RESTORE extra. [CONTEXT service_id=258 ]
+11-28 05:50:25.332  1306 18020 I AppBackupStateCleanupIO: Backup state cleanup on uninstall is disabled. [CONTEXT service_id=229 ]
+11-28 05:50:25.349  2491  2521 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+11-28 05:50:25.406  1306  1306 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.backup.GMS_MODULE_RESTORE dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+11-28 05:50:25.406  1306  1306 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.backup.GMS_MODULE_RESTORE dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+11-28 05:50:25.466  1306 18019 I NearbyDiscovery: (REDACTED) processGrantSlicePermission: %s
+11-28 05:50:25.493  1306  1306 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-28 05:50:25.555  1306 13549 I Icing   : doRemovePackageData co.edu.uniandes.misw4203.vinilos
+11-28 05:50:25.581  4541  4569 I Finsky:background: [85] RECEIVER_ENGAGE_PACKAGE_CHANGED#logWorkEndAndFinishGoAsync: SUCCESS
+11-28 05:50:25.606   687  2018 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+11-28 05:50:25.617  4541  4541 I Finsky:background: [2] Memory trim requested to level 40
+11-28 05:50:25.755  4570  4570 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for co.edu.uniandes.misw4203.vinilos for u0
+11-28 05:50:25.770  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 05:50:25.774  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 05:50:25.774  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 05:50:25.774  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 05:50:25.807  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+--------- beginning of system
+11-28 05:50:25.808   687  1257 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10204, SourcePkg: null, TargetUid: 10204, TargetPkg: com.google.android.gms
+11-28 05:50:25.874  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-28 05:50:25.909  1462  1749 W JobInfo : Requested important-while-foreground flag for job510 is ignored and takes no effect
+11-28 05:50:25.912  1462  1749 D WM-SystemJobScheduler: Scheduling work ID fa8e4900-f31d-41df-9ded-ef843c4cc76bJob ID 510
+11-28 05:50:25.961  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: 35d63bf5-c02b-4789-8ac1-b76e1b1cf59d}. Requires device idle.
+11-28 05:50:25.962  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: c34bccf9-8c70-4c5f-bd90-dac01fad497b}. Requires device idle.
+11-28 05:50:25.962  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: f46bdd84-c935-4761-9dd9-48746f9aa40b}. Requires device idle.
+11-28 05:50:25.962  1462  1749 D WM-GreedyScheduler: Starting work for fa8e4900-f31d-41df-9ded-ef843c4cc76b
+11-28 05:50:25.972  1462  1462 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=fa8e4900-f31d-41df-9ded-ef843c4cc76b, generation=0)
+11-28 05:50:25.986  2491  2491 D SsBaseTemplateCard: Passed-in item info is null
+11-28 05:50:25.987  2491  2491 D SsBaseTemplateCard: Passed-in item info is null
+11-28 05:50:25.987  2491  2491 D SsBaseTemplateCard: Passed-in item info is null
+11-28 05:50:25.987  2491  2491 D SsBaseTemplateCard: Passed-in item info is null
+11-28 05:50:25.987  2491  2491 I SsBaseTemplateCard: Secondary card pane is null
+11-28 05:50:25.987  1462  1732 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=fa8e4900-f31d-41df-9ded-ef843c4cc76b, generation=0)
+11-28 05:50:25.991  1462  1749 D WM-Processor: Work WorkGenerationalId(workSpecId=fa8e4900-f31d-41df-9ded-ef843c4cc76b, generation=0) is already enqueued for processing
+11-28 05:50:26.032  1462  1462 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+11-28 05:50:26.041  1462 18024 I MediaServiceV2: Work initiated for action [ android.intent.action.PACKAGE_DATA_CLEARED ]
+11-28 05:50:26.077  1462 18024 D MediaProvider: Deleted 0 Android/media items belonging to co.edu.uniandes.misw4203.vinilos on /data/user/0/com.google.android.providers.media.module/databases/external.db
+11-28 05:50:26.111  1462 18024 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: co.edu.uniandes.misw4203.vinilos::0
+11-28 05:50:26.118  1462 18024 D MediaGrants: Removed 0 media_grants for 0 user for [co.edu.uniandes.misw4203.vinilos, co.edu.uniandes.misw4203.vinilos]. Reason: Package orphaned
+11-28 05:50:26.123  1462 18024 I MediaServiceV2: Work ended for action [ android.intent.action.PACKAGE_DATA_CLEARED ]
+11-28 05:50:26.127  1462  1749 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=fa8e4900-f31d-41df-9ded-ef843c4cc76b, tags={ com.android.providers.media.MediaServiceV2 } ]
+11-28 05:50:26.132  1462  1462 D WM-Processor: Processor fa8e4900-f31d-41df-9ded-ef843c4cc76b executed; reschedule = false
+11-28 05:50:26.132  1462  1462 D WM-SystemJobService: fa8e4900-f31d-41df-9ded-ef843c4cc76b executed on JobScheduler
+11-28 05:50:26.145  1462  1749 D WM-GreedyScheduler: Cancelling work ID fa8e4900-f31d-41df-9ded-ef843c4cc76b
+11-28 05:50:26.150  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: 35d63bf5-c02b-4789-8ac1-b76e1b1cf59d}. Requires device idle.
+11-28 05:50:26.150  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: c34bccf9-8c70-4c5f-bd90-dac01fad497b}. Requires device idle.
+11-28 05:50:26.150  1462  1749 D WM-GreedyScheduler: Ignoring {WorkSpec: f46bdd84-c935-4761-9dd9-48746f9aa40b}. Requires device idle.
+11-28 05:50:26.387   521   559 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-28 05:50:26.387   521   559 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-28 05:50:26.627   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:getprop ro.build.version.sdk'
+11-28 05:50:26.840   687   872 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-28 05:50:27.226   529   529 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package com.google.android.gms'
+11-28 05:50:27.507 15816 20629 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/oat/x86_64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-28 05:50:27.512 15816 20629 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.516 15816 20629 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-28 05:50:27.519 15816 20629 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.522 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.527 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.532 15816 20629 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.550 15816 20629 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.566 15816 20629 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.585 15816 20629 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000a/dl-MlkitBarcodeUi.optional_261136100800.apk has no usable artifacts
+11-28 05:50:27.586 15816 20629 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+11-28 05:50:27.587 15816 20629 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+11-28 05:50:27.589 15816 20629 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+11-28 05:50:27.594 15816 20629 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-VisionOcr.optional_261136100000.apk has no usable artifacts
+11-28 05:50:27.595 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-Appsearch.optional_264531100800.apk has no usable artifacts
+11-28 05:50:27.599 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000016/dl-TfliteDynamiteDynamite.integ_262730502100800.apk has no usable artifacts
+11-28 05:50:27.604 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-VisionOcr.optional_264531100000.apk has no usable artifacts
+11-28 05:50:27.606 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-MlkitBarcodeUi.optional_264531100800.apk has no usable artifacts
+11-28 05:50:27.618 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-MlkitOcrCommon.optional_261136100800.apk has no usable artifacts
+11-28 05:50:27.619 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000017/dl-PlayCloudSearch.optional_264531100000.apk has no usable artifacts
+11-28 05:50:27.624 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-IdentityCredentialsPlatform.optional_261136100800.apk has no usable artifacts
+11-28 05:50:27.630 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+11-28 05:50:27.633 15816 16592 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 05:50:27.635   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pm list packages -f'
+11-28 05:50:27.636 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000014/dl-MlkitOcrCommon.optional_264531100800.apk has no usable artifacts
+[... resumen: 38610 líneas en total; FATAL EXCEPTION: 0, ANR in: 0, Dumping the heap: 0; completo en logcat-REC-04-droidbot.txt.gz ...]
+11-28 06:00:31.659   687  1727 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+11-28 06:00:31.666   687   687 W Looper  : Drained
+11-28 06:00:31.672  1306  1306 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+11-28 06:00:31.672  1306  1306 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+11-28 06:00:31.678   687   704 I system_server: Background concurrent mark compact GC freed 20MB AllocSpace bytes, 109(3984KB) LOS objects, 35% free, 43MB/67MB, paused 49.948ms,300.795ms total 2.915s
+11-28 06:00:31.705   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pm list packages -f'
+11-28 06:00:31.717  1306  9444 I AppBackupStateCleanupIO: Backup state cleanup on uninstall is disabled. [CONTEXT service_id=229 ]
+11-28 06:00:31.722   687   723 D ActivityManager: sync unfroze 5300 com.google.android.rkpdapp for 3
+11-28 06:00:31.740  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Clearing all the restore credential for %s packages
+11-28 06:00:31.744  1306  9418 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+11-28 06:00:31.747  1306  9278 I FraudProtectUtils: Not in testing population, skipping local test bank apps. [CONTEXT service_id=469 ]
+11-28 06:00:31.748  1306  9278 I FraudProtectUtils: (REDACTED) Latest bank app list size: %d, %s isBankApp: false
+11-28 06:00:31.751   687   805 I JobServiceContext: Letting 90b2d73 #u0a156/9137 com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain continue to run past min execution time
+11-28 06:00:31.751   687   805 W AnrTimerService: error: canceling id=10012 pid=0 uid=10156 status=expired
+11-28 06:00:31.759  1462  1732 D WM-GreedyScheduler: Cancelling work ID b88e4782-e3c3-4c64-9df2-b9499f0c4223
+11-28 06:00:31.760  1306  9445 W Blockstore: [DataStoreImpl] Does not contain gms package key space. [CONTEXT service_id=258 ]
+11-28 06:00:31.761  1306  9445 I Blockstore: (REDACTED) [PackageIntentOperation] Deleted restore credential for package %s is successful: %s
+11-28 06:00:31.764  1306  1306 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-28 06:00:31.764   687  1575 I PackageManager: getInstalledPackages: callingUid=2000 flags=0 updatedFlags=786432 userId=0
+11-28 06:00:31.774  1374  9352 W JobInfo : Requested important-while-foreground flag for job241 is ignored and takes no effect
+11-28 06:00:31.777  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Clearing all the Blockstore Data for package %s
+11-28 06:00:31.784   687   796 W JobScheduler: Job didn't exist in JobStore: a9ad36e {androidx.work.systemjobscheduler} #u0a215/1013 #MediaServiceV2#@androidx.work.systemjobscheduler@com.google.android.providers.media.module/androidx.work.impl.background.systemjob.SystemJobService
+11-28 06:00:31.795  1462  1462 D WM-DelayedWorkTracker: Scheduling work ec4281a5-af77-4a55-a97f-4c6142c38139
+11-28 06:00:31.795  1462  1462 D WM-GreedyScheduler: Starting tracking for ec4281a5-af77-4a55-a97f-4c6142c38139
+11-28 06:00:31.802  1374  9352 I EmojiKitchenDataCleanupWorker: EmojiKitchenDataCleanupWorker.enqueueWork():182 Successfully enqueued emoji kitchen data cleanup work.
+11-28 06:00:31.806  1462  1462 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=b88e4782-e3c3-4c64-9df2-b9499f0c4223, generation=0)
+11-28 06:00:31.813  1462  1732 W JobInfo : Requested important-while-foreground flag for job1015 is ignored and takes no effect
+11-28 06:00:31.813  1462  1732 D WM-SystemJobScheduler: Scheduling work ID 1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252Job ID 1015
+11-28 06:00:31.818  1306  9278 I PackageInstallIntentOp: (REDACTED) Package %s is not a bank app. Skipping updates.
+11-28 06:00:31.826   687   947 D ConnectivityService: requestNetwork for uid/pid:10171/1374 activeRequest: null callbackRequest: 1904 [NetworkRequest [ REQUEST id=1905, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10171 RequestorUid: 10171 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|BLK
+11-28 06:00:31.827  1374  1374 I DynamicLanguageSetterModule: DynamicLanguageSetterModule$CleanupDynamicLanguagesPeriodicWorker.startWorkInner():665 Remove outdated dynamic languages in periodic worker
+11-28 06:00:31.835  1374  1374 I MDDTaskScheduler: MDDTaskScheduler$Worker.startWorkInner():53 work mdd_download_work started
+11-28 06:00:31.836  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Clearing all the Blockstore Data for %s packages
+11-28 06:00:31.836  1374  1374 I DownloadManager: DownloadManager.startDownload():518 start download of emoji_kitchen_data
+11-28 06:00:31.840  1374  1846 I DownloadManager: DownloadManager$4.onSuccess():587 download for emoji_kitchen_data is finished with files # rjf@b625895a
+11-28 06:00:31.846  1374  9352 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=74fccd36-daa5-4652-ab8a-dee6a31ba5ab, tags={ com.google.android.libraries.inputmethod.dynamiclanguagesetter.DynamicLanguageSetterModule$CleanupDynamicLanguagesPeriodicWorker,cleanup_dynamic_languages_periodic_work } ]
+11-28 06:00:31.853   687   878 D ConnectivityService: NetReassign [1905 : null → 103] [c 0] [a 9] [i 16]
+11-28 06:00:31.853   687   872 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=1905, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10171 RequestorUid: 10171 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+11-28 06:00:31.854   687   872 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=1905, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10171 RequestorUid: 10171 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+11-28 06:00:31.855   687   872 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=1905, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10171 RequestorUid: 10171 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+11-28 06:00:31.855   687   872 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=1905, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10171 RequestorUid: 10171 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+11-28 06:00:31.864  1374  9355 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=6484bc41-6afc-40fb-a5ab-f31496c224f6, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker,mdd_download_task_unmetered_battery } ]
+11-28 06:00:31.883  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Allow listed package: %s
+11-28 06:00:31.883  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Allow listed package: %s
+11-28 06:00:31.883  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Allow listed package: %s
+11-28 06:00:31.883  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Allow listed package: %s
+11-28 06:00:31.884  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Allow listed package: %s
+11-28 06:00:31.884  1306  9445 I Blockstore: (REDACTED) [DataStoreImpl] Removing Blockstore data for packages %s
+11-28 06:00:31.895  1462  1732 D WM-GreedyScheduler: Ignoring {WorkSpec: 35d63bf5-c02b-4789-8ac1-b76e1b1cf59d}. Requires device idle.
+11-28 06:00:31.895  1462  1732 D WM-GreedyScheduler: Ignoring {WorkSpec: c34bccf9-8c70-4c5f-bd90-dac01fad497b}. Requires device idle.
+11-28 06:00:31.895  1462  1732 D WM-GreedyScheduler: Ignoring {WorkSpec: f46bdd84-c935-4761-9dd9-48746f9aa40b}. Requires device idle.
+11-28 06:00:31.895  1462  1732 D WM-GreedyScheduler: Starting work for 1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252
+11-28 06:00:31.895  1462  1732 D WM-GreedyScheduler: Starting tracking for ec4281a5-af77-4a55-a97f-4c6142c38139
+11-28 06:00:31.905  1462  1732 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252, generation=0)
+11-28 06:00:31.927  1462  1732 D WM-ConstraintTracker: BatteryNotLowTracker: initial state = true
+11-28 06:00:31.929  1462  1732 D WM-BrdcstRcvrCnstrntTrc: BatteryNotLowTracker: registering receiver
+11-28 06:00:31.971   687   796 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+11-28 06:00:31.996  4344  4348 W oid.documentsui: Reducing the number of considered missed Gc histogram windows from 168 to 100
+11-28 06:00:32.014   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pm list packages -f'
+11-28 06:00:32.021  1462  1732 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=ec4281a5-af77-4a55-a97f-4c6142c38139, generation=0)
+11-28 06:00:32.053  1306  9445 W RWIPackageIntentOps: Registries cleared for package: io.github.ylimit.droidbotapp
+11-28 06:00:32.058   687  1199 I PackageManager: getInstalledPackages: callingUid=2000 flags=0 updatedFlags=786432 userId=0
+11-28 06:00:32.063  1462  1462 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+11-28 06:00:32.065  1462  1462 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252, generation=0)
+11-28 06:00:32.079  1462  1732 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=ec4281a5-af77-4a55-a97f-4c6142c38139, generation=0)
+11-28 06:00:32.095  1462 19153 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+11-28 06:00:32.130  1462  1732 D WM-Processor: Work WorkGenerationalId(workSpecId=1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252, generation=0) is already enqueued for processing
+11-28 06:00:32.139  1462 19153 W ModernMediaScanner: Failed to visit /storage/emulated/0/screen_2026-11-28_010029.png: java.nio.file.NoSuchFileException: /storage/emulated/0/screen_2026-11-28_010029.png
+11-28 06:00:32.140  1462 19153 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found 0 items in 44ms, 0 inserts 0 updates 0 deletes
+11-28 06:00:32.141  1462 19153 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+11-28 06:00:32.161  1462  1462 D WM-WorkerWrapper: Starting work for com.android.providers.media.photopicker.sync.ProactiveSyncWorker
+11-28 06:00:32.164  1462  1732 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252, tags={ com.android.providers.media.MediaServiceV2 } ]
+11-28 06:00:32.167  1306  9277 W SQLiteLog: (28) double-quoted string literal: "io.github.ylimit.droidbotapp"
+11-28 06:00:32.174  1462 19184 I PSyncWorker: Starting proactive picker sync from sync source: 1
+11-28 06:00:32.174  1462 19184 I PickerSyncTracker: Created new sync future java.util.concurrent.CompletableFuture@ece4bb3[Not completed, 1 dependents]. Future map: {ec4281a5-af77-4a55-a97f-4c6142c38139=java.util.concurrent.CompletableFuture@ece4bb3[Not completed, 1 dependents]}
+11-28 06:00:32.175  1462 19184 D PickerSyncController: syncAllMediaFromProvider() LOCAL, auth=com.android.providers.media.photopicker, retry=true
+11-28 06:00:32.175  1462 19184 D PickerSyncController: getSyncRequestParams() LOCAL, auth=com.android.providers.media.photopicker
+11-28 06:00:32.179  4570  4570 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for io.github.ylimit.droidbotapp for u0
+11-28 06:00:32.183  1462  1462 D WM-Processor: Processor 1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252 executed; reschedule = false
+11-28 06:00:32.183  1462  1462 D WM-SystemJobService: 1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252 executed on JobScheduler
+11-28 06:00:32.186  5300  5300 I RkpdBroadcast: Caught package_removed intent, waking up.
+11-28 06:00:32.195  1462 19184 D PickerSyncController:    Latest ID/Gen=1011f8401a5a4589:0000-0000:external_primary/7645
+11-28 06:00:32.195  1462 19184 D PickerSyncController:    Cached ID/Gen=1011f8401a5a4589:0000-0000:external_primary/7637
+11-28 06:00:32.195  1462 19184 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_INCREMENTAL, gen=7637, latest=Bundle[{last_media_sync_generation=7645, media_collection_id=1011f8401a5a4589:0000-0000:external_primary}], pageSize=1000}
+11-28 06:00:32.222  1462 19184 I PickerSyncController: Executing SyncAdd. isLocal: true. authority: com.android.providers.media.photopicker
+11-28 06:00:32.222  1462 19184 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+11-28 06:00:32.222  1462 19184 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Locked by thread pool-4-thread-112]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.222  1462 19184 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.222  1462 19184 D ExternalDbFacade: Token received for queryMedia = null
+11-28 06:00:32.232  1462 19184 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+11-28 06:00:32.232  1462 19184 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Locked by thread pool-4-thread-112]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.233  1462 19184 D PickerSyncController: Clearing next page token for key: local_provider:media_add:resume
+11-28 06:00:32.233  1462 19184 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.233  1462 19184 D PickerNotificationSender: Sending a notification for media update
+11-28 06:00:32.235  1462 19184 D PickerNotificationSender: Sending a notification for merged album media update Videos
+11-28 06:00:32.235  1462 19184 D PickerNotificationSender: Sending a notification for album media update Videos
+11-28 06:00:32.236  1462  1594 D WM-GreedyScheduler: Cancelling work ID 1c57e3e6-b3bd-4c3d-a62a-dbf8203c5252
+11-28 06:00:32.240  1462 19184 D PickerNotificationSender: Sending a notification for merged album media update Favorites
+11-28 06:00:32.241  1462 19184 D PickerNotificationSender: Sending a notification for album media update Favorites
+11-28 06:00:32.246  1462 19184 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=7637, android.provider.extra.PAGE_SIZE=1000}] Total Rows: 0
+11-28 06:00:32.247  1462 19184 I PickerSyncController: Executing SyncRemove. isLocal: true. authority: com.android.providers.media.photopicker
+11-28 06:00:32.247  1462 19184 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+11-28 06:00:32.247  1462 19184 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Locked by thread pool-4-thread-112]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.247  1462 19184 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.253  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: 35d63bf5-c02b-4789-8ac1-b76e1b1cf59d}. Requires device idle.
+11-28 06:00:32.253  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: c34bccf9-8c70-4c5f-bd90-dac01fad497b}. Requires device idle.
+11-28 06:00:32.253  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: f46bdd84-c935-4761-9dd9-48746f9aa40b}. Requires device idle.
+11-28 06:00:32.257  1462 19184 E PickerDbFacade: Could not get first date taken millis for media id: 1300
+11-28 06:00:32.268  1462 19184 W PickerDbFacade: Unable to promote cloud media with localId: 1300
+11-28 06:00:32.277  1462 19184 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+11-28 06:00:32.277  1462 19184 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Locked by thread pool-4-thread-112]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.278  1462 19184 D PickerSyncController: Clearing next page token for key: local_provider:media_remove:resume
+11-28 06:00:32.278  1462 19184 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@be3b523[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-28 06:00:32.278  1462 19184 D PickerNotificationSender: Sending a notification for media update
+11-28 06:00:32.282   687   723 D ActivityManager: sync unfroze 2974 android.process.media for 3
+11-28 06:00:32.295  1462 19184 D PickerNotificationSender: Sending a notification for merged album media update Videos
+11-28 06:00:32.295  1462 19184 D PickerNotificationSender: Sending a notification for album media update Videos
+11-28 06:00:32.310  1462 19184 D PickerNotificationSender: Sending a notification for merged album media update Favorites
+11-28 06:00:32.310  1462 19184 D PickerNotificationSender: Sending a notification for album media update Favorites
+11-28 06:00:32.325  1462 19184 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=7637, android.provider.extra.PAGE_SIZE=1000}] Total Rows: 0
+11-28 06:00:32.326  1462 19184 I PickerSyncTracker: Marked sync future complete for work id: ec4281a5-af77-4a55-a97f-4c6142c38139. Future map: {}
+11-28 06:00:32.326  1462 19184 I PSyncWorker: Completed picker proactive sync complete from local provider.
+11-28 06:00:32.332  1462  1749 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ec4281a5-af77-4a55-a97f-4c6142c38139, tags={ com.android.providers.media.photopicker.sync.ProactiveSyncWorker } ]
+11-28 06:00:32.356  1159  1166 W id.ext.services: Reducing the number of considered missed Gc histogram windows from 168 to 100
+11-28 06:00:32.382  1462  1462 D WM-Processor: Processor ec4281a5-af77-4a55-a97f-4c6142c38139 executed; reschedule = false
+11-28 06:00:32.382  1462  1462 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=ec4281a5-af77-4a55-a97f-4c6142c38139, generation=0)
+11-28 06:00:32.397   687   687 W JobScheduler: Job didn't exist in JobStore: 91bc993 {androidx.work.systemjobscheduler} #u0a215/1014 #ProactiveSyncWorker#@androidx.work.systemjobscheduler@com.google.android.providers.media.module/androidx.work.impl.background.systemjob.SystemJobService
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:00:32.414   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:00:32.415   687   836 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:00:32.419   687   836 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-28 06:00:32.424  1306  9422 I Icing   : doRemovePackageData io.github.ylimit.droidbotapp
+11-28 06:00:32.426   687   687 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-28 06:00:32.428   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:00:32.428   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:00:32.430   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:00:32.431   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:00:32.431   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:00:32.431   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:00:32.431   687   687 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:00:32.432   687   687 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-28 06:00:32.441  5300  9462 I RkpdBroadcast: Deleted associated keys for uid: 10260
+11-28 06:00:32.441   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.441   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.442   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.443   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.443   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.443   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:00:32.532   687  1067 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+11-28 06:00:32.532  2974  3018 W Looper  : Slow delivery took 1652326ms android.bg app=android.process.media main=false group=FOREGROUND h=android.database.sqlite.SQLiteConnectionPool$IdleConnectionHandler c=null m=3
+11-28 06:00:32.543  1462  1594 D WM-GreedyScheduler: Cancelling work ID ec4281a5-af77-4a55-a97f-4c6142c38139
+11-28 06:00:32.553  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: 35d63bf5-c02b-4789-8ac1-b76e1b1cf59d}. Requires device idle.
+11-28 06:00:32.562  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: c34bccf9-8c70-4c5f-bd90-dac01fad497b}. Requires device idle.
+11-28 06:00:32.562  1462  1594 D WM-GreedyScheduler: Ignoring {WorkSpec: f46bdd84-c935-4761-9dd9-48746f9aa40b}. Requires device idle.
+11-28 06:00:32.562  1462  1594 D WM-BrdcstRcvrCnstrntTrc: BatteryNotLowTracker: unregistering receiver
+11-28 06:00:32.831  1126  1261 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+11-28 06:00:32.831  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-28 06:00:32.832  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.832  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.832  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:00:32.847  1126  1261 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+11-28 06:00:32.848  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+11-28 06:00:32.848  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.848  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.859  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-28 06:00:32.861  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-28 06:00:32.861  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.861  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.861  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:00:32.869  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-28 06:00:32.869  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.869  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.869  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:00:32.875  1126  1261 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+11-28 06:00:32.875  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+11-28 06:00:32.875  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.875  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.875  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-28 06:00:32.887  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-28 06:00:32.887  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:00:32.887  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:00:32.887  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:00:32.924  4750 13578 W libbinder.Binder: Binder transaction to android.app.IApplicationThread, function: UNKNOWN_FUNCTION_NAME, code: 4, took 1250ms. Data bytes: 108 Reply bytes: 0 Flags: 17
+11-28 06:00:32.927  4750  4819 I Finsky  : [76] Stats for Executor: LightweightExecutor ylr@c2e0149[Running, pool size = 3, active threads = 0, queued tasks = 1, completed tasks = 374]
+11-28 06:00:32.928  4750  4819 I Finsky  : [76] Stats for Executor: BlockingExecutor ylr@30a2b8b[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 65]
+11-28 06:00:32.928  4750  4819 I Finsky  : [76] Stats for Executor: bgExecutor ylr@28e710c[Running, pool size = 4, active threads = 4, queued tasks = 0, completed tasks = 546]
+11-28 06:00:32.928  4750  4819 I Finsky  : [76] Stats for Executor: GrpcBackgroundExecutor ylr@b4525ea[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 4]
+11-28 06:00:33.001  4750  4828 I Finsky  : [82] WM::SCH: Logging work initialize for 37-238

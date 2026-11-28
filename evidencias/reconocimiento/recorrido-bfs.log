@@ -1,0 +1,181 @@
+01:01:07 [Visitante] estado: Selección de rol; elementos: [('visitorCard', 'Visitante'), ('collectorCard', 'Coleccionista')]
+01:01:12 [Visitante] Selección de rol --Visitante--> Catálogo de álbumes
+01:01:25 [Visitante] estado: Catálogo de álbumes (profundidad 1); 7 elementos: ['Cambiar rol (rol actual: Visitante)', 'Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984', 'Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984', 'A Night at the Opera, Queen, Rock, 1975', 'A Day at the Races, Queen, Rock, 1976', 'Artistas', 'Coleccionistas']
+01:01:42 [Visitante] Catálogo de álbumes --Cambiar rol (rol actual: Visitante) (roleChip)--> Selección de rol
+01:01:45 [Visitante] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:02:01 [Visitante] Catálogo de álbumes --Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984 (albumCard)--> Detalle de álbum
+01:02:04 [Visitante] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:02:10 [Visitante] Catálogo de álbumes --Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984 (albumCard)--> Detalle de álbum
+01:02:13 [Visitante] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:02:19 [Visitante] Catálogo de álbumes --A Night at the Opera, Queen, Rock, 1975 (albumCard)--> Detalle de álbum
+01:02:22 [Visitante] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:02:27 [Visitante] Catálogo de álbumes --A Day at the Races, Queen, Rock, 1976 (albumCard)--> Detalle de álbum
+01:02:31 [Visitante] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:02:37 [Visitante] Catálogo de álbumes --Artistas (artistListFragment)--> Listado de artistas
+01:02:40 [Visitante] Listado de artistas --Atrás--> Catálogo de álbumes
+01:02:46 [Visitante] Catálogo de álbumes --Coleccionistas (collectorListFragment)--> Listado de coleccionistas
+01:02:50 [Visitante] Listado de coleccionistas --Atrás--> Catálogo de álbumes
+01:03:13 [Visitante] estado: Detalle de álbum (profundidad 2); 1 elementos: ['Volver']
+01:03:33 [Visitante] Detalle de álbum --Volver (topBarIcon)--> Catálogo de álbumes
+01:03:36 [Visitante] Catálogo de álbumes --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:03:54 [Visitante] estado: Listado de artistas (profundidad 2); 5 elementos: ['Cambiar rol (rol actual: Visitante)', 'Rubén Blades Bellido de Luna, Músico', 'Queen, Banda', 'Álbumes', 'Coleccionistas']
+01:04:14 [Visitante] Listado de artistas --Cambiar rol (rol actual: Visitante) (roleChip)--> Selección de rol
+01:04:18 [Visitante] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:04:37 [Visitante] Listado de artistas --Rubén Blades Bellido de Luna, Músico (artistCard)--> Detalle de artista
+01:04:41 [Visitante] Detalle de artista --Atrás--> Listado de artistas
+01:04:46 [Visitante] Listado de artistas --Queen, Banda (artistCard)--> Detalle de artista
+01:04:49 [Visitante] Detalle de artista --Atrás--> Listado de artistas
+01:04:55 [Visitante] Listado de artistas --Álbumes (albumListFragment)--> Catálogo de álbumes
+01:04:58 [Visitante] Catálogo de álbumes --Atrás--> Listado de artistas
+01:05:03 [Visitante] Listado de artistas --Coleccionistas (collectorListFragment)--> Listado de coleccionistas
+01:05:07 [Visitante] Listado de coleccionistas --Atrás--> Listado de artistas
+01:05:23 [Visitante] estado: Listado de coleccionistas (profundidad 2); 5 elementos: ['Cambiar rol (rol actual: Visitante)', 'Manolo Bellon, manollo@caracol.com.co, 3502457896', 'Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936', 'Álbumes', 'Artistas']
+01:05:43 [Visitante] Listado de coleccionistas --Cambiar rol (rol actual: Visitante) (roleChip)--> Selección de rol
+01:05:47 [Visitante] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:06:07 [Visitante] Listado de coleccionistas --Manolo Bellon, manollo@caracol.com.co, 3502457896 (collectorCard)--> Detalle de coleccionista
+01:06:10 [Visitante] Detalle de coleccionista --Atrás--> Listado de coleccionistas
+01:06:16 [Visitante] Listado de coleccionistas --Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936 (collectorCard)--> Detalle de coleccionista
+01:06:19 [Visitante] Detalle de coleccionista --Atrás--> Listado de coleccionistas
+01:06:24 [Visitante] Listado de coleccionistas --Álbumes (albumListFragment)--> Catálogo de álbumes
+01:06:28 [Visitante] Catálogo de álbumes --Atrás--> Listado de coleccionistas
+01:06:33 [Visitante] Listado de coleccionistas --Artistas (artistListFragment)--> Listado de artistas
+01:06:37 [Visitante] Listado de artistas --Atrás--> Listado de coleccionistas
+01:06:57 [Visitante] estado: Detalle de artista (profundidad 3); 3 elementos: ['Volver', 'Buscando América', 'Poeta del pueblo']
+01:07:20 [Visitante] Detalle de artista --Volver (topBarIcon)--> Listado de artistas
+01:07:23 [Visitante] Listado de artistas --Atrás--> Catálogo de álbumes
+01:07:47 [Visitante] Detalle de artista --Buscando América (albumCard)--> Detalle de álbum
+01:07:50 [Visitante] Detalle de álbum --Atrás--> Detalle de artista
+01:07:55 [Visitante] Detalle de artista --Poeta del pueblo (albumCard)--> Detalle de álbum
+01:07:58 [Visitante] Detalle de álbum --Atrás--> Detalle de artista
+01:08:18 [Visitante] estado: Detalle de coleccionista (profundidad 3); 2 elementos: ['Volver', 'Buscando América, precio 35, estado Activo']
+01:08:42 [Visitante] Detalle de coleccionista --Volver (topBarIcon)--> Listado de coleccionistas
+01:08:45 [Visitante] Listado de coleccionistas --Atrás--> Catálogo de álbumes
+01:09:08 [Visitante] Detalle de coleccionista --Buscando América, precio 35, estado Activo (albumRow)--> Detalle de álbum
+01:09:11 [Visitante] Detalle de álbum --Atrás--> Detalle de coleccionista
+01:09:18 [Coleccionista] estado: Selección de rol; elementos: [('visitorCard', 'Visitante'), ('collectorCard', 'Coleccionista')]
+01:09:22 [Coleccionista] Selección de rol --Coleccionista--> Catálogo de álbumes
+01:09:36 [Coleccionista] estado: Catálogo de álbumes (profundidad 1); 8 elementos: ['Cambiar rol (rol actual: Coleccionista)', 'Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984', 'Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984', 'A Night at the Opera, Queen, Rock, 1975', 'A Day at the Races, Queen, Rock, 1976', 'Agregar álbum', 'Artistas', 'Coleccionistas']
+01:09:52 [Coleccionista] Catálogo de álbumes --Cambiar rol (rol actual: Coleccionista) (roleChip)--> Selección de rol
+01:09:56 [Coleccionista] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:10:12 [Coleccionista] Catálogo de álbumes --Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984 (albumCard)--> Detalle de álbum
+01:10:15 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:10:21 [Coleccionista] Catálogo de álbumes --Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984 (albumCard)--> Detalle de álbum
+01:10:24 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:10:29 [Coleccionista] Catálogo de álbumes --A Night at the Opera, Queen, Rock, 1975 (albumCard)--> Detalle de álbum
+01:10:32 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:10:38 [Coleccionista] Catálogo de álbumes --A Day at the Races, Queen, Rock, 1976 (albumCard)--> Detalle de álbum
+01:10:41 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:10:47 [Coleccionista] Catálogo de álbumes --Agregar álbum (addAlbumButton)--> Crear álbum
+01:10:50 [Coleccionista] Crear álbum --Atrás--> Catálogo de álbumes
+01:10:55 [Coleccionista] Catálogo de álbumes --Artistas (artistListFragment)--> Listado de artistas
+01:10:58 [Coleccionista] Listado de artistas --Atrás--> Catálogo de álbumes
+01:11:04 [Coleccionista] Catálogo de álbumes --Coleccionistas (collectorListFragment)--> Listado de coleccionistas
+01:11:07 [Coleccionista] Listado de coleccionistas --Atrás--> Catálogo de álbumes
+01:11:30 [Coleccionista] estado: Detalle de álbum (profundidad 2); 4 elementos: ['Volver', 'Agregar a colección', 'Agregar track', 'Comentar']
+01:11:50 [Coleccionista] Detalle de álbum --Volver (topBarIcon)--> Catálogo de álbumes
+01:11:53 [Coleccionista] Catálogo de álbumes --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:12:12 [Coleccionista] Detalle de álbum --Agregar a colección (addToCollectionButton)--> Agregar a colección
+01:12:15 [Coleccionista] Agregar a colección --Atrás--> Detalle de álbum
+01:12:29 [Coleccionista] Detalle de álbum --Agregar track (addTrackButton)--> Agregar track
+01:12:32 [Coleccionista] Agregar track --Atrás--> Detalle de álbum
+01:12:38 [Coleccionista] Detalle de álbum --Comentar (addCommentButton)--> Comentar álbum
+01:12:41 [Coleccionista] Comentar álbum --Atrás--> Detalle de álbum
+01:13:04 [Coleccionista] estado: Crear álbum (profundidad 2); 12 elementos: ['Cerrar', 'nameInput', 'coverInput', 'releaseDateInput', 'Elegir fecha de lanzamiento', 'Selecciona un género', 'Ver géneros', 'Selecciona un sello', 'Ver sellos discográficos', 'descriptionInput', 'Guardar álbum', 'Cancelar']
+01:13:24 [Coleccionista] Crear álbum --Cerrar (topBarIcon)--> Catálogo de álbumes
+01:13:27 [Coleccionista] Catálogo de álbumes --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:13:46 [Coleccionista] Crear álbum --nameInput (nameInput)--> Crear álbum
+01:13:56 [Coleccionista] Crear álbum --coverInput (coverInput)--> Crear álbum
+01:14:06 [Coleccionista] Crear álbum --releaseDateInput (releaseDateInput)--> Selector de fecha
+01:14:09 [Coleccionista] Selector de fecha --Atrás--> Crear álbum
+01:14:15 [Coleccionista] Crear álbum --Elegir fecha de lanzamiento (text_input_end_icon)--> Selector de fecha
+01:14:18 [Coleccionista] Selector de fecha --Atrás--> Crear álbum
+01:14:24 [Coleccionista] Crear álbum --Selecciona un género (genreInput)--> Crear álbum
+01:14:32 [Coleccionista] Crear álbum --Ver géneros (text_input_end_icon)--> Crear álbum
+01:14:40 [Coleccionista] Crear álbum --Selecciona un sello (recordLabelInput)--> Crear álbum
+01:14:51 [Coleccionista] Crear álbum --Ver sellos discográficos (text_input_end_icon)--> Crear álbum
+01:14:59 [Coleccionista] Crear álbum --descriptionInput (descriptionInput)--> Crear álbum
+01:15:08 [Coleccionista] Crear álbum --Guardar álbum (saveButton)--> Crear álbum
+01:15:24 [Coleccionista] Crear álbum --Cancelar (cancelButton)--> Catálogo de álbumes
+01:15:28 [Coleccionista] Catálogo de álbumes --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:15:44 [Coleccionista] estado: Listado de artistas (profundidad 2); 5 elementos: ['Cambiar rol (rol actual: Coleccionista)', 'Rubén Blades Bellido de Luna, Músico', 'Queen, Banda', 'Álbumes', 'Coleccionistas']
+01:16:03 [Coleccionista] Listado de artistas --Cambiar rol (rol actual: Coleccionista) (roleChip)--> Selección de rol
+01:16:07 [Coleccionista] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:16:26 [Coleccionista] Listado de artistas --Rubén Blades Bellido de Luna, Músico (artistCard)--> Detalle de artista
+01:16:29 [Coleccionista] Detalle de artista --Atrás--> Listado de artistas
+01:16:34 [Coleccionista] Listado de artistas --Queen, Banda (artistCard)--> Detalle de artista
+01:16:38 [Coleccionista] Detalle de artista --Atrás--> Listado de artistas
+01:16:43 [Coleccionista] Listado de artistas --Álbumes (albumListFragment)--> Catálogo de álbumes
+01:16:46 [Coleccionista] Catálogo de álbumes --Atrás--> Listado de artistas
+01:16:52 [Coleccionista] Listado de artistas --Coleccionistas (collectorListFragment)--> Listado de coleccionistas
+01:16:55 [Coleccionista] Listado de coleccionistas --Atrás--> Listado de artistas
+01:17:11 [Coleccionista] estado: Listado de coleccionistas (profundidad 2); 5 elementos: ['Cambiar rol (rol actual: Coleccionista)', 'Manolo Bellon, manollo@caracol.com.co, 3502457896', 'Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936', 'Álbumes', 'Artistas']
+01:17:29 [Coleccionista] Listado de coleccionistas --Cambiar rol (rol actual: Coleccionista) (roleChip)--> Selección de rol
+01:17:33 [Coleccionista] Selección de rol --Atrás--> Fuera de la app (com.google.android.apps.nexuslauncher, com.google.android.googlequicksearchbox)
+01:17:52 [Coleccionista] Listado de coleccionistas --Manolo Bellon, manollo@caracol.com.co, 3502457896 (collectorCard)--> Detalle de coleccionista
+01:17:55 [Coleccionista] Detalle de coleccionista --Atrás--> Listado de coleccionistas
+01:18:00 [Coleccionista] Listado de coleccionistas --Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936 (collectorCard)--> Detalle de coleccionista
+01:18:03 [Coleccionista] Detalle de coleccionista --Atrás--> Listado de coleccionistas
+01:18:09 [Coleccionista] Listado de coleccionistas --Álbumes (albumListFragment)--> Catálogo de álbumes
+01:18:12 [Coleccionista] Catálogo de álbumes --Atrás--> Listado de coleccionistas
+01:18:18 [Coleccionista] Listado de coleccionistas --Artistas (artistListFragment)--> Listado de artistas
+01:18:21 [Coleccionista] Listado de artistas --Atrás--> Listado de coleccionistas
+01:18:40 [Coleccionista] estado: Agregar a colección (profundidad 3); 8 elementos: ['Cerrar', 'Selecciona el coleccionista', 'Ver coleccionistas', 'priceInput', 'Activo', 'Inactivo', 'Agregar a la colección', 'Cancelar']
+01:19:02 [Coleccionista] Agregar a colección --Cerrar (topBarIcon)--> Detalle de álbum
+01:19:05 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:19:28 [Coleccionista] Agregar a colección --Selecciona el coleccionista (collectorInput)--> Agregar a colección
+01:19:36 [Coleccionista] Agregar a colección --Ver coleccionistas (text_input_end_icon)--> Agregar a colección
+01:19:44 [Coleccionista] Agregar a colección --priceInput (priceInput)--> Agregar a colección
+01:19:54 [Coleccionista] Agregar a colección --Activo (statusActiveButton)--> Agregar a colección
+01:20:02 [Coleccionista] Agregar a colección --Inactivo (statusInactiveButton)--> Agregar a colección
+01:20:10 [Coleccionista] Agregar a colección --Agregar a la colección (saveButton)--> Agregar a colección
+01:20:18 [Coleccionista] Agregar a colección --Cancelar (cancelButton)--> Detalle de álbum
+01:20:21 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:20:51 [Coleccionista] estado: Agregar track (profundidad 3); 5 elementos: ['Cerrar', 'trackNameInput', 'trackDurationInput', 'Guardar track', 'Cancelar']
+01:21:29 [Coleccionista] Agregar track --Cerrar (topBarIcon)--> Detalle de álbum
+01:21:33 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:22:16 [Coleccionista] Agregar track --trackNameInput (trackNameInput)--> Agregar track
+01:22:34 [Coleccionista] Agregar track --trackDurationInput (trackDurationInput)--> Agregar track
+01:22:47 [Coleccionista] Agregar track --Guardar track (saveTrackButton)--> Agregar track
+01:22:57 [Coleccionista] Agregar track --Cancelar (cancelButton)--> Detalle de álbum
+01:23:01 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:23:40 [Coleccionista] estado: Comentar álbum (profundidad 3); 6 elementos: ['Cerrar', 'Selecciona el coleccionista', 'Ver coleccionistas', 'descriptionInput', 'Publicar comentario', 'Cancelar']
+01:24:28 [Coleccionista] Comentar álbum --Cerrar (topBarIcon)--> Detalle de álbum
+01:24:33 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:25:27 [Coleccionista] Comentar álbum --Selecciona el coleccionista (collectorInput)--> Comentar álbum
+01:25:39 [Coleccionista] Comentar álbum --Ver coleccionistas (text_input_end_icon)--> Comentar álbum
+01:25:49 [Coleccionista] Comentar álbum --descriptionInput (descriptionInput)--> Comentar álbum
+01:26:02 [Coleccionista] Comentar álbum --Publicar comentario (saveButton)--> Comentar álbum
+01:26:12 [Coleccionista] Comentar álbum --Cancelar (cancelButton)--> Detalle de álbum
+01:26:16 [Coleccionista] Detalle de álbum --Atrás--> Catálogo de álbumes
+01:26:39 [Coleccionista] estado: Selector de fecha (profundidad 3); 6 elementos: ['Cambiar al modo de entrada de texto', 'Noviembre de 2026', 'Cambiar al mes anterior', 'Cambiar al mes siguiente', 'Cancelar', 'Aceptar']
+01:27:03 [Coleccionista] Selector de fecha --Cambiar al modo de entrada de texto (mtrl_picker_header_toggle)--> Selector de fecha
+01:27:10 [Coleccionista] Selector de fecha: no se encontró Noviembre de 2026
+01:27:34 [Coleccionista] Selector de fecha --Cambiar al mes anterior (month_navigation_previous)--> Selector de fecha
+01:27:43 [Coleccionista] Selector de fecha --Cambiar al mes siguiente (month_navigation_next)--> Selector de fecha
+01:27:51 [Coleccionista] Selector de fecha --Cancelar (cancel_button)--> Crear álbum
+01:27:54 [Coleccionista] Crear álbum --Atrás--> Catálogo de álbumes
+01:28:17 [Coleccionista] Selector de fecha --Aceptar (confirm_button)--> Crear álbum
+01:28:21 [Coleccionista] Crear álbum --Atrás--> Catálogo de álbumes
+01:28:41 [Coleccionista] estado: Detalle de artista (profundidad 3); 4 elementos: ['Volver', 'Agregar a favoritos', 'Buscando América', 'Poeta del pueblo']
+01:29:04 [Coleccionista] Detalle de artista --Volver (topBarIcon)--> Listado de artistas
+01:29:07 [Coleccionista] Listado de artistas --Atrás--> Catálogo de álbumes
+01:29:32 [Coleccionista] Detalle de artista --Agregar a favoritos (addFavoriteButton)--> Agregar a favoritos
+01:29:35 [Coleccionista] Agregar a favoritos --Atrás--> Detalle de artista
+01:29:40 [Coleccionista] Detalle de artista --Buscando América (albumCard)--> Detalle de álbum
+01:29:44 [Coleccionista] Detalle de álbum --Atrás--> Detalle de artista
+01:29:49 [Coleccionista] Detalle de artista --Poeta del pueblo (albumCard)--> Detalle de álbum
+01:29:52 [Coleccionista] Detalle de álbum --Atrás--> Detalle de artista
+01:30:12 [Coleccionista] estado: Detalle de coleccionista (profundidad 3); 2 elementos: ['Volver', 'Buscando América, precio 35, estado Activo']
+01:30:35 [Coleccionista] Detalle de coleccionista --Volver (topBarIcon)--> Listado de coleccionistas
+01:30:38 [Coleccionista] Listado de coleccionistas --Atrás--> Catálogo de álbumes
+01:31:01 [Coleccionista] Detalle de coleccionista --Buscando América, precio 35, estado Activo (albumRow)--> Detalle de álbum
+01:31:04 [Coleccionista] Detalle de álbum --Atrás--> Detalle de coleccionista
+01:31:26 [Coleccionista] estado: Agregar a favoritos (profundidad 4); 5 elementos: ['Cerrar', 'Selecciona el coleccionista', 'Ver coleccionistas', 'Agregar a favoritos', 'Cancelar']
+01:31:53 [Coleccionista] Agregar a favoritos --Cerrar (topBarIcon)--> Detalle de artista
+01:31:57 [Coleccionista] Detalle de artista --Atrás--> Listado de artistas
+01:32:24 [Coleccionista] Agregar a favoritos --Selecciona el coleccionista (collectorInput)--> Agregar a favoritos
+01:32:34 [Coleccionista] Agregar a favoritos --Ver coleccionistas (text_input_end_icon)--> Agregar a favoritos
+01:32:43 [Coleccionista] Agregar a favoritos --Agregar a favoritos (saveButton)--> Agregar a favoritos
+01:32:50 [Coleccionista] Agregar a favoritos --Cancelar (cancelButton)--> Detalle de artista
+01:32:53 [Coleccionista] Detalle de artista --Atrás--> Listado de artistas
+01:32:53 FIN duracion_s=1915 acciones=94 estados=20 transiciones=159 notas=1

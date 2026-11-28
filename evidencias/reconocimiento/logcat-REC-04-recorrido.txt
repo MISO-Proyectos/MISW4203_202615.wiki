@@ -1,0 +1,301 @@
+--------- beginning of main
+11-28 06:00:57.551 15816 16592 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/oat/x86_64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-28 06:00:57.555 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.560 15816 16592 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-28 06:00:57.564 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.568 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.571 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.574 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.576 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.579 15816 16592 I artd    : GetBestInfo: dm (/data/app/~~YtIcabRucUbYMkMQPsTLCw==/com.google.android.gms-x-4M38odW3bWrpPpxtVIRg==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.582 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000a/dl-MlkitBarcodeUi.optional_261136100800.apk has no usable artifacts
+11-28 06:00:57.583 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+11-28 06:00:57.583 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+11-28 06:00:57.584 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+11-28 06:00:57.586 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-VisionOcr.optional_261136100000.apk has no usable artifacts
+11-28 06:00:57.587 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-Appsearch.optional_264531100800.apk has no usable artifacts
+11-28 06:00:57.588 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000016/dl-TfliteDynamiteDynamite.integ_262730502100800.apk has no usable artifacts
+11-28 06:00:57.589 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-VisionOcr.optional_264531100000.apk has no usable artifacts
+11-28 06:00:57.590 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-MlkitBarcodeUi.optional_264531100800.apk has no usable artifacts
+11-28 06:00:57.599 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-MlkitOcrCommon.optional_261136100800.apk has no usable artifacts
+11-28 06:00:57.600 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000017/dl-PlayCloudSearch.optional_264531100000.apk has no usable artifacts
+11-28 06:00:57.601   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color:export ANDROID_LOG_TAGS=''; exec logcat '-v' 'threadtime''
+11-28 06:00:57.608 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-IdentityCredentialsPlatform.optional_261136100800.apk has no usable artifacts
+11-28 06:00:57.611 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+11-28 06:00:57.613 15816 16592 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-28 06:00:57.614 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000014/dl-MlkitOcrCommon.optional_264531100800.apk has no usable artifacts
+11-28 06:00:57.615 15816 16592 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000010/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-28 06:00:57.855   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am force-stop co.edu.uniandes.misw4203.vinilos'
+--------- beginning of system
+11-28 06:00:57.921   687  1727 I ActivityManager: Force stopping co.edu.uniandes.misw4203.vinilos appid=10258 user=0: from pid 9557
+11-28 06:00:57.937  1126  1126 D CarrierSvcBindHelper: onHandleForceStop: [co.edu.uniandes.misw4203.vinilos]
+11-28 06:00:57.940   687   876 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 8
+11-28 06:00:57.940   687   876 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 16
+11-28 06:00:57.940   687   876 D Nl80211Native: Ignoring unsupported scan type 2
+11-28 06:00:57.943   687   876 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{56}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{413}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{12}, nla_type{-32724}, nla_value{0800000085090000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{00000000}, }]} }
+11-28 06:00:57.945   687   876 I Nl80211Proxy: Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{56}, nlmsg_type{30()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{413}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{12}, nla_type{-32724}, nla_value{0800000085090000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{00000000}, }]} }
+11-28 06:00:57.948  1126  1126 D CarrierSvcBindHelper: No carrier app for: 0
+11-28 06:00:57.983   529   529 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am start -W -n co.edu.uniandes.misw4203.vinilos/.MainActivity'
+11-28 06:00:57.993   687   872 D WifiNative: Scan result ready event
+11-28 06:00:57.995   687   876 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{414}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+11-28 06:00:57.999   687   876 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{414}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+11-28 06:00:57.999   687   876 W Nl80211Utils: Malformed NEW_INTERFACE response: missing attributes
+11-28 06:00:58.000   687   876 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{415}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+11-28 06:00:58.003   687   876 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{30()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{415}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+11-28 06:00:58.006  1306  1892 I WifiScanner: onFullResults
+11-28 06:00:58.007  1306  1580 I WifiScanner: onFullResults
+11-28 06:00:58.015   687   872 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-28 06:00:58.024   687  1727 W ActivityTaskManager: callingPackage for (uid=2000, pid=9562) has no WPC
+11-28 06:00:58.028   687  1727 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@a892cdef does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-28 06:00:58.034  2491  2491 D RecentsView: onTaskDisplayChanged: 1868, new displayId = 0
+11-28 06:00:58.038   521   630 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x7d7204049c80) with descriptor: '(not cached)'
+11-28 06:00:58.042   687  1727 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{93e7d23 #1868 type=standard A=10258:co.edu.uniandes.misw4203.vinilos} activity=ActivityRecord{122234450 u0 co.edu.uniandes.misw4203.vinilos/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@143389235 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@143389235 skip-bounds-fullscreen
+11-28 06:00:58.043   979  1026 V WindowManagerShell: Transition requested (#1613): android.os.BinderProxy@3249eca TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=1868 effectiveUid=10258 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=co.edu.uniandes.misw4203.vinilos/.MainActivity } baseActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} topActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} origActivity=null realActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=17064673 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@935583b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 142 - 0, 0) topActivityInfo=ActivityInfo{53abb58 co.edu.uniandes.misw4203.vinilos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2424) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 1613 }
+11-28 06:00:58.043   979  1026 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+11-28 06:00:58.043   979  1026 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+11-28 06:00:58.043   979  1026 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+11-28 06:00:58.043   687  1727 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=co.edu.uniandes.misw4203.vinilos/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+11-28 06:00:58.043  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+11-28 06:00:58.054  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+11-28 06:00:58.055   687   717 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@a892cdef does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-28 06:00:58.063   979  1026 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=495
+11-28 06:00:58.067   979  1026 V RecentTasksController: Notify recent tasks changed
+11-28 06:00:58.067  2491  2491 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+11-28 06:00:58.070  2491  2491 W SplitSelectStateCtor: Missing session instanceIds
+11-28 06:00:58.071  2491  2491 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+11-28 06:00:58.084   687  1198 V WindowManager: Defer transition id=1613 for TaskFragmentTransaction=android.os.Binder@c71c87f
+11-28 06:00:58.086   461   461 D Zygote  : Forked child process 9565
+11-28 06:00:58.088  2491  2491 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-28 06:00:58.094   687   724 I ActivityManager: Start proc 9565:co.edu.uniandes.misw4203.vinilos/u0a258 for next-top-activity {co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity}
+11-28 06:00:58.123  9565  9565 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10258/pid_9565
+11-28 06:00:58.149   687  1198 V WindowManager: Continue transition id=1613 for TaskFragmentTransaction=android.os.Binder@c71c87f
+11-28 06:00:58.155   687  1198 W InputChannel-JNI: Channel already disposed.
+11-28 06:00:58.160  9565  9565 I Zygote  : Process 9565 created for co.edu.uniandes.misw4203.vinilos
+11-28 06:00:58.160  9565  9565 I isw4203.vinilos: Late-enabling -Xcheck:jni
+11-28 06:00:58.206   687  1198 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen co.edu.uniandes.misw4203.vinilos#20365)/@0xbbd547c for 8e74ce4 Splash Screen co.edu.uniandes.misw4203.vinilos
+11-28 06:00:58.213   979  1026 V RecentTasksController: Notify recent tasks changed
+11-28 06:00:58.214  2491  2491 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+11-28 06:00:58.235  2491  2491 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-28 06:00:58.239   979  1026 V RecentTasksController: generateList(getRecentTasks)
+11-28 06:00:58.250   979  1084 I Surface : Creating surface for consumer unnamed-979-974 with slotExpansion=1 for 64 slots
+11-28 06:00:58.274   979  1026 V RecentTasksController: initializeDesksMap - allDeskIds: []
+11-28 06:00:58.275   979  1026 V RecentTasksController: Task 1868 is not an active desktop task
+11-28 06:00:58.279   979  1084 I Surface : Creating surface for consumer VRI[vinilos]#965(BLAST Consumer)965 with slotExpansion=1 for 64 slots
+11-28 06:00:58.290  9565  9565 I isw4203.vinilos: Using generational CollectorTypeCMC GC.
+11-28 06:00:58.297  9565  9565 W isw4203.vinilos: Unexpected CPU variant for x86: x86_64.
+11-28 06:00:58.297  9565  9565 W isw4203.vinilos: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+11-28 06:00:58.306   979  1026 V RecentTasksController: Added fullscreen task: 1868
+11-28 06:00:58.308   979  1026 V RecentTasksController: generateList - complete
+11-28 06:00:58.327  2491  2519 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=1868 windowingMode=1 user=0 lastActiveTime=17064673] null]
+11-28 06:00:58.339   529   553 I adbd    : jdwp connection from 9565
+11-28 06:00:58.407   687   714 V WindowManager: Sent Transition (#1613) createdAt=11-28 06:00:58.030 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=1868 effectiveUid=10258 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=co.edu.uniandes.misw4203.vinilos/.MainActivity } baseActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} topActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} origActivity=null realActivity=ComponentInfo{co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=17064673 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e77f38b Task{93e7d23 #1868 type=standard A=10258:co.edu.uniandes.misw4203.vinilos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 142 - 0, 0) topActivityInfo=ActivityInfo{dc93c68 co.edu.uniandes.misw4203.vinilos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2424) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 1613 }
+11-28 06:00:58.407   687   714 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+11-28 06:00:58.407   687   714 V WindowManager:     info={id=1613 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-28 06:00:58.407   687   714 V WindowManager:         {WCT{RemoteToken{e77f38b Task{93e7d23 #1868 type=standard A=10258:co.edu.uniandes.misw4203.vinilos}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1868#20362)/@0x342f105 sb=Rect(0, 0 - 1080, 2424) eb=Rect(0, 0 - 1080, 2424) epz=Point(1080, 2424) d=0 taskParent=-1 winMode=1 userId=0},
+11-28 06:00:58.407   687   714 V WindowManager:         {WCT{RemoteToken{4070cd0 Task{7ee3a49 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x3a7fff7 sb=Rect(0, 0 - 1080, 2424) eb=Rect(0, 0 - 1080, 2424) epz=Point(1080, 2424) d=0 taskParent=-1 winMode=1 userId=0},
+11-28 06:00:58.407   687   714 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{118ac0}#54)/@0x1365ff6 sb=Rect(0, 0 - 1080, 2424) eb=Rect(0, 0 - 1080, 2424) epz=Point(1080, 2424) d=0}
+11-28 06:00:58.407   687   714 V WindowManager:     ]}
+11-28 06:00:58.411   979  1423 V WindowManagerShell: onTransitionReady(transaction=2950642653519)
+11-28 06:00:58.414   979  1026 V WindowManagerShell: onTransitionReady (#1613) android.os.BinderProxy@3249eca: {id=1613 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-28 06:00:58.414   979  1026 V WindowManagerShell:         {m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1868#20362)/@0x328e734 sb=Rect(0, 0 - 1080, 2424) eb=Rect(0, 0 - 1080, 2424) epz=Point(1080, 2424) d=0 taskParent=-1 winMode=1 userId=0},
+[... resumen: 176731 líneas en total; FATAL EXCEPTION: 0, ANR in: 0, Dumping the heap: 0; completo en logcat-REC-04-recorrido.txt.gz ...]
+11-28 06:32:51.021 27097 27097 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-28 06:32:51.023 27097 27097 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+11-28 06:32:51.023 27097 27097 W app_process: Unexpected CPU variant for x86: x86_64.
+11-28 06:32:51.023 27097 27097 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+11-28 06:32:51.025 27097 27097 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]} | PCL[])
+11-28 06:32:51.027 27097 27097 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*805256125]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]}#PCL[/system/framework/android.test.base.jar*736588042]} | PCL[/system/framework/android.test.runner.jar*805256125])
+11-28 06:32:51.050 27097 27097 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-28 06:32:51.051 27097 27097 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 06:32:51.057 27097 27097 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+11-28 06:32:51.057 27097 27097 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+11-28 06:32:51.057 27097 27097 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+11-28 06:32:51.057 27097 27097 I AconfigPackage: com.google.android.widevine.flags is mapped to com.google.android.widevine
+11-28 06:32:51.057 27097 27097 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+11-28 06:32:51.058 27097 27097 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+11-28 06:32:51.058 27097 27097 I AconfigPackage: com.android.uprobestats.flags is mapped to com.android.uprobestats
+11-28 06:32:51.058 27097 27097 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+11-28 06:32:51.058 27097 27097 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+11-28 06:32:51.059 27097 27097 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.libcore is mapped to com.android.art
+11-28 06:32:51.059 27097 27097 I AconfigPackage: android.telecom.flags is mapped to com.android.telephonycore
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.internal.telecom.flags is mapped to com.android.telephonycore
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.media.metrics.flags is mapped to com.android.media
+11-28 06:32:51.059 27097 27097 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+11-28 06:32:51.060 27097 27097 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+11-28 06:32:51.061 27097 27097 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservices
+11-28 06:32:51.062 27097 27097 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+11-28 06:32:51.062 27097 27097 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+11-28 06:32:51.062 27097 27097 I AconfigPackage: com.android.bluetooth.beta.flags is mapped to com.android.bt
+11-28 06:32:51.062 27097 27097 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+11-28 06:32:51.063 27097 27097 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+11-28 06:32:51.063 27097 27097 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+11-28 06:32:51.063 27097 27097 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+11-28 06:32:51.064 27097 27097 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+11-28 06:32:51.064 27097 27097 I AconfigPackage: com.android.webapp.flags is mapped to com.android.webapp
+11-28 06:32:51.065 27097 27097 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+11-28 06:32:51.065 27097 27097 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+11-28 06:32:51.066 27097 27097 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+11-28 06:32:51.066 27097 27097 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+11-28 06:32:51.066 27097 27097 I AconfigPackage: android.app.sdksandbox.flags is mapped to com.android.adservices
+11-28 06:32:51.066 27097 27097 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+11-28 06:32:51.066 27097 27097 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+11-28 06:32:51.066 27097 27097 I AconfigPackage: com.android.npumanager is mapped to com.android.npumanager
+11-28 06:32:51.067 27097 27097 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+11-28 06:32:51.067 27097 27097 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+11-28 06:32:51.067 27097 27097 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: android.net.http is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+11-28 06:32:51.068 27097 27097 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+11-28 06:32:51.068 27097 27097 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+11-28 06:32:51.072 27097 27097 D UiAutomationConnection: Created on user UserHandle{0}
+11-28 06:32:51.072 27097 27097 I UiAutomation: Initialized for user 0 on display 0
+11-28 06:32:51.072 27097 27097 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+11-28 06:32:51.074   687  1704 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+11-28 06:32:51.074   687  1704 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+11-28 06:32:51.075   687  1704 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-28 06:32:51.076   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:32:51.077   687  1704 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-28 06:32:51.078  3290  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-28 06:32:51.079  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:51.079  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:51.079  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:51.079  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:51.080  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:51.080  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:51.080  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:51.080  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:51.080  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:51.080  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:51.081  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-28 06:32:51.081  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-28 06:32:51.083   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:51.083   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:51.086   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:51.088   687  1704 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-28 06:32:51.090   687   687 D BatterySaverPolicy: accessibility changed to true, updating policy.
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:32:51.090   687  1704 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:32:51.091   687  1704 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-28 06:32:51.093   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:51.095   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:51.096  3290  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-28 06:32:51.099  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:51.099  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:51.099  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:51.099  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:51.099  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:51.099  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:51.099  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:51.099  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:51.099  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:51.100  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:51.100  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-28 06:32:51.100  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-28 06:32:51.107   687  1199 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=32, userId=0}
+11-28 06:32:51.194   521   559 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-28 06:32:52.007 26673 26688 I isw4203.vinilos: Explicit concurrent mark compact GC freed 2394KB AllocSpace bytes, 3(96KB) LOS objects, 49% free, 7518KB/14MB, paused 3.155ms,12.992ms total 45.364ms
+11-28 06:32:52.100 27097 27097 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13aaf; boundsInParent: Rect(0, 0 - 168, 84); boundsInScreen: Rect(146, 2186 - 214, 2270); boundsInWindow: Rect(146, 2186 - 214, 2270); packageName: co.edu.uniandes.misw4203.vinilos; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: co.edu.uniandes.misw4203.vinilos:id/navigation_bar_item_active_indicator_view; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+11-28 06:32:52.103 27097 27097 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16f3d; boundsInParent: Rect(0, 0 - 168, 84); boundsInScreen: Rect(866, 2186 - 934, 2270); boundsInWindow: Rect(866, 2186 - 934, 2270); packageName: co.edu.uniandes.misw4203.vinilos; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: co.edu.uniandes.misw4203.vinilos:id/navigation_bar_item_active_indicator_view; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+11-28 06:32:52.110 27097 27097 W AccessibilityNodeInfoDumper: Fetch time: 13ms
+11-28 06:32:52.113   687  2388 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+11-28 06:32:52.115   687  2388 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+11-28 06:32:52.115   687  2388 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+11-28 06:32:52.116  3290  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+11-28 06:32:52.116   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.116  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:52.116  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:52.116  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:52.116  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:52.117  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:52.118  3290  3436 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-28 06:32:52.118   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.118  3290  3436 I AiAiEcho: EchoTargets: 
+11-28 06:32:52.118  3290  3436 I AiAiEcho: Filtered by AiAi flag check: 
+11-28 06:32:52.118  3290  3436 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-28 06:32:52.119  3290  3436 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-28 06:32:52.119 27097 27097 D AndroidRuntime: Shutting down VM
+11-28 06:32:52.120 27097 27109 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+11-28 06:32:52.121 27097 27105 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+11-28 06:32:52.122 27097 27106 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+11-28 06:32:52.123  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-28 06:32:52.123   687   687 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.123   687   687 D BatterySaverPolicy: accessibility changed to false, updating policy.
+11-28 06:32:52.126  3290  3436 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-28 06:32:52.241   521   559 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-28 06:32:52.256   687   901 I AdbWifiNetworkMonitor: Wi-Fi network available
+11-28 06:32:52.257   687   901 I AdbWifiNetworkMonitor: Received the same Wi-Fi SSID. Ignoring.
+11-28 06:32:52.264   687   872 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-28 06:32:52.267 21541 21992 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+11-28 06:32:52.268 21541 21992 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+11-28 06:32:52.268   687   878 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.269   687   878 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.269   687   878 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-28 06:32:52.273   687   878 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+11-28 06:32:52.276 21541 25397 I NearbyMediums: Wifi changed new SSID: "AndroidWifi"
+11-28 06:32:52.276 21541 25397 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+11-28 06:32:52.773 21541 25397 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+11-28 06:32:52.993  1126  1261 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+11-28 06:32:52.993  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-28 06:32:52.993  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.993  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.993  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:32:52.994  1126  1261 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+11-28 06:32:52.994  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+11-28 06:32:52.994  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.994  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.994  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-28 06:32:52.994  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-28 06:32:52.994  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.994  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.994  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:32:52.995  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-28 06:32:52.995  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.995  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.995  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:32:52.996  1126  1261 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+11-28 06:32:52.996  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+11-28 06:32:52.996  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.996  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.996  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+11-28 06:32:52.998  1126  1261 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-28 06:32:52.999  1126  1261 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+11-28 06:32:52.999  1126  1261 V SatelliteController: satelliteConfigParser is not ready
+11-28 06:32:52.999  1126  1261 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+11-28 06:32:53.060   521   559 W skia    : AGTM parsing failed flags.readFromStream(s) at 159

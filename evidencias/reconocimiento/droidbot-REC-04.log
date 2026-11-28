@@ -1,0 +1,994 @@
+INFO:Device:disable minicap on emulator
+INFO:Device:disable minicap on sdk >= 32
+INFO:DroidBot:Starting DroidBot
+INFO:Device:waiting for device
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+Traceback (most recent call last):
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 140, in listen_messages
+    _, _, message_len = self.read_head()
+                        ~~~~~~~~~~~~~~^^
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 131, in read_head
+    header = self.sock_read(DROIDBOT_APP_PACKET_HEAD_LEN)
+  File "%TEMP%\rec-p33\droid\Lib\site-packages\droidbot\adapter\droidbot_app.py", line 122, in sock_read
+    raise EOF()
+droidbot.adapter.droidbot_app.EOF
+WARNING:DroidBotAppConn:Restarting droidbot app
+6085
+[CONNECTION] ADB is enabled and connected.
+[CONNECTION] TelnetConsole is not enabled.
+[CONNECTION] DroidBotAppConn is enabled and connected.
+[CONNECTION] Minicap is not enabled.
+[CONNECTION] Logcat is enabled and connected.
+[CONNECTION] UserInputMonitor is enabled and connected.
+[CONNECTION] ProcessMonitor is enabled and connected.
+[CONNECTION] DroidBotIme is enabled and connected.
+INFO:Device:App installed: co.edu.uniandes.misw4203.vinilos
+INFO:Device:Main activity: co.edu.uniandes.misw4203.vinilos.MainActivity
+INFO:AppEnvManager:Start deploying environment, policy is none
+INFO:InputEventManager:start sending events, policy is bfs_greedy
+/sdcard/screen_2026-11-28_005035.png: 1 file pulled, 0 skipped. 19.8 MB/s (1403659 bytes in 0.068s)
+Action: KillAppEvent()
+/sdcard/screen_2026-11-28_005041.png: 1 file pulled, 0 skipped. 13.5 MB/s (1403659 bytes in 0.099s)
+/sdcard/screen_2026-11-28_005044.png: 1 file pulled, 0 skipped. 29.7 MB/s (1403659 bytes in 0.045s)
+INFO:UtgGreedySearchPolicy:Current state: 116ff400e64a11be43b910ab819df3c2
+INFO:UtgGreedySearchPolicy:Trying to start the app...
+/sdcard/screen_2026-11-28_005047.png: 1 file pulled, 0 skipped. 25.7 MB/s (1403659 bytes in 0.052s)
+Action: IntentEvent(intent='am start co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity')
+WARNING:Device:Failed to get views using Accessibility.
+WARNING:Device:failed to get current views!
+/sdcard/screen_2026-11-28_005050.png: 1 file pulled, 0 skipped. 14.4 MB/s (71058 bytes in 0.005s)
+WARNING:Device:Failed to get views using Accessibility.
+WARNING:Device:failed to get current views!
+/sdcard/screen_2026-11-28_005052.png: 1 file pulled, 0 skipped. 12.9 MB/s (71058 bytes in 0.005s)
+INFO:UtgGreedySearchPolicy:Current state: ddee3bfe1ec00b74bcf2cda06b7447a2
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+WARNING:Device:Failed to get views using Accessibility.
+WARNING:Device:failed to get current views!
+/sdcard/screen_2026-11-28_005054.png: 1 file pulled, 0 skipped. 4.2 MB/s (71107 bytes in 0.016s)
+Action: KeyEvent(state=ddee3bfe1ec00b74bcf2cda06b7447a2, name=BACK)
+/sdcard/screen_2026-11-28_005058.png: 1 file pulled, 0 skipped. 31.1 MB/s (1402461 bytes in 0.043s)
+/sdcard/screen_2026-11-28_005100.png: 1 file pulled, 0 skipped. 18.8 MB/s (1402461 bytes in 0.071s)
+INFO:UtgGreedySearchPolicy:Current state: 116ff400e64a11be43b910ab819df3c2
+INFO:UtgGreedySearchPolicy:Trying to start the app...
+/sdcard/screen_2026-11-28_005102.png: 1 file pulled, 0 skipped. 30.4 MB/s (1402086 bytes in 0.044s)
+Action: IntentEvent(intent='am start co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity')
+/sdcard/screen_2026-11-28_005106.png: 1 file pulled, 0 skipped. 16.8 MB/s (136498 bytes in 0.008s)
+/sdcard/screen_2026-11-28_005108.png: 1 file pulled, 0 skipped. 14.1 MB/s (136498 bytes in 0.009s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005109.png: 1 file pulled, 0 skipped. 21.4 MB/s (136498 bytes in 0.006s)
+Action: KeyEvent(state=83301753f7a61bb6902143af5517530e, name=BACK)
+/sdcard/screen_2026-11-28_005111.png: 1 file pulled, 0 skipped. 41.1 MB/s (1402086 bytes in 0.033s)
+/sdcard/screen_2026-11-28_005113.png: 1 file pulled, 0 skipped. 34.2 MB/s (1402086 bytes in 0.039s)
+INFO:UtgGreedySearchPolicy:Current state: 116ff400e64a11be43b910ab819df3c2
+INFO:UtgGreedySearchPolicy:Trying to start the app...
+/sdcard/screen_2026-11-28_005115.png: 1 file pulled, 0 skipped. 41.1 MB/s (1402086 bytes in 0.033s)
+Action: IntentEvent(intent='am start co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity')
+/sdcard/screen_2026-11-28_005118.png: 1 file pulled, 0 skipped. 19.9 MB/s (136498 bytes in 0.007s)
+/sdcard/screen_2026-11-28_005119.png: 1 file pulled, 0 skipped. 14.6 MB/s (136498 bytes in 0.009s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005121.png: 1 file pulled, 0 skipped. 16.1 MB/s (136498 bytes in 0.008s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=398eb57f017a1247ff2a3786ab5f304c(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005124.png: 1 file pulled, 0 skipped. 5.0 MB/s (72916 bytes in 0.014s)
+/sdcard/screen_2026-11-28_005127.png: 1 file pulled, 0 skipped. 31.3 MB/s (337141 bytes in 0.010s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005128.png: 1 file pulled, 0 skipped. 30.1 MB/s (337141 bytes in 0.011s)
+Action: KeyEvent(state=37ae89227a81346333476ee9d931821d, name=BACK)
+/sdcard/screen_2026-11-28_005131.png: 1 file pulled, 0 skipped. 42.4 MB/s (1402086 bytes in 0.032s)
+/sdcard/screen_2026-11-28_005133.png: 1 file pulled, 0 skipped. 37.1 MB/s (1402086 bytes in 0.036s)
+INFO:UtgGreedySearchPolicy:Current state: 116ff400e64a11be43b910ab819df3c2
+INFO:UtgGreedySearchPolicy:Trying to start the app...
+/sdcard/screen_2026-11-28_005134.png: 1 file pulled, 0 skipped. 33.0 MB/s (1402086 bytes in 0.041s)
+Action: IntentEvent(intent='am start co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity')
+/sdcard/screen_2026-11-28_005138.png: 1 file pulled, 0 skipped. 13.7 MB/s (136498 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005139.png: 1 file pulled, 0 skipped. 23.8 MB/s (136498 bytes in 0.005s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005140.png: 1 file pulled, 0 skipped. 20.7 MB/s (136498 bytes in 0.006s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=a2620f9528e157ec00f4a311f9ee80ad(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005144.png: 1 file pulled, 0 skipped. 31.5 MB/s (348910 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005145.png: 1 file pulled, 0 skipped. 26.6 MB/s (348910 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 985e4a23122649e31a85148ece0806b1
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005146.png: 1 file pulled, 0 skipped. 29.6 MB/s (348910 bytes in 0.011s)
+Action: KeyEvent(state=985e4a23122649e31a85148ece0806b1, name=BACK)
+/sdcard/screen_2026-11-28_005149.png: 1 file pulled, 0 skipped. 32.7 MB/s (1402101 bytes in 0.041s)
+/sdcard/screen_2026-11-28_005150.png: 1 file pulled, 0 skipped. 38.4 MB/s (1402101 bytes in 0.035s)
+INFO:UtgGreedySearchPolicy:Current state: 116ff400e64a11be43b910ab819df3c2
+INFO:UtgGreedySearchPolicy:Trying to start the app...
+/sdcard/screen_2026-11-28_005152.png: 1 file pulled, 0 skipped. 39.6 MB/s (1402101 bytes in 0.034s)
+Action: IntentEvent(intent='am start co.edu.uniandes.misw4203.vinilos/co.edu.uniandes.misw4203.vinilos.MainActivity')
+/sdcard/screen_2026-11-28_005155.png: 1 file pulled, 0 skipped. 18.4 MB/s (136490 bytes in 0.007s)
+/sdcard/screen_2026-11-28_005156.png: 1 file pulled, 0 skipped. 25.9 MB/s (136490 bytes in 0.005s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005157.png: 1 file pulled, 0 skipped. 16.4 MB/s (136490 bytes in 0.008s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=f5633aa55a0594795abbe6283c44a2d9(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005201.png: 1 file pulled, 0 skipped. 19.8 MB/s (137011 bytes in 0.007s)
+/sdcard/screen_2026-11-28_005202.png: 1 file pulled, 0 skipped. 16.0 MB/s (137011 bytes in 0.008s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005203.png: 1 file pulled, 0 skipped. 7.8 MB/s (137011 bytes in 0.017s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=fcc4e4be5fa5587adc6e8e2caa8495e9(MainActivity/TextView-Vinilos))
+/sdcard/screen_2026-11-28_005207.png: 1 file pulled, 0 skipped. 17.2 MB/s (137011 bytes in 0.008s)
+/sdcard/screen_2026-11-28_005208.png: 1 file pulled, 0 skipped. 19.0 MB/s (137011 bytes in 0.007s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005209.png: 1 file pulled, 0 skipped. 22.3 MB/s (137011 bytes in 0.006s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=b03f00f75189af0f43c82becb07ea3fd(MainActivity/TextView-�C�mo quie))
+/sdcard/screen_2026-11-28_005212.png: 1 file pulled, 0 skipped. 6.4 MB/s (137011 bytes in 0.020s)
+/sdcard/screen_2026-11-28_005214.png: 1 file pulled, 0 skipped. 16.7 MB/s (136992 bytes in 0.008s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005215.png: 1 file pulled, 0 skipped. 18.6 MB/s (136992 bytes in 0.007s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=21fe92c173413c92c552c0495f89ce32(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005218.png: 1 file pulled, 0 skipped. 16.8 MB/s (337658 bytes in 0.019s)
+/sdcard/screen_2026-11-28_005220.png: 1 file pulled, 0 skipped. 24.5 MB/s (337658 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005221.png: 1 file pulled, 0 skipped. 29.5 MB/s (337658 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=671c8dec61ddecef42d6dc245d7c9e37(MainActivity/Button-Visitante))
+/sdcard/screen_2026-11-28_005224.png: 1 file pulled, 0 skipped. 11.7 MB/s (136992 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005225.png: 1 file pulled, 0 skipped. 18.4 MB/s (136992 bytes in 0.007s)
+INFO:UtgGreedySearchPolicy:Current state: 83301753f7a61bb6902143af5517530e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005226.png: 1 file pulled, 0 skipped. 20.9 MB/s (136992 bytes in 0.006s)
+Action: TouchEvent(state=83301753f7a61bb6902143af5517530e, view=7c20bb0e170e678b64fb598f192773a0(MainActivity/TextView-Visitante))
+/sdcard/screen_2026-11-28_005230.png: 1 file pulled, 0 skipped. 35.8 MB/s (337658 bytes in 0.009s)
+/sdcard/screen_2026-11-28_005231.png: 1 file pulled, 0 skipped. 25.5 MB/s (337658 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005232.png: 1 file pulled, 0 skipped. 24.3 MB/s (337658 bytes in 0.013s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=a13e3d14b1af4ea687ff58fcf82531a4(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005236.png: 1 file pulled, 0 skipped. 29.4 MB/s (627382 bytes in 0.020s)
+/sdcard/screen_2026-11-28_005237.png: 1 file pulled, 0 skipped. 29.3 MB/s (627382 bytes in 0.020s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005238.png: 1 file pulled, 0 skipped. 26.7 MB/s (627382 bytes in 0.022s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005241.png: 1 file pulled, 0 skipped. 14.8 MB/s (337640 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005242.png: 1 file pulled, 0 skipped. 21.9 MB/s (337640 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005243.png: 1 file pulled, 0 skipped. 32.2 MB/s (337640 bytes in 0.010s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=e8acbdc0995dd0fedc3bc78e2308ce67(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005247.png: 1 file pulled, 0 skipped. 19.0 MB/s (662057 bytes in 0.033s)
+/sdcard/screen_2026-11-28_005248.png: 1 file pulled, 0 skipped. 35.3 MB/s (662057 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: 971c2f8c6d281df34ea733fe210ff1bd
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005249.png: 1 file pulled, 0 skipped. 22.4 MB/s (662057 bytes in 0.028s)
+Action: KeyEvent(state=971c2f8c6d281df34ea733fe210ff1bd, name=BACK)
+/sdcard/screen_2026-11-28_005252.png: 1 file pulled, 0 skipped. 37.2 MB/s (337640 bytes in 0.009s)
+/sdcard/screen_2026-11-28_005253.png: 1 file pulled, 0 skipped. 23.3 MB/s (337640 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005254.png: 1 file pulled, 0 skipped. 23.9 MB/s (337640 bytes in 0.013s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=076bd4ade461bd3f9f8516d5e9f44fb4(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005257.png: 1 file pulled, 0 skipped. 18.9 MB/s (424221 bytes in 0.021s)
+/sdcard/screen_2026-11-28_005259.png: 1 file pulled, 0 skipped. 27.0 MB/s (424221 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005300.png: 1 file pulled, 0 skipped. 25.4 MB/s (424221 bytes in 0.016s)
+Action: KeyEvent(state=e34e084d1ebe92bf62694076d410c6fa, name=BACK)
+/sdcard/screen_2026-11-28_005302.png: 1 file pulled, 0 skipped. 31.9 MB/s (337883 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005303.png: 1 file pulled, 0 skipped. 24.3 MB/s (337934 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005304.png: 1 file pulled, 0 skipped. 26.6 MB/s (337934 bytes in 0.012s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=e244355565359e41940cb7a7fbcf9dd4(MainActivity/CardView-))
+/sdcard/screen_2026-11-28_005308.png: 1 file pulled, 0 skipped. 39.9 MB/s (538176 bytes in 0.013s)
+/sdcard/screen_2026-11-28_005309.png: 1 file pulled, 0 skipped. 25.5 MB/s (538176 bytes in 0.020s)
+INFO:UtgGreedySearchPolicy:Current state: 0308717626c8fc547910cf759a8fee08
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005310.png: 1 file pulled, 0 skipped. 32.3 MB/s (538176 bytes in 0.016s)
+Action: KeyEvent(state=0308717626c8fc547910cf759a8fee08, name=BACK)
+/sdcard/screen_2026-11-28_005313.png: 1 file pulled, 0 skipped. 28.8 MB/s (337934 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005314.png: 1 file pulled, 0 skipped. 25.1 MB/s (337934 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005315.png: 1 file pulled, 0 skipped. 29.2 MB/s (337934 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=8c568b78850cea6b21e2cba5223a5196(MainActivity/FrameLayout-))
+/sdcard/screen_2026-11-28_005318.png: 1 file pulled, 0 skipped. 20.2 MB/s (113530 bytes in 0.005s)
+/sdcard/screen_2026-11-28_005319.png: 1 file pulled, 0 skipped. 20.0 MB/s (113530 bytes in 0.005s)
+INFO:UtgGreedySearchPolicy:Current state: eacec1242be646fe028bf8b2aff21010
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005321.png: 1 file pulled, 0 skipped. 18.6 MB/s (113530 bytes in 0.006s)
+Action: KeyEvent(state=eacec1242be646fe028bf8b2aff21010, name=BACK)
+/sdcard/screen_2026-11-28_005323.png: 1 file pulled, 0 skipped. 28.7 MB/s (337934 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005324.png: 1 file pulled, 0 skipped. 34.0 MB/s (337934 bytes in 0.009s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005325.png: 1 file pulled, 0 skipped. 28.5 MB/s (337934 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=862add31a9bcc29a2f3c83482182bc44(MainActivity/FrameLayout-))
+/sdcard/screen_2026-11-28_005328.png: 1 file pulled, 0 skipped. 19.9 MB/s (137773 bytes in 0.007s)
+/sdcard/screen_2026-11-28_005329.png: 1 file pulled, 0 skipped. 23.8 MB/s (137773 bytes in 0.006s)
+INFO:UtgGreedySearchPolicy:Current state: e422cbb51db9affaa266c31130bb8dea
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005331.png: 1 file pulled, 0 skipped. 19.9 MB/s (137773 bytes in 0.007s)
+Action: KeyEvent(state=e422cbb51db9affaa266c31130bb8dea, name=BACK)
+/sdcard/screen_2026-11-28_005333.png: 1 file pulled, 0 skipped. 27.1 MB/s (337934 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005334.png: 1 file pulled, 0 skipped. 25.8 MB/s (337934 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005335.png: 1 file pulled, 0 skipped. 30.5 MB/s (337934 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=ee1b28898841a290989e5ea77a23be34(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005338.png: 1 file pulled, 0 skipped. 33.5 MB/s (337934 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005340.png: 1 file pulled, 0 skipped. 25.8 MB/s (337934 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005341.png: 1 file pulled, 0 skipped. 23.3 MB/s (337934 bytes in 0.014s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=1253848dd7976176451e00b109135fc9(MainActivity/View-))
+/sdcard/screen_2026-11-28_005344.png: 1 file pulled, 0 skipped. 22.9 MB/s (337934 bytes in 0.014s)
+/sdcard/screen_2026-11-28_005345.png: 1 file pulled, 0 skipped. 36.4 MB/s (337934 bytes in 0.009s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005346.png: 1 file pulled, 0 skipped. 30.5 MB/s (337934 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=63573d74ccfb26a67775efd642bfe9b9(MainActivity/TextView-�lbumes))
+/sdcard/screen_2026-11-28_005350.png: 1 file pulled, 0 skipped. 33.5 MB/s (337934 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005351.png: 1 file pulled, 0 skipped. 35.6 MB/s (337934 bytes in 0.009s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005352.png: 1 file pulled, 0 skipped. 35.6 MB/s (337934 bytes in 0.009s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=4e3b30ef36e56a4c8dc593c77c9e681b(MainActivity/View-))
+/sdcard/screen_2026-11-28_005356.png: 1 file pulled, 0 skipped. 25.2 MB/s (337916 bytes in 0.013s)
+/sdcard/screen_2026-11-28_005357.png: 1 file pulled, 0 skipped. 32.8 MB/s (337916 bytes in 0.010s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005358.png: 1 file pulled, 0 skipped. 32.5 MB/s (337916 bytes in 0.010s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=8b2a77dbc7bb48aa8e63036142d0885d(MainActivity/TextView-4 �lbumes ))
+/sdcard/screen_2026-11-28_005401.png: 1 file pulled, 0 skipped. 26.5 MB/s (337456 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005402.png: 1 file pulled, 0 skipped. 12.5 MB/s (337456 bytes in 0.026s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005404.png: 1 file pulled, 0 skipped. 24.3 MB/s (337456 bytes in 0.013s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=2f2f31cb1000ce52e68eb00195c69c65(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005408.png: 1 file pulled, 0 skipped. 33.2 MB/s (627216 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005409.png: 1 file pulled, 0 skipped. 33.9 MB/s (627216 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005410.png: 1 file pulled, 0 skipped. 24.7 MB/s (627216 bytes in 0.024s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=ee1b28898841a290989e5ea77a23be34(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005414.png: 1 file pulled, 0 skipped. 20.0 MB/s (337456 bytes in 0.016s)
+/sdcard/screen_2026-11-28_005415.png: 1 file pulled, 0 skipped. 30.8 MB/s (337456 bytes in 0.010s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005416.png: 1 file pulled, 0 skipped. 21.2 MB/s (337456 bytes in 0.015s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=b2e38ce572cc160d7cec01ea5fb1bfe0(MainActivity/TextView-Buscando A))
+/sdcard/screen_2026-11-28_005419.png: 1 file pulled, 0 skipped. 33.6 MB/s (627216 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005421.png: 1 file pulled, 0 skipped. 34.6 MB/s (627216 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005422.png: 1 file pulled, 0 skipped. 29.6 MB/s (627216 bytes in 0.020s)
+Action: ScrollEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=54ef83c38cab32b0a5282907779bf55b(MainActivity/ScrollView-), direction=up)
+/sdcard/screen_2026-11-28_005426.png: 1 file pulled, 0 skipped. 36.4 MB/s (627188 bytes in 0.016s)
+/sdcard/screen_2026-11-28_005427.png: 1 file pulled, 0 skipped. 27.0 MB/s (627188 bytes in 0.022s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005429.png: 1 file pulled, 0 skipped. 36.3 MB/s (627188 bytes in 0.016s)
+Action: ScrollEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=54ef83c38cab32b0a5282907779bf55b(MainActivity/ScrollView-), direction=down)
+/sdcard/screen_2026-11-28_005432.png: 1 file pulled, 0 skipped. 33.9 MB/s (627188 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005434.png: 1 file pulled, 0 skipped. 32.0 MB/s (627188 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005435.png: 1 file pulled, 0 skipped. 34.6 MB/s (627188 bytes in 0.017s)
+Action: ScrollEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=54ef83c38cab32b0a5282907779bf55b(MainActivity/ScrollView-), direction=left)
+/sdcard/screen_2026-11-28_005439.png: 1 file pulled, 0 skipped. 24.7 MB/s (627188 bytes in 0.024s)
+/sdcard/screen_2026-11-28_005440.png: 1 file pulled, 0 skipped. 27.5 MB/s (627188 bytes in 0.022s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005441.png: 1 file pulled, 0 skipped. 28.6 MB/s (627188 bytes in 0.021s)
+Action: ScrollEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=54ef83c38cab32b0a5282907779bf55b(MainActivity/ScrollView-), direction=right)
+/sdcard/screen_2026-11-28_005445.png: 1 file pulled, 0 skipped. 31.8 MB/s (627165 bytes in 0.019s)
+/sdcard/screen_2026-11-28_005447.png: 1 file pulled, 0 skipped. 31.6 MB/s (627165 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005448.png: 1 file pulled, 0 skipped. 32.9 MB/s (627165 bytes in 0.018s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=1253848dd7976176451e00b109135fc9(MainActivity/View-))
+/sdcard/screen_2026-11-28_005452.png: 1 file pulled, 0 skipped. 34.2 MB/s (627165 bytes in 0.017s)
+/sdcard/screen_2026-11-28_005453.png: 1 file pulled, 0 skipped. 30.1 MB/s (627165 bytes in 0.020s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005454.png: 1 file pulled, 0 skipped. 29.8 MB/s (627165 bytes in 0.020s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=04d6a011ecccd50777e78cf9e71a9f33(MainActivity/TextView-Detalle de))
+/sdcard/screen_2026-11-28_005458.png: 1 file pulled, 0 skipped. 33.5 MB/s (627165 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005459.png: 1 file pulled, 0 skipped. 34.6 MB/s (627165 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005500.png: 1 file pulled, 0 skipped. 31.0 MB/s (627108 bytes in 0.019s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=4e3b30ef36e56a4c8dc593c77c9e681b(MainActivity/View-))
+/sdcard/screen_2026-11-28_005504.png: 1 file pulled, 0 skipped. 33.7 MB/s (627108 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005505.png: 1 file pulled, 0 skipped. 37.5 MB/s (627108 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005506.png: 1 file pulled, 0 skipped. 28.5 MB/s (627108 bytes in 0.021s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=373144b5f9ff9be73b61700709b82b78(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005510.png: 1 file pulled, 0 skipped. 26.8 MB/s (627108 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005511.png: 1 file pulled, 0 skipped. 31.3 MB/s (627108 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005513.png: 1 file pulled, 0 skipped. 29.6 MB/s (627108 bytes in 0.020s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=e62ff460aba3fed34d8b5acb328103a2(MainActivity/TextView-Buscando A))
+/sdcard/screen_2026-11-28_005516.png: 1 file pulled, 0 skipped. 36.6 MB/s (627081 bytes in 0.016s)
+/sdcard/screen_2026-11-28_005518.png: 1 file pulled, 0 skipped. 22.1 MB/s (627081 bytes in 0.027s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005519.png: 1 file pulled, 0 skipped. 32.4 MB/s (627081 bytes in 0.018s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=9eb419db8b0b3255712a57826cb4c6a5(MainActivity/TextView-Rub�n Blad))
+/sdcard/screen_2026-11-28_005522.png: 1 file pulled, 0 skipped. 27.0 MB/s (627081 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005524.png: 1 file pulled, 0 skipped. 30.4 MB/s (627081 bytes in 0.020s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005525.png: 1 file pulled, 0 skipped. 36.6 MB/s (627081 bytes in 0.016s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=0e4c0b03525047390dce4af264c76a3c(MainActivity/TextView-Fecha de l))
+/sdcard/screen_2026-11-28_005528.png: 1 file pulled, 0 skipped. 32.9 MB/s (627081 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005530.png: 1 file pulled, 0 skipped. 38.3 MB/s (627081 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005531.png: 1 file pulled, 0 skipped. 34.4 MB/s (627081 bytes in 0.017s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=e0eb05937f56fe59bea7f69365e6ae80(MainActivity/TextView-1 ago 1984))
+/sdcard/screen_2026-11-28_005535.png: 1 file pulled, 0 skipped. 33.6 MB/s (627081 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005536.png: 1 file pulled, 0 skipped. 31.4 MB/s (627081 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005537.png: 1 file pulled, 0 skipped. 33.6 MB/s (627081 bytes in 0.018s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=0ac74bd95731346cc773e32740ad8dd1(MainActivity/TextView-G�nero))
+/sdcard/screen_2026-11-28_005541.png: 1 file pulled, 0 skipped. 39.4 MB/s (627081 bytes in 0.015s)
+/sdcard/screen_2026-11-28_005542.png: 1 file pulled, 0 skipped. 41.0 MB/s (627081 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005543.png: 1 file pulled, 0 skipped. 36.8 MB/s (627081 bytes in 0.016s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=a50658bf1f2f78ed39b808b1ab63f71c(MainActivity/TextView-Salsa))
+/sdcard/screen_2026-11-28_005547.png: 1 file pulled, 0 skipped. 26.7 MB/s (627081 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005548.png: 1 file pulled, 0 skipped. 37.3 MB/s (627081 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005549.png: 1 file pulled, 0 skipped. 39.1 MB/s (627081 bytes in 0.015s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=1459a18842dee0859433ec64b8a99fa7(MainActivity/TextView-Sello disc))
+/sdcard/screen_2026-11-28_005553.png: 1 file pulled, 0 skipped. 26.0 MB/s (627081 bytes in 0.023s)
+/sdcard/screen_2026-11-28_005554.png: 1 file pulled, 0 skipped. 39.8 MB/s (627081 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005555.png: 1 file pulled, 0 skipped. 29.7 MB/s (627081 bytes in 0.020s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=b8a85188c69de51e4deceee3bd412562(MainActivity/TextView-Elektra))
+/sdcard/screen_2026-11-28_005559.png: 1 file pulled, 0 skipped. 34.2 MB/s (627081 bytes in 0.017s)
+/sdcard/screen_2026-11-28_005600.png: 1 file pulled, 0 skipped. 31.2 MB/s (627081 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005602.png: 1 file pulled, 0 skipped. 36.9 MB/s (627667 bytes in 0.016s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=9db2b5fabb3fe24e79e797f4e8836077(MainActivity/TextView-Descripci�))
+/sdcard/screen_2026-11-28_005605.png: 1 file pulled, 0 skipped. 31.7 MB/s (627663 bytes in 0.019s)
+/sdcard/screen_2026-11-28_005606.png: 1 file pulled, 0 skipped. 36.9 MB/s (627663 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005608.png: 1 file pulled, 0 skipped. 36.2 MB/s (627663 bytes in 0.017s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=303a119701b8e4a1272d3478a0bffab6(MainActivity/TextView-Buscando A))
+/sdcard/screen_2026-11-28_005611.png: 1 file pulled, 0 skipped. 33.1 MB/s (627663 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005613.png: 1 file pulled, 0 skipped. 22.1 MB/s (627663 bytes in 0.027s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005614.png: 1 file pulled, 0 skipped. 31.7 MB/s (627663 bytes in 0.019s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=1bc310f3484e41c206034398bd1a3cae(MainActivity/TextView-Tracks))
+/sdcard/screen_2026-11-28_005617.png: 1 file pulled, 0 skipped. 26.7 MB/s (627663 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005619.png: 1 file pulled, 0 skipped. 26.0 MB/s (627663 bytes in 0.023s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005620.png: 1 file pulled, 0 skipped. 23.8 MB/s (627663 bytes in 0.025s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=263a25841d2af31a42ce01f6648c584e(MainActivity/TextView-2 cancione))
+/sdcard/screen_2026-11-28_005624.png: 1 file pulled, 0 skipped. 36.8 MB/s (627663 bytes in 0.016s)
+/sdcard/screen_2026-11-28_005625.png: 1 file pulled, 0 skipped. 38.2 MB/s (627663 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005626.png: 1 file pulled, 0 skipped. 36.7 MB/s (627663 bytes in 0.016s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=9ebbffe01d9b6210243369ccb71dde6e(MainActivity/TextView-01))
+/sdcard/screen_2026-11-28_005630.png: 1 file pulled, 0 skipped. 27.7 MB/s (627663 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005631.png: 1 file pulled, 0 skipped. 33.5 MB/s (627663 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005632.png: 1 file pulled, 0 skipped. 27.5 MB/s (627663 bytes in 0.022s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=a0d5c8cc426870b9e756cf85e912955d(MainActivity/TextView-Decisiones))
+/sdcard/screen_2026-11-28_005636.png: 1 file pulled, 0 skipped. 15.0 MB/s (627630 bytes in 0.040s)
+/sdcard/screen_2026-11-28_005637.png: 1 file pulled, 0 skipped. 20.1 MB/s (627630 bytes in 0.030s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005639.png: 1 file pulled, 0 skipped. 30.9 MB/s (627630 bytes in 0.019s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=186f1890056638e0b5d91f272a5df280(MainActivity/TextView-05:05))
+/sdcard/screen_2026-11-28_005642.png: 1 file pulled, 0 skipped. 25.7 MB/s (627630 bytes in 0.023s)
+/sdcard/screen_2026-11-28_005644.png: 1 file pulled, 0 skipped. 35.7 MB/s (627630 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005645.png: 1 file pulled, 0 skipped. 31.5 MB/s (627630 bytes in 0.019s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=ebaac745e68f6661fef70b48e5caf945(MainActivity/View-))
+/sdcard/screen_2026-11-28_005648.png: 1 file pulled, 0 skipped. 26.9 MB/s (627630 bytes in 0.022s)
+/sdcard/screen_2026-11-28_005650.png: 1 file pulled, 0 skipped. 35.3 MB/s (627630 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005651.png: 1 file pulled, 0 skipped. 27.7 MB/s (627630 bytes in 0.022s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=5f77665da0e21b4ddf1448fddf11bf17(MainActivity/TextView-02))
+/sdcard/screen_2026-11-28_005654.png: 1 file pulled, 0 skipped. 34.7 MB/s (627591 bytes in 0.017s)
+/sdcard/screen_2026-11-28_005656.png: 1 file pulled, 0 skipped. 33.1 MB/s (627591 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005657.png: 1 file pulled, 0 skipped. 35.7 MB/s (627591 bytes in 0.017s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=550c7142ae29b50cad0acdc6d3234bab(MainActivity/TextView-Desaparici))
+/sdcard/screen_2026-11-28_005700.png: 1 file pulled, 0 skipped. 33.0 MB/s (627179 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005702.png: 1 file pulled, 0 skipped. 35.3 MB/s (627179 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005703.png: 1 file pulled, 0 skipped. 39.9 MB/s (627179 bytes in 0.015s)
+Action: TouchEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, view=b0d2ba691226e9c94daf95a8279855de(MainActivity/TextView-06:29))
+/sdcard/screen_2026-11-28_005707.png: 1 file pulled, 0 skipped. 18.1 MB/s (627179 bytes in 0.033s)
+/sdcard/screen_2026-11-28_005708.png: 1 file pulled, 0 skipped. 38.7 MB/s (627179 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Navigating to 83301753f7a61bb6902143af5517530e, 2 steps left.
+/sdcard/screen_2026-11-28_005709.png: 1 file pulled, 0 skipped. 35.4 MB/s (627179 bytes in 0.017s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005711.png: 1 file pulled, 0 skipped. 17.1 MB/s (337429 bytes in 0.019s)
+/sdcard/screen_2026-11-28_005713.png: 1 file pulled, 0 skipped. 13.8 MB/s (337429 bytes in 0.023s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005714.png: 1 file pulled, 0 skipped. 27.4 MB/s (337429 bytes in 0.012s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=8b9635d38c8ffc82975c92b60c7f1f9f(MainActivity/TextView-Rub�n Blad))
+/sdcard/screen_2026-11-28_005717.png: 1 file pulled, 0 skipped. 28.8 MB/s (627179 bytes in 0.021s)
+/sdcard/screen_2026-11-28_005719.png: 1 file pulled, 0 skipped. 26.4 MB/s (627179 bytes in 0.023s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Navigating to 83301753f7a61bb6902143af5517530e, 2 steps left.
+/sdcard/screen_2026-11-28_005720.png: 1 file pulled, 0 skipped. 30.8 MB/s (627179 bytes in 0.019s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005722.png: 1 file pulled, 0 skipped. 35.9 MB/s (337429 bytes in 0.009s)
+/sdcard/screen_2026-11-28_005723.png: 1 file pulled, 0 skipped. 23.4 MB/s (337473 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005725.png: 1 file pulled, 0 skipped. 29.1 MB/s (337473 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=d0370d9a13a0fb89d9384a75e03addc8(MainActivity/TextView-Salsa))
+/sdcard/screen_2026-11-28_005728.png: 1 file pulled, 0 skipped. 32.4 MB/s (627231 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005729.png: 1 file pulled, 0 skipped. 39.1 MB/s (627231 bytes in 0.015s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Navigating to 83301753f7a61bb6902143af5517530e, 2 steps left.
+/sdcard/screen_2026-11-28_005731.png: 1 file pulled, 0 skipped. 25.6 MB/s (627231 bytes in 0.023s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005733.png: 1 file pulled, 0 skipped. 32.8 MB/s (337473 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005734.png: 1 file pulled, 0 skipped. 33.0 MB/s (337473 bytes in 0.010s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005735.png: 1 file pulled, 0 skipped. 30.3 MB/s (337473 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=e6498b921bf20ddb104c03f44b6a24ed(MainActivity/TextView-1984))
+/sdcard/screen_2026-11-28_005739.png: 1 file pulled, 0 skipped. 26.2 MB/s (627231 bytes in 0.023s)
+/sdcard/screen_2026-11-28_005740.png: 1 file pulled, 0 skipped. 32.9 MB/s (627231 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Navigating to 83301753f7a61bb6902143af5517530e, 2 steps left.
+/sdcard/screen_2026-11-28_005742.png: 1 file pulled, 0 skipped. 42.3 MB/s (627231 bytes in 0.014s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005744.png: 1 file pulled, 0 skipped. 30.9 MB/s (337473 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005745.png: 1 file pulled, 0 skipped. 28.5 MB/s (337473 bytes in 0.011s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005746.png: 1 file pulled, 0 skipped. 30.1 MB/s (337473 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=686308a1c83446a04d9c36732d9ef120(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005750.png: 1 file pulled, 0 skipped. 29.5 MB/s (627231 bytes in 0.020s)
+/sdcard/screen_2026-11-28_005751.png: 1 file pulled, 0 skipped. 36.3 MB/s (627231 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 4c6197b8ad0c4b430cf8d4a55317d61e
+INFO:UtgGreedySearchPolicy:Navigating to 83301753f7a61bb6902143af5517530e, 2 steps left.
+/sdcard/screen_2026-11-28_005752.png: 1 file pulled, 0 skipped. 32.7 MB/s (627231 bytes in 0.018s)
+Action: KeyEvent(state=4c6197b8ad0c4b430cf8d4a55317d61e, name=BACK)
+/sdcard/screen_2026-11-28_005755.png: 1 file pulled, 0 skipped. 31.6 MB/s (337473 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005756.png: 1 file pulled, 0 skipped. 25.0 MB/s (337473 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005757.png: 1 file pulled, 0 skipped. 30.5 MB/s (337473 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=689eeb08d8d672f9554aa75818dd49c4(MainActivity/TextView-Poeta del ))
+/sdcard/screen_2026-11-28_005801.png: 1 file pulled, 0 skipped. 31.6 MB/s (662516 bytes in 0.020s)
+/sdcard/screen_2026-11-28_005802.png: 1 file pulled, 0 skipped. 39.6 MB/s (662516 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: 971c2f8c6d281df34ea733fe210ff1bd
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005803.png: 1 file pulled, 0 skipped. 36.5 MB/s (662516 bytes in 0.017s)
+Action: TouchEvent(state=971c2f8c6d281df34ea733fe210ff1bd, view=ee1b28898841a290989e5ea77a23be34(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005807.png: 1 file pulled, 0 skipped. 27.0 MB/s (337997 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005808.png: 1 file pulled, 0 skipped. 24.2 MB/s (337997 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005809.png: 1 file pulled, 0 skipped. 29.3 MB/s (337997 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=67fbdf3d1bc892e3ffb915d0ce9762fa(MainActivity/TextView-A Night at))
+/sdcard/screen_2026-11-28_005812.png: 1 file pulled, 0 skipped. 23.9 MB/s (424818 bytes in 0.017s)
+/sdcard/screen_2026-11-28_005814.png: 1 file pulled, 0 skipped. 28.0 MB/s (424808 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005815.png: 1 file pulled, 0 skipped. 25.0 MB/s (424808 bytes in 0.016s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=ee1b28898841a290989e5ea77a23be34(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005818.png: 1 file pulled, 0 skipped. 32.0 MB/s (337992 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005819.png: 1 file pulled, 0 skipped. 22.3 MB/s (337992 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: 37ae89227a81346333476ee9d931821d
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005820.png: 1 file pulled, 0 skipped. 28.1 MB/s (337992 bytes in 0.011s)
+Action: TouchEvent(state=37ae89227a81346333476ee9d931821d, view=c9a8ee4de5f1ac02699f92f539d46d16(MainActivity/TextView-Queen))
+/sdcard/screen_2026-11-28_005824.png: 1 file pulled, 0 skipped. 33.5 MB/s (424808 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005825.png: 1 file pulled, 0 skipped. 21.7 MB/s (424808 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005826.png: 1 file pulled, 0 skipped. 23.5 MB/s (424808 bytes in 0.017s)
+Action: ScrollEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=e461ff78a38a824eb02d4d8d29e833cf(MainActivity/ScrollView-), direction=up)
+/sdcard/screen_2026-11-28_005830.png: 1 file pulled, 0 skipped. 32.2 MB/s (424808 bytes in 0.013s)
+/sdcard/screen_2026-11-28_005831.png: 1 file pulled, 0 skipped. 32.0 MB/s (424808 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005833.png: 1 file pulled, 0 skipped. 26.5 MB/s (424808 bytes in 0.015s)
+Action: ScrollEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=e461ff78a38a824eb02d4d8d29e833cf(MainActivity/ScrollView-), direction=down)
+/sdcard/screen_2026-11-28_005836.png: 1 file pulled, 0 skipped. 26.1 MB/s (424808 bytes in 0.016s)
+/sdcard/screen_2026-11-28_005838.png: 1 file pulled, 0 skipped. 18.0 MB/s (424808 bytes in 0.023s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005839.png: 1 file pulled, 0 skipped. 26.3 MB/s (424808 bytes in 0.015s)
+Action: ScrollEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=e461ff78a38a824eb02d4d8d29e833cf(MainActivity/ScrollView-), direction=left)
+/sdcard/screen_2026-11-28_005843.png: 1 file pulled, 0 skipped. 35.0 MB/s (424808 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005844.png: 1 file pulled, 0 skipped. 24.5 MB/s (424764 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005845.png: 1 file pulled, 0 skipped. 21.4 MB/s (424764 bytes in 0.019s)
+Action: ScrollEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=e461ff78a38a824eb02d4d8d29e833cf(MainActivity/ScrollView-), direction=right)
+/sdcard/screen_2026-11-28_005849.png: 1 file pulled, 0 skipped. 37.3 MB/s (424764 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005850.png: 1 file pulled, 0 skipped. 32.4 MB/s (424764 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005851.png: 1 file pulled, 0 skipped. 32.5 MB/s (424764 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=1253848dd7976176451e00b109135fc9(MainActivity/View-))
+/sdcard/screen_2026-11-28_005854.png: 1 file pulled, 0 skipped. 35.0 MB/s (424764 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005855.png: 1 file pulled, 0 skipped. 34.7 MB/s (424764 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005856.png: 1 file pulled, 0 skipped. 32.3 MB/s (424764 bytes in 0.013s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=04d6a011ecccd50777e78cf9e71a9f33(MainActivity/TextView-Detalle de))
+/sdcard/screen_2026-11-28_005900.png: 1 file pulled, 0 skipped. 33.6 MB/s (424764 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005901.png: 1 file pulled, 0 skipped. 35.0 MB/s (424513 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005902.png: 1 file pulled, 0 skipped. 34.0 MB/s (424513 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=4e3b30ef36e56a4c8dc593c77c9e681b(MainActivity/View-))
+/sdcard/screen_2026-11-28_005906.png: 1 file pulled, 0 skipped. 32.8 MB/s (424496 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005907.png: 1 file pulled, 0 skipped. 32.6 MB/s (424496 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005908.png: 1 file pulled, 0 skipped. 33.4 MB/s (424496 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=373144b5f9ff9be73b61700709b82b78(MainActivity/ImageView-))
+/sdcard/screen_2026-11-28_005912.png: 1 file pulled, 0 skipped. 39.8 MB/s (424496 bytes in 0.010s)
+/sdcard/screen_2026-11-28_005913.png: 1 file pulled, 0 skipped. 30.0 MB/s (424496 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005914.png: 1 file pulled, 0 skipped. 27.6 MB/s (424496 bytes in 0.015s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=27e5df88088e11ea9843c629599c2619(MainActivity/TextView-A Night at))
+/sdcard/screen_2026-11-28_005918.png: 1 file pulled, 0 skipped. 14.5 MB/s (424496 bytes in 0.028s)
+/sdcard/screen_2026-11-28_005919.png: 1 file pulled, 0 skipped. 35.7 MB/s (424496 bytes in 0.011s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005920.png: 1 file pulled, 0 skipped. 33.3 MB/s (424496 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=b4a17a2da144274617739b442467b81f(MainActivity/TextView-Queen))
+/sdcard/screen_2026-11-28_005924.png: 1 file pulled, 0 skipped. 37.7 MB/s (424496 bytes in 0.011s)
+/sdcard/screen_2026-11-28_005925.png: 1 file pulled, 0 skipped. 32.4 MB/s (424496 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005926.png: 1 file pulled, 0 skipped. 34.5 MB/s (424496 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=0e4c0b03525047390dce4af264c76a3c(MainActivity/TextView-Fecha de l))
+/sdcard/screen_2026-11-28_005929.png: 1 file pulled, 0 skipped. 22.6 MB/s (424496 bytes in 0.018s)
+/sdcard/screen_2026-11-28_005930.png: 1 file pulled, 0 skipped. 30.0 MB/s (424496 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005932.png: 1 file pulled, 0 skipped. 30.6 MB/s (424496 bytes in 0.013s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=cb7139ae8a6801e765e06b5bbc398f8f(MainActivity/TextView-21 nov 197))
+/sdcard/screen_2026-11-28_005935.png: 1 file pulled, 0 skipped. 34.4 MB/s (424575 bytes in 0.012s)
+/sdcard/screen_2026-11-28_005936.png: 1 file pulled, 0 skipped. 24.8 MB/s (424575 bytes in 0.016s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005937.png: 1 file pulled, 0 skipped. 28.4 MB/s (424575 bytes in 0.014s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=0ac74bd95731346cc773e32740ad8dd1(MainActivity/TextView-G�nero))
+/sdcard/screen_2026-11-28_005941.png: 1 file pulled, 0 skipped. 28.3 MB/s (424575 bytes in 0.014s)
+/sdcard/screen_2026-11-28_005942.png: 1 file pulled, 0 skipped. 23.6 MB/s (424575 bytes in 0.017s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005943.png: 1 file pulled, 0 skipped. 34.6 MB/s (424575 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=e1a7dc3d993cb862ee305db2c4b469bd(MainActivity/TextView-Rock))
+/sdcard/screen_2026-11-28_005947.png: 1 file pulled, 0 skipped. 31.9 MB/s (424575 bytes in 0.013s)
+/sdcard/screen_2026-11-28_005948.png: 1 file pulled, 0 skipped. 31.6 MB/s (424575 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005949.png: 1 file pulled, 0 skipped. 34.7 MB/s (424575 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=1459a18842dee0859433ec64b8a99fa7(MainActivity/TextView-Sello disc))
+/sdcard/screen_2026-11-28_005953.png: 1 file pulled, 0 skipped. 31.8 MB/s (424575 bytes in 0.013s)
+/sdcard/screen_2026-11-28_005954.png: 1 file pulled, 0 skipped. 31.9 MB/s (424575 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_005955.png: 1 file pulled, 0 skipped. 18.8 MB/s (424575 bytes in 0.022s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=f8d1be6594e55dc47acd7b64fe3ef6d6(MainActivity/TextView-EMI))
+/sdcard/screen_2026-11-28_005958.png: 1 file pulled, 0 skipped. 32.3 MB/s (424575 bytes in 0.013s)
+/sdcard/screen_2026-11-28_010000.png: 1 file pulled, 0 skipped. 29.3 MB/s (424575 bytes in 0.014s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_010001.png: 1 file pulled, 0 skipped. 31.5 MB/s (424697 bytes in 0.013s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=9db2b5fabb3fe24e79e797f4e8836077(MainActivity/TextView-Descripci�))
+/sdcard/screen_2026-11-28_010004.png: 1 file pulled, 0 skipped. 38.8 MB/s (424697 bytes in 0.010s)
+/sdcard/screen_2026-11-28_010006.png: 1 file pulled, 0 skipped. 30.6 MB/s (424697 bytes in 0.013s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_010007.png: 1 file pulled, 0 skipped. 33.9 MB/s (424697 bytes in 0.012s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=303a119701b8e4a1272d3478a0bffab6(MainActivity/TextView-Es el cuar))
+/sdcard/screen_2026-11-28_010010.png: 1 file pulled, 0 skipped. 33.3 MB/s (424697 bytes in 0.012s)
+/sdcard/screen_2026-11-28_010011.png: 1 file pulled, 0 skipped. 34.1 MB/s (424697 bytes in 0.012s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_010013.png: 1 file pulled, 0 skipped. 10.0 MB/s (424697 bytes in 0.040s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=1bc310f3484e41c206034398bd1a3cae(MainActivity/TextView-Tracks))
+/sdcard/screen_2026-11-28_010016.png: 1 file pulled, 0 skipped. 33.2 MB/s (424697 bytes in 0.012s)
+/sdcard/screen_2026-11-28_010018.png: 1 file pulled, 0 skipped. 22.5 MB/s (424697 bytes in 0.018s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_010019.png: 1 file pulled, 0 skipped. 31.1 MB/s (424697 bytes in 0.013s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=577870b4a8b6b8746f374dcf115fb1d6(MainActivity/TextView-0 cancione))
+/sdcard/screen_2026-11-28_010022.png: 1 file pulled, 0 skipped. 29.3 MB/s (424697 bytes in 0.014s)
+/sdcard/screen_2026-11-28_010024.png: 1 file pulled, 0 skipped. 21.1 MB/s (424689 bytes in 0.019s)
+INFO:UtgGreedySearchPolicy:Current state: e34e084d1ebe92bf62694076d410c6fa
+INFO:UtgGreedySearchPolicy:Trying an unexplored event.
+/sdcard/screen_2026-11-28_010025.png: 1 file pulled, 0 skipped. 37.9 MB/s (424689 bytes in 0.011s)
+Action: TouchEvent(state=e34e084d1ebe92bf62694076d410c6fa, view=c20f61d030503524a718cdecb65eb7e6(MainActivity/TextView-Este �lbum))
+[CONNECTION] ADB is disconnected
+[CONNECTION] Logcat is disconnected
+[CONNECTION] UserInputMonitor is disconnected
+[CONNECTION] ProcessMonitor is disconnected
+[CONNECTION] DroidBotIme is disconnected
+Please wait while uninstalling the app...
+/sdcard/screen_2026-11-28_010029.png: 1 file pulled, 0 skipped. 23.8 MB/s (424689 bytes in 0.017s)
+WARNING:Device:[Errno 2] No such file or directory: '%TEMP%\\rec-p33\\droidbot-rec04\\temp\\screen_2026-11-28_010025.png'
+INFO:InputEventManager:Finish sending events
+[CONNECTION] ADB is disconnected
+WARNING:DroidBotIme:Failed to disconnect DroidBotIME!
+INFO:DroidBot:DroidBot Stopped

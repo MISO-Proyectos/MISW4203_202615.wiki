@@ -1,0 +1,12 @@
+corrida 1 semilla 42 inicio 2026-11-28 00:05:51
+corrida 1 semilla 42 fin 2026-11-28 00:10:24 duracion_s 273 rc 87
+corrida 2 semilla 43 inicio 2026-11-28 00:10:31
+corrida 2 semilla 43 fin 2026-11-28 00:15:50 duracion_s 319 rc 0
+corrida 3 semilla 44 inicio 2026-11-28 00:15:56
+corrida 3 semilla 44 fin 2026-11-28 00:20:59 duracion_s 303 rc 0
+repro semilla 42 inicio 2026-11-28 00:21:13
+repro semilla 42 fin 2026-11-28 00:24:08 duracion_s 175 rc 146
+droidbot inicio 2026-11-28 00:37:04
+droidbot fin 2026-11-28 00:50:09 rc 0
+droidbot inicio 2026-11-28 00:50:26
+droidbot fin 2026-11-28 01:00:33 rc 0

@@ -1,0 +1,17 @@
+{'num_nodes': 11, 'num_edges': 21, 'num_effective_events': 34, 'num_reached_activities': 1, 'test_date': '2026-11-28 00:50:28', 'time_spent': 477.865326, 'num_transitions': 78, 'device_serial': 'emulator-5554', 'device_model_number': 'sdk_gphone16k_x86_64', 'device_sdk_version': 37, 'app_package': 'co.edu.uniandes.misw4203.vinilos', 'app_main_activity': 'co.edu.uniandes.misw4203.vinilos.MainActivity', 'app_num_total_activities': 3}
+Counter({'Detalle del álbum': 4, 'Álbumes': 2, 'fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity': 1, 'fuera:co.edu.uniandes.misw4203.vinilos/.MainActivity': 1, 'Selección de rol': 1, 'Artistas': 1, 'Coleccionistas': 1})
+Counter({('Detalle del álbum', None): 4, ('fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity', None): 1, ('fuera:co.edu.uniandes.misw4203.vinilos/.MainActivity', None): 1, ('Selección de rol', None): 1, ('Álbumes', 'Visitante'): 1, ('Álbumes', 'Coleccionista'): 1, ('Artistas', 'Visitante'): 1, ('Coleccionistas', 'Visitante'): 1})
+('Artistas', 'Álbumes') 1
+('Coleccionistas', 'Álbumes') 1
+('Detalle del álbum', 'Álbumes') 4
+('Selección de rol', 'fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity') 1
+('Selección de rol', 'Álbumes') 2
+('fuera:co.edu.uniandes.misw4203.vinilos/.MainActivity', 'fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity') 1
+('fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity', 'Selección de rol') 1
+('fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity', 'fuera:co.edu.uniandes.misw4203.vinilos/.MainActivity') 1
+('Álbumes', 'Artistas') 1
+('Álbumes', 'Coleccionistas') 1
+('Álbumes', 'Detalle del álbum') 4
+('Álbumes', 'Selección de rol') 1
+('Álbumes', 'fuera:com.google.android.apps.nexuslauncher/.NexusLauncherActivity') 2
+eventos Counter({'touch': 71, 'key': 15, 'scroll': 8, 'intent': 5, 'kill_app': 1})

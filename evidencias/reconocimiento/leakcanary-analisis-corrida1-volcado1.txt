@@ -1,0 +1,60 @@
+--------- beginning of main
+11-28 05:26:39.824  3987  4012 D LeakCanary: LeakCanary is running and ready to detect memory leaks.
+11-28 05:26:54.035  3987  3987 D LeakCanary: Got activity result with requestCode=0 resultCode=-1 returnIntent=Intent { dat=content://com.android.providers.downloads.documents/... flg=0x1 xflg=0x4 }
+11-28 05:26:54.732  3987  4185 D LeakCanary: Analysis in progress, 0% done, working on Parsing heap dump
+11-28 05:26:59.704  3987  4185 D LeakCanary: Analysis in progress, 10% done, working on Extracting metadata
+11-28 05:27:03.197  3987  4185 D LeakCanary: Analysis in progress, 20% done, working on Finding retained objects
+11-28 05:27:03.205  3987  4185 D LeakCanary: Analysis in progress, 30% done, working on Finding paths to retained objects
+11-28 05:27:16.752  3987  4185 D LeakCanary: Found 0 paths to retained objects
+11-28 05:27:16.752  3987  4185 D LeakCanary: Analysis in progress, 50% done, working on Inspecting objects
+11-28 05:27:16.755  3987  4185 D LeakCanary: Analysis in progress, 60% done, working on Computing native retained size
+11-28 05:27:16.759  3987  4185 D LeakCanary: Analysis in progress, 70% done, working on Computing retained size
+11-28 05:27:17.199  3987  4185 D LeakCanary: Analysis in progress, 80% done, working on Building leak traces
+11-28 05:27:17.207  3987  4185 D LeakCanary: Analysis in progress, 90% done, working on Reporting heap analysis
+11-28 05:27:17.237  3987  4185 D LeakCanary: ​
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
+11-28 05:27:17.237  3987  4185 D LeakCanary: HEAP ANALYSIS RESULT
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
+11-28 05:27:17.237  3987  4185 D LeakCanary: 0 APPLICATION LEAKS
+11-28 05:27:17.237  3987  4185 D LeakCanary: 
+11-28 05:27:17.237  3987  4185 D LeakCanary: References underlined with "~~~" are likely causes.
+11-28 05:27:17.237  3987  4185 D LeakCanary: Learn more at https://squ.re/leaks.
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
+11-28 05:27:17.237  3987  4185 D LeakCanary: 0 LIBRARY LEAKS
+11-28 05:27:17.237  3987  4185 D LeakCanary: 
+11-28 05:27:17.237  3987  4185 D LeakCanary: A Library Leak is a leak caused by a known bug in 3rd party code that you do not have control over.
+11-28 05:27:17.237  3987  4185 D LeakCanary: See https://square.github.io/leakcanary/fundamentals-how-leakcanary-works/#4-categorizing-leaks
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
+11-28 05:27:17.237  3987  4185 D LeakCanary: 0 UNREACHABLE OBJECTS
+11-28 05:27:17.237  3987  4185 D LeakCanary: 
+11-28 05:27:17.237  3987  4185 D LeakCanary: An unreachable object is still in memory but LeakCanary could not find a strong reference path
+11-28 05:27:17.237  3987  4185 D LeakCanary: from GC roots.
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
+11-28 05:27:17.237  3987  4185 D LeakCanary: METADATA
+11-28 05:27:17.237  3987  4185 D LeakCanary: 
+11-28 05:27:17.237  3987  4185 D LeakCanary: Please include this in bug reports and Stack Overflow questions.
+11-28 05:27:17.237  3987  4185 D LeakCanary: 
+11-28 05:27:17.237  3987  4185 D LeakCanary: Build.VERSION.SDK_INT: 37
+11-28 05:27:17.237  3987  4185 D LeakCanary: Build.MANUFACTURER: Google
+11-28 05:27:17.237  3987  4185 D LeakCanary: LeakCanary version: 2.14
+11-28 05:27:17.237  3987  4185 D LeakCanary: App process name: co.edu.uniandes.misw4203.vinilos
+11-28 05:27:17.237  3987  4185 D LeakCanary: Class count: 25599
+11-28 05:27:17.237  3987  4185 D LeakCanary: Instance count: 249454
+11-28 05:27:17.237  3987  4185 D LeakCanary: Primitive array count: 157771
+11-28 05:27:17.237  3987  4185 D LeakCanary: Object array count: 31321
+11-28 05:27:17.237  3987  4185 D LeakCanary: Thread count: 39
+11-28 05:27:17.237  3987  4185 D LeakCanary: Heap total bytes: 28724256
+11-28 05:27:17.237  3987  4185 D LeakCanary: Bitmap count: 19
+11-28 05:27:17.237  3987  4185 D LeakCanary: Bitmap total bytes: 1228348
+11-28 05:27:17.237  3987  4185 D LeakCanary: Large bitmap count: 0
+11-28 05:27:17.237  3987  4185 D LeakCanary: Large bitmap total bytes: 0
+11-28 05:27:17.237  3987  4185 D LeakCanary: Db 1: open /data/user/0/co.edu.uniandes.misw4203.vinilos/databases/leaks.db
+11-28 05:27:17.237  3987  4185 D LeakCanary: Stats: LruCache[maxSize=3000,hits=135744,misses=238465,hitRate=36%]
+11-28 05:27:17.237  3987  4185 D LeakCanary: RandomAccess[bytes=11976926,reads=238465,travel=83188445679,range=35084151,size=44460929]
+11-28 05:27:17.237  3987  4185 D LeakCanary: Heap dump reason: Imported by user
+11-28 05:27:17.237  3987  4185 D LeakCanary: Analysis duration: 19432 ms
+11-28 05:27:17.237  3987  4185 D LeakCanary: Heap dump file path: /storage/emulated/0/Download/leakcanary-co.edu.uniandes.misw4203.vinilos/2026-11-28_05-26-54_278.
+11-28 05:27:17.237  3987  4185 D LeakCanary: hprof
+11-28 05:27:17.237  3987  4185 D LeakCanary: Heap dump timestamp: 1795843637206
+11-28 05:27:17.237  3987  4185 D LeakCanary: Heap dump duration: Unknown
+11-28 05:27:17.237  3987  4185 D LeakCanary: ====================================
