@@ -67,8 +67,8 @@ Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetp
 |---|---|
 | APK | `releases/vinilos-v2.1.0.apk` (`debug` con LeakCanary) |
 | Rama / commit | `develop` |
-| Backend | BackVynils en Docker (PostgreSQL 16, secuencias en 1000 con `setval`) |
-| Datos | Datos por defecto del backend (ids 100 a 103) |
+| Backend | BackVynils en Docker (PostgreSQL 16, secuencias en 1000 con `setval` respondiendo en puerto 3000) |
+| Datos | Datos por defecto del backend (ids 100 a 103, artistas y coleccionistas 100 y 101) |
 | Rol con el que se probó | Visitante y Coleccionista |
 | Estado del emulador | Animaciones del sistema desactivadas |
 
@@ -103,9 +103,9 @@ Debido a incompatibilidades del ripper genérico en Android 17 (API 37) con Jetp
 
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
-| REC-01 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D1. | Ninguno | N/A |
-| REC-02 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D2. | Ninguno | N/A |
-| REC-03 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D3. | Ninguno | N/A |
+| REC-01 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D1 con backend activo. | Ninguno | N/A |
+| REC-02 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D2 con backend activo. | Ninguno | N/A |
+| REC-03 | Sin cierres ni ANRs durante los 5.000 eventos de cada corrida en D3 con backend activo. | Ninguno | N/A |
 
 ## 5. Exploración sistemática
 
@@ -154,8 +154,8 @@ graph TD
 
 | Corrida | Qué pasó | Issue | Severidad |
 |---|---|---|---|
-| REC-04 | Flujo completo ejecutado sin errores en Logcat en D2. | Ninguno | N/A |
-| REC-05 | Compatibilidad verificada en Android 5.1 (API 22). | Ninguno | N/A |
+| REC-04 | Flujo completo ejecutado sin errores en Logcat en D2 con backend activo. | Ninguno | N/A |
+| REC-05 | Compatibilidad verificada en Android 5.1 (API 22) con backend activo. | Ninguno | N/A |
 
 ## 6. Defectos reportados
 
@@ -168,8 +168,10 @@ graph TD
 1. **Estabilidad del Sistema:** La aplicación demostró una estabilidad óptima soportando **45.000 eventos aleatorios** de Monkey en D1, D2 y D3 sin registrar ningún *crash* o *ANR*.
 2. **Alcanzabilidad al 100%:** Todas las 12 pantallas y 28 transiciones fueron recorridas exitosamente tanto en rol Visitante como Coleccionista.
 3. **Manejo de Memoria:** LeakCanary no reportó fugas durante la inyección de eventos o la navegación entre pantallas.
+4. **Respuesta del Backend Activo:** Con el servicio `BackVynils` arriba (PostgreSQL 16 en Docker), las peticiones Retrofit HTTP respondieron de forma fluida y sin bloqueos de interfaz ni excepciones de red.
 
 ## 8. Evidencias
 
 * Archivos de log de Monkey: `monkey-REC-01-*.txt`, `monkey-REC-02-*.txt`, `monkey-REC-03-*.txt`.
+* Archivos de Logcat con backend activo: `logcat-REC-01-*.txt`, `logcat-REC-02-*.txt`, `logcat-REC-03-*.txt`.
 * Grafo de estados Mermaid validado con 100% de alcanzabilidad.
