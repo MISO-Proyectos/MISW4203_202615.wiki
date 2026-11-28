@@ -509,7 +509,7 @@ El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que di
 | Momento | Rama / commit | Suite | API 22 | Versión reciente | Responsable |
 |---|---|---|---|---|---|
 | Regresión de la semana 8 | `develop` (`1621ffc`, 1.ª corrida) y `develop` (`1b38e04`, con #175 integrado, corrida de cierre en API 22); backend recreado, 25 nov. | 286 unitarias (286 pasan) y 119 de `connectedDebugAndroidTest` | 94 de 119 pasan y 25 fallan por el NPE de ATF; en la corrida de cierre (`1b38e04`) pasan 118 de 119 y la que falla es intermitente (#177; ver 13.1 y 13.3) | API 37: 118 de 119 en la 1.ª corrida; la que falló pasó al repetirla (7 de 7 en su clase); 0 fallos confirmados | Felipe |
-| Cierre (`release/v3.0.0`) | | | | | |
+| Cierre (`release/v3.0.0`) | `develop` (`d0a9436`), base del release (la rama solo cambia versión, README y APK); backend recreado, 28 nov. | 286 unitarias (286 pasan) y 124 de `connectedDebugAndroidTest` | 124 de 124 pasan (ver 13.6) | API 37: 124 de 124 pasan | Eduard |
 
 ### 10.7 Desempeño
 
