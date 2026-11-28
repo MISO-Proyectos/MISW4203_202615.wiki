@@ -1,0 +1,1179 @@
+{
+ "dispositivo": "D1",
+ "api": 31,
+ "pantalla": "1080x2388",
+ "cortado": false,
+ "duracion_s": 2049,
+ "acciones": 94,
+ "estados": [
+  {
+   "rol": "Visitante",
+   "pantalla": "Selección de rol",
+   "profundidad": 0
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Catálogo de álbumes",
+   "profundidad": 1,
+   "elementos": 7
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Detalle de álbum",
+   "profundidad": 2,
+   "elementos": 1
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Listado de artistas",
+   "profundidad": 2,
+   "elementos": 5
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Listado de coleccionistas",
+   "profundidad": 2,
+   "elementos": 5
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Detalle de artista",
+   "profundidad": 3,
+   "elementos": 3
+  },
+  {
+   "rol": "Visitante",
+   "pantalla": "Detalle de coleccionista",
+   "profundidad": 3,
+   "elementos": 2
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Selección de rol",
+   "profundidad": 0
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Catálogo de álbumes",
+   "profundidad": 1,
+   "elementos": 8
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Detalle de álbum",
+   "profundidad": 2,
+   "elementos": 4
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Crear álbum",
+   "profundidad": 2,
+   "elementos": 12
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Listado de artistas",
+   "profundidad": 2,
+   "elementos": 5
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Listado de coleccionistas",
+   "profundidad": 2,
+   "elementos": 5
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Agregar a colección",
+   "profundidad": 3,
+   "elementos": 8
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Agregar track",
+   "profundidad": 3,
+   "elementos": 5
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Comentar álbum",
+   "profundidad": 3,
+   "elementos": 6
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Selector de fecha",
+   "profundidad": 3,
+   "elementos": 6
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Detalle de artista",
+   "profundidad": 3,
+   "elementos": 4
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Detalle de coleccionista",
+   "profundidad": 3,
+   "elementos": 2
+  },
+  {
+   "rol": "Coleccionista",
+   "pantalla": "Agregar a favoritos",
+   "profundidad": 4,
+   "elementos": 5
+  }
+ ],
+ "transiciones": [
+  {
+   "rol": "Visitante",
+   "desde": "Selección de rol",
+   "accion": "Visitante",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Cambiar rol (rol actual: Visitante)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "A Night at the Opera, Queen, Rock, 1975",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "A Day at the Races, Queen, Rock, 1976",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Artistas",
+   "id": "artistListFragment",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Coleccionistas",
+   "id": "collectorListFragment",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Cambiar rol (rol actual: Visitante)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Rubén Blades Bellido de Luna, Músico",
+   "id": "artistCard",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Queen, Banda",
+   "id": "artistCard",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Álbumes",
+   "id": "albumListFragment",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Coleccionistas",
+   "id": "collectorListFragment",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Cambiar rol (rol actual: Visitante)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Manolo Bellon, manollo@caracol.com.co, 3502457896",
+   "id": "collectorCard",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de coleccionista",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936",
+   "id": "collectorCard",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de coleccionista",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Álbumes",
+   "id": "albumListFragment",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Artistas",
+   "id": "artistListFragment",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de artista",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de artista",
+   "accion": "Buscando América",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de artista",
+   "accion": "Poeta del pueblo",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de coleccionista",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de coleccionista",
+   "accion": "Buscando América, precio 35, estado Activo",
+   "id": "albumRow",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Visitante",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selección de rol",
+   "accion": "Coleccionista",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Cambiar rol (rol actual: Coleccionista)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Buscando América, Rubén Blades Bellido de Luna, Salsa, 1984",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa, 1984",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "A Night at the Opera, Queen, Rock, 1975",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "A Day at the Races, Queen, Rock, 1976",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Agregar álbum",
+   "id": "addAlbumButton",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Artistas",
+   "id": "artistListFragment",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Coleccionistas",
+   "id": "collectorListFragment",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Agregar a colección",
+   "id": "addToCollectionButton",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Atrás",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Agregar track",
+   "id": "addTrackButton",
+   "hasta": "Agregar track"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "Atrás",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Comentar",
+   "id": "addCommentButton",
+   "hasta": "Comentar álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Cerrar",
+   "id": "topBarIcon",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "nameInput",
+   "id": "nameInput",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "coverInput",
+   "id": "coverInput",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "releaseDateInput",
+   "id": "releaseDateInput",
+   "hasta": "Selector de fecha"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Atrás",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Elegir fecha de lanzamiento",
+   "id": "text_input_end_icon",
+   "hasta": "Selector de fecha"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Atrás",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Selecciona un género",
+   "id": "genreInput",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Ver géneros",
+   "id": "text_input_end_icon",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Selecciona un sello",
+   "id": "recordLabelInput",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Ver sellos discográficos",
+   "id": "text_input_end_icon",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "descriptionInput",
+   "id": "descriptionInput",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Guardar álbum",
+   "id": "saveButton",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Cancelar",
+   "id": "cancelButton",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Cambiar rol (rol actual: Coleccionista)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Rubén Blades Bellido de Luna, Músico",
+   "id": "artistCard",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Queen, Banda",
+   "id": "artistCard",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Álbumes",
+   "id": "albumListFragment",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Coleccionistas",
+   "id": "collectorListFragment",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Cambiar rol (rol actual: Coleccionista)",
+   "id": "roleChip",
+   "hasta": "Selección de rol"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selección de rol",
+   "accion": "Atrás",
+   "hasta": "Fuera de la app (pantalla de inicio)"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Manolo Bellon, manollo@caracol.com.co, 3502457896",
+   "id": "collectorCard",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de coleccionista",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Jaime Monsalve, jmonsalve@rtvc.com.co, 3012357936",
+   "id": "collectorCard",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de coleccionista",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Álbumes",
+   "id": "albumListFragment",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Catálogo de álbumes",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Artistas",
+   "id": "artistListFragment",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Cerrar",
+   "id": "topBarIcon",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Selecciona el coleccionista",
+   "id": "collectorInput",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Ver coleccionistas",
+   "id": "text_input_end_icon",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "priceInput",
+   "id": "priceInput",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Activo",
+   "id": "statusActiveButton",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Inactivo",
+   "id": "statusInactiveButton",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Agregar a la colección",
+   "id": "saveButton",
+   "hasta": "Agregar a colección"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a colección",
+   "accion": "Cancelar",
+   "id": "cancelButton",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "Cerrar",
+   "id": "topBarIcon",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "trackNameInput",
+   "id": "trackNameInput",
+   "hasta": "Agregar track"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "trackDurationInput",
+   "id": "trackDurationInput",
+   "hasta": "Agregar track"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "Guardar track",
+   "id": "saveTrackButton",
+   "hasta": "Agregar track"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar track",
+   "accion": "Cancelar",
+   "id": "cancelButton",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Cerrar",
+   "id": "topBarIcon",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Selecciona el coleccionista",
+   "id": "collectorInput",
+   "hasta": "Comentar álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Ver coleccionistas",
+   "id": "text_input_end_icon",
+   "hasta": "Comentar álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "descriptionInput",
+   "id": "descriptionInput",
+   "hasta": "Comentar álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Publicar comentario",
+   "id": "saveButton",
+   "hasta": "Comentar álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Comentar álbum",
+   "accion": "Cancelar",
+   "id": "cancelButton",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Switch to text input mode",
+   "id": "mtrl_picker_header_toggle",
+   "hasta": "Selector de fecha"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Change to previous month",
+   "id": "month_navigation_previous",
+   "hasta": "Selector de fecha"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Change to next month",
+   "id": "month_navigation_next",
+   "hasta": "Selector de fecha"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "Cancel",
+   "id": "cancel_button",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Selector de fecha",
+   "accion": "OK",
+   "id": "confirm_button",
+   "hasta": "Crear álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Crear álbum",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de artistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Agregar a favoritos",
+   "id": "addFavoriteButton",
+   "hasta": "Agregar a favoritos"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Atrás",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Buscando América",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Poeta del pueblo",
+   "id": "albumCard",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de coleccionista",
+   "accion": "Volver",
+   "id": "topBarIcon",
+   "hasta": "Listado de coleccionistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Listado de coleccionistas",
+   "accion": "Atrás",
+   "hasta": "Catálogo de álbumes"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de coleccionista",
+   "accion": "Buscando América, precio 35, estado Activo",
+   "id": "albumRow",
+   "hasta": "Detalle de álbum"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de álbum",
+   "accion": "Atrás",
+   "hasta": "Detalle de coleccionista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Cerrar",
+   "id": "topBarIcon",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Selecciona el coleccionista",
+   "id": "collectorInput",
+   "hasta": "Agregar a favoritos"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Ver coleccionistas",
+   "id": "text_input_end_icon",
+   "hasta": "Agregar a favoritos"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Agregar a favoritos",
+   "id": "saveButton",
+   "hasta": "Agregar a favoritos"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Agregar a favoritos",
+   "accion": "Cancelar",
+   "id": "cancelButton",
+   "hasta": "Detalle de artista"
+  },
+  {
+   "rol": "Coleccionista",
+   "desde": "Detalle de artista",
+   "accion": "Atrás",
+   "hasta": "Listado de artistas"
+  }
+ ],
+ "notas": [
+  "[Coleccionista] Selector de fecha: no se encontró November 2026"
+ ]
+}

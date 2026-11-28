@@ -1,0 +1,19 @@
+16:33:40 datos propios: coleccionista 1002 'Reco Coleccionista D1 1633', músico 1002 'Reco Artista D1 1633', álbum 'Reco Album D1 1633'
+16:34:34 HU07 inválido: guardar vacío -> Crear álbum | ['La URL de la portada es obligatoria.', 'La fecha de lanzamiento es obligatoria.', 'El género es obligatorio.', 'El sello discográfico es obligatorio.', 'La descripción es obligatoria.', 'Los campos marcados con * son obligatorios.', 'El nombre es obligatorio.']
+16:36:17 HU07 inválido: URL sin formato -> Crear álbum | ['Ingresa un enlace válido que empiece por http:// o https://.', 'Los campos marcados con * son obligatorios.']
+16:38:01 HU07 válido -> Catálogo de álbumes | []
+16:38:01 el teclado cambió el nombre del álbum: 'Reco Album D1 1633' quedó como 'Record Album D1 1633'
+16:39:01 HU08 inválido: guardar vacío -> Agregar track | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Este campo es obligatorio', 'Usa el formato MM:SS']
+16:40:17 HU08 inválido: duración 3:75 -> Agregar track | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Usa el formato MM:SS']
+16:41:32 HU08 válido -> Detalle de álbum | []
+16:43:42 HU09 inválido: guardar vacío -> Comentar álbum | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista', 'Elige una calificación', 'Escribe tu comentario']
+16:45:05 HU09 válido -> Detalle de álbum | []
+16:45:53 HU11 inválido: guardar vacío -> Agregar a colección | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista', 'Ingresa un precio válido']
+16:47:00 HU11 inválido: precio 0 -> Agregar a colección | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Ingresa un precio válido']
+16:48:07 HU11 válido -> Detalle de álbum | []
+16:49:25 HU11 inválido: álbum repetido -> Agregar a colección | ['Los campos marcados con * son obligatorios.', 'Este álbum ya está en la colección de Reco Coleccionista D1 1633']
+16:50:11 HU10 inválido: sin coleccionista -> Agregar a favoritos | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista']
+16:51:05 HU10 válido -> Detalle de artista | []
+16:51:59 HU10 inválido: artista repetido -> Agregar a favoritos | ['Los campos marcados con * son obligatorios.', 'Este artista ya es favorito de Reco Coleccionista D1 1633']
+16:51:59 verificación en el backend: {"album": {"id": 1002, "tracks": ["Record Track"], "comentarios": 1}, "coleccion": [{"id": 1002, "price": 25000, "status": "Active", "album": {"id": 1002, "name": "Record Album D1 1633", "cover": "https://example.com/portada.png", "releaseDate": "2026-11-01T00:00:00.000Z", "description": "Álbum de la prueba de reconocimiento", "genre": "Rock", "recordLabel": "EMI"}, "collector": {"id": 1002, "name": "Reco Coleccionista D1 1633", "telephone": "3000000000", "email": "reco@example.com"}}], "favoritos": ["Reco Artista D1 1633"]}
+16:51:59 FIN duracion_s=1098

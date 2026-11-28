@@ -1,0 +1,18 @@
+17:19:35 datos propios: coleccionista 1001 'Reco Coleccionista API22 1719', músico 1001 'Reco Artista API22 1719', álbum 'Reco Album API22 1719'
+17:20:13 HU07 inválido: guardar vacío -> Crear álbum | ['La fecha de lanzamiento es obligatoria.', 'El género es obligatorio.', 'El sello discográfico es obligatorio.', 'La descripción es obligatoria.', 'Los campos marcados con * son obligatorios.', 'El nombre es obligatorio.', 'La URL de la portada es obligatoria.']
+17:21:20 HU07 inválido: URL sin formato -> Crear álbum | ['Los campos marcados con * son obligatorios.', 'Ingresa un enlace válido que empiece por http:// o https://.']
+17:22:30 HU07 válido -> Catálogo de álbumes | []
+17:23:15 HU08 inválido: guardar vacío -> Agregar track | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Este campo es obligatorio', 'Usa el formato MM:SS']
+17:24:11 HU08 inválido: duración 3:75 -> Agregar track | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Usa el formato MM:SS']
+17:25:10 HU08 válido -> Detalle de álbum | []
+17:25:55 HU09 inválido: guardar vacío -> Comentar álbum | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista', 'Elige una calificación', 'Escribe tu comentario']
+17:26:58 HU09 válido -> Detalle de álbum | []
+17:27:32 HU11 inválido: guardar vacío -> Agregar a colección | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista', 'Ingresa un precio válido']
+17:28:23 HU11 inválido: precio 0 -> Agregar a colección | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Ingresa un precio válido']
+17:29:19 HU11 válido -> Detalle de álbum | []
+17:30:12 HU11 inválido: álbum repetido -> Agregar a colección | ['Los campos marcados con * son obligatorios.', 'Este álbum ya está en la colección de Reco Coleccionista API22 1719']
+17:30:47 HU10 inválido: sin coleccionista -> Agregar a favoritos | ['Completa los campos obligatorios para guardar.', 'Los campos marcados con * son obligatorios.', 'Selecciona un coleccionista']
+17:31:27 HU10 válido -> Detalle de artista | []
+17:32:07 HU10 inválido: artista repetido -> Agregar a favoritos | ['Los campos marcados con * son obligatorios.', 'Este artista ya es favorito de Reco Coleccionista API22 1719']
+17:32:07 verificación en el backend: {"album": {"id": 1001, "tracks": ["Reco Track"], "comentarios": 1}, "coleccion": [{"id": 1001, "price": 25000, "status": "Active", "album": {"id": 1001, "name": "Reco Album API22 1719", "cover": "https://example.com/portada.png", "releaseDate": "2026-11-01T00:00:00.000Z", "description": "Album de la prueba de reconocimiento", "genre": "Rock", "recordLabel": "EMI"}, "collector": {"id": 1001, "name": "Reco Coleccionista API22 1719", "telephone": "3000000000", "email": "reco@example.com"}}], "favoritos": ["Reco Artista API22 1719"]}
+17:32:07 FIN duracion_s=752

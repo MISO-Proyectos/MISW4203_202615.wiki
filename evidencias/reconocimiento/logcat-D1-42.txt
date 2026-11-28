@@ -1,0 +1,901 @@
+Resumen del logcat del dispositivo D1 (celular físico).
+Solo contiene líneas del proceso de Vinilos sobre la prueba: llamadas de red, avisos de StrictMode (sin las trazas del sistema), LeakCanary y cierres.
+El resto del logcat no se conserva.
+Procesos de la app: 1 · avisos de StrictMode: 355 · FATAL EXCEPTION: 0
+ANR de la app en el logcat original: 0
+
+11-28 13:35:02.418 30547 30547 D StrictMode: StrictMode policy violation; ~duration=143 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.419 30547 30547 D StrictMode: StrictMode policy violation; ~duration=142 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.420 30547 30547 D StrictMode: StrictMode policy violation; ~duration=142 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.420 30547 30547 D StrictMode: StrictMode policy violation; ~duration=142 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.663 30547 30547 D StrictMode: StrictMode policy violation; ~duration=237 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.665 30547 30547 D StrictMode: StrictMode policy violation; ~duration=236 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.666 30547 30547 D StrictMode: StrictMode policy violation; ~duration=236 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.667 30547 30547 D StrictMode: StrictMode policy violation; ~duration=236 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.669 30547 30547 D StrictMode: StrictMode policy violation; ~duration=234 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.671 30547 30547 D StrictMode: StrictMode policy violation; ~duration=234 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.672 30547 30547 D StrictMode: StrictMode policy violation; ~duration=234 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.673 30547 30547 D StrictMode: StrictMode policy violation; ~duration=234 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:02.674 30547 30547 D StrictMode: StrictMode policy violation; ~duration=233 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.074 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.074 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.075 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.075 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.076 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:11.563 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums
+11-28 13:35:11.575 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:11.860 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums (296ms, 4712-byte body)
+11-28 13:35:15.242 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums
+11-28 13:35:15.269 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.269 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.270 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.270 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.271 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.289 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums (47ms, 4712-byte body)
+11-28 13:35:15.565 30547 30547 D StrictMode: StrictMode policy violation; ~duration=154 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.565 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.565 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.565 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.567 30547 30547 D StrictMode: StrictMode policy violation; ~duration=154 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.567 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.567 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.567 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.569 30547 30547 D StrictMode: StrictMode policy violation; ~duration=154 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.569 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.569 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.569 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.571 30547 30547 D StrictMode: StrictMode policy violation; ~duration=153 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.571 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.571 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.571 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.574 30547 30547 D StrictMode: StrictMode policy violation; ~duration=151 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.574 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.574 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.574 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.576 30547 30547 D StrictMode: StrictMode policy violation; ~duration=151 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.576 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.576 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.576 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.578 30547 30547 D StrictMode: StrictMode policy violation; ~duration=151 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.578 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.578 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.578 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.580 30547 30547 D StrictMode: StrictMode policy violation; ~duration=151 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.580 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.580 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.580 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.581 30547 30547 D StrictMode: StrictMode policy violation; ~duration=150 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:15.581 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter$AlbumViewHolder.bind(AlbumAdapter.kt:81)
+11-28 13:35:15.581 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:27)
+11-28 13:35:15.581 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onBindViewHolder(AlbumAdapter.kt:17)
+11-28 13:35:15.763 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:35:15.814 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (50ms, 1090-byte body)
+11-28 13:35:18.050 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:35:18.070 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (20ms, 1090-byte body)
+11-28 13:35:18.093 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.093 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.093 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.093 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.095 30547 30547 D StrictMode: StrictMode policy violation; ~duration=28 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.095 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.095 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.095 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.096 30547 30547 D StrictMode: StrictMode policy violation; ~duration=28 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.096 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.096 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.096 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.098 30547 30547 D StrictMode: StrictMode policy violation; ~duration=28 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.098 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.098 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.098 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.099 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.099 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.099 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.099 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.101 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.101 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.101 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.101 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.102 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.102 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.102 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.102 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.103 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.103 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.103 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.103 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:18.104 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:18.104 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:18.104 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:18.105 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:24.467 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.468 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.469 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.470 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.471 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.472 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.473 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.474 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.475 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:24.686 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/102
+11-28 13:35:24.692 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:24.761 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/102 (74ms, 1328-byte body)
+11-28 13:35:25.287 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:25.289 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:25.290 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:25.291 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:25.293 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:27.199 30547 30547 D StrictMode: StrictMode policy violation; ~duration=50 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:27.200 30547 30547 D StrictMode: StrictMode policy violation; ~duration=50 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:27.201 30547 30547 D StrictMode: StrictMode policy violation; ~duration=41 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:30.051 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:30.052 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:30.053 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:30.055 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:30.056 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:31.764 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:31.765 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:31.766 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:31.768 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:31.769 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:33.528 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:33.529 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:33.531 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:33.532 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:33.533 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:34.429 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:34.430 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:34.431 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:35.500 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:35.501 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:35.502 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:35.503 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:35.505 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.418 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/102
+11-28 13:35:36.423 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:36.440 30547 30547 D StrictMode: StrictMode policy violation; ~duration=12 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.441 30547 30547 D StrictMode: StrictMode policy violation; ~duration=12 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.441 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.441 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.442 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.443 30547 30547 D StrictMode: StrictMode policy violation; ~duration=12 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.443 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.443 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.443 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.444 30547 30547 D StrictMode: StrictMode policy violation; ~duration=11 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.444 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.444 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.444 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.445 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.445 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.445 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.445 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.447 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.447 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.447 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.447 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.448 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.448 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.448 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.448 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.449 30547 30547 D StrictMode: StrictMode policy violation; ~duration=9 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.449 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.449 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.449 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.450 30547 30547 D StrictMode: StrictMode policy violation; ~duration=9 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.450 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:36.450 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:36.450 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:36.533 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.534 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.535 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.536 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:36.538 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:37.097 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/102 (678ms, 1328-byte body)
+11-28 13:35:38.300 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:38.301 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:38.302 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:38.304 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:38.305 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:40.276 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:40.279 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:40.280 30547 30547 D StrictMode: StrictMode policy violation; ~duration=6 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:40.281 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:40.281 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.797 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.798 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.799 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.800 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.801 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.802 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.803 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.804 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:45.805 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:47.887 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/102
+11-28 13:35:47.892 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:50.774 30547 30638 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.SocketException: Socket closed
+11-28 13:35:51.905 30547 30547 D StrictMode: StrictMode policy violation; ~duration=32 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.905 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.905 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.905 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.906 30547 30547 D StrictMode: StrictMode policy violation; ~duration=31 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.906 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.906 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.906 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.907 30547 30547 D StrictMode: StrictMode policy violation; ~duration=31 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.907 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.907 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.907 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.909 30547 30547 D StrictMode: StrictMode policy violation; ~duration=31 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.909 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.909 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.909 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.910 30547 30547 D StrictMode: StrictMode policy violation; ~duration=30 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.910 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.910 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.910 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.911 30547 30547 D StrictMode: StrictMode policy violation; ~duration=30 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.911 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.911 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.911 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.912 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.912 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.912 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.912 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.913 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.913 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.913 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.913 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:51.914 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:51.914 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:35:51.914 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:35:51.914 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:35:52.563 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/albums/100
+11-28 13:35:52.566 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:52.788 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/100 (224ms, 1162-byte body)
+11-28 13:35:53.431 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/bands
+11-28 13:35:53.432 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/musicians
+11-28 13:35:53.605 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/bands (173ms, 1816-byte body)
+11-28 13:35:53.640 30547 31317 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.SocketException: Socket closed
+11-28 13:35:55.861 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/bands
+11-28 13:35:55.863 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/musicians
+11-28 13:35:55.866 30547 30638 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:55.930 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/musicians (66ms, 1668-byte body)
+11-28 13:35:55.930 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/bands (68ms, 1816-byte body)
+11-28 13:35:55.993 30547 31325 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:35:56.958 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/collectors
+11-28 13:35:57.177 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/collectors (218ms, 1530-byte body)
+11-28 13:35:58.052 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/collectors/101
+11-28 13:35:58.053 30547 30638 I okhttp.OkHttpClient: --> GET http://[backend]/collectors/101/albums
+11-28 13:35:58.278 30547 30638 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/collectors/101/albums (224ms, 790-byte body)
+11-28 13:35:58.280 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/collectors/101 (226ms, 849-byte body)
+11-28 13:35:58.370 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.370 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.372 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.372 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.373 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.373 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.374 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.374 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.376 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.376 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.377 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.377 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.378 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.378 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.379 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.379 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:35:58.380 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showAlbums(CollectorDetailFragment.kt:137)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.showCollector(CollectorDetailFragment.kt:102)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.render(CollectorDetailFragment.kt:89)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment.access$render(CollectorDetailFragment.kt:43)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.invokeSuspend$render(CollectorDetailFragment.kt:65)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailFragment$onViewCreated$2$1$1.emit(CollectorDetailFragment.kt:65)
+11-28 13:35:58.380 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.collectors.detail.CollectorDetailViewModel$loadCollector$1.invokeSuspend(CollectorDetailViewModel.kt:42)
+11-28 13:36:09.254 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:09.255 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:09.257 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:09.258 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:09.259 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:12.034 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:12.035 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:12.036 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:12.037 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:12.038 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.471 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.471 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.471 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.471 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.472 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.472 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.472 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.472 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.473 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.473 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.473 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.473 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.474 30547 30547 D StrictMode: StrictMode policy violation; ~duration=9 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.474 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.474 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.474 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.475 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.475 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.475 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.475 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.477 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.477 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.477 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.477 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.478 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.478 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.478 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.478 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.479 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.479 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.479 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.479 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.480 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.480 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:13.480 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:13.480 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:13.929 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.930 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.932 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.933 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:13.933 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:15.000 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:15.002 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:15.003 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:15.005 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:15.006 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:16.761 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:16.763 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:16.764 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:16.765 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:16.767 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:19.753 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:19.754 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:19.754 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:19.754 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:19.755 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:30.017 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:30.018 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:30.019 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:30.020 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:30.022 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:34.819 30547 30547 D StrictMode: StrictMode policy violation; ~duration=10 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:34.822 30547 30547 D StrictMode: StrictMode policy violation; ~duration=8 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:34.824 30547 30547 D StrictMode: StrictMode policy violation; ~duration=7 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:34.828 30547 30547 D StrictMode: StrictMode policy violation; ~duration=6 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:34.831 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.018 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.018 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.018 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.018 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.019 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.019 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.019 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.019 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.021 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.021 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.021 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.021 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.022 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.022 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.022 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.022 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.023 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.023 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.023 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.023 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.024 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.024 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.024 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.024 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.025 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.025 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.025 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.025 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.026 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.026 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.026 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.026 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:36.027 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:36.027 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:36.027 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:36.027 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:37.698 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:36:37.706 30547 31317 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:36:38.142 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (439ms, 1090-byte body)
+11-28 13:36:38.549 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:36:38.585 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (36ms, 1090-byte body)
+11-28 13:36:39.406 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:36:39.433 30547 30547 D StrictMode: StrictMode policy violation; ~duration=14 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.433 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.433 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.433 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.434 30547 30547 D StrictMode: StrictMode policy violation; ~duration=13 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.434 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.434 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.434 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.435 30547 30547 D StrictMode: StrictMode policy violation; ~duration=13 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.435 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.435 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.435 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.437 30547 30547 D StrictMode: StrictMode policy violation; ~duration=13 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.437 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.437 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.437 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.438 30547 30547 D StrictMode: StrictMode policy violation; ~duration=12 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.438 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.438 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.438 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.439 30547 30547 D StrictMode: StrictMode policy violation; ~duration=12 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.439 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.439 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.439 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.440 30547 30547 D StrictMode: StrictMode policy violation; ~duration=11 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.440 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.441 30547 30547 D StrictMode: StrictMode policy violation; ~duration=11 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.441 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.441 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.441 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.442 30547 30547 D StrictMode: StrictMode policy violation; ~duration=11 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:39.442 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:34)
+11-28 13:36:39.442 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumAdapter.onViewRecycled(AlbumAdapter.kt:17)
+11-28 13:36:39.442 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.AlbumListFragment.onDestroyView(AlbumListFragment.kt:141)
+11-28 13:36:39.447 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (40ms, 1090-byte body)
+11-28 13:36:43.542 30547 31317 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:36:43.677 30547 31317 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (132ms, 1090-byte body)
+11-28 13:36:43.747 30547 30547 D StrictMode: StrictMode policy violation; ~duration=28 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.747 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.748 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.748 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.750 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.750 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.751 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.751 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.753 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.753 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.754 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.754 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.755 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.755 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.756 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.756 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:43.757 30547 30547 D StrictMode: StrictMode policy violation; ~duration=24 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.showAlbum(AddCommentFragment.kt:143)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.render(AddCommentFragment.kt:90)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment.access$render(AddCommentFragment.kt:31)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.invokeSuspend$render(AddCommentFragment.kt:72)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentFragment$onViewCreated$7$1$1$1.emit(AddCommentFragment.kt:72)
+11-28 13:36:43.757 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.comments.AddCommentViewModel$loadAlbum$1.invokeSuspend(AddCommentViewModel.kt:172)
+11-28 13:36:53.801 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:53.802 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:53.803 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:53.805 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:53.806 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.528 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.529 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.529 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.530 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.530 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.539 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.540 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.541 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.541 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:36:58.541 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:03.259 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:03.260 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:03.262 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:03.264 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:03.266 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:13.212 30547 30547 D StrictMode: StrictMode policy violation; ~duration=32 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:13.213 30547 30547 D StrictMode: StrictMode policy violation; ~duration=32 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:13.214 30547 30547 D StrictMode: StrictMode policy violation; ~duration=31 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:14.868 30547 30547 D StrictMode: StrictMode policy violation; ~duration=30 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:14.869 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:14.871 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:19.059 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:19.060 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:19.062 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:24.076 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:24.078 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:24.079 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:24.080 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:24.081 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:30.058 30547 30547 D StrictMode: StrictMode policy violation; ~duration=24 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:30.060 30547 30547 D StrictMode: StrictMode policy violation; ~duration=24 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:30.061 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:31.777 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:31.778 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:31.779 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:33.661 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:33.662 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:33.663 30547 30547 D StrictMode: StrictMode policy violation; ~duration=29 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:38.101 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:38.103 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:38.104 30547 30547 D StrictMode: StrictMode policy violation; ~duration=23 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:39.611 30547 30547 D StrictMode: StrictMode policy violation; ~duration=21 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:39.613 30547 30547 D StrictMode: StrictMode policy violation; ~duration=21 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:39.614 30547 30547 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:41.511 30547 30547 D StrictMode: StrictMode policy violation; ~duration=21 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:41.512 30547 30547 D StrictMode: StrictMode policy violation; ~duration=21 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:41.513 30547 30547 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:43.027 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:43.029 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:43.030 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:44.126 30547 30571 D LeakCanary: Dumping the heap because user requested it
+11-28 13:37:48.040 30547 30547 D StrictMode: StrictMode policy violation; ~duration=5 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:48.042 30547 30547 D StrictMode: StrictMode policy violation; ~duration=4 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:48.043 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:48.044 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:48.045 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:51.389 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:51.390 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:51.391 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:51.392 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:51.393 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:54.467 30547   855 D LeakCanary: Analysis in progress, 20% done, working on Finding retained objects
+11-28 13:37:54.473 30547   855 D LeakCanary: Analysis in progress, 30% done, working on Finding paths to retained objects
+11-28 13:37:56.120 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:56.121 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:56.123 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:56.124 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:37:56.125 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:11.407 30547   855 D LeakCanary: Found 0 paths to retained objects
+11-28 13:38:12.245 30547   855 D LeakCanary: HEAP ANALYSIS RESULT
+11-28 13:38:12.245 30547   855 D LeakCanary: 0 APPLICATION LEAKS
+11-28 13:38:12.245 30547   855 D LeakCanary: 0 LIBRARY LEAKS
+11-28 13:38:12.245 30547   855 D LeakCanary: Heap dump reason: user request
+11-28 13:38:15.057 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.057 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.058 30547 30547 D StrictMode: StrictMode policy violation; ~duration=38 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.058 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.060 30547 30547 D StrictMode: StrictMode policy violation; ~duration=37 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.060 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.061 30547 30547 D StrictMode: StrictMode policy violation; ~duration=37 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.061 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.063 30547 30547 D StrictMode: StrictMode policy violation; ~duration=36 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.063 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.064 30547 30547 D StrictMode: StrictMode policy violation; ~duration=35 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.064 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.065 30547 30547 D StrictMode: StrictMode policy violation; ~duration=35 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.065 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.066 30547 30547 D StrictMode: StrictMode policy violation; ~duration=35 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.066 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:15.067 30547 30547 D StrictMode: StrictMode policy violation; ~duration=35 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:15.067 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:16.634 30547  1358 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:38:16.641 30547  1358 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:38:16.809 30547  1358 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (174ms, 1090-byte body)
+11-28 13:38:18.109 30547  1358 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:38:18.164 30547  1358 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (53ms, 1090-byte body)
+11-28 13:38:19.055 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:19.056 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:19.057 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:19.058 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:19.059 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:20.707 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:20.708 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:20.709 30547 30547 D StrictMode: StrictMode policy violation; ~duration=24 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:23.810 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:23.811 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:23.812 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:23.813 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:23.815 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:27.659 30547 30547 D StrictMode: StrictMode policy violation; ~duration=27 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:27.660 30547 30547 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:27.661 30547 30547 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:28.923 30547 30547 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:28.924 30547 30547 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:28.925 30547 30547 D StrictMode: StrictMode policy violation; ~duration=19 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.179 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.181 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.182 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.183 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.184 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.940 30547 30547 D StrictMode: StrictMode policy violation; ~duration=43 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.940 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.941 30547 30547 D StrictMode: StrictMode policy violation; ~duration=42 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.941 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.943 30547 30547 D StrictMode: StrictMode policy violation; ~duration=42 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.943 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.944 30547 30547 D StrictMode: StrictMode policy violation; ~duration=42 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.944 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.946 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.946 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.947 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.947 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.948 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.948 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.949 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.949 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:36.950 30547 30547 D StrictMode: StrictMode policy violation; ~duration=40 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.showAlbum(AlbumDetailFragment.kt:198)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.render(AlbumDetailFragment.kt:174)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment.access$render(AlbumDetailFragment.kt:54)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend$render(AlbumDetailFragment.kt:101)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.access$invokeSuspend$render(Unknown Source:0)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1$1.emit(AlbumDetailFragment.kt:101)
+11-28 13:38:36.950 30547 30547 D StrictMode: 	at co.edu.uniandes.misw4203.vinilos.ui.albums.detail.AlbumDetailFragment$onViewCreated$5$1$1.invokeSuspend(AlbumDetailFragment.kt:101)
+11-28 13:38:37.619 30547  1358 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:38:37.636 30547  1358 D StrictMode: StrictMode policy violation: android.os.strictmode.UntaggedSocketViolation: Untagged socket detected; use TrafficStats.setTrafficStatsTag() to track all network usage
+11-28 13:38:37.751 30547  1358 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (131ms, 1090-byte body)
+11-28 13:38:39.946 30547  1358 I okhttp.OkHttpClient: --> GET http://[backend]/albums/101
+11-28 13:38:40.078 30547  1358 I okhttp.OkHttpClient: <-- 200 OK http://[backend]/albums/101 (130ms, 1090-byte body)
+11-28 13:38:40.914 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:40.915 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:40.916 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:40.918 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:40.919 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:41.663 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:41.664 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:41.665 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:41.666 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:41.667 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:46.436 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:46.437 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:46.438 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:46.439 30547 30547 D StrictMode: StrictMode policy violation; ~duration=2 ms: android.os.strictmode.DiskReadViolation
+11-28 13:38:46.440 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:01.158 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:01.159 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:01.160 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:01.161 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:01.162 30547 30547 D StrictMode: StrictMode policy violation; ~duration=0 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:05.914 30547 30547 D StrictMode: StrictMode policy violation; ~duration=6 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:05.915 30547 30547 D StrictMode: StrictMode policy violation; ~duration=4 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:05.921 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:05.926 30547 30547 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+11-28 13:39:05.932 30547 30547 D StrictMode: StrictMode policy violation; ~duration=1 ms: android.os.strictmode.DiskReadViolation

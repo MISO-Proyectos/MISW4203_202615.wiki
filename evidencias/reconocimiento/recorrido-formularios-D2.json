@@ -1,0 +1,169 @@
+{
+ "duracion_s": 718,
+ "casos": [
+  {
+   "caso": "HU07 inválido: guardar vacío",
+   "pantalla_final": "Crear álbum",
+   "mensajes": [
+    "El nombre es obligatorio.",
+    "La URL de la portada es obligatoria.",
+    "La fecha de lanzamiento es obligatoria.",
+    "El género es obligatorio.",
+    "El sello discográfico es obligatorio.",
+    "La descripción es obligatoria.",
+    "Los campos marcados con * son obligatorios."
+   ]
+  },
+  {
+   "caso": "HU07 inválido: URL sin formato",
+   "pantalla_final": "Crear álbum",
+   "mensajes": [
+    "Ingresa un enlace válido que empiece por http:// o https://.",
+    "Los campos marcados con * son obligatorios."
+   ]
+  },
+  {
+   "caso": "HU07 válido",
+   "pantalla_final": "Catálogo de álbumes",
+   "mensajes": [
+    "Álbum «Reco Album D2 1654» creado"
+   ]
+  },
+  {
+   "caso": "HU08 inválido: guardar vacío",
+   "pantalla_final": "Agregar track",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Este campo es obligatorio",
+    "Usa el formato MM:SS"
+   ]
+  },
+  {
+   "caso": "HU08 inválido: duración 3:75",
+   "pantalla_final": "Agregar track",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Usa el formato MM:SS"
+   ]
+  },
+  {
+   "caso": "HU08 válido",
+   "pantalla_final": "Detalle de álbum",
+   "mensajes": [
+    "Track «Reco Track» agregado"
+   ]
+  },
+  {
+   "caso": "HU09 inválido: guardar vacío",
+   "pantalla_final": "Comentar álbum",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Selecciona un coleccionista",
+    "Elige una calificación",
+    "Escribe tu comentario"
+   ]
+  },
+  {
+   "caso": "HU09 válido",
+   "pantalla_final": "Detalle de álbum",
+   "mensajes": [
+    "Comentario publicado"
+   ]
+  },
+  {
+   "caso": "HU11 inválido: guardar vacío",
+   "pantalla_final": "Agregar a colección",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Selecciona un coleccionista",
+    "Ingresa un precio válido"
+   ]
+  },
+  {
+   "caso": "HU11 inválido: precio 0",
+   "pantalla_final": "Agregar a colección",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Ingresa un precio válido"
+   ]
+  },
+  {
+   "caso": "HU11 válido",
+   "pantalla_final": "Detalle de álbum",
+   "mensajes": [
+    "Reco Album D2 1654 se agregó a la colección de Reco Coleccionista D2 1654"
+   ]
+  },
+  {
+   "caso": "HU11 inválido: álbum repetido",
+   "pantalla_final": "Agregar a colección",
+   "mensajes": [
+    "Los campos marcados con * son obligatorios.",
+    "Este álbum ya está en la colección de Reco Coleccionista D2 1654"
+   ]
+  },
+  {
+   "caso": "HU10 inválido: sin coleccionista",
+   "pantalla_final": "Agregar a favoritos",
+   "mensajes": [
+    "Completa los campos obligatorios para guardar.",
+    "Los campos marcados con * son obligatorios.",
+    "Selecciona un coleccionista"
+   ]
+  },
+  {
+   "caso": "HU10 válido",
+   "pantalla_final": "Detalle de artista",
+   "mensajes": [
+    "Reco Artista D2 1654 ahora es favorito de Reco Coleccionista D2 1654"
+   ]
+  },
+  {
+   "caso": "HU10 inválido: artista repetido",
+   "pantalla_final": "Agregar a favoritos",
+   "mensajes": [
+    "Los campos marcados con * son obligatorios.",
+    "Este artista ya es favorito de Reco Coleccionista D2 1654"
+   ]
+  }
+ ],
+ "verificacion": {
+  "album": {
+   "id": 1001,
+   "tracks": [
+    "Reco Track"
+   ],
+   "comentarios": 1
+  },
+  "coleccion": [
+   {
+    "id": 1001,
+    "price": 25000,
+    "status": "Active",
+    "album": {
+     "id": 1001,
+     "name": "Reco Album D2 1654",
+     "cover": "https://example.com/portada.png",
+     "releaseDate": "2026-11-01T00:00:00.000Z",
+     "description": "Album de la prueba de reconocimiento",
+     "genre": "Rock",
+     "recordLabel": "EMI"
+    },
+    "collector": {
+     "id": 1001,
+     "name": "Reco Coleccionista D2 1654",
+     "telephone": "3000000000",
+     "email": "reco@example.com"
+    }
+   }
+  ],
+  "favoritos": [
+   "Reco Artista D2 1654"
+  ]
+ }
+}

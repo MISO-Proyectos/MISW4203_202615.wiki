@@ -1,0 +1,52 @@
+$ adb shell getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi
+JLN-LX3
+
+12
+
+31
+
+arm64-v8a
+$ adb shell wm size; wm density; grep MemTotal /proc/meminfo; grep -c ^processor /proc/cpuinfo; getprop dalvik.vm.heapgrowthlimit
+Physical size: 1080x2388
+
+Physical density: 480
+
+MemTotal:        5783860 kB
+
+8
+
+384m
+$ adb shell settings put global window_animation_scale 0
+
+$ adb shell settings put global transition_animation_scale 0
+
+$ adb shell settings put global animator_duration_scale 0
+
+$ adb shell input keyevent KEYCODE_WAKEUP
+
+$ adb install -r vinilos-D1.apk
+Performing Streamed Install
+
+Success
+$ adb shell getprop ro.build.version.sdk
+31
+$ adb shell pm disable-user co.edu.uniandes.misw4203.vinilos/leakcanary.internal.activity.LeakLauncherActivity
+Exception occurred while executing 'disable-user':
+
+java.lang.SecurityException: Shell cannot change component state for co.edu.uniandes.misw4203.vinilos/leakcanary.internal.activity.LeakLauncherActivity to 3
+$ adb shell am start -W -n co.edu.uniandes.misw4203.vinilos/.MainActivity
+Starting: Intent { cmp=co.edu.uniandes.misw4203.vinilos/.MainActivity }
+
+Status: ok
+
+LaunchState: COLD
+
+Activity: co.edu.uniandes.misw4203.vinilos/.MainActivity
+
+TotalTime: 2647
+
+WaitTime: 2666
+
+Complete
+$ adb shell dumpsys package co.edu.uniandes.misw4203.vinilos | grep -E 'versionName|ACCESS_LOCAL_NETWORK: granted'
+versionName=3.0.0

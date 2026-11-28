@@ -1,0 +1,66 @@
+$ adb shell getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi
+Android SDK built for x86
+
+
+5.1.1
+
+
+22
+
+
+x86
+$ adb shell wm size; wm density; grep MemTotal /proc/meminfo; grep -c ^processor /proc/cpuinfo; getprop dalvik.vm.heapgrowthlimit
+Physical size: 1080x1920
+
+
+Physical density: 420
+
+
+MemTotal:        2071708 kB
+
+
+4
+$ adb shell settings put global window_animation_scale 0
+
+$ adb shell settings put global transition_animation_scale 0
+
+$ adb shell settings put global animator_duration_scale 0
+
+$ adb shell input keyevent KEYCODE_WAKEUP
+
+$ adb install -r vinilos-emuladores.apk
+Performing Push Install
+
+	pkg: /data/local/tmp/vinilos-emuladores.apk
+
+
+Success
+
+
+C:/Users/[usuario]\AppData\Local\Temp\p40\apk\vinilos-emuladores.apk: 1 file pushed, 0 skipped. 87.8 MB/s (9508806 bytes in 0.103s)
+$ adb shell getprop ro.build.version.sdk
+22
+$ adb shell pm disable-user co.edu.uniandes.misw4203.vinilos/leakcanary.internal.activity.LeakLauncherActivity
+Component {co.edu.uniandes.misw4203.vinilos/leakcanary.internal.activity.LeakLauncherActivity} new state: default
+$ adb shell am start -W -n co.edu.uniandes.misw4203.vinilos/.MainActivity
+Starting: Intent { cmp=co.edu.uniandes.misw4203.vinilos/.MainActivity }
+
+
+Status: ok
+
+
+Activity: co.edu.uniandes.misw4203.vinilos/.MainActivity
+
+
+ThisTime: 1023
+
+
+TotalTime: 1023
+
+
+WaitTime: 1033
+
+
+Complete
+$ adb shell dumpsys package co.edu.uniandes.misw4203.vinilos | grep -E 'versionName|ACCESS_LOCAL_NETWORK: granted'
+versionName=3.0.0

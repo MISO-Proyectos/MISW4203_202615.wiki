@@ -10,3 +10,64 @@ droidbot inicio 2026-11-28 00:37:04
 droidbot fin 2026-11-28 00:50:09 rc 0
 droidbot inicio 2026-11-28 00:50:26
 droidbot fin 2026-11-28 01:00:33 rc 0
+
+# D1, D2, D3 y API 22 (28 de noviembre, hora local)
+monkey D1-42 inicio 2026-11-28 13:35:01
+monkey D1-42 fin 2026-11-28 13:39:16 duracion_s 246 rc 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 31 a_leakcanary 16
+monkey D1-43 inicio 2026-11-28 13:39:19
+monkey D1-43 fin 2026-11-28 13:44:00 duracion_s 273 rc 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 30 a_leakcanary 17
+monkey D1-44 inicio 2026-11-28 13:44:02
+monkey D1-44 fin 2026-11-28 13:48:22 duracion_s 251 rc 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 26 a_leakcanary 12
+recorrido bfs D1 inicio 14:33:51 fin 15:08:01
+recorrido formularios D1 inicio 16:33:40 fin 16:51:59
+monkey D2-42 inicio 2026-11-28 13:36:29 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D2-42 fin 2026-11-28 13:41:36 duracion_s 298 rc 0 estado level: 100   Capacity level: -1 3 1
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 32 a_leakcanary 16
+monkey D2-43 inicio 2026-11-28 13:41:44 estado[bateria wifi avion] level: 100   Capacity level: -1 3 1
+  (corrida 43 detenida y descartada: arranco con el emulador en modo avion)
+monkey D2-43 inicio 2026-11-28 13:44:35 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D2-43 fin 2026-11-28 13:49:38 duracion_s 294 rc 0 estado level: 100   Capacity level: -1 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 30 a_leakcanary 12
+monkey D2-44 inicio 2026-11-28 13:49:40 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D2-44 fin 2026-11-28 13:54:26 duracion_s 277 rc 0 estado level: 100   Capacity level: -1 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 25 a_leakcanary 13
+recorrido bfs D2 inicio 15:07:28 fin 15:34:44
+recorrido formularios D2 inicio 16:54:30 fin 17:06:29
+monkey D3-42 inicio 2026-11-28 13:57:51 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D3-42 fin 2026-11-28 14:02:29 duracion_s 269 rc 0 estado level: 100   Capacity level: -1 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 32 a_leakcanary 16
+monkey D3-43 inicio 2026-11-28 14:02:32 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D3-43 fin 2026-11-28 14:07:14 duracion_s 274 rc 0 estado level: 100   Capacity level: -1 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 30 a_leakcanary 12
+monkey D3-44 inicio 2026-11-28 14:07:16 estado[bateria wifi avion] level: 100   Capacity level: -1 1 0
+monkey D3-44 fin 2026-11-28 14:11:39 duracion_s 255 rc 0 estado level: 100   Capacity level: -1 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 25 a_leakcanary 13
+recorrido bfs D3 inicio 15:38:25 fin 16:10:07
+recorrido formularios D3 inicio 16:33:40 fin 16:48:14
+  red cambiada antes de la corrida (avion wifi = ['0', '0']); se restablece
+monkey API22-42 inicio 2026-11-28 14:14:11 estado[bateria wifi avion] level: 100 1 0
+monkey API22-42 fin 2026-11-28 14:18:30 duracion_s 250 rc 0 estado level: 100 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 30 a_leakcanary 15
+monkey API22-43 inicio 2026-11-28 14:18:34 estado[bateria wifi avion] level: 100 1 0
+monkey API22-43 fin 2026-11-28 14:23:12 duracion_s 268 rc 0 estado level: 100 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 29 a_leakcanary 18
+monkey API22-44 inicio 2026-11-28 14:23:15 estado[bateria wifi avion] level: 100 1 0
+monkey API22-44 fin 2026-11-28 14:27:40 duracion_s 256 rc 0 estado level: 100 1 0
+  eventos 5000 terminado True abortos [] FATAL [] ANR []
+  LeakCanary: cambios 24 a_leakcanary 12
+recorrido bfs API22 inicio 14:29:14 fin 14:54:29
+recorrido formularios API22 inicio 17:19:35 fin 17:32:07
