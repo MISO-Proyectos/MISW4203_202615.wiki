@@ -124,6 +124,12 @@ Los escenarios PERF-00 a PERF-06 son los del [Sprint 2](Perfilamiento#5-guion-de
 | HU11 | PERF-11 | D2 | Sin dato | Sin dato | 72.3 MB | 13.0 MB | 0* / 17.4 MB | 6 | 9.3 KB | Sin dato | Sin dato | 0 | 0 (LeakCanary) |
 | HU11 | PERF-11 | D3 | 3.8 % (8 %) | 39.8 % (80 %) | 75.2 MB | 13.4 MB | 0* / 16.8 MB | 6 | 12.3 KB | 212 ms | 71.7 %† | 0 | 0 (LeakCanary) |
 
+**Notas de la tabla.**
+
+- 0\*: los emuladores (D2 y D3) no reportan la memoria *Graphics* (sale en 0).
+- †: cuadros lentos de D3 en HU07 a HU11 afectados por el *render* por software del emulador en esa sesión; no se toman como un problema de la app.
+- En D3, HU01 a HU06 conservan los valores del Sprint 2 (`v2.0.0`); en este sprint se midieron HU07 a HU11 y PERF-00 (alcance de [#162](https://github.com/MISO-Proyectos/MISW4203_202615/issues/162)). PERF-12 a PERF-14 no tienen dato en D3 (tabla 5.4).
+
 **Notas de D1.**
 
 - **Compilación:** *debug* de `develop` en `597cddb` (incluye los PR [#180](https://github.com/MISO-Proyectos/MISW4203_202615/pull/180) y [#182](https://github.com/MISO-Proyectos/MISW4203_202615/pull/182)), hecha desde un clon limpio e instalada con `adb`. No se usó el Profiler de Android Studio. La app todavía marca la versión 2.1.0. Trae LeakCanary y StrictMode (`detectAll`, `penaltyLog`), así que arranque, CPU y memoria salen algo inflados.
@@ -171,76 +177,76 @@ Los escenarios PERF-00 a PERF-06 son los del [Sprint 2](Perfilamiento#5-guion-de
 | Todas | Arranque en frío, TotalTime (ms) | D3 | 1384 | 1447 | +63 ms (+4.6 %) | Dentro de la variación entre corridas (ver 6.2). |
 | HU01 | Memoria total (MB) | D1 | 104.6 | 108.9 | +4.3 MB (+4.1 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU01 | Memoria total (MB) | D2 | 124 | 65.7 | -58.3 MB (-47.0 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU01 | Memoria total (MB) | D3 | Sin dato | 64.5 | Sin dato | – |
+| HU01 | Memoria total (MB) | D3 | 64.5 | No se volvió a medir | No se volvió a medir | – |
 | HU01 | CPU promedio / pico (% total) | D1 | 5.8 / 12.6 | 4.1 / 12.6 | No comparable | Ver la nota sobre la CPU. |
 | HU01 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU01 | CPU promedio / pico (% total) | D3 | Sin dato | 14.5 / 49.8 | Sin dato | – |
+| HU01 | CPU promedio / pico (% total) | D3 | 14.5 / 49.8 | No se volvió a medir | No se volvió a medir | – |
 | HU01 | Cuadros lentos (%) | D1 | 4.6 | 3.9 | -0.7 puntos | Sin causa identificada. |
 | HU01 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU01 | Cuadros lentos (%) | D3 | Sin dato | 7.3 | Sin dato | – |
+| HU01 | Cuadros lentos (%) | D3 | 7.3 | No se volvió a medir | No se volvió a medir | – |
 | HU01 | Llamadas / KB | D1 | 1 / 4.6 | 1 / 4.6 | +0 llamadas | – |
 | HU01 | Llamadas / KB | D2 | 1 / 18 | 1 / 4.6 | +0 llamadas | – |
-| HU01 | Llamadas / KB | D3 | Sin dato | 1 / 4.8 | Sin dato | – |
+| HU01 | Llamadas / KB | D3 | 1 / 4.8 | No se volvió a medir | No se volvió a medir | – |
 | HU02 | Memoria total (MB) | D1 | 113.9 | 119.3 | +5.4 MB (+4.7 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU02 | Memoria total (MB) | D2 | 116 | 72.1 | -43.9 MB (-37.8 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU02 | Memoria total (MB) | D3 | Sin dato | 68.9 | Sin dato | – |
+| HU02 | Memoria total (MB) | D3 | 68.9 | No se volvió a medir | No se volvió a medir | – |
 | HU02 | CPU promedio / pico (% total) | D1 | 2.4 / 8.0 | 4.1 / 13.6 | No comparable | Ver la nota sobre la CPU. |
 | HU02 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU02 | CPU promedio / pico (% total) | D3 | Sin dato | 2.9 / 20.2 | Sin dato | – |
+| HU02 | CPU promedio / pico (% total) | D3 | 2.9 / 20.2 | No se volvió a medir | No se volvió a medir | – |
 | HU02 | Cuadros lentos (%) | D1 | 14.8 | 7.7 | -7.1 puntos | Sin causa identificada. |
 | HU02 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU02 | Cuadros lentos (%) | D3 | Sin dato | 10.0 | Sin dato | – |
+| HU02 | Cuadros lentos (%) | D3 | 10.0 | No se volvió a medir | No se volvió a medir | – |
 | HU02 | Llamadas / KB | D1 | 4 / 4.6 | 4 / 4.6 | +0 llamadas | – |
 | HU02 | Llamadas / KB | D2 | 1 / 14 | 4 / 4.6 | +3 llamadas | El método no es el mismo (ver nota de D2). |
-| HU02 | Llamadas / KB | D3 | Sin dato | 4 / 4.8 | Sin dato | – |
+| HU02 | Llamadas / KB | D3 | 4 / 4.8 | No se volvió a medir | No se volvió a medir | – |
 | HU03 | Memoria total (MB) | D1 | 106.0 | 111.2 | +5.2 MB (+4.9 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU03 | Memoria total (MB) | D2 | 122 | 68.1 | -53.9 MB (-44.2 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU03 | Memoria total (MB) | D3 | Sin dato | 64.7 | Sin dato | – |
+| HU03 | Memoria total (MB) | D3 | 64.7 | No se volvió a medir | No se volvió a medir | – |
 | HU03 | CPU promedio / pico (% total) | D1 | 4.2 / 11.0 | 4.2 / 11.7 | No comparable | Ver la nota sobre la CPU. |
 | HU03 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU03 | CPU promedio / pico (% total) | D3 | Sin dato | 8.2 / 31.2 | Sin dato | – |
+| HU03 | CPU promedio / pico (% total) | D3 | 8.2 / 31.2 | No se volvió a medir | No se volvió a medir | – |
 | HU03 | Cuadros lentos (%) | D1 | 4.3 | 5.9 | +1.6 puntos | Sin causa identificada. |
 | HU03 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU03 | Cuadros lentos (%) | D3 | Sin dato | 8.5 | Sin dato | – |
+| HU03 | Cuadros lentos (%) | D3 | 8.5 | No se volvió a medir | No se volvió a medir | – |
 | HU03 | Llamadas / KB | D1 | 2 / 3.4 | 2 / 3.4 | +0 llamadas | – |
 | HU03 | Llamadas / KB | D2 | 2 / 16 | 2 / 3.4 | +0 llamadas | – |
-| HU03 | Llamadas / KB | D3 | Sin dato | 2 / 3.5 | Sin dato | – |
+| HU03 | Llamadas / KB | D3 | 2 / 3.5 | No se volvió a medir | No se volvió a medir | – |
 | HU04 | Memoria total (MB) | D1 | 110.8 | 118.1 | +7.3 MB (+6.6 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU04 | Memoria total (MB) | D2 | 118 | 71.3 | -46.7 MB (-39.6 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU04 | Memoria total (MB) | D3 | Sin dato | 68.4 | Sin dato | – |
+| HU04 | Memoria total (MB) | D3 | 68.4 | No se volvió a medir | No se volvió a medir | – |
 | HU04 | CPU promedio / pico (% total) | D1 | 2.6 / 8.4 | 4.3 / 12.3 | No comparable | Ver la nota sobre la CPU. |
 | HU04 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU04 | CPU promedio / pico (% total) | D3 | Sin dato | 3.7 / 30.9 | Sin dato | – |
+| HU04 | CPU promedio / pico (% total) | D3 | 3.7 / 30.9 | No se volvió a medir | No se volvió a medir | – |
 | HU04 | Cuadros lentos (%) | D1 | 11.0 | 3.2 | -7.8 puntos | Sin causa identificada. |
 | HU04 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU04 | Cuadros lentos (%) | D3 | Sin dato | 12.6 | Sin dato | – |
+| HU04 | Cuadros lentos (%) | D3 | 12.6 | No se volvió a medir | No se volvió a medir | – |
 | HU04 | Llamadas / KB | D1 | 3 / 4.7 | 4 / 5.8 | +1 llamada | En esta medición se abrió un álbum desde cada artista (2 artistas y 2 álbumes). |
 | HU04 | Llamadas / KB | D2 | 1 / 12 | 4 / 5.8 | +3 llamadas | El método no es el mismo (ver nota de D2). |
-| HU04 | Llamadas / KB | D3 | Sin dato | 3 / 4.9 | Sin dato | – |
+| HU04 | Llamadas / KB | D3 | 3 / 4.9 | No se volvió a medir | No se volvió a medir | – |
 | HU05 | Memoria total (MB) | D1 | 102.9 | 108.1 | +5.2 MB (+5.1 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU05 | Memoria total (MB) | D2 | 112 | 64.8 | -47.2 MB (-42.1 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU05 | Memoria total (MB) | D3 | Sin dato | 65.7 | Sin dato | – |
+| HU05 | Memoria total (MB) | D3 | 65.7 | No se volvió a medir | No se volvió a medir | – |
 | HU05 | CPU promedio / pico (% total) | D1 | 2.4 / 8.6 | 4.0 / 12.1 | No comparable | Ver la nota sobre la CPU. |
 | HU05 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU05 | CPU promedio / pico (% total) | D3 | Sin dato | 4.8 / 28.2 | Sin dato | – |
+| HU05 | CPU promedio / pico (% total) | D3 | 4.8 / 28.2 | No se volvió a medir | No se volvió a medir | – |
 | HU05 | Cuadros lentos (%) | D1 | 4.3 | 8.3 | +4.0 puntos | Sin causa identificada; el escenario tiene pocos cuadros (92 a 93). |
 | HU05 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU05 | Cuadros lentos (%) | D3 | Sin dato | 10.3 | Sin dato | – |
+| HU05 | Cuadros lentos (%) | D3 | 10.3 | No se volvió a medir | No se volvió a medir | – |
 | HU05 | Llamadas / KB | D1 | 1 / 1.5 | 1 / 1.5 | +0 llamadas | – |
 | HU05 | Llamadas / KB | D2 | 1 / 10 | 1 / 1.5 | +0 llamadas | – |
-| HU05 | Llamadas / KB | D3 | Sin dato | 1 / 1.6 | Sin dato | – |
+| HU05 | Llamadas / KB | D3 | 1 / 1.6 | No se volvió a medir | No se volvió a medir | – |
 | HU06 | Memoria total (MB) | D1 | 104.2 | 111.6 | +7.4 MB (+7.1 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU06 | Memoria total (MB) | D2 | 120 | 65.7 | -54.3 MB (-45.2 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
-| HU06 | Memoria total (MB) | D3 | Sin dato | 65.9 | Sin dato | – |
+| HU06 | Memoria total (MB) | D3 | 65.9 | No se volvió a medir | No se volvió a medir | – |
 | HU06 | CPU promedio / pico (% total) | D1 | 2.1 / 7.5 | 3.8 / 12.1 | No comparable | Ver la nota sobre la CPU. |
 | HU06 | CPU promedio / pico (% total) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU06 | CPU promedio / pico (% total) | D3 | Sin dato | 3.2 / 27.3 | Sin dato | – |
+| HU06 | CPU promedio / pico (% total) | D3 | 3.2 / 27.3 | No se volvió a medir | No se volvió a medir | – |
 | HU06 | Cuadros lentos (%) | D1 | 12.3 | 6.9 | -5.4 puntos | Sin causa identificada. |
 | HU06 | Cuadros lentos (%) | D2 | Sin dato | Sin dato | Sin dato | – |
-| HU06 | Cuadros lentos (%) | D3 | Sin dato | 14.5 | Sin dato | – |
+| HU06 | Cuadros lentos (%) | D3 | 14.5 | No se volvió a medir | No se volvió a medir | – |
 | HU06 | Llamadas / KB | D1 | 4 / 2.9 | 4 / 2.9 | +0 llamadas | – |
 | HU06 | Llamadas / KB | D2 | 2 / 15 | 4 / 2.9 | +2 llamadas | El método no es el mismo (ver nota de D2). |
-| HU06 | Llamadas / KB | D3 | Sin dato | 4 / 3.0 | Sin dato | – |
+| HU06 | Llamadas / KB | D3 | 4 / 3.0 | No se volvió a medir | No se volvió a medir | – |
 
 **Nota de D1 sobre la comparación.** No es una comparación de igual a igual y las diferencias no deben leerse como un empeoramiento. Los valores de `v2.0.0` son los de las tablas 6.1 y 6.2 de [Perfilamiento](Perfilamiento). En los dos sprints D1 se midió con `adb`, pero cambian estas condiciones:
 
@@ -249,9 +255,9 @@ Los escenarios PERF-00 a PERF-06 son los del [Sprint 2](Perfilamiento#5-guion-de
 - **Rol:** PERF-01 se hacía como Visitante y ahora como Coleccionista.
 - **Compilación:** son compilaciones distintas (`ae08362` y `597cddb`).
 
-**Nota de D2 sobre la comparación.** Solo se comparan la memoria y la red, y el método no es el mismo. Los valores de `v2.0.0` son los de la tabla 6.2 de [Perfilamiento](Perfilamiento): se tomaron con Android Studio Profiler en un emulador ARM64 sobre `ae08362`. Los de `v3.0.0` se tomaron con `adb` en un emulador x86_64 que no reporta la memoria *Graphics*, sobre `d0a9436`. Las diferencias no deben leerse como una mejora ni como un empeoramiento de la app.
+**Nota de D2 sobre la comparación.** Los valores de D2 del Sprint 2 (tabla 6.2 de [Perfilamiento](Perfilamiento)) se tomaron con Android Studio Profiler, `dumpsys meminfo`/`gfxinfo` y LeakCanary, en un emulador ARM64 sobre `ae08362`; los de este sprint, con `adb` en un emulador x86_64 que no reporta la memoria *Graphics*, sobre `d0a9436`. No son comparables con la medición de este sprint y no se sacan conclusiones de esa diferencia.
 
-**D3.** De `v2.0.0` esta página solo tiene el arranque; en las demás métricas va «Sin dato».
+**D3.** En HU01 a HU06 los valores son los del Sprint 2 (`v2.0.0`) y no se volvieron a medir. El arranque sí se midió en las dos versiones.
 
 ### 5.4 Rotación, caché y fugas (PERF-12 a PERF-14)
 
