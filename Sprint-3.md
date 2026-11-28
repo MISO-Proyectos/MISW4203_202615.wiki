@@ -125,16 +125,16 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | ID | Tarea | Responsable | Horas estimadas | Issue | Estado |
 |---|---|---|---|---|---|
 | S3-T1 | Retrospectiva del Sprint 2: estimación vs. real, *burn down* y reflexión | Eduard | 3 (1 real) | – | Hecha |
-| S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u (4) | – | |
-| S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | Eduard (consolidación); el diseño de cada historia va en su tarea | 5 | – | |
-| S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | Eduard (consolidación); el inventario de cada historia va en su tarea | 5 | – | |
+| S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u (4) | – | Hecha (16 nov., [Retrospectiva Sprint 2, sección 6](Retrospectiva-Sprint-2#6-estrella-de-mar-valoración-y-coevaluación)) |
+| S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | Eduard (consolidación); el diseño de cada historia va en su tarea | 5 | – | Hecha ([Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3)) |
+| S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | Eduard (consolidación); el inventario de cada historia va en su tarea | 5 | – | Hecha ([Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3)) |
 | S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Responsable de cada historia: Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108, el reporte consolidado) | 31 | #95 (sub-issues #96 a #108) | Hecha (#95 cerrado) |
 | S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Hecha en un solo dispositivo (ver 4.4): #111, #113 y #115; #110, #112 y #114 cerrados como no planificados |
-| S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | |
-| S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | |
-| S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | |
+| S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | Hecha con el alcance de 4.4: D1 completo, D3 en HU07 a HU11 y PERF-00, D2 parcial ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)); #160 a #162 cerrados |
+| S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | Hecha (#158 y sus sub-issues #163 a #166 cerrados) |
+| S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | Hecha (#173 cerrado) |
 | S3-T10 | Regresión, Espresso de HU01 a HU11 en verde, README, APK y release `v3.0.0` sobre `main` | Eduard | 6 | – | Hecha ([Release v3.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v3.0.0)) |
-| S3-T11 | Coevaluación de la iteración 3 (semana 8) | Todos | 1 c/u (4) | – | |
+| S3-T11 | Coevaluación de la iteración 3 (semana 8) | Todos | 1 c/u (4) | – | Cada integrante, en el formulario de Uniandes |
 | | **Total transversales** | | **103** | | |
 
 **Cómo estimamos las tareas transversales.** Partimos de las horas reales del Sprint 2 ([Retrospectiva Sprint 2](Retrospectiva-Sprint-2), sección 2.2) y del tamaño del Sprint 3, que tiene 11 historias en lugar de 6. La retrospectiva (S3-T1) se estimó en 3 h por preparar el tablero, la gráfica y el análisis. Las coevaluaciones (S3-T2 y S3-T11) siguen en 1 h por persona, como en el Sprint 2. En el diseño y en la estrategia (S3-T3 y S3-T4) solo va la consolidación, 5 h cada una, porque según el [Acta 7](Acta-semana-7) la documentación de cada historia está dentro de las horas de la historia (paquetes, componentes, secuencia y coherencia). La accesibilidad (S3-T5) suma 31 h: 2 h por vista de consulta (HU01 a HU06) y 3 h por formulario (HU07 a HU11), con sus correcciones; 2 h para el rol y la navegación (#107) y 4 h para el reporte (#108); las 3 h que ya estaban estimadas para HU06 y HU10 se respetan. El reconocimiento (S3-T6) suma 17 h: Monkey, 2 h por dispositivo con el análisis y los issues (#110 a #112); ripper, 4 h por versión con la preparación de la herramienta (#113 y #114); y 3 h de consolidación (#115). El perfilamiento (S3-T7) son 6 h por dispositivo: en el Sprint 2 fueron 5 h reales por dispositivo para 6 historias y ahora son 11, con las herramientas ya aprendidas. En las micro-optimizaciones (S3-T8) son 2 h por historia nueva, porque esas historias ya siguen las prácticas y queda el Lint antes y después y la documentación. Las actas (S3-T9) son 1 h por semana. La regresión y el release (S3-T10) son 6 h: en el Sprint 2 fueron 4 h reales y ahora son 106 pruebas E2E en API 22 y en API 37, con el backend limpio.
@@ -149,11 +149,11 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | @jframirezp | HU10 | 12 (3 + 5 + 4) | 13 | 25 | 12 | S3-T2 1, accesibilidad 5 (#101 y #105: 3 h entre los dos; #107: 2), #114 4, micro-optimizaciones 2, S3-T11 1 |
 | **Total** | | **78** | **103** | **181** | | |
 
-**Reflexión de la carga.** Con las tareas transversales, el sprint suma 181 h estimadas: 78 de historias y 103 de calidad, documentación y release. En el Sprint 2 fueron 106 h reales con 12 puntos. La segunda semana concentra la carga de calidad: perfilamiento, reconocimiento, regresión y release. Las horas disponibles que se declararon quedan por debajo de la carga asignada, y ese es el principal riesgo de la semana 8. Lo revisamos en la retrospectiva del Sprint 3 con el ajuste R5.
+**Reflexión de la carga.** Con las tareas transversales, el sprint suma 181 h estimadas: 78 de historias y 103 de calidad, documentación y release. En el Sprint 2 fueron 106 h reales con 12 puntos. La segunda semana concentra la carga de calidad: perfilamiento, reconocimiento, regresión y release. Las horas disponibles que se declararon quedan por debajo de la carga asignada, y ese es el principal riesgo de la semana 8. Es el punto del ajuste R5 de la [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#73-ajustes-que-salen-del-análisis-de-las-secciones-1-a-4); los cambios de responsables de la semana 8 están en 4.4.
 
 ### 4.4 Ajustes del plan en la semana 8
 
-Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cambió después, con la razón. Los reparten están en los issues #158 a #173 y en el [checklist de la entrega](#8-checklist-de-la-entrega).
+Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cambió después, con la razón. Los responsables están en los issues #158 a #173 y en el [checklist de la entrega](#8-checklist-de-la-entrega).
 
 | Tarea | Antes | Ahora | Razón |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2
 | D1 | Eduard | HUAWEI JLN-LX3 (físico) | Android 12 (API 31) | 5.5 GB | Media-baja | Perfilamiento y compatibilidad |
 | D2 | Eduard (medición del 28/11) | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta | Perfilamiento y compatibilidad |
 | D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) | Perfilamiento y compatibilidad |
-| Emulador API 22 | Fredy (apoyo de Eduard) | Pixel «Lollipop» (el de Eduard: `Lollipop-22`, Pixel 2) | Android 5.1 (API 22) | 2 GB (el de Eduard) | – | Versión mínima y regresión |
+| Emulador API 22 | Felipe y Eduard (cada uno con su emulador) | `Lollipop-22`, perfil Pixel 2 | Android 5.1 (API 22) | 4 GB (Felipe) y 2 GB (Eduard) | – | Versión mínima y regresión (#168 y regresión final) |
 | Emulador reciente | Eduard | «Reciente-GPS» (Pixel 10) | Android 17 (API 37) | 3 GB | – | Día a día, TalkBack, regresión y reconocimiento |
 
 ## 7. Reglas de integración (GitFlow)
