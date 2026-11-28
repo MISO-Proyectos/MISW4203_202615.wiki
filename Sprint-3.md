@@ -167,6 +167,8 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 
 **Recálculo de S3-T6 con las horas de #110 a #115.** El plan original suma 17 h (2 + 2 + 2 + 4 + 4 + 3). Con un solo dispositivo suma 9 h (#111 2, #113 4 y #115 3). Por persona: Eduard pasa de 9 h a 3 h, Fredy de 2 h a 6 h, Sebastián de 2 h a 0 h y Felipe de 4 h a 0 h. Con solo ese cambio, el total de las transversales pasaría de 103 h a 95 h. Las tablas 4.2 y 4.3 se dejan como se planearon.
 
+Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2 se repitió el 28/11 (ver [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) y [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)).
+
 ## 5. Cronograma
 
 | Semana del sprint | Fecha interna | Qué debe estar en `develop` o en la wiki |
