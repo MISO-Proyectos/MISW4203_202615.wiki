@@ -189,13 +189,13 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 | ID | Objetivo | Cómo lo medimos | Fecha |
 |---|---|---|---|
 | OBJ-01 | Comprobar que HU07 a HU11 cumplen sus criterios de aceptación | Las 48 E2E de HU07 a HU11 (CP-HU07-01 a 10, CP-HU08-01 a 09, CP-HU09-01 a 08, CP-HU10-01 a 10 y CP-HU11-01 a 11) pasan en API 22 y API 37, y otra persona revisa cada historia contra sus criterios | Implementación: viernes 20 de noviembre. Corrida completa: semana 8 (antes del 28 de noviembre) |
-| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las 37 E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado (en `v2.0.0` pasaron 37 de 37) | Regresión de la semana 8 (antes del 28 de noviembre) |
+| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las 37 E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado (en `v2.0.0` pasaron 37 de 37). **Resultado:** cumplido; sobre `d0a9436` la suite completa pasa en API 22 y API 37 ([sección 13.6](#136-regresión-final-sobre-d0a9436)) | Regresión de la semana 8 (antes del 28 de noviembre) |
 | OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug* | Semana 8 (antes del 28 de noviembre) |
-| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3 | Semana 8 (antes del 28 de noviembre) |
+| OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3. **Resultado de la suite:** 124 de 124 en API 22 y 124 de 124 en API 37 sobre `d0a9436` ([sección 13.6](#136-regresión-final-sobre-d0a9436)); el recorrido por dispositivo está en [Perfilamiento](Perfilamiento-Sprint-3) | Semana 8 (antes del 28 de noviembre) |
 | OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | En un solo dispositivo, un emulador con API 37, por acuerdo del equipo («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)): Monkey con las semillas 42, 43 y 44 (REC-02) y exploración sistemática con Droidbot y un recorrido propio (REC-04); API 22 queda cubierta por la regresión. Cada cierre o ANR de la app queda como issue `bug`. **Resultado:** 0 cierres de la app y 1 ANR, en la pantalla de LeakCanary (librería de depuración), sin fugas en los volcados; no se abrieron defectos ([resultados](Pruebas-de-Reconocimiento)) | Semana 8 |
 | OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
-| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 10 y 3 abiertos, los tres de severidad Baja: #177 y #178 (API 22, sin PR porque quedaron documentados como limitación conocida, [sección 13.5](#135-limitaciones-conocidas-en-api-22)) y #183 (A11Y-33, corrección integrada con el PR #184). Ninguno de los abiertos es Crítico ni Alto. Los 7 cerrados: #127 (PR #152), #136 (PR #153), #140 (PR #141), #143 (PR #144 y #149), #176 (PR #175), #179 (PR #180) y #181 (PR #182). **Estado:** cumplido en lo crítico y alto; tres defectos de severidad Baja abiertos | 28 de noviembre |
+| OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 10 y 2 abiertos, los dos de severidad Baja: #177 y #178 (API 22, sin PR porque quedaron documentados como limitación conocida, [sección 13.5](#135-limitaciones-conocidas-en-api-22)). Ninguno de los abiertos es Crítico ni Alto. Los 8 cerrados: #127 (PR #152), #136 (PR #153), #140 (PR #141), #143 (PR #144 y #149), #176 (PR #175), #179 (PR #180) y #181 (PR #182), y #183 (A11Y-33, PR #184). **Estado:** cumplido en lo crítico y alto; dos defectos de severidad Baja abiertos | 28 de noviembre |
 
 ### 2.2 Duración
 
@@ -738,3 +738,16 @@ En la corrida de cierre en API 22 (25 nov., 21:00, `develop` en `1b38e04`) queda
 
 - [#177](https://github.com/MISO-Proyectos/MISW4203_202615/issues/177) · severidad baja (intermitente, es de la herramienta de pruebas en API 22 y no afecta el uso de la app): `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` es intermitente en API 22 (`rootInActiveWindow` llega nulo; falló 16 de 20 corridas). En API 37 pasa.
 - [#178](https://github.com/MISO-Proyectos/MISW4203_202615/issues/178) · severidad baja: en API 22 el aviso (Snackbar) de error de red queda en parte tapado por la barra de navegación en HU07, HU08, HU09 y HU11. El texto sigue legible (capturas en 13.4).
+
+### 13.6 Regresión final sobre `d0a9436`
+
+Corrida del 28 de noviembre sobre `develop` (`d0a9436`), en un clon limpio, con `.\gradlew connectedDebugAndroidTest`. El backend (BackVynils `7178f83`, PostgreSQL 16, secuencias en 1000) se recreó antes de cada corrida. Animaciones desactivadas.
+
+| Dispositivo | Hora de cierre | Casos | Pasaron | Fallaron | Omitidas | Duración de la tarea |
+|---|---|---|---|---|---|---|
+| API 37: emulador `Reciente-GPS`, Android 17, perfil Pixel 10, x86_64, 3 GB de RAM | 10:16 | 124 | 124 | 0 | 0 | 13 min 3 s (con compilación) |
+| API 22: emulador `Lollipop-22`, Android 5.1.1, perfil `pixel_2`, imagen `google_apis` x86, 2 GB de RAM | 10:24 | 124 | 124 | 0 | 0 | 6 min 36 s |
+
+No hubo fallas nuevas. `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` pasó en esta corrida de API 22; como es intermitente, [#177](https://github.com/MISO-Proyectos/MISW4203_202615/issues/177) sigue abierto.
+
+Sobre el mismo commit: 286 de 286 pruebas unitarias y Lint con 0 errores, 34 advertencias y 0 de *Accessibility*.
