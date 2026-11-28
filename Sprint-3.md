@@ -129,7 +129,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | Eduard (consolidación); el diseño de cada historia va en su tarea | 5 | – | Hecha ([Diseño · Sprint 3](Diseno-Arquitectonico-Sprint-3)) |
 | S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | Eduard (consolidación); el inventario de cada historia va en su tarea | 5 | – | Hecha ([Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3)) |
 | S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Responsable de cada historia: Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108, el reporte consolidado) | 31 | #95 (sub-issues #96 a #108) | Hecha (#95 cerrado) |
-| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Hecha en un solo dispositivo (ver 4.4): #111, #113 y #115; #110, #112 y #114 cerrados como no planificados |
+| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Hecha en los cinco dispositivos de la estrategia (ver 4.4): #110 a #115 cerrados como completados |
 | S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | Hecha con el alcance de 4.4: D1 completo, D3 en HU07 a HU11 y PERF-00, D2 parcial ([Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)); #160 a #162 cerrados |
 | S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | Hecha (#158 y sus sub-issues #163 a #166 cerrados) |
 | S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | Hecha (#173 cerrado) |
@@ -167,7 +167,9 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 
 **Recálculo de S3-T6 con las horas de #110 a #115.** El plan original suma 17 h (2 + 2 + 2 + 4 + 4 + 3). Con un solo dispositivo suma 9 h (#111 2, #113 4 y #115 3). Por persona: Eduard pasa de 9 h a 3 h, Fredy de 2 h a 6 h, Sebastián de 2 h a 0 h y Felipe de 4 h a 0 h. Con solo ese cambio, el total de las transversales pasaría de 103 h a 95 h. Las tablas 4.2 y 4.3 se dejan como se planearon.
 
-Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2 se repitió el 28/11 (ver [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) y [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)).
+Al cierre, la medición de D2 se repitió el 28/11 (ver [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3)).
+
+El 28/11 el reconocimiento se completó en los cinco dispositivos de la estrategia (D1, D2, D3, emulador reciente y API 22); ver [Pruebas de reconocimiento](Pruebas-de-Reconocimiento).
 
 ## 5. Cronograma
 
@@ -187,10 +189,10 @@ Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2
 
 | # | Dueño | Marca y modelo | Versión de Android (API) | RAM | Gama | Uso en el sprint |
 |---|---|---|---|---|---|---|
-| D1 | Eduard | HUAWEI JLN-LX3 (físico) | Android 12 (API 31) | 5.5 GB | Media-baja | Perfilamiento y compatibilidad |
-| D2 | Eduard (medición del 28/11) | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta | Perfilamiento y compatibilidad |
-| D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) | Perfilamiento y compatibilidad |
-| Emulador API 22 | Felipe y Eduard (cada uno con su emulador) | `Lollipop-22`, perfil Pixel 2 | Android 5.1 (API 22) | 4 GB (Felipe) y 2 GB (Eduard) | – | Versión mínima y regresión (#168 y regresión final) |
+| D1 | Eduard | HUAWEI JLN-LX3 (físico) | Android 12 (API 31) | 5.5 GB | Media-baja | Perfilamiento, compatibilidad y reconocimiento |
+| D2 | Eduard (medición del 28/11) | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta | Perfilamiento, compatibilidad y reconocimiento |
+| D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) | Perfilamiento, compatibilidad y reconocimiento |
+| Emulador API 22 | Felipe y Eduard (cada uno con su emulador) | `Lollipop-22`, perfil Pixel 2 | Android 5.1 (API 22) | 4 GB (Felipe) y 2 GB (Eduard) | – | Versión mínima y regresión (#168 y regresión final) y reconocimiento |
 | Emulador reciente | Eduard | «Reciente-GPS» (Pixel 10) | Android 17 (API 37) | 3 GB | – | Día a día, TalkBack, regresión y reconocimiento |
 
 ## 7. Reglas de integración (GitFlow)
