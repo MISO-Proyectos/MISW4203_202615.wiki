@@ -35,11 +35,11 @@ Son las mismas del Sprint 2, para que los números sean comparables entre celula
 
 | Condición | Valor |
 |---|---|
-| Compilación | La misma en los tres dispositivos: la variante *debug* de `develop`, ejecutada desde Android Studio con **Profile 'app' with complete data** (modo *debuggable*). No se usa el modo de bajo impacto (*profileable*): la variante *debug* trae LeakCanary y con *profileable* la app se cierra al abrir con el error «LeakCanary in non-debuggable build». Por eso CPU y memoria salen algo más altas que en un uso normal; como los tres dispositivos usan la misma compilación, las cifras se pueden comparar entre sí |
-| Versiones medidas | `v2.0.0` (línea base del Sprint 2, solo HU01 a HU06 y el arranque) y `v3.0.0` (versión final, HU01 a HU11). HU07 a HU11 no existen en `v2.0.0`, así que solo se miden en `v3.0.0` |
+| Compilación | La variante *debug* de `develop` en los tres dispositivos, con LeakCanary y StrictMode. D1 y D2 se midieron con `adb` y el mismo script, sin el Profiler (ver sus notas en 5.2). El plan era usar Android Studio con **Profile 'app' with complete data** (modo *debuggable*); el modo de bajo impacto (*profileable*) no sirve, porque con LeakCanary la app se cierra al abrir («LeakCanary in non-debuggable build»). Al ser *debug*, CPU y memoria salen algo más altas que en un uso normal |
+| Versiones medidas | `v2.0.0` (línea base del Sprint 2, solo HU01 a HU06 y el arranque) y la versión final: `develop` en `597cddb` (D1) y en `d0a9436` (D2), que es el código de `v3.0.0` (la rama del release solo cambia la versión, el README y el APK); D3 no registra el commit medido. HU07 a HU11 no existen en `v2.0.0`, así que solo se miden en la versión final |
 | Backend | BackVynils recién levantado con los datos por defecto (PostgreSQL 16 y `setval` a 1000, según el [README](https://github.com/MISO-Proyectos/MISW4203_202615#preparar-el-backend-para-correr-todas-las-pruebas)). La URL se configura con `vinilos.baseUrl` en `local.properties`, o es `http://10.0.2.2:3000/` en emulador |
 | Estado del dispositivo | Batería sobre 50 %, sin ahorro de energía, otras apps cerradas |
-| Repeticiones | 3 por escenario; se reporta el promedio |
+| Repeticiones | 3 por escenario; se reporta el promedio (en D2, menos repeticiones de PERF-07 a PERF-11: ver sus notas) |
 | Inicio de cada medición | App cerrada por completo: `adb shell am force-stop co.edu.uniandes.misw4203.vinilos` |
 
 ## 4. Guion de perfilamiento (escenarios)
@@ -79,12 +79,14 @@ Los escenarios PERF-00 a PERF-06 son los del [Sprint 2](Perfilamiento#5-guion-de
 | Dispositivo | `v2.0.0` TotalTime (ms) | `v3.0.0` TotalTime (ms) | Memoria inicial `v3.0.0` (MB) |
 |---|---|---|---|
 | D1 | 1433 | 1486 | 96.2 |
-| D2 | Sin dato | 2399 | 58.8 |
+| D2 | 980 (Sprint 2, otro método; no comparable) | 2399 | 58.8 |
 | D3 | 1384 | 1447 | 60.1 |
 
 **D1.** El valor de `v2.0.0` es el de la tabla 6.1 de [Perfilamiento](Perfilamiento) del Sprint 2; no se volvió a medir. La columna `v3.0.0` de D1 se midió sobre `develop` en `597cddb`, antes de publicar esa versión.
 
-**D2.** Promedio de 3 repeticiones sobre `develop` en `d0a9436` (2075, 2251, 2872 ms). Es un valor con reserva: en esa sesión al equipo de medición le faltaba memoria para el emulador (ver las notas de D2 en 5.2), así que no se compara con D1 ni con D3.
+**D2.** Promedio de 3 repeticiones sobre `develop` en `d0a9436` (2075, 2251, 2872 ms). El valor de `v2.0.0` es el de la tabla 6.1 de [Perfilamiento](Perfilamiento), tomado con otro emulador y otro método (nota de D2 en 5.3). Es un valor con reserva: en esa sesión al equipo de medición le faltaba memoria para el emulador (ver las notas de D2 en 5.2), así que no se compara con D1 ni con D3.
+
+**D3.** Los dos valores se tomaron en este sprint (ver la nota de D3 en 5.3). En el Sprint 2, `v2.0.0` dio 1261 ms en D3 (tabla 6.1 de [Perfilamiento](Perfilamiento)); la comparación de 5.3 usa la medición de este sprint.
 
 ### 5.2 Resultados por historia y dispositivo (versión final `v3.0.0`)
 
@@ -173,7 +175,7 @@ Los escenarios PERF-00 a PERF-06 son los del [Sprint 2](Perfilamiento#5-guion-de
 | Historia | Métrica | Dispositivo | `v2.0.0` | `v3.0.0` | Cambio | Explicación |
 |---|---|---|---|---|---|---|
 | Todas | Arranque en frío, TotalTime (ms) | D1 | 1433 | 1486 | +53 ms (+3.7 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
-| Todas | Arranque en frío, TotalTime (ms) | D2 | Sin dato | 2399 | Sin dato | Valor con reserva (ver 5.1). |
+| Todas | Arranque en frío, TotalTime (ms) | D2 | 980 | 2399 | No comparable | El método no es el mismo y el valor de `v3.0.0` tiene reserva (ver 5.1 y la nota de D2). |
 | Todas | Arranque en frío, TotalTime (ms) | D3 | 1384 | 1447 | +63 ms (+4.6 %) | Dentro de la variación entre corridas (ver 6.2). |
 | HU01 | Memoria total (MB) | D1 | 104.6 | 108.9 | +4.3 MB (+4.1 %) | Sin causa identificada; el método de medición no es igual (ver nota). |
 | HU01 | Memoria total (MB) | D2 | 124 | 65.7 | -58.3 MB (-47.0 %) | El método no es el mismo; no indica una mejora (ver nota de D2). |
