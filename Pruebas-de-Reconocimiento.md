@@ -71,6 +71,8 @@ Durante Droidbot y el recorrido, la base del backend estuvo en **solo lectura**,
 | Roles | Visitante y Coleccionista |
 | Estado del emulador | Animaciones del sistema desactivadas y permiso de red local concedido |
 
+El acuerdo del equipo fijó el reconocimiento en un solo dispositivo, emulador API 37 (D2). Las corridas se hicieron en el emulador *Reciente-GPS* (perfil Pixel 10, Android 17, API 37), equivalente en versión de Android.
+
 **Limitación.** El APK `debug` trae el ícono de LeakCanary (`LeakLauncherActivity`) en el mismo paquete y Monkey también lo abre. No se pudo desactivar desde `adb` (`SecurityException`).
 
 ## 4. Pruebas aleatorias (Monkey)
