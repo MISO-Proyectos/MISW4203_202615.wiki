@@ -1,10 +1,10 @@
 # Diseño arquitectónico · Sprint 3
 
-**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 20 de noviembre de 2026
+**Proyecto Vinilos · Grupo 4 · Iteración 3** · **Última actualización:** 28 de noviembre de 2026
 
 Esta página continúa el [diseño del Sprint 2](Diseno-Arquitectonico-Sprint-2) y lo amplía a las historias de creación y registro del coleccionista (HU07 a HU11), para cubrir las once historias de la app.
 
-> **Estado del diseño.** Las 11 historias (HU01 a HU11) están implementadas en `develop` (commit `e2fee65`) y los diagramas de esta página salen de ese código, no de la wiki anterior. Lo que falta correr: la regresión completa de las E2E con el backend recién creado (API 22 y versión reciente), el perfilamiento de HU07 a HU11 y las pruebas de reconocimiento. Ver [Estrategia de pruebas · Sprint 3](Estrategia-de-Pruebas-Sprint-3).
+> **Estado del diseño.** Las 11 historias (HU01 a HU11) están implementadas en `develop` (commit `e2fee65`) y los diagramas de esta página salen de ese código, no de la wiki anterior. Al cierre (28 de noviembre) se revisó otra vez contra `develop` en `e9d98d2`, que tiene el mismo código del release `v3.0.0`: las capas no cambiaron y lo nuevo es `navigateOnce` en `ui.common` (#182). La revisión está en la [sección 11](#11-coherencia-entre-el-diseño-y-el-código). La regresión, el perfilamiento y las pruebas de reconocimiento están en [Estrategia de pruebas · Sprint 3](Estrategia-de-Pruebas-Sprint-3).
 
 ## 1. Decisiones principales
 
@@ -79,6 +79,9 @@ flowchart TB
     ui_collectors --> data_model
     ui_forms_albums --> ui_common
     ui_fav --> ui_common
+    ui_albums --> ui_common
+    ui_artists --> ui_common
+    ui_collectors --> ui_common
     ui_albums --> ui_role
     ui_forms_albums --> ui_role
     ui_artists --> ui_role
@@ -97,7 +100,7 @@ flowchart TB
 | Paquete | Qué contiene | Historia |
 |---|---|---|
 | `ui.role` | `RoleSelectionFragment`, `SessionViewModel`, `UserRole` | Base (HU01-T2) |
-| `ui.common` | `CollectorFieldBinder`: el campo de coleccionista que comparten los formularios | HU09, HU10, HU11 |
+| `ui.common` | `CollectorFieldBinder`: el campo de coleccionista que comparten los formularios. `navigateOnce` (`NavControllerExtensions.kt`, #182): navega solo si el destino actual todavía tiene la acción, así dos toques seguidos no cierran la app | `CollectorFieldBinder`: HU09, HU10, HU11. `navigateOnce`: listados y detalles de HU01 a HU06 y los botones de agregar de los detalles |
 | `ui.albums`, `ui.albums.detail` | Catálogo, detalle y sus ViewModel | HU01, HU02 |
 | `ui.albums.create` | Formulario de crear álbum | HU07 |
 | `ui.albums.tracks` | Formulario de agregar track | HU08 |
@@ -878,3 +881,4 @@ Los títulos son encabezado porque `topBarTitle` de `activity_main.xml` tiene `a
 | Clases de HU10 | `ui/artists/favorite/` (`AddFavoriteArtistFragment`, `AddFavoriteArtistViewModel`, `AddFavoriteArtistUiState`, `FavoriteFormValidator`), `ArtistDetailFragment`, `CollectorRepository`, `CollectorServiceAdapter`, `BackendApi`, `FavoriteResult` | Lectura del código de `develop`; `testDebugUnitTest` (`AddFavoriteArtistViewModelTest`, `FavoriteFormValidatorTest`, `CollectorRepositoryTest`, `CollectorServiceAdapterTest`) y `AddFavoriteArtistE2ETest` | PR #123, #124 y #146 | 2026-11-20 |
 | Clases de HU11 | `ui/albums/collection/` (`AddToCollectionFragment`, `AddToCollectionViewModel`, `AddToCollectionUiState`, `CollectionFormValidator`), `CollectorRepository`, `CollectorServiceAdapter`, `CollectorAlbumCreateDto`, `CollectorAlbumStatus`, `CollectionResult` | `testDebugUnitTest` (`AddToCollectionViewModelTest`, `CollectionFormValidatorTest`, `CollectorRepositoryTest`, `CollectorServiceAdapterTest`) y `AddToCollectionE2ETest` | PR #119 y #120 | 2026-11-18 |
 | MVVM + Repository + Service Adapter | Ningún fragment, adaptador de lista ni la actividad llaman a un repositorio ni a un adaptador de servicio: solo los 11 ViewModel importan `data.repository` | `grep -rnE "Repository\|ServiceAdapter\|appContainer\|BackendApi" ui --include=*Fragment.kt --include=*Adapter.kt MainActivity.kt` dio 0 resultados; `grep -rnE "import .*(data.adapter\|core.network\|data.dto)" ui MainActivity.kt` dio 0 resultados | `develop` (`e2fee65`) | 2026-11-20 |
+| Revisión al cierre | Código de `develop` en `e9d98d2` (igual al de `v3.0.0`). Desde `e2fee65` cambiaron fragments y layouts existentes (#152, #153, #154, #174, #180, #184 y #185) y se agregó `ui/common/NavControllerExtensions.kt` (`navigateOnce`, #182), que usan 6 fragments de listados y detalles | Los mismos `grep` de la fila anterior dan 0 resultados; solo los 11 ViewModel importan `data.repository`; ningún archivo de `data` importa `ui` | `develop` (`e9d98d2`) | 2026-11-28 |
