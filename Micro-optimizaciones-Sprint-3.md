@@ -46,14 +46,14 @@ Las categorías de Lint que más interesan son **Performance** (por ejemplo `Ove
 
 ## 2. Línea base (versión `v2.0.0`)
 
-Se corrió `.\gradlew.bat lintDebug` el 24 de noviembre de 2026 sobre la etiqueta `v2.0.0` y sobre `develop`, en un clon limpio. `develop` queda como punto de comparación mientras no exista `v3.0.0`.
+Se corrió `.\gradlew.bat lintDebug` el 24 de noviembre de 2026 sobre la etiqueta `v2.0.0` y sobre `develop`, en un clon limpio. `develop` sirvió como punto de comparación mientras no existía `v3.0.0`. La fila `v3.0.0` se midió el 28 de noviembre; sus categorías son las mismas de `v2.0.0` (columna `v2.0.0` de la tabla siguiente).
 
 | Fecha | Rama / commit | Errores | Advertencias | De ellas, de *Performance* | De ellas, de *Accessibility* | Reporte |
 |---|---|---|---|---|---|---|
 | 24 nov. 2026 | `v2.0.0` (`26b3e56`) | 0 | 34 | 0 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
 | 24 nov. 2026 | `develop` (`1621ffc`, comparación) | 0 | 35 | 1 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
 | 26 nov. 2026 | `develop` (`597cddb`) | 0 | 34 | 0 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
-| ✏️ | `v3.0.0` | | | | | |
+| 28 nov. 2026 | `v3.0.0` (`8757427`) | 0 | 34 | 0 | 0 | Salida de `lintDebug` de esa fecha, sin archivo adjunto |
 
 **Desglose por categoría**
 
