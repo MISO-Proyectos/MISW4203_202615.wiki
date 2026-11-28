@@ -155,7 +155,7 @@ Un hallazgo es un defecto (issue `bug`) cuando está en código ya integrado en 
 | #127 | HU02 · `trackNumber` con ancho fijo (A11Y-13; vista de otra historia, ya entregada en `v1.0.0`) | Baja | Cerrado; corregido en #152, integrado y verificado (21/11) | #152 |
 | #136 | Barra superior (`activity_main.xml`, todas las vistas) · con fuente 2.0 el título se cortaba con «…»; ahora usa hasta dos líneas y el chip del rol baja a otra fila si no cabe (A11Y-30) | Media | Cerrado; corregido en #153, integrado y verificado (21/11) | #153 |
 | #143 | HU11 (también HU08 y HU09) · TalkBack no alcanza a leer el aviso de éxito al volver al detalle del álbum (A11Y-29) | Media | Cerrado | #144, #149 |
-| #183 | HU08 y HU09 · con fuente grande, botón de guardar con alto fijo de `56dp` y tarjeta del álbum cortada (A11Y-33) | Baja | Abierto; corrección en revisión | #184 |
+| #183 | HU08 y HU09 · con fuente grande, botón de guardar con alto fijo de `56dp` y tarjeta del álbum cortada (A11Y-33) | Baja | Abierto; corrección integrada en `develop` | #184 |
 
 ## 8. Reporte consolidado (#108)
 
@@ -169,7 +169,7 @@ Resumen de la actividad de accesibilidad (#108). Todas las vistas tienen su reco
 | Hallazgos registrados | 33 (A11Y-01 a A11Y-33) | También salen de ATF, la revisión del código, TalkBack y la prueba con fuente grande |
 | Corregidos e integrados en `develop` | 28 | A11Y-01 a A11Y-03, A11Y-05 a A11Y-12, A11Y-14 a A11Y-29 y A11Y-31 (A11Y-27, A11Y-28 y A11Y-31 se integraron en #148) |
 | Corregidos, integrados y verificados (21/11) | 2 | A11Y-13 (#152) y A11Y-30 (#153) |
-| Corregido, con PR en revisión | 1 | A11Y-33 (#184) |
+| Corregido e integrado en `develop` (27/11) | 1 | A11Y-33 (#184) |
 | Justificados, sin cambio en la app | 1 | A11Y-32 (#148): ATF marca un texto repetido que el prototipo exige; la prueba lo suprime solo para ese botón |
 | Falsos positivos | 1 hallazgo (A11Y-04) | Además, las lecturas del OCR del menú del Scanner y el ancho de 36 dp que ATF marca en `topBarIcon` |
 | Defectos de accesibilidad (issues `bug`) | 4 | #127, #136, #143 y #183 (sección 7). El total de defectos del sprint está en [Estrategia, sección 9](Estrategia-de-Pruebas-Sprint-3#9-registro-de-defectos) |
@@ -187,14 +187,14 @@ Accessibility Scanner (*Snapshot* de cada vista, antes y después), ATF (`Accesi
 | HU04 | Fredy Alberto Varón Guzmán | Verificada (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU05 | Eduard Villamil Avellaneda | **Verificada** (Scanner, ATF, TalkBack y fuente 2.0) |
 | HU06 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #147). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
-| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF y TalkBack). Recorrido de verificación con TalkBack del 26/11. Fuente 2.0: HU07 con A11Y-05 y la segunda pasada del Scanner. Fuente 2.0: HU08 y HU09 con capturas del 26/11 (#184, en revisión) |
+| HU07 y HU08 | Sebastián Guerrero Ríos | Verificada (Scanner, ATF y TalkBack). Recorrido de verificación con TalkBack del 26/11. Fuente 2.0: HU07 con A11Y-05 y la segunda pasada del Scanner. Fuente 2.0: HU08 y HU09 con capturas del 26/11 (#184, integrado) |
 | HU09 | Fredy Alberto Varón Guzmán | Verificada (Scanner, TalkBack y fuente 2.0) (#104, #144, #149) |
 | HU10 | Javier Felipe Ramírez Páez | **Verificada** (Scanner, ATF y TalkBack; hallazgos corregidos en #148). TalkBack: gestos reproducidos como eventos de entrada, anuncios leídos del registro y clic en el foco en lugar del doble toque (25/11) |
 | HU11 | Eduard Villamil Avellaneda | **Verificada** |
 
 ### 8.4 Defectos
 
-Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los tres cerrados, y #183 (A11Y-33: botón de guardar y tarjeta del álbum de HU08 y HU09 con fuente grande), abierto con severidad baja y corrección en #184. El #140, el aviso que tapaba la barra inferior, es un defecto de código compartido que no es de accesibilidad.
+Son los de la sección 7: #127 (A11Y-13), #136 (A11Y-30) y #143 (A11Y-29), los tres cerrados, y #183 (A11Y-33: botón de guardar y tarjeta del álbum de HU08 y HU09 con fuente grande), abierto con severidad baja; la corrección (#184) ya está en `develop`. El #140, el aviso que tapaba la barra inferior, es un defecto de código compartido que no es de accesibilidad.
 
 Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (toques repetidos); no son hallazgos de accesibilidad.
 
@@ -205,7 +205,7 @@ Defectos de navegación del Sprint 3, #179 y #181, corregidos en #180 y #182 (to
 | Sebastián Guerrero Ríos | Sin pendientes |
 | Fredy Alberto Varón Guzmán | **Sin pendientes** (HU04 y HU09 verificadas con TalkBack y 100% integradas) |
 | Javier Felipe Ramírez Páez | **Sin pendientes** (HU06, HU10 y rol y navegación verificadas con TalkBack el 25/11) |
-| Eduard Villamil Avellaneda | Pendiente A11Y-33. Sin otros pendientes (A11Y-13, A11Y-30 y el recorrido de verificación de HU01, HU02, HU07 y HU08). A11Y-33: falta integrar #184 y cerrar #183 |
+| Eduard Villamil Avellaneda | Falta cerrar #183: la corrección de A11Y-33 ya está en `develop` (#184). Sin otros pendientes (A11Y-13, A11Y-30 y el recorrido de verificación de HU01, HU02, HU07 y HU08) |
 
 ### 8.6 Conclusiones de cada responsable
 
