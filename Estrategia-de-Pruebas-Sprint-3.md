@@ -20,7 +20,7 @@ Esta estrategia continúa la del [Sprint 2](Estrategia-de-Pruebas-Sprint-2) y co
 | Dato | Valor |
 |---|---|
 | Aplicación | Vinilos (app móvil Android) |
-| Versión | 3.0.0 (se publica al cerrar el Sprint 3). Versión anterior: 2.0.0 |
+| Versión | 3.0.0, publicada el 28 de noviembre ([release `v3.0.0`](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v3.0.0)). Versiones anteriores: 2.1.0 (avance de la semana 7) y 2.0.0 (cierre del Sprint 2) |
 | Sistema con el que se conecta | Backend REST BackVynils, en el computador de cada integrante |
 | Versión mínima de Android | 5.0 Lollipop (API 21) |
 
@@ -188,12 +188,12 @@ Desde cualquier pantalla se puede volver a elegir el rol (acción global `action
 
 | ID | Objetivo | Cómo lo medimos | Fecha |
 |---|---|---|---|
-| OBJ-01 | Comprobar que HU07 a HU11 cumplen sus criterios de aceptación | Las 48 E2E de HU07 a HU11 (CP-HU07-01 a 10, CP-HU08-01 a 09, CP-HU09-01 a 08, CP-HU10-01 a 10 y CP-HU11-01 a 11) pasan en API 22 y API 37, y otra persona revisa cada historia contra sus criterios | Implementación: viernes 20 de noviembre. Corrida completa: semana 8 (antes del 28 de noviembre) |
-| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las 37 E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado (en `v2.0.0` pasaron 37 de 37). **Resultado:** cumplido; sobre `d0a9436` la suite completa pasa en API 22 y API 37 ([sección 13.6](#136-regresión-final-sobre-d0a9436)) | Regresión de la semana 8 (antes del 28 de noviembre) |
-| OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug* | Semana 8 (antes del 28 de noviembre) |
+| OBJ-01 | Comprobar que HU07 a HU11 cumplen sus criterios de aceptación | Las 48 E2E de HU07 a HU11 (CP-HU07-01 a 10, CP-HU08-01 a 09, CP-HU09-01 a 08, CP-HU10-01 a 10 y CP-HU11-01 a 11) pasan en API 22 y API 37, y otra persona revisa cada historia contra sus criterios. **Resultado:** cumplido; las 48 pasan en API 22 y API 37 sobre `d0a9436` ([sección 13.6](#136-regresión-final-sobre-d0a9436)) | Implementación: viernes 20 de noviembre. Corrida completa: semana 8 (antes del 28 de noviembre) |
+| OBJ-02 | Que los cambios del sprint no rompan HU01 a HU06, rol ni navegación | Las E2E de HU01 a HU06 y del rol siguen en verde en API 22 y API 37 con el backend recién creado: las 37 de `v2.0.0` (pasaron 37 de 37) y las 5 de toques seguidos que entraron con #180 y #182 (CP-HU01-15 a 17, CP-HU03-12 y CP-HU05-14), 42 en total. **Resultado:** cumplido; sobre `d0a9436` la suite completa pasa en API 22 y API 37 ([sección 13.6](#136-regresión-final-sobre-d0a9436)) | Regresión de la semana 8 (antes del 28 de noviembre) |
+| OBJ-03 | Conocer el consumo de recursos de las historias y comprobar que no hay ANR ni fugas | Cero ANR y cero fugas de LeakCanary en el recorrido de HU01 a HU11; una medición de CPU, memoria y tiempo por historia en D1, D2 y D3 ([Perfilamiento](Perfilamiento-Sprint-3)); sin violaciones de `StrictMode` en *debug*. **Resultado:** parcial. 0 ANR, 0 cierres y 0 fugas en lo medido en los tres dispositivos. CPU y tiempos: D1 completo, D3 en HU07 a HU11 y D2 sin dato. `StrictMode` marcó 13 lecturas de disco en el hilo principal al arrancar en D1, sin analizar su origen ([Perfilamiento, secciones 6 y 7](Perfilamiento-Sprint-3#6-análisis-y-conclusiones)) | Semana 8 (antes del 28 de noviembre) |
 | OBJ-04 | La app funciona desde la versión mínima de Android y en distintos dispositivos | Suite E2E completa verde en el emulador API 22 y en el API 37, y recorrido de las 11 historias en D1, D2 y D3. **Resultado de la suite:** 124 de 124 en API 22 y 124 de 124 en API 37 sobre `d0a9436` ([sección 13.6](#136-regresión-final-sobre-d0a9436)); el recorrido por dispositivo está en [Perfilamiento](Perfilamiento-Sprint-3) | Semana 8 (antes del 28 de noviembre) |
 | OBJ-05 | Encontrar fallas no previstas con pruebas de reconocimiento | En un solo dispositivo, un emulador con API 37, por acuerdo del equipo («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)): Monkey con las semillas 42, 43 y 44 (REC-02) y exploración sistemática con Droidbot y un recorrido propio (REC-04); API 22 queda cubierta por la regresión. Cada cierre o ANR de la app queda como issue `bug`. **Resultado:** 0 cierres de la app y 1 ANR, en la pantalla de LeakCanary (librería de depuración), sin fugas en los volcados; no se abrieron defectos ([resultados](Pruebas-de-Reconocimiento)) | Semana 8 |
-| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11) | Sábado 21 y domingo 22 de noviembre |
+| OBJ-06 | La app es accesible | Cero hallazgos abiertos del Accessibility Scanner y de ATF en las 11 historias, y un recorrido con TalkBack de cada flujo ([Accesibilidad](Accesibilidad)). A11Y-13 (#127, PR #152) y A11Y-30 (#136, PR #153) ya están corregidos, integrados y verificados (21/11). **Resultado:** cumplido; 33 hallazgos (A11Y-01 a A11Y-33) corregidos, justificados o falsos positivos, ninguno abierto, y recorrido con TalkBack de cada flujo ([Accesibilidad, sección 8](Accesibilidad#8-reporte-consolidado-108)) | Sábado 21 y domingo 22 de noviembre |
 | OBJ-07 | Cubrir con pruebas unitarias la lógica nueva | 286 pruebas unitarias de JVM en verde con `testDebugUnitTest`, incluidos los validadores y ViewModels de HU07 a HU11 | Antes de cada PR; 286 de 286 el 20 de noviembre |
 | OBJ-08 | Defectos controlados | Todos los issues `bug` del sprint tienen severidad, historia y PR que los corrige, y al cierre no queda ninguno de severidad Crítica o Alta abierto. Hoy hay 10 y 2 abiertos, los dos de severidad Baja: #177 y #178 (API 22, sin PR porque quedaron documentados como limitación conocida, [sección 13.5](#135-limitaciones-conocidas-en-api-22)). Ninguno de los abiertos es Crítico ni Alto. Los 8 cerrados: #127 (PR #152), #136 (PR #153), #140 (PR #141), #143 (PR #144 y #149), #176 (PR #175), #179 (PR #180) y #181 (PR #182), y #183 (A11Y-33, PR #184). **Estado:** cumplido en lo crítico y alto; dos defectos de severidad Baja abiertos | 28 de noviembre |
 
@@ -228,7 +228,7 @@ El total de cada integrante incluye también la coevaluación, la retrospectiva,
 | Emulador «Lollipop» (API 22) | Versión mínima y regresión |
 | Emulador reciente | Pruebas del día a día |
 | 3 dispositivos (D1, D2 y D3) | Perfilamiento, compatibilidad y reconocimiento |
-| Android Studio Profiler | Perfilamiento |
+| `adb` (script de medición) y Android Studio Profiler | Perfilamiento (D1 y D2 con `adb`; detalle en [Perfilamiento](Perfilamiento-Sprint-3)) |
 | Android Lint | Micro-optimizaciones y avisos de accesibilidad |
 | Monkey (`adb shell monkey`) | Pruebas aleatorias |
 | Droidbot (ripper) y recorrido propio | Exploración sistemática (REC-04) en API 37 (#113) |
@@ -264,11 +264,11 @@ El total de cada integrante incluye también la coevaluación, la retrospectiva,
 |---|---|---|---|
 | Unidad | Funcional, caja blanca | JUnit 4 con `kotlinx-coroutines-test` y un doble escrito a mano (`FakeBackendApi`); no se usa MockK. Validadores, ViewModels, repositorios y adaptadores (286 pruebas) | OBJ-07 |
 | Sistema | Funcional, caja negra | Pruebas E2E con Espresso de HU07 a HU11 (48 casos) | OBJ-01 |
-| Sistema | Funcional, regresión | E2E de HU01 a HU06 y del rol (37 casos) en API 22 y API 37, con el backend recién creado | OBJ-02 |
+| Sistema | Funcional, regresión | E2E de HU01 a HU06 y del rol (42 casos: los 37 de `v2.0.0` y 5 de toques seguidos de #180 y #182) en API 22 y API 37, con el backend recién creado | OBJ-02 |
 | Sistema | Funcional, caja negra | Casos manuales (tipo M del inventario): CP-HU07-15, CP-HU08-13, CP-HU09-12, CP-HU10-11 y CP-HU11-12, el error de red con el backend apagado | OBJ-01 |
 | Sistema | Reconocimiento, aleatoria | Monkey (`adb shell monkey`) | OBJ-05 |
 | Sistema | Reconocimiento, exploración sistemática | Droidbot (ripper) y recorrido propio con `adb` y `uiautomator` | OBJ-05 |
-| Sistema | No funcional, desempeño | Android Studio Profiler y LeakCanary; `StrictMode` en *debug* | OBJ-03 |
+| Sistema | No funcional, desempeño | `adb` (`am start -W`, `dumpsys meminfo` y `gfxinfo`, `/proc/<pid>/stat`), Android Studio Profiler y LeakCanary; `StrictMode` en *debug* | OBJ-03 |
 | Sistema | No funcional, compatibilidad | Suite en API 22 y API 37 y recorrido en D1, D2 y D3 | OBJ-04 |
 | Sistema | No funcional, accesibilidad | Accessibility Scanner, ATF (`revisarAccesibilidad()`) y TalkBack | OBJ-06 |
 | Código | Estático | Android Lint (`lintDebug`) | OBJ-03, OBJ-06 |
@@ -297,10 +297,10 @@ Se calcula con las horas estimadas de la planeación del sprint ([Sprint 3, secc
 | 7 (16–22 nov.) | Estrategia de pruebas y diseño en la wiki | Corte del domingo 22, 11:59 p. m. | Eduard (consolidación); cada responsable, el inventario de su historia | – |
 | 8 (23–29 nov.) | Reunión de la semana 8: se planean y se reparten las pruebas de reconocimiento | Lunes 23, 18:00 | Todos | Reconocimiento |
 | 8 (23–29 nov.) | Reconocimiento en un solo dispositivo (emulador API 37): Monkey con las semillas 42, 43 y 44, y Droidbot más un recorrido propio («Acuerdos de trabajo del Sprint 3» en el [Acta semana 8](Acta-semana-8)) | Semana 8 | Eduard (#111, #113 y #115) | Reconocimiento |
-| 8 (23–29 nov.) | Regresión completa con el backend limpio en API 22 y API 37 (sección 10.6) | Se fija en la reunión del lunes 23 | Eduard (S3-T10) | Regresión, compatibilidad |
-| 8 (23–29 nov.) | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Se fija en la reunión del lunes 23 | Dueño de cada dispositivo: D1: Eduard; D2: Eduard (medición del 28/11); D3: Sebastián | Desempeño |
-| 8 (23–29 nov.) | Release `v3.0.0` y resultados (sección 13) | Se fija en la reunión del lunes 23 | Eduard (S3-T10) | – |
-| 8 (23–29 nov.) | Coevaluación de la iteración 3 | Se fija en la reunión del lunes 23 | Todos | – |
+| 8 (23–29 nov.) | Regresión completa con el backend limpio en API 22 y API 37 (sección 10.6) | 25 de noviembre y regresión final el 28 | Felipe (#167 y #168) y Eduard (regresión final, sección 13.6) | Regresión, compatibilidad |
+| 8 (23–29 nov.) | Perfilamiento en D1, D2 y D3 (alcance en [Sprint 3, 4.4](Sprint-3#44-ajustes-del-plan-en-la-semana-8)) | 26 a 28 de noviembre | Dueño de cada dispositivo: D1: Eduard; D2: Eduard (medición del 28/11); D3: Sebastián | Desempeño |
+| 8 (23–29 nov.) | Release `v3.0.0` y resultados (sección 13) | 28 de noviembre | Eduard (S3-T10) | – |
+| 8 (23–29 nov.) | Coevaluación de la iteración 3 | A más tardar el viernes 27 ([Acta semana 8](Acta-semana-8)) | Todos | – |
 
 ## 5. Cómo probamos durante el sprint
 
@@ -389,11 +389,11 @@ Evidencia: captura, video, log o captura del perfilador
 | #178 | HU07, HU08, HU09 y HU11 | Regresión de la semana 8 (API 22, casos manuales de error de red) | Baja | Abierto | – |
 | #179 | Selección de rol | Accesibilidad (recorrido de la semana 8) | Crítica (clasificada con la tabla de esta sección; el issue #179 la registró como Media) | Cerrado | #180 |
 | #181 | Listados, detalles y botones de agregar | Revisión de código al corregir #179 | Crítica (clasificada con la tabla de esta sección; el cuerpo del issue #181 no la trae) | Cerrado | #182 |
-| #183 | HU08 y HU09 | Accesibilidad (fuente grande; A11Y-33) | Baja | Abierto; corrección integrada en `develop` | #184 |
+| #183 | HU08 y HU09 | Accesibilidad (fuente grande; A11Y-33) | Baja | Cerrado | #184 |
 
 Los hallazgos que cada integrante encontró y corrigió en su propia historia (A11Y-11 a A11Y-20 y la falla de CP-HU11-08) no son defectos. Están en [Accesibilidad](Accesibilidad#4-hallazgos-y-correcciones) y en los PR de cada tarea.
 
-Son 10 issues `bug` del Sprint 3: 7 cerrados y 3 abiertos (#177, #178 y #183), los tres de severidad Baja. Entre los cerrados hay dos de severidad Crítica, #179 y #181 (la app se cerraba con dos toques seguidos), corregidos e integrados en menos de 10 horas (#180 y #182, 26 nov.). La severidad de los de accesibilidad (#127, #136, #143 y #183) es la de la tabla de defectos de [Accesibilidad](Accesibilidad), cuya [sección 8.4](Accesibilidad#84-defectos) cuenta esos cuatro y menciona aparte #140; las de #140, #179 y #181 se asignaron con la tabla de arriba.
+Son 10 issues `bug` del Sprint 3: 8 cerrados y 2 abiertos (#177 y #178, limitaciones conocidas de API 22, sección 13.5), los dos de severidad Baja. Entre los cerrados hay dos de severidad Crítica, #179 y #181 (la app se cerraba con dos toques seguidos), corregidos e integrados en menos de 10 horas (#180 y #182, 26 nov.). La severidad de los de accesibilidad (#127, #136, #143 y #183) es la de la tabla de defectos de [Accesibilidad](Accesibilidad), cuya [sección 8.4](Accesibilidad#84-defectos) cuenta esos cuatro y menciona aparte #140; las de #140, #179 y #181 se asignaron con la tabla de arriba.
 
 ## 10. Inventario de pruebas
 
@@ -527,7 +527,7 @@ La revisión por vista y sus resultados están en [Accesibilidad](Accesibilidad)
 
 | Funcionalidad | Casos | Objetivo |
 |---|---|---|
-| F1–F6 y F12 (Sprints 1 y 2) | CP-HU01-01 a 05 y 11, CP-HU01-12 a 14 (rol), CP-HU02-01 a 04, 06 y 07, CP-HU03-01 a 06, CP-HU04-01 a 04, CP-HU05-01 a 04 y 09 y CP-HU06-01 a 05 (37 E2E en total) | OBJ-02, OBJ-04 |
+| F1–F6 y F12 (Sprints 1 y 2) | CP-HU01-01 a 05 y 11, CP-HU01-12 a 14 (rol), CP-HU02-01 a 04, 06 y 07, CP-HU03-01 a 06, CP-HU04-01 a 04, CP-HU05-01 a 04 y 09 y CP-HU06-01 a 05 (37 E2E), más CP-HU01-15 a 17, CP-HU03-12 y CP-HU05-14 (toques seguidos, #180 y #182): 42 E2E en total | OBJ-02, OBJ-04 |
 | F7 – HU07 | CP-HU07-01 a 15 (10 E2E en `CreateAlbumE2ETest`, 31 unitarias y 1 manual) | OBJ-01, OBJ-07 |
 | F8 – HU08 | CP-HU08-01 a 13 (9 E2E en `AddTrackE2ETest`, 24 unitarias y 1 manual) | OBJ-01, OBJ-07 |
 | F9 – HU09 | CP-HU09-01 a 12 (CP-HU09-01 en `AlbumDetailE2ETest`, 02 a 08 en `AddCommentE2ETest`, 09 a 11 unitarias y 12 manual) | OBJ-01, OBJ-07 |
@@ -567,7 +567,7 @@ Salen del código de `app/src/androidTest` y se aplican en todas las E2E:
 
 ## 13. Resultados
 
-Regresión de la semana 8 sobre `develop` (`1621ffc`), con el backend recreado antes de cada corrida (`preparar-backend.sh`), en API 22 y en la versión reciente (API 37). Las unitarias y Lint no dependen del dispositivo.
+Regresión de la semana 8 sobre `develop` (`1621ffc`), con el backend recreado antes de cada corrida (`preparar-backend.sh`), en API 22 y en la versión reciente (API 37). Las unitarias y Lint no dependen del dispositivo. La regresión final, sobre `d0a9436` (base del release `v3.0.0`), está en la [sección 13.6](#136-regresión-final-sobre-d0a9436): 124 de 124 en API 22 y en API 37.
 
 ### 13.1 Resumen por ciclo
 
@@ -586,19 +586,22 @@ En API 37, después de la corrección, las tres clases de accesibilidad más `Co
 
 ### 13.2 Resultado de cada prueba de Espresso
 
-**Pasó** = pasó en la corrida. La columna API 22 es la de la corrida completa de cierre (25 nov., 21:00, `develop` en `1b38e04`, con #175 integrado): 118 de 119 pasan. En las 25 pruebas que fallaban en la primera corrida (NPE de ATF, ver 13.3, a) se indica cómo les fue antes. «(sin comentario)» = la prueba no tiene comentario `// CP-` ni `// A11Y-` encima de `@Test`.
+**Pasó** = pasó en la corrida. La columna API 22 es la de la corrida completa de cierre (25 nov., 21:00, `develop` en `1b38e04`, con #175 integrado): 118 de 119 pasan. En las 25 pruebas que fallaban en la primera corrida (NPE de ATF, ver 13.3, a) se indica cómo les fue antes. «(sin comentario)» = la prueba no tiene comentario `// CP-` ni `// A11Y-` encima de `@Test`. Las cinco pruebas de toques seguidos que entraron con #180 y #182 (26 nov.) no existían en esas corridas; su resultado es el de la regresión final sobre `d0a9436` ([13.6](#136-regresión-final-sobre-d0a9436)), donde pasan las 124.
 
 | Clase | Prueba | Caso | API 22 | Versión reciente (API 37) |
 |---|---|---|---|---|
 | RoleSelectionE2ETest | `la_app_abre_en_la_pantalla_de_rol_con_las_dos_opciones` | CP-HU01-12 | Pasó | Pasó |
 | RoleSelectionE2ETest | `elegir_visitante_lleva_al_catalogo_y_muestra_el_rol` | CP-HU01-13 | Pasó | Pasó |
 | RoleSelectionE2ETest | `se_puede_cambiar_de_rol_desde_la_barra_superior` | CP-HU01-14 | Pasó | Pasó |
+| RoleSelectionE2ETest | `dos_toques_seguidos_en_coleccionista_abren_el_catalogo_una_sola_vez` | CP-HU01-15 | Pasó en la regresión final (13.6) | Pasó en la regresión final (13.6) |
+| RoleSelectionE2ETest | `si_se_tocan_las_dos_tarjetas_seguidas_queda_el_rol_del_primer_toque` | CP-HU01-16 | Pasó en la regresión final (13.6) | Pasó en la regresión final (13.6) |
 | AlbumCatalogE2ETest | `catalogo_muestra_la_lista_de_albumes` | CP-HU01-01 | Pasó | Pasó |
 | AlbumCatalogE2ETest | `catalogo_muestra_los_datos_del_primer_album` | CP-HU01-02 | Pasó | Pasó |
 | AlbumCatalogE2ETest | `catalogo_permite_llegar_al_ultimo_album` | CP-HU01-03 | Pasó | Pasó |
 | AlbumCatalogE2ETest | `barra_inferior_muestra_las_tres_secciones` | CP-HU01-04 | Pasó | Pasó |
 | AlbumCatalogE2ETest | `se_puede_navegar_a_otra_seccion_y_volver_al_catalogo` | CP-HU01-05 | Pasó | Pasó |
 | AlbumCatalogE2ETest | `catalogo_muestra_el_titulo_de_la_pantalla` | CP-HU01-11 (título de la pantalla) | Pasó | Pasó |
+| AlbumCatalogE2ETest | `dos_toques_seguidos_en_un_album_abren_su_detalle_una_sola_vez` | CP-HU01-17 | Pasó en la regresión final (13.6) | Pasó en la regresión final (13.6) |
 | AlbumDetailE2ETest | `el_detalle_se_abre_desde_el_catalogo` | CP-HU02-01 | Pasó | Pasó |
 | AlbumDetailE2ETest | `el_detalle_muestra_los_datos_del_album` | CP-HU02-02 | Pasó | Pasó |
 | AlbumDetailE2ETest | `el_boton_atras_regresa_al_catalogo` | CP-HU02-03 (con el botón Atrás del sistema) | Pasó | Pasó |
@@ -612,6 +615,7 @@ En API 37, después de la corrección, las tres clases de accesibilidad más `Co
 | ArtistListE2ETest | `listado_muestra_el_titulo_de_la_pantalla` | CP-HU03-04 | Pasó | Pasó |
 | ArtistListE2ETest | `listado_muestra_el_contador_de_artistas` | CP-HU03-05 | Pasó | Pasó |
 | ArtistListE2ETest | `deslizar_hacia_abajo_recarga_y_sigue_mostrando_la_lista` | CP-HU03-06 | Pasó | Pasó |
+| ArtistListE2ETest | `dos_toques_seguidos_en_un_artista_abren_su_detalle_una_sola_vez` | CP-HU03-12 | Pasó en la regresión final (13.6) | Pasó en la regresión final (13.6) |
 | ArtistDetailE2ETest | `el_detalle_de_un_musico_muestra_sus_datos` | CP-HU04-01: Abrir detalle de un músico | Pasó | Pasó |
 | ArtistDetailE2ETest | `el_detalle_de_una_banda_muestra_sus_datos` | CP-HU04-02: Abrir detalle de una banda | Pasó | Pasó |
 | ArtistDetailE2ETest | `la_flecha_de_volver_regresa_al_listado_de_artistas` | CP-HU04-03: Botón volver regresa al listado | Pasó | Pasó |
@@ -621,6 +625,7 @@ En API 37, después de la corrección, las tres clases de accesibilidad más `Co
 | CollectorListE2ETest | `tocar_un_coleccionista_abre_su_detalle` | CP-HU05-03 (con la HU06, tocar un coleccionista abre su detalle) | Pasó | Pasó |
 | CollectorListE2ETest | `listado_muestra_el_titulo_de_la_pantalla` | CP-HU05-04 | Pasó | Pasó |
 | CollectorListE2ETest | `listado_muestra_el_contador_de_coleccionistas` | CP-HU05-09 | Pasó | Pasó |
+| CollectorListE2ETest | `dos_toques_seguidos_en_un_coleccionista_abren_su_detalle_una_sola_vez` | CP-HU05-14 | Pasó en la regresión final (13.6) | Pasó en la regresión final (13.6) |
 | CollectorDetailE2ETest | `el_detalle_muestra_nombre_telefono_y_correo` | CP-HU06-01 | Pasó | Pasó |
 | CollectorDetailE2ETest | `el_detalle_muestra_el_album_de_la_coleccion` | CP-HU06-02 | Pasó | Pasó |
 | CollectorDetailE2ETest | `el_detalle_muestra_el_artista_favorito` | CP-HU06-03 | Pasó | Pasó |
@@ -734,7 +739,7 @@ Backend apagado con `docker compose stop web`, formulario lleno y toque en guard
 
 ### 13.5 Limitaciones conocidas en API 22
 
-En la corrida de cierre en API 22 (25 nov., 21:00, `develop` en `1b38e04`) quedan verdes 118 de 119 casos; solo falla `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`. En API 37 la corrida completa dejó verdes 118 de 119, y la prueba que falló pasó al repetir su clase (13.1). Estas dos limitaciones quedan abiertas:
+En la corrida de cierre en API 22 (25 nov., 21:00, `develop` en `1b38e04`) quedan verdes 118 de 119 casos; solo falla `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta`. En API 37 la corrida completa dejó verdes 118 de 119, y la prueba que falló pasó al repetir su clase (13.1). En la regresión final sobre `d0a9436` (28 nov., sección 13.6) pasaron 124 de 124 en las dos versiones, incluida esa prueba. Estas dos limitaciones quedan abiertas:
 
 - [#177](https://github.com/MISO-Proyectos/MISW4203_202615/issues/177) · severidad baja (intermitente, es de la herramienta de pruebas en API 22 y no afecta el uso de la app): `a11y_hu11_02_coleccionista_y_precio_estan_ligados_a_su_etiqueta` es intermitente en API 22 (`rootInActiveWindow` llega nulo; falló 16 de 20 corridas). En API 37 pasa.
 - [#178](https://github.com/MISO-Proyectos/MISW4203_202615/issues/178) · severidad baja: en API 22 el aviso (Snackbar) de error de red queda en parte tapado por la barra de navegación en HU07, HU08, HU09 y HU11. El texto sigue legible (capturas en 13.4).
