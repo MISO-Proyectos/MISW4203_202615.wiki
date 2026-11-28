@@ -14,7 +14,7 @@ En esta página está la planeación del Sprint 3 y el índice de todo lo que se
 > | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Estimación contra ejecución real, gráfica de velocidad (*burn down*), reflexión y coevaluación de la iteración 2 | Eduard (construye y lidera la retrospectiva, [Acta 7](Acta-semana-7)) |
 > | [Diseño arquitectónico · Sprint 3](Diseno-Arquitectonico-Sprint-3) | Diagramas de paquetes, componentes y clases de HU01 a HU11 | Eduard (consolidación); cada responsable, su historia |
 > | [Estrategia de pruebas · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Estrategia, inventario, Espresso, regresión, defectos y resultados | Eduard (consolidación); cada responsable, su historia |
-> | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Pruebas aleatorias (Monkey) y de exploración sistemática (ripper) | Eduard (resultados en la wiki, #115); las corridas: Eduard (#110 y #113), Fredy (#111), Sebastián (#112) y Felipe (#114) |
+> | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Pruebas aleatorias (Monkey) y de exploración sistemática (Droidbot y recorrido propio) | Eduard (corridas #111 y #113, y resultados #115) |
 > | [Accesibilidad](Accesibilidad) | Revisión de accesibilidad con Accessibility Scanner y TalkBack | Eduard (reporte en la wiki, #108) |
 > | [Micro-optimizaciones y buenas prácticas · Sprint 3](Micro-optimizaciones-Sprint-3) | Micro-optimizaciones y buenas prácticas de memoria, ANR y accesibilidad | Responsable de cada historia nueva |
 > | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Análisis de desempeño de HU01 a HU11 en 3 dispositivos | Dueño de cada dispositivo |
@@ -128,8 +128,8 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | S3-T2 | Coevaluación de la iteración 2 (semana 7) | Todos | 1 c/u (4) | – | |
 | S3-T3 | Diseño arquitectónico del Sprint 3 en la wiki | Eduard (consolidación); el diseño de cada historia va en su tarea | 5 | – | |
 | S3-T4 | Estrategia de pruebas del Sprint 3 en la wiki | Eduard (consolidación); el inventario de cada historia va en su tarea | 5 | – | |
-| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Responsable de cada historia: Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108, el reporte consolidado) | 31 | #95 (sub-issues #96 a #108) | En curso: #100 y #106 cerrados |
-| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Pendiente (semana 8) |
+| S3-T5 | Revisión y mejoras de accesibilidad (un sub-issue por historia) | Responsable de cada historia: Sebastián (#96 a #98, #102 y #103), Fredy (#99 y #104), Felipe (#101, #105 y #107) y Eduard (#100, #106 y #108, el reporte consolidado) | 31 | #95 (sub-issues #96 a #108) | Hecha (#95 cerrado) |
+| S3-T6 | Pruebas de reconocimiento: aleatorias y de exploración sistemática | Eduard (#110, #113 y #115), Fredy (#111), Sebastián (#112) y Felipe (#114) | 17 | #109 (sub-issues #110 a #115) | Hecha en un solo dispositivo (ver 4.4): #111, #113 y #115; #110, #112 y #114 cerrados como no planificados |
 | S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | |
 | S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | |
 | S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | |
@@ -157,8 +157,8 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 
 | Tarea | Antes | Ahora | Razón |
 |---|---|---|---|
-| S3-T6 · Alcance del reconocimiento | Monkey en D1, D2 y D3 (#110 a #112) y ripper en dos versiones de Android (#113 y #114); consolidación en #115. 17 h | Un solo dispositivo: el emulador Pixel 8 con Android 17 (API 37), el D2. Monkey en #111, ripper en #113 y consolidación en #115. #110, #112 y #114 se cerraron como no planificados. 9 h (Monkey 2, ripper 4 y consolidación 3) | El enunciado no pide varios dispositivos para el reconocimiento. La verificación en Android 5.1 (API 22) queda dentro de la regresión |
-| S3-T6 · Responsable del ripper (#113) | Eduard | Fredy | Se usa el mismo dispositivo y la misma configuración que Monkey en el D2 (#111). La consolidación (#115) sigue con Eduard |
+| S3-T6 · Alcance del reconocimiento | Monkey en D1, D2 y D3 (#110 a #112) y ripper en dos versiones de Android (#113 y #114); consolidación en #115. 17 h | Un solo dispositivo: un emulador con Android 17 (API 37). Monkey con las semillas 42, 43 y 44 (#111), exploración con Droidbot y un recorrido propio (#113) y consolidación en #115. #110, #112 y #114 se cerraron como no planificados. 9 h (Monkey 2, ripper 4 y consolidación 3) | Acuerdo del equipo ([Acta semana 8](Acta-semana-8), «Acuerdos de trabajo del Sprint 3»). La verificación en Android 5.1 (API 22) queda dentro de la regresión |
+| S3-T6 · Corridas (#111 y #113) | Fredy (Monkey, #111) y Eduard (ripper, #113) | Eduard | Las dos usan el mismo dispositivo y la misma configuración. La consolidación (#115) sigue con Eduard |
 | S3-T7 · Alcance del perfilamiento | HU01 a HU11 en D1, D2 y D3 (6 h por dispositivo) | HU07 a HU11 más PERF-00 y PERF-12 a PERF-14 en D1, D2 y D3 (#160 a #162). Las horas por dispositivo no se recalcularon | HU01 a HU06 ya están perfiladas en los tres dispositivos en el Sprint 2 (página [Perfilamiento](Perfilamiento)), que es la línea base |
 | S3-T8 · Micro-optimizaciones | Responsable de cada historia nueva | Sin cambio de responsables: HU07 y HU08 Sebastián (#163), HU09 Fredy (#164), HU10 Felipe (#165), HU11 y consolidación de la página Eduard (#166) | Se crearon los sub-issues en el padre #158 |
 | S3-T10 · Regresión | Dentro de S3-T10, con Eduard | Regresión completa en API 37 (#167) y en API 22 (#168), con la misma persona: Felipe | Se separa de README, APK y release para repartir la carga |
@@ -185,11 +185,11 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 
 | # | Dueño | Marca y modelo | Versión de Android (API) | RAM | Gama | Uso en el sprint |
 |---|---|---|---|---|---|---|
-| D1 | Eduard | HUAWEI JLN-LX3 (físico) | Android 12 (API 31) | 5.5 GB | Media-baja | Perfilamiento, compatibilidad y reconocimiento (REC-01) |
-| D2 | Fredy | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta | Perfilamiento, compatibilidad y reconocimiento (REC-02) |
-| D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) | Perfilamiento, compatibilidad y reconocimiento (REC-03) |
+| D1 | Eduard | HUAWEI JLN-LX3 (físico) | Android 12 (API 31) | 5.5 GB | Media-baja | Perfilamiento y compatibilidad |
+| D2 | Eduard (medición del 28/11) | Pixel 8 (emulador) | Android 17 (API 37) | 4 GB | Alta | Perfilamiento y compatibilidad |
+| D3 | Sebastián | Small Phone Low-End (emulador) | Android 17 (API 37) | 4 GB | Baja (perfil emulado) | Perfilamiento y compatibilidad |
 | Emulador API 22 | Fredy (apoyo de Eduard) | Pixel «Lollipop» (el de Eduard: `Lollipop-22`, Pixel 2) | Android 5.1 (API 22) | 2 GB (el de Eduard) | – | Versión mínima y regresión |
-| Emulador reciente | Eduard | «Reciente-GPS» (Pixel 10) | Android 17 (API 37) | 3 GB | – | Día a día, TalkBack y regresión |
+| Emulador reciente | Eduard | «Reciente-GPS» (Pixel 10) | Android 17 (API 37) | 3 GB | – | Día a día, TalkBack, regresión y reconocimiento |
 
 ## 7. Reglas de integración (GitFlow)
 
@@ -239,7 +239,7 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 | Gráfica de velocidad de la iteración 2 | 1 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2#3-gráfica-de-velocidad-burn-down) | Eduard | ✅ |
 | Detalle de las micro-optimizaciones realizadas | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3) | Sebastián (HU07 y HU08), Fredy (HU09), Felipe (HU10), Eduard (HU11 y consolidación) (S3-T8) | |
 | Buenas prácticas para memoria, ANR y accesibilidad | 2 | [Micro-optimizaciones · Sprint 3](Micro-optimizaciones-Sprint-3), [Accesibilidad](Accesibilidad) | Sebastián (HU07 y HU08), Fredy (HU09), Felipe (HU10), Eduard (HU11 y consolidación) (S3-T8) | |
-| Reporte del perfilamiento de la app | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Eduard (D1), Fredy (D2) y Sebastián (D3); consolidación, Eduard (S3-T7) | |
+| Reporte del perfilamiento de la app | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Eduard (D1 y D2) y Sebastián (D3); consolidación, Eduard (S3-T7) | |
 | Reporte del análisis de accesibilidad de la app | 2 | [Accesibilidad](Accesibilidad) | Eduard (reporte, #108; S3-T5) | |
 
 **Diseño y construcción**
@@ -263,8 +263,8 @@ Lo planeado en 4.1 a 4.3 se queda como estaba. Esta sección registra lo que cam
 | La estrategia de pruebas es clara | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
 | La estrategia tiene los componentes esperados | 2 | [Estrategia · Sprint 3](Estrategia-de-Pruebas-Sprint-3) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
 | E2E para todas las historias | 2 | [Estrategia · Sprint 3, sección 10](Estrategia-de-Pruebas-Sprint-3#10-inventario-de-pruebas) | Eduard (consolidación); cada responsable, su historia (S3-T4) | |
-| Análisis de desempeño de todas las historias | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Eduard (D1), Fredy (D2) y Sebastián (D3); consolidación, Eduard (S3-T7) | |
-| Pruebas de reconocimiento (aleatorias y de exploración sistemática) | 2 | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Fredy (Monkey #111 y ripper #113); consolidación, Eduard (#115) (S3-T6) | |
+| Análisis de desempeño de todas las historias | 2 | [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) | Eduard (D1 y D2) y Sebastián (D3); consolidación, Eduard (S3-T7) | |
+| Pruebas de reconocimiento (aleatorias y de exploración sistemática) | 2 | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Eduard (Monkey #111, exploración #113 y resultados #115) (S3-T6) | |
 | Revisión de accesibilidad | 3 | [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | |
 | La app implementa las historias del MVP | 8 | [Diseño · Sprint 3, sección 7](Diseno-Arquitectonico-Sprint-3#7-qué-clases-hacen-cada-historia) (clases y pantalla de cada historia) | Responsable de cada historia (tareas de 4.1) | |
 | Sin errores en Android desde la versión L (API 21) | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) (regresión en API 22) | Felipe (regresión en API 22, #168); consolidación, Eduard (S3-T10) | |
