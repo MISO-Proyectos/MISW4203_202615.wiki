@@ -403,16 +403,16 @@ Son 10 issues `bug` del Sprint 3: 7 cerrados y 3 abiertos (#177, #178 y #183), l
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU07-01 | Entrar como visitante y ver el catálogo | A | No aparece el botón «Agregar álbum» | Pendiente |
-| CP-HU07-02 | Entrar como coleccionista, tocar «Agregar álbum» | A | Se ve el formulario con Nombre, Portada, Fecha, Género, Sello, Descripción y «Guardar»; la barra superior muestra la «X» y la barra inferior se oculta | Pendiente |
-| CP-HU07-03 | Guardar con el formulario vacío | A | Los seis campos muestran su error («El nombre es obligatorio.», «La URL de la portada es obligatoria.», «La fecha de lanzamiento es obligatoria.», «El género es obligatorio.», «El sello discográfico es obligatorio.» y «La descripción es obligatoria.»); sigue en el formulario | Pendiente |
-| CP-HU07-04 | Portada «portada.jpg» (no es un enlace) | A | Error «Ingresa un enlace válido que empiece por http:// o https://.» | Pendiente |
-| CP-HU07-05 | Corregir un campo después del error | A | Desaparece el error del nombre y del género (queda elegido «Clásica»); el sello sigue con su error | Pendiente |
-| CP-HU07-06 | Elegir la fecha en el calendario | A | El campo muestra la fecha elegida (hoy) como DD/MM/AAAA | Pendiente |
-| CP-HU07-07 | Tocar «Cancelar» | A | Vuelve al catálogo con el botón «Agregar álbum» visible | Pendiente |
-| CP-HU07-08 | Cerrar con la «X» de la barra superior | A | Vuelve al catálogo | Pendiente |
-| CP-HU07-09 | Atrás del sistema | A | Vuelve al catálogo | Pendiente |
-| CP-HU07-10 | Crear un álbum válido (nombre único, género Salsa, sello Fania Records) | A | Vuelve al catálogo con el aviso «Álbum «<nombre>» creado» y el álbum aparece en la lista | Pendiente |
+| CP-HU07-01 | Entrar como visitante y ver el catálogo | A | No aparece el botón «Agregar álbum» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-02 | Entrar como coleccionista, tocar «Agregar álbum» | A | Se ve el formulario con Nombre, Portada, Fecha, Género, Sello, Descripción y «Guardar»; la barra superior muestra la «X» y la barra inferior se oculta | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-03 | Guardar con el formulario vacío | A | Los seis campos muestran su error («El nombre es obligatorio.», «La URL de la portada es obligatoria.», «La fecha de lanzamiento es obligatoria.», «El género es obligatorio.», «El sello discográfico es obligatorio.» y «La descripción es obligatoria.»); sigue en el formulario | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-04 | Portada «portada.jpg» (no es un enlace) | A | Error «Ingresa un enlace válido que empiece por http:// o https://.» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-05 | Corregir un campo después del error | A | Desaparece el error del nombre y del género (queda elegido «Clásica»); el sello sigue con su error | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-06 | Elegir la fecha en el calendario | A | El campo muestra la fecha elegida (hoy) como DD/MM/AAAA | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-07 | Tocar «Cancelar» | A | Vuelve al catálogo con el botón «Agregar álbum» visible | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-08 | Cerrar con la «X» de la barra superior | A | Vuelve al catálogo | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-09 | Atrás del sistema | A | Vuelve al catálogo | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU07-10 | Crear un álbum válido (nombre único, género Salsa, sello Fania Records) | A | Vuelve al catálogo con el aviso «Álbum «<nombre>» creado» y el álbum aparece en la lista | Pasó (API 22 y API 37, 25 nov.) |
 | CP-HU07-11 | Validador (`AlbumFormValidatorTest`, 7 pruebas) | U | Marca cada campo obligatorio (también los que solo tienen espacios), la portada que no es enlace (acepta http y https) y la fecha futura (la de hoy vale); el formulario completo no da errores | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU07-12 | `CreateAlbumViewModel` (10 pruebas) | U | Empieza vacío; guardar vacío da errores sin llamar al backend; portada inválida y fecha futura dan su error; corregir un campo borra solo su error; un formulario válido crea el álbum y avisa `Created`; si el backend falla avisa `Failed` y deja editar; guardar dos veces crea un solo álbum; los valores sobreviven al cierre del proceso | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU07-13 | `CreateAlbumFormatter` (4 pruebas) | U | Muestra la fecha como DD/MM/AAAA, convierte los milisegundos del calendario sin correr el día y da la medianoche UTC; la ida y vuelta devuelve la misma fecha | Pasó (suite unitaria en verde, 20 nov.) |
@@ -425,15 +425,15 @@ Los casos 01 a 10 son `CreateAlbumE2ETest`; los 11 a 14 son pruebas unitarias. E
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU08-01 | Entrar como visitante y abrir el detalle de un álbum | A | No aparece el botón «Agregar track» | Pendiente |
-| CP-HU08-02 | Entrar como coleccionista, abrir el detalle y tocar «Agregar track» | A | Se ve la tarjeta del álbum (nombre y número de tracks), el campo Nombre, el campo Duración, «Guardar track» y la «X»; el aviso de errores está oculto | Pendiente |
-| CP-HU08-03 | Guardar con el formulario vacío | A | Aviso de campos obligatorios y errores «Este campo es obligatorio» (nombre) y «Usa el formato MM:SS» (duración); sigue en el formulario | Pendiente |
-| CP-HU08-04 | Nombre válido y duración «5:75» | A | Solo la duración muestra «Usa el formato MM:SS» | Pendiente |
-| CP-HU08-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
-| CP-HU08-06 | Tocar «Cancelar» | A | Vuelve al detalle del álbum | Pendiente |
-| CP-HU08-07 | Cerrar con la «X» de la barra superior | A | Vuelve al detalle del álbum | Pendiente |
-| CP-HU08-08 | Atrás del sistema | A | Vuelve al detalle del álbum | Pendiente |
-| CP-HU08-09 | Agregar un track válido (nombre único y duración «7:41») | A | Vuelve al detalle con el aviso «Track «<nombre>» agregado»; el track aparece en la lista con «07:41» | Pendiente |
+| CP-HU08-01 | Entrar como visitante y abrir el detalle de un álbum | A | No aparece el botón «Agregar track» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-02 | Entrar como coleccionista, abrir el detalle y tocar «Agregar track» | A | Se ve la tarjeta del álbum (nombre y número de tracks), el campo Nombre, el campo Duración, «Guardar track» y la «X»; el aviso de errores está oculto | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-03 | Guardar con el formulario vacío | A | Aviso de campos obligatorios y errores «Este campo es obligatorio» (nombre) y «Usa el formato MM:SS» (duración); sigue en el formulario | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-04 | Nombre válido y duración «5:75» | A | Solo la duración muestra «Usa el formato MM:SS» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-06 | Tocar «Cancelar» | A | Vuelve al detalle del álbum | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-07 | Cerrar con la «X» de la barra superior | A | Vuelve al detalle del álbum | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-08 | Atrás del sistema | A | Vuelve al detalle del álbum | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU08-09 | Agregar un track válido (nombre único y duración «7:41») | A | Vuelve al detalle con el aviso «Track «<nombre>» agregado»; el track aparece en la lista con «07:41» | Pasó (API 22 y API 37, 25 nov.) |
 | CP-HU08-10 | Validador (`TrackFormValidatorTest`, 6 pruebas) | U | Nombre obligatorio (solo espacios cuenta como vacío); rechaza las duraciones que no son `MM:SS`; normaliza «5:03» a «05:03»; cero segundos no es válido | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU08-11 | `AddTrackViewModel` (11 pruebas) | U | Carga la tarjeta del álbum (si no carga, el formulario sigue sin tarjeta); guardar vacío da errores y aviso sin llamar al backend; una duración inválida marca solo la duración; un formulario válido guarda y avisa `Added`; si el backend falla avisa `Failed` y deja editar; guardar dos veces agrega una sola canción; lo escrito sobrevive al cierre del proceso; sin el argumento `albumId` no se puede crear | Pasó (suite unitaria en verde, 20 nov.) |
 | CP-HU08-12 | Adaptador y repositorio, `addTrack` (`AlbumAddTrackTest`, 7 pruebas) | U | El cuerpo lleva nombre y duración sin espacios; devuelve la canción con su id; el detalle ya trae la canción al pedirlo de nuevo; álbum inexistente da `NotFound`; sin conexión da `NoConnection`; error del servidor da `Server` | Pasó (suite unitaria en verde, 20 nov.) |
@@ -445,14 +445,14 @@ Los casos 01 a 09 son `AddTrackE2ETest`; los 10 a 12 son pruebas unitarias. El e
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU09-01 | El coleccionista ve el botón «Comentar» debajo de los comentarios en el detalle del álbum | A | El botón se muestra | Pendiente |
-| CP-HU09-02 | El visitante no ve el botón «Comentar» en el detalle del álbum | A | El botón no se muestra | Pendiente |
-| CP-HU09-03 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Calificación, Comentario, el botón y la X | Pendiente |
-| CP-HU09-04 | Publicar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Elige una calificación» y «Escribe tu comentario»; no se envía nada | Pendiente |
-| CP-HU09-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
-| CP-HU09-06 | Publicar con datos válidos | A | Vuelve al detalle, que muestra el comentario nuevo, y aparece el aviso «Comentario publicado» | Pendiente |
-| CP-HU09-07 | Cancelar y la X de la barra superior | A | Vuelven al detalle sin publicar el comentario | Pendiente |
-| CP-HU09-08 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, calificación y comentario | Pendiente |
+| CP-HU09-01 | El coleccionista ve el botón «Comentar» debajo de los comentarios en el detalle del álbum | A | El botón se muestra | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-02 | El visitante no ve el botón «Comentar» en el detalle del álbum | A | El botón no se muestra | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-03 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Calificación, Comentario, el botón y la X | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-04 | Publicar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Elige una calificación» y «Escribe tu comentario»; no se envía nada | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-06 | Publicar con datos válidos | A | Vuelve al detalle, que muestra el comentario nuevo, y aparece el aviso «Comentario publicado» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-07 | Cancelar y la X de la barra superior | A | Vuelven al detalle sin publicar el comentario | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU09-08 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, calificación y comentario | Pasó (API 22 y API 37, 25 nov.) |
 | CP-HU09-09 | Validar el formulario (`CommentFormValidator`): cada error, el caso válido y el límite de 500 caracteres | U | Los errores `REQUIRED` y `TOO_LONG` salen en el campo correcto; 500 caracteres es válido y 501 no | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 | CP-HU09-10 | ViewModel (`AddCommentViewModel`): errores sin envío, envío válido, fallo con datos conservados, sin doble envío y restauración desde `SavedStateHandle` | U | Emite `Published` o `Failed` según el caso, `isSaving` bloquea el segundo envío y los datos sobreviven a un ViewModel nuevo | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
 | CP-HU09-11 | Repositorio y adapter (`addComment`): éxito, sin conexión, 404 y error del servidor | U | Devuelve el comentario con su id, `NoConnection`, `NotFound` o `Server` con el código | Aprobado en JVM con `testDebugUnitTest` (2026-11-18) |
@@ -489,17 +489,17 @@ Los casos 01 a 10 se automatizan con Espresso en `AddFavoriteArtistE2ETest`, con
 
 | ID | Qué se prueba | Tipo | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| CP-HU11-01 | El visitante no ve el botón «Agregar a colección» en el detalle del álbum | A | El botón no se muestra | Pendiente |
-| CP-HU11-02 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Precio, Estado, el botón y la X | Pendiente |
-| CP-HU11-03 | Agregar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Ingresa un precio válido» y «Selecciona el estado» | Pendiente |
-| CP-HU11-04 | Precio «0» | A | Error «Ingresa un precio válido» solo en el precio; no se envía | Pendiente |
-| CP-HU11-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pendiente |
-| CP-HU11-06 | Agregar con datos válidos | A | Vuelve al detalle con el aviso «<álbum> se agregó a la colección de <coleccionista>» | Pendiente |
-| CP-HU11-07 | Repetir con el mismo coleccionista | A | Error «Este álbum ya está en la colección de <coleccionista>»; no vuelve al detalle | Pendiente |
-| CP-HU11-08 | Ver el detalle del coleccionista de prueba (HU06) | A | Muestra el álbum con «Precio: 35000» y «Activo» | Pendiente |
-| CP-HU11-09 | Cancelar y la X de la barra superior | A | Vuelven al detalle del álbum | Pendiente |
-| CP-HU11-10 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, precio y estado | Pendiente |
-| CP-HU11-11 | Agregar con datos válidos y volver de inmediato al catálogo | A | El aviso se ve en el detalle y se cierra al salir: no queda sobre la barra inferior del catálogo (issue #140) | Pendiente |
+| CP-HU11-01 | El visitante no ve el botón «Agregar a colección» en el detalle del álbum | A | El botón no se muestra | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-02 | El coleccionista abre el formulario | A | Se ven la tarjeta del álbum, Coleccionista, Precio, Estado, el botón y la X | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-03 | Agregar con el formulario vacío | A | Aviso «Completa los campos obligatorios para guardar.» y los errores «Selecciona un coleccionista», «Ingresa un precio válido» y «Selecciona el estado» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-04 | Precio «0» | A | Error «Ingresa un precio válido» solo en el precio; no se envía | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-05 | Corregir los campos | A | Desaparecen los errores y el aviso | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-06 | Agregar con datos válidos | A | Vuelve al detalle con el aviso «<álbum> se agregó a la colección de <coleccionista>» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-07 | Repetir con el mismo coleccionista | A | Error «Este álbum ya está en la colección de <coleccionista>»; no vuelve al detalle | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-08 | Ver el detalle del coleccionista de prueba (HU06) | A | Muestra el álbum con «Precio: 35000» y «Activo» | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-09 | Cancelar y la X de la barra superior | A | Vuelven al detalle del álbum | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-10 | Rotar con el formulario diligenciado | A | Se conservan coleccionista, precio y estado | Pasó (API 22 y API 37, 25 nov.) |
+| CP-HU11-11 | Agregar con datos válidos y volver de inmediato al catálogo | A | El aviso se ve en el detalle y se cierra al salir: no queda sobre la barra inferior del catálogo (issue #140) | Pasó (API 22 y API 37, 25 nov.) |
 | CP-HU11-12 | Error de red al guardar (backend apagado, con coleccionista, precio y estado) | M | Al guardar con el backend apagado se muestra el aviso «No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.», el formulario sigue abierto con los datos escritos y el botón «Agregar a la colección» se habilita otra vez (los campos no se bloquean, solo los botones; la comprobación del duplicado también falla con el mismo aviso) | Pasó (API 22 y API 37, 25 nov., manual) |
 
 El error de red al guardar no tiene caso E2E; lo cubre el caso manual 12, que diseña @EduardVillamilUA como responsable de la historia.
