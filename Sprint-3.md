@@ -51,7 +51,7 @@ Velocidad de los sprints anteriores (datos de las retrospectivas):
 |---|---|---|---|
 | Sprint 1 | 8 | ≈46 | ≈5,8 |
 | Sprint 2 | 12 | 61 | ≈5,1 |
-| Sprint 3 | Se mide al cierre del sprint (28 nov.) | Se mide al cierre del sprint (28 nov.) | Se mide al cierre del sprint (28 nov.) |
+| Sprint 3 | 22 | Sin dato (solo hay registro de HU11: 9 h) | Sin dato |
 
 La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó de 8 puntos en el Sprint 1 a 12 en el Sprint 2 y las horas por punto bajaron de ≈5,8 a ≈5,1. Con esa velocidad el equipo se comprometió con más puntos que los 13 del Inception. Los puntos de cada historia salen del cuerpo de su issue (#83, #87 y #91); los issues #7 y #8 no traen puntos, así que HU07 y HU08 conservan los del Inception.
 
@@ -64,7 +64,7 @@ La **justificación del ajuste es la curva de aprendizaje**: la velocidad pasó 
 | HU11 – Agregar álbum a coleccionista | – | 3 (issue #91) | Historia nueva: formulario con precio y estado que además comprueba el duplicado antes de enviar |
 | **Total** | **13** | **22** | |
 
-**Reflexión de la capacidad.** 22 puntos × ≈5,1 h por punto ≈ 112 h. Las tareas de las cinco historias suman 78 h estimadas (HU07: 26, HU08: 14, HU09: 13, HU10: 12 y HU11: 13), y a eso se suman las tareas transversales de 4.2. Las horas disponibles declaradas hasta hoy son las de @jframirezp (12 h) y @EduardVillamilUA (24 h); para @fredy-alberto-varonguzman y @sguerrero3 la tabla de 4.3 dice «Sin dato», así que la capacidad del equipo completo se compara con las horas estimadas al cierre. Las tareas de las historias suman 78 h (≈3,5 h por punto), por debajo de las ≈112 h que predice la velocidad del Sprint 2: o las tareas quedaron subestimadas o los puntos de HU09 a HU11 están altos. Lo contrastamos al cierre con las horas reales. Sumando las transversales, el sprint queda en 181 h estimadas (ver 4.3).
+**Reflexión de la capacidad.** 22 puntos × ≈5,1 h por punto ≈ 112 h. Las tareas de las cinco historias suman 78 h estimadas (HU07: 26, HU08: 14, HU09: 13, HU10: 12 y HU11: 13), y a eso se suman las tareas transversales de 4.2. Las horas disponibles declaradas hasta hoy son las de @jframirezp (12 h) y @EduardVillamilUA (24 h); para @fredy-alberto-varonguzman y @sguerrero3 la tabla de 4.3 dice «Sin dato», así que la capacidad del equipo completo se compara con las horas estimadas al cierre. Las tareas de las historias suman 78 h (≈3,5 h por punto), por debajo de las ≈112 h que predice la velocidad del Sprint 2: o las tareas quedaron subestimadas o los puntos de HU09 a HU11 están altos. Al cierre (28 nov.) las cinco historias (#7, #8, #83, #87 y #91) están cerradas: 22 puntos. El contraste en horas no se puede hacer para el sprint, porque solo hay horas reales de HU11 (9 h frente a 13 estimadas). Sumando las transversales, el sprint queda en 181 h estimadas (ver 4.3).
 
 ## 3. Historias y responsables
 
@@ -133,7 +133,7 @@ En los cuerpos de los issues #31 a #33, #35 a #37, #86, #90 y #94 el «Responsab
 | S3-T7 | Perfilamiento de HU01 a HU11 en D1, D2 y D3 | Dueño de cada dispositivo: D1 Eduard, D2 Fredy y D3 Sebastián | 18 (6 por dispositivo) | – | |
 | S3-T8 | Micro-optimizaciones y buenas prácticas de las historias nuevas | Responsable de cada historia nueva | 8 (2 c/u) | – | |
 | S3-T9 | Actas de las semanas 7 y 8 en la wiki | Eduard | 2 (1 por acta) | – | |
-| S3-T10 | Regresión, Espresso de HU01 a HU11 en verde, README, APK y release `v3.0.0` sobre `main` | Eduard | 6 | – | |
+| S3-T10 | Regresión, Espresso de HU01 a HU11 en verde, README, APK y release `v3.0.0` sobre `main` | Eduard | 6 | – | Hecha ([Release v3.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v3.0.0)) |
 | S3-T11 | Coevaluación de la iteración 3 (semana 8) | Todos | 1 c/u (4) | – | |
 | | **Total transversales** | | **103** | | |
 
@@ -220,14 +220,18 @@ Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2
 
 ### Entrega final (sábado 28 de noviembre)
 
+| Hito | Evidencia | Listo |
+|---|---|---|
+| Release `v3.0.0` en `main` | [Release v3.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v3.0.0), con los PR [#188](https://github.com/MISO-Proyectos/MISW4203_202615/pull/188) (a `main`) y [#189](https://github.com/MISO-Proyectos/MISW4203_202615/pull/189) (de vuelta a `develop`) | ✅ |
+
 **Prácticas ágiles**
 
 | Criterio de la rúbrica | Puntos | Dónde queda la evidencia | Responsable | Listo |
 |---|---|---|---|---|
 | Se puede acceder al repositorio | 1 | [Repositorio público](https://github.com/MISO-Proyectos/MISW4203_202615) | Eduard (S3-T10) | ✅ |
-| El APK está disponible en el repositorio | 1 | `releases/vinilos-v3.0.0.apk` | Eduard (S3-T10) | – |
-| La versión a entregar aparece etiquetada como release | 1 | [Releases](https://github.com/MISO-Proyectos/MISW4203_202615/releases), etiqueta `v3.0.0` (se crea al cerrar el sprint) | Eduard (S3-T10) | – |
-| Todos los estudiantes contribuyen a GitFlow y el código del release está en `main` | 1 | [Pull requests integrados](https://github.com/MISO-Proyectos/MISW4203_202615/pulls?q=is%3Apr+is%3Amerged) y la rama `main` | Todos; el release, Eduard (S3-T10) | – |
+| El APK está disponible en el repositorio | 1 | [`releases/vinilos-v3.0.0.apk`](https://github.com/MISO-Proyectos/MISW4203_202615/blob/main/releases/vinilos-v3.0.0.apk) | Eduard (S3-T10) | ✅ |
+| La versión a entregar aparece etiquetada como release | 1 | [Release v3.0.0](https://github.com/MISO-Proyectos/MISW4203_202615/releases/tag/v3.0.0), etiqueta `v3.0.0` sobre [`8757427`](https://github.com/MISO-Proyectos/MISW4203_202615/commit/875742784bb87727f6165d59225114c6346b8244) | Eduard (S3-T10) | ✅ |
+| Todos los estudiantes contribuyen a GitFlow y el código del release está en `main` | 1 | [Pull requests integrados](https://github.com/MISO-Proyectos/MISW4203_202615/pulls?q=is%3Apr+is%3Amerged) y la rama `main` | Todos; el release, Eduard (S3-T10) | ✅ |
 | Evidencia de las reuniones de las semanas 7 y 8 | 2 | [Acta semana 7](Acta-semana-7), [Acta semana 8](Acta-semana-8) | Eduard (S3-T9) | ✅ |
 | La retrospectiva del Sprint 2 cumple los criterios | 2 | [Retrospectiva Sprint 2](Retrospectiva-Sprint-2) | Eduard | ✅ |
 
@@ -256,7 +260,7 @@ Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2
 | Buenas prácticas para evitar ANR | 6 | [Diseño · Sprint 3, sección 9.1](Diseno-Arquitectonico-Sprint-3#91-hilos-y-corrutinas-evitar-anr) | Sebastián (HU07 y HU08), Fredy (HU09), Felipe (HU10), Eduard (HU11 y consolidación) (S3-T8) | ✅ |
 | Buenas prácticas de accesibilidad | 8 | [Diseño · Sprint 3, sección 9.3](Diseno-Arquitectonico-Sprint-3#93-accesibilidad) y [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | ✅ |
 | Consume la API REST en las historias | 5 | [Diseño · Sprint 3, rutas de la API](Diseno-Arquitectonico-Sprint-3#rutas-de-la-api-por-historia) | Eduard (consolidación); cada responsable, su historia (S3-T3) | ✅ |
-| README suficiente para construir la app localmente | 5 | `README.md` | Eduard (S3-T10); revisión de los pasos, Fredy (#169) | – |
+| README suficiente para construir la app localmente | 5 | [`README.md`](https://github.com/MISO-Proyectos/MISW4203_202615#readme); pasos seguidos en un clon limpio ([#169](https://github.com/MISO-Proyectos/MISW4203_202615/issues/169)) | Eduard (S3-T10); revisión de los pasos, Fredy (#169) | ✅ |
 
 **Calidad**
 
@@ -269,8 +273,8 @@ Al cierre, el reconocimiento se hizo en un solo dispositivo y la medición de D2
 | Pruebas de reconocimiento (aleatorias y de exploración sistemática) | 2 | [Pruebas de reconocimiento](Pruebas-de-Reconocimiento) | Eduard (Monkey #111, exploración #113 y resultados #115) (S3-T6) | ✅ |
 | Revisión de accesibilidad | 3 | [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | ✅ |
 | La app implementa las historias del MVP | 8 | [Diseño · Sprint 3, sección 7](Diseno-Arquitectonico-Sprint-3#7-qué-clases-hacen-cada-historia) (clases y pantalla de cada historia) | Responsable de cada historia (tareas de 4.1) | ✅ |
-| Sin errores en Android desde la versión L (API 21) | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) (regresión en API 22) | Felipe (regresión en API 22, #168); consolidación, Eduard (S3-T10) | – |
-| Espresso de las iteraciones 1 a 3 implementado y en verde | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados) | Felipe (regresión en API 37, #167 y API 22, #168); consolidación, Eduard (S3-T10) | – |
+| Sin errores en Android desde la versión L (API 21) | 3 | [Estrategia · Sprint 3, sección 13.6](Estrategia-de-Pruebas-Sprint-3#136-regresión-final-sobre-d0a9436) (regresión final en API 22, 124 de 124; limitaciones en la 13.5) | Felipe (regresión en API 22, #168); consolidación, Eduard (S3-T10) | ✅ |
+| Espresso de las iteraciones 1 a 3 implementado y en verde | 3 | [Estrategia · Sprint 3, sección 13.6](Estrategia-de-Pruebas-Sprint-3#136-regresión-final-sobre-d0a9436) | Felipe (regresión en API 37, #167 y API 22, #168); consolidación, Eduard (S3-T10) | ✅ |
 | Resultados con Accessibility Scanner en el repositorio | 2 | [Accesibilidad](Accesibilidad) | Responsable de cada historia; reporte, Eduard (S3-T5) | ✅ |
 | Resultados E2E, reconocimiento y perfilamiento; errores como issues | 3 | [Estrategia · Sprint 3, sección 13](Estrategia-de-Pruebas-Sprint-3#13-resultados), [Pruebas de reconocimiento](Pruebas-de-Reconocimiento), [Perfilamiento · Sprint 3](Perfilamiento-Sprint-3) y los [issues `bug`](https://github.com/MISO-Proyectos/MISW4203_202615/issues?q=is%3Aissue+label%3Abug) | Eduard (S3-T10, consolidación #115 y perfilamiento); regresión, Felipe (#167 y #168) | ✅ |
 
