@@ -325,7 +325,7 @@ En los casos válidos, el aviso de éxito dura poco y no siempre alcanzó a leer
 
 | Corrida | Qué se vio | Issue | Severidad |
 |---|---|---|---|
-| REC-04 · D2 y D3, REC-05 y REC-08 | El selector de fecha de HU07 sale en inglés (`November 2026`, `Cancel`, `OK`) cuando el sistema está en inglés, mientras el resto de la app está en español. En el emulador reciente, con el sistema en español, sale en español | Ninguno | No aplica |
+| REC-04 · D2 y D3, REC-05 y REC-08 | El selector de fecha de HU07 sale en inglés (`November 2026`, `Cancel`, `OK`) cuando el sistema está en inglés, mientras el resto de la app está en español. En el emulador reciente, con el sistema en español, sale en español | [#190](https://github.com/MISO-Proyectos/MISW4203_202615/issues/190) | Baja |
 | REC-04 · D3 | En 720×1280 las vistas necesitan más desplazamiento y un nombre largo se corta con puntos suspensivos en el listado de artistas. El botón «Agregar álbum» queda sobre la última tarjeta visible hasta que se baja al final de la lista, donde queda libre ([capturas](evidencias/reconocimiento/pantallas-D3.png)) | Ninguno | No aplica |
 | REC-05 | En Android 5.1 las pantallas se ven y se navegan igual ([capturas](evidencias/reconocimiento/pantallas-API22.png)) | Ninguno | No aplica |
 | REC-08, formularios | El teclado del celular autocorrigió «Reco» a «Record» en el nombre del álbum y del track. Es del teclado | Ninguno | No aplica |
@@ -341,7 +341,7 @@ En D1, D2, D3 y API 22 no hubo cierres ni ANR de la app, y «atrás» desde el c
 
 | Issue | Historia | Origen (REC-xx) | Severidad | Estado | PR que lo corrige |
 |---|---|---|---|---|---|
-| Ninguno | – | REC-01 a REC-05, REC-07 y REC-08 | – | – | – |
+| [#190](https://github.com/MISO-Proyectos/MISW4203_202615/issues/190) | HU07 | REC-04 · D2 y D3, REC-05 y REC-08 | Baja | Abierto (limitación conocida) | – |
 
 ## 7. Análisis
 
@@ -358,7 +358,7 @@ En D1, D2, D3 y API 22 no hubo cierres ni ANR de la app, y «atrás» desde el c
 3. **LeakCanary resta eventos.** En cada corrida entre 40 y 62 % de los cambios de actividad abrieron LeakCanary, así que parte de los eventos no probó la app.
 4. **Cobertura.** El recorrido propio llegó a las 12 pantallas en D1, D2, API 22 y el emulador reciente, y a 11 en D3 (la duodécima, «Agregar track», se probó en los formularios). Droidbot llegó a 5 en 8 minutos.
 5. **Formularios.** En D1, D2, D3 y API 22 se obtuvo la respuesta esperada en 60 de 60 casos ejecutados; en el emulador reciente, en 15 de 15.
-6. **Diferencias entre dispositivos.** El comportamiento fue el mismo. Cambian el idioma del selector de fecha (sigue el del sistema), el desplazamiento necesario en la pantalla de 720×1280 y la cantidad de avisos de StrictMode en D1.
+6. **Diferencias entre dispositivos.** El comportamiento fue el mismo. Cambian el idioma del selector de fecha (sigue el del sistema) (registrado como [#190](https://github.com/MISO-Proyectos/MISW4203_202615/issues/190), severidad Baja), el desplazamiento necesario en la pantalla de 720×1280 y la cantidad de avisos de StrictMode en D1.
 7. **Lo que no se probó.** Rotación (Monkey le dio 0 %), red caída o lenta, Droidbot fuera del emulador reciente y un celular físico distinto de D1.
 
 ## 8. Evidencias
