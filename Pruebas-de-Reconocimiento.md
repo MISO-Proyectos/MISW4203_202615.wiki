@@ -358,7 +358,7 @@ En D1, D2, D3 y API 22 no hubo cierres ni ANR de la app, y «atrás» desde el c
 3. **LeakCanary resta eventos.** En cada corrida entre 40 y 62 % de los cambios de actividad abrieron LeakCanary, así que parte de los eventos no probó la app.
 4. **Cobertura.** El recorrido propio llegó a las 12 pantallas en D1, D2, API 22 y el emulador reciente, y a 11 en D3 (la duodécima, «Agregar track», se probó en los formularios). Droidbot llegó a 5 en 8 minutos.
 5. **Formularios.** En D1, D2, D3 y API 22 se obtuvo la respuesta esperada en 60 de 60 casos ejecutados; en el emulador reciente, en 15 de 15.
-6. **Diferencias entre dispositivos.** El comportamiento fue el mismo. Cambian el idioma del selector de fecha (sigue el del sistema) (registrado como [#190](https://github.com/MISO-Proyectos/MISW4203_202615/issues/190), severidad Baja), el desplazamiento necesario en la pantalla de 720×1280 y la cantidad de avisos de StrictMode en D1.
+6. **Diferencias entre dispositivos.** El comportamiento fue el mismo. Cambian el idioma del selector de fecha (sigue el del sistema; registrado como [#190](https://github.com/MISO-Proyectos/MISW4203_202615/issues/190), severidad Baja), el desplazamiento necesario en la pantalla de 720×1280 y la cantidad de avisos de StrictMode en D1.
 7. **Lo que no se probó.** Rotación (Monkey le dio 0 %), red caída o lenta, Droidbot fuera del emulador reciente y un celular físico distinto de D1.
 
 ## 8. Evidencias
